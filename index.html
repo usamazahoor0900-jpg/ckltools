@@ -350,6 +350,7 @@
   html[data-active-view="software"] [data-view="software"],
   html[data-active-view="products"] [data-view="products"]{display:block}
   html[data-active-view="proposal"] [data-view="proposal"]{display:block}
+  html[data-active-view="themes"] [data-view="themes"]{display:block}
   .chip.active{background:var(--chip,var(--brand));border-color:transparent;color:#fff}
   /* Category page top bar — back button + sub-category shortcuts */
   .view-top{padding:20px 0 2px}
@@ -810,14 +811,109 @@
     .btn:active,.chip:active,.back-btn:active,.music-btn:active,.sound-btn:active,.tb-bell:active,.demo-item .mini:active,.subnav a:active{transform:none}
     .sound-btn:hover{transform:none}
   }
+<style>
+  /* ===== Themes Shop — har theme ka apna rang, apni animation ===== */
+  .th-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .th-filter button{padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;min-height:2.75rem}
+  .th-filter button:hover{border-color:var(--brand)}
+  .th-filter button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .th-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:760px){.th-grid{grid-template-columns:1fr}}
+  .theme-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+  .theme-card:hover{transform:translateY(-5px);border-color:rgba(255,138,30,.45);box-shadow:0 22px 44px rgba(0,0,0,.55),0 10px 36px rgba(255,106,0,.20)}
+  .theme-card.hide{display:none}
+  @keyframes tpInGrow{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes tpInDraw{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+  @keyframes tpInSweep{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  @keyframes tpInSlide{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+  .theme-card.fxgrow{animation:tpInGrow .55s cubic-bezier(.22,.68,.32,1) backwards}
+  .theme-card.fxdraw{animation:tpInDraw .55s cubic-bezier(.22,.68,.32,1) backwards}
+  .theme-card.fxsweep{animation:tpInSweep .55s cubic-bezier(.22,.68,.32,1) backwards}
+  .theme-card.fxslide{animation:tpInSlide .55s cubic-bezier(.22,.68,.32,1) backwards}
+  /* Mini live preview */
+  .tp{display:flex;border-radius:14px;overflow:hidden;background:var(--tpbg);color:var(--tpink);min-height:212px;margin-bottom:14px;border:1px solid rgba(127,127,127,.25);font-size:.8rem}
+  .tp-side{background:var(--tpside);display:flex;flex-direction:column;gap:5px;padding:10px 8px;width:92px;flex:0 0 auto}
+  .tp-logo{width:22px;height:22px;border-radius:7px;background:var(--tpacc);margin-bottom:7px}
+  .tp-nav{appearance:none;border:0;background:transparent;color:var(--tpmut);font:inherit;font-size:.68rem;font-weight:700;text-align:start;padding:6px 8px;border-radius:8px;cursor:pointer;min-height:0;line-height:1.25}
+  .tp-nav:hover{color:var(--tpink)}
+  .tp-nav.on{background:var(--tpacc);color:#fff}
+  .tp-main{flex:1;padding:11px 12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .tp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .tp-title{font-weight:800;font-size:.86rem}
+  .tp-live{font-size:.6rem;color:var(--tpacc);font-weight:700;white-space:nowrap}
+  .tp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .tp-stat{background:var(--tpcard);border-radius:10px;padding:7px 8px;min-width:0}
+  .tp-stat small{display:block;color:var(--tpmut);font-size:.58rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tp-stat b{display:block;font-size:.92rem;line-height:1.25}
+  .tp-stat em{font-style:normal;font-size:.58rem;color:var(--tpacc);font-weight:700}
+  .tp-chart{flex:1;display:flex;min-height:74px}
+  .tp-bars{flex:1;display:flex;align-items:flex-end;gap:5px}
+  .tp-bars i{flex:1;background:linear-gradient(180deg,var(--tpacc2),var(--tpacc));border-radius:4px 4px 2px 2px;min-height:8%;transform-origin:bottom;animation:tpBarGrow .8s cubic-bezier(.22,.68,.32,1) backwards}
+  .tp-bars i:nth-child(2){animation-delay:.06s}.tp-bars i:nth-child(3){animation-delay:.12s}.tp-bars i:nth-child(4){animation-delay:.18s}
+  .tp-bars i:nth-child(5){animation-delay:.24s}.tp-bars i:nth-child(6){animation-delay:.30s}.tp-bars i:nth-child(7){animation-delay:.36s}
+  @keyframes tpBarGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .tp-svg{flex:1;width:100%;height:100%;min-height:74px}
+  .tp-line{fill:none;stroke:var(--tpacc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0;animation:tpDraw 1.1s ease backwards}
+  @keyframes tpDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  .tp-fill{fill:var(--tpacc);opacity:.22;stroke:none}
+  .tp-donut{margin:auto;position:relative;width:86px;height:86px}
+  .tp-donut svg{width:86px;height:86px;transform:rotate(-90deg)}
+  .tp-donut circle{fill:none;stroke-width:9}
+  .tp-dbg{stroke:var(--tpcard)}
+  .tp-dfg{stroke:var(--tpacc);stroke-linecap:round;stroke-dasharray:163.4;animation:tpDonut 1.1s cubic-bezier(.22,.68,.32,1) backwards}
+  @keyframes tpDonut{from{stroke-dashoffset:163.4}}
+  .tp-donut b{position:absolute;inset:0;display:grid;place-items:center;font-size:.95rem}
+  .tp-meters{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .tp-meter{display:flex;align-items:center;gap:8px;font-size:.62rem}
+  .tp-meter>span:first-child{width:52px;color:var(--tpmut);font-weight:700}
+  .tp-track{flex:1;height:8px;border-radius:99px;background:var(--tpcard);overflow:hidden}
+  .tp-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--tpacc),var(--tpacc2));animation:tpMeter 1s cubic-bezier(.22,.68,.32,1) backwards}
+  @keyframes tpMeter{from{width:0}}
+  .tp-meter b{font-size:.62rem}
+  .tp-glass .tp-stat,.tp-glass .tp-track{backdrop-filter:blur(6px)}
+  .tp.swap .tp-stats,.tp.swap .tp-chart{animation:tpSwap .35s ease}
+  @keyframes tpSwap{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+  /* Card body */
+  .th-body{display:flex;flex-direction:column;flex:1}
+  .th-name-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .th-name-row h3{font-size:1.22rem}
+  .th-for{font-size:.72rem;font-weight:800;color:var(--brand-dark);background:var(--brand-soft);padding:3px 9px;border-radius:999px}
+  .th-desc{font-size:.92rem;color:var(--ink2);margin-bottom:10px}
+  .th-inc{margin:0 0 14px;padding-inline-start:20px;font-size:.88rem;color:var(--ink2)}
+  .th-inc li{margin:3px 0}
+  .th-order{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .th-price b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:800;margin-inline-end:8px}
+  .th-price span{font-weight:800;color:var(--brand-dark)}
+  .th-price small{display:block;color:var(--muted);font-size:.76rem;font-weight:600}
+  .th-bundle,.th-custom{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .th-bundle{border-color:rgba(255,138,30,.5);background:linear-gradient(135deg,var(--surface),var(--brand-soft))}
+  .th-bundle h3,.th-custom h3{font-size:1.3rem;margin-bottom:6px}
+  .th-bundle p,.th-custom p{color:var(--ink2);max-width:56ch}
+  .th-bundle .th-inc{margin:10px 0 0}
+  .th-bundle-buy{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  /* Home promo swatches */
+  .th-promo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:900px){.th-promo-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:560px){.th-promo-grid{grid-template-columns:repeat(2,1fr)}}
+  .th-swatch{border-radius:12px;padding:12px;text-decoration:none;display:flex;flex-direction:column;gap:7px;border:1px solid rgba(127,127,127,.3);min-height:86px;transition:transform .25s ease}
+  .th-swatch:hover{transform:translateY(-3px)}
+  .th-swatch b{font-size:.92rem;line-height:1.2}
+  .th-swatch small{font-weight:800;opacity:.85}
+  .th-sw-dots{display:flex;gap:5px}
+  .th-sw-dots i{width:13px;height:13px;border-radius:50%;display:block}
+  @media (prefers-reduced-motion: reduce){
+    .tp-bars i,.tp-line,.tp-dfg,.tp-track i,.tp.swap .tp-stats,.tp.swap .tp-chart,.theme-card.fxgrow,.theme-card.fxdraw,.theme-card.fxsweep,.theme-card.fxslide{animation:none}
+    .theme-card:hover,.th-swatch:hover{transform:none}
+  }
 </style>
+
 <script>
 /* Category router — landing page par sirf main cheezein, har category ka apna view.
    "#/calculators" jaise links view badalte hain; "#shopify-calc" jaise purane
    anchor links khud sahi view khol kar wahan scroll karte hain. */
 (function(){
   "use strict";
-  var VIEWS = ["home","calculators","file-tools","video-tools","countries","website","smm","software","products","proposal"];
+  var VIEWS = ["home","calculators","file-tools","video-tools","countries","website","smm","software","products","proposal","themes"];
   var IDVIEW = {};
   [["calculators","profit-calculators","money-tools","shopify-calc","amazon-calc","ebay-calc","walmart-calc","etsy-calc","aliexpress-calc","alibaba-calc","daraz-calc","currency","emi"],
    ["file-tools","file-tools","ft-pdf","ft-image","ft-text","ft-gen","generators","walink","qrgen","tool-pdf-merge","tool-bg-remove","tool-invoice","tool-img-compress","tool-pdf-compress","tool-img-resize","tool-cv","tool-word-counter","tool-pdf-split","tool-img2pdf","tool-password","tool-img-convert","tool-age","tool-pdf2img","tool-quotation","tool-roman-urdu"],
@@ -827,7 +923,8 @@
    ["proposal","proposal"],
    ["smm","smm-services"],
    ["software","software","demo-salon","demo-resto","demo-gym","demo-school","demo-hospital"],
-   ["products","products"]].forEach(function(g){
+   ["products","products"],
+   ["themes","themes"]].forEach(function(g){
     for (var i = 1; i < g.length; i++) IDVIEW[g[i]] = g[0];
   });
   function valid(v){ return VIEWS.indexOf(v) >= 0 ? v : "home"; }
@@ -955,6 +1052,7 @@
         <a href="#/smm">📣 SMM Services</a>
         <a href="#/website">🌐 Website Building</a>
         <a href="#/products">📦 Digital Products</a>
+        <a href="#/themes">🎨 Dashboard Themes — New Shop</a>
       </div>
       <div class="hero-cta">
         <a class="btn btn-brand" href="#profit-calculators">📊 <span data-i18n="nav.profit">Profit Calculators</span></a>
@@ -974,6 +1072,7 @@
         <a href="#/smm"><div class="earn-row"><div class="earn-num" style="background:#3a2410;color:#ffa25e">5</div><div><b>Social Media Marketing</b><span>Monthly packages — Pakistan + UK / USA</span></div></div></a>
         <a href="#/website"><div class="earn-row"><div class="earn-num" style="background:#fde8dd;color:#e85d1f">6</div><div><b>Website Building</b><span>Landing page · Business website · Online store</span></div></div></a>
         <a href="#/products"><div class="earn-row"><div class="earn-num" style="background:#fdf0d3;color:#8a5f04">7</div><div><b>Digital Products</b><span>Canva Templates · Shopify Checklist · Daraz Guide · Freelancing Pack</span></div></div></a>
+        <a href="#/themes"><div class="earn-row"><div class="earn-num" style="background:#3a2410;color:#ffa25e">8</div><div><b>Dashboard Themes Shop — NEW</b><span>32 original themes · Mercato · Glassy · Emerald · Ocean + 28 more — live previews, one-time price</span></div></div></a>
       </div>
     </aside>
   </div>
@@ -991,6 +1090,7 @@
     <a class="chip" href="#/smm" data-view-link="smm" style="--chip:#ff6a00">📣 Social Media Marketing</a>
     <a class="chip" href="#/software" data-view-link="software" style="--chip:#c62f3b">💻 Software</a>
     <a class="chip" href="#/products" data-view-link="products" style="--chip:#b8860b">📦 Digital Products</a>
+    <a class="chip" href="#/themes" data-view-link="themes" style="--chip:#ff6a00">🎨 <span data-i18n="nav.themes">Themes Shop</span></a>
     <a class="chip" href="#/proposal" data-view-link="proposal" style="--chip:#ff6a00">📄 Client Proposal</a>
     <a class="chip" href="#about">🏢 <span data-i18n="nav.about">About Us</span></a>
     <a class="chip" href="#courses">🎓 <span data-i18n="nav.courses">Courses — Coming Soon</span></a>
@@ -2327,6 +2427,841 @@ SEO Setup | 1 | 15000</textarea></div>
   </div>
 
   <!-- ============ SOCIAL MEDIA MARKETING SERVICES ============ -->
+  <!-- ============ THEMES SHOP ============ -->
+  <section id="themes" data-view="themes">
+    <div class="sec-head"><h2 data-i18n="themes.h">Dashboard Themes — CKL Originals</h2><span class="dash-live">32 Themes · All Paid</span></div>
+    <p class="sec-sub" data-i18n="themes.sub">Premium dashboard and UI themes, 100% designed by CKL — inspired by today's UI trends, never copied. Every theme below has a live interactive preview: click the mini sidebar and watch it work. Buy once, get free updates forever.</p>
+    <div class="th-filter" role="group" aria-label="Filter themes by category"><button type="button" data-f="all" class="on">All Themes</button><button type="button" data-f="saas">Admin & SaaS</button><button type="button" data-f="finance">Finance & Crypto</button><button type="button" data-f="health">Health & Fitness</button><button type="button" data-f="commerce">Shops, Food & Travel</button><button type="button" data-f="services">Business Services</button><button type="button" data-f="creative">Creative & Media</button></div>
+    <div class="th-grid">
+      <article class="theme-card fxgrow" data-cat="commerce">
+        <div class="tp" data-theme="mercato" style="--tpbg:#171310;--tpside:#2a1e12;--tpcard:#241f19;--tpink:#ffffff;--tpmut:#a79c8d;--tpacc:#ff6a00;--tpacc2:#ffb25e">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Orders</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Revenue</small><b>$85.5k</b><em>↘ −2.7%</em></div><div class="tp-stat"><small>Orders</small><b>9,058</b><em>↘ −19.7%</em></div><div class="tp-stat"><small>Products</small><b>5,451</b><em>↗ +16.5%</em></div></div>
+            <div class="tp-chart"><div class="tp-bars"><i style="height:82%"></i><i style="height:53%"></i><i style="height:30%"></i><i style="height:45%"></i><i style="height:24%"></i><i style="height:73%"></i><i style="height:67%"></i></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>Mercato</h3><span class="th-for">Admin Dashboard · E-Commerce</span></div>
+          <p class="th-desc">The signature CKL admin look — dark charcoal, warm brown sidebar and one bold orange accent. Bento stat cards, a growing bar chart and big calm KPI numbers.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 3,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Mercato%22%20dashboard%20theme%20khareedna%20hai%20%28%2439%20/%20Rs%203%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="saas">
+        <div class="tp tp-glass" data-theme="glassy" style="--tpbg:linear-gradient(135deg,#e9e2ff,#f7f3ff);--tpside:rgba(255,255,255,.55);--tpcard:rgba(255,255,255,.68);--tpink:#2b2150;--tpmut:#7a6fa3;--tpacc:#7c3aed;--tpacc2:#c084fc">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Usage</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>MRR</small><b>$30.2k</b><em>↗ +14.2%</em></div><div class="tp-stat"><small>Active Users</small><b>252</b><em>↗ +25.8%</em></div><div class="tp-stat"><small>Churn</small><b>43%</b><em>↗ +3.3%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polyline class="tp-line" pathLength="100" points="0.0,27.8 16.7,19.1 33.3,7.7 50.0,9.6 66.6,20.6 83.3,29.7 100.0,16.1"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>Glassy</h3><span class="th-for">SaaS · Startup Products</span></div>
+          <p class="th-desc">Liquid-glass dashboard — frosted white cards floating on a soft purple gradient, blur, light and airy. The 2026 glass look, done clean.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Glassy%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="finance">
+        <div class="tp" data-theme="emerald" style="--tpbg:#07130d;--tpside:#0b2016;--tpcard:#0e2a1d;--tpink:#eafff3;--tpmut:#8fc7a8;--tpacc:#2fe08c;--tpacc2:#a7f3c9">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Transactions</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Revenue</small><b>$79.3k</b><em>↘ −2.4%</em></div><div class="tp-stat"><small>Transactions</small><b>7,652</b><em>↘ −15.0%</em></div><div class="tp-stat"><small>Profit</small><b>$60.5k</b><em>↗ +20.7%</em></div></div>
+            <div class="tp-chart"><div class="tp-donut"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="tp-dbg" cx="32" cy="32" r="26"></circle><circle class="tp-dfg" cx="32" cy="32" r="26" style="stroke-dashoffset:21.2"></circle></svg><b>87%</b></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>Emerald</h3><span class="th-for">Finance · Sales Teams</span></div>
+          <p class="th-desc">Deep green vault feel with mint highlights — calm, premium and money-focused. Built for finance, sales and accounting dashboards.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$45</b><span>Rs 4,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Emerald%22%20dashboard%20theme%20khareedna%20hai%20%28%2445%20/%20Rs%204%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="saas">
+        <div class="tp" data-theme="ocean" style="--tpbg:#04101f;--tpside:#07263f;--tpcard:#082a47;--tpink:#eaf6ff;--tpmut:#8fb8d8;--tpacc:#22a8ff;--tpacc2:#67e8f9">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Traffic</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Sessions</small><b>3,783</b><em>↗ +23.8%</em></div><div class="tp-stat"><small>Signups</small><b>7,944</b><em>↗ +2.4%</em></div><div class="tp-stat"><small>Conversion</small><b>86%</b><em>↗ +3.4%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polygon class="tp-fill" points="0,42 0.0,19.9 16.7,22.9 33.3,5.8 50.0,25.6 66.6,30.9 83.3,8.8 100.0,25.9 100,42"></polygon><polyline class="tp-line" pathLength="100" points="0.0,19.9 16.7,22.9 33.3,5.8 50.0,25.6 66.6,30.9 83.3,8.8 100.0,25.9"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>Ocean</h3><span class="th-for">SaaS · Analytics</span></div>
+          <p class="th-desc">Deep-sea blue analytics — layered navy panels, cyan area chart and big calm KPI numbers. Perfect for data-heavy SaaS products.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 4,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Ocean%22%20dashboard%20theme%20khareedna%20hai%20%28%2449%20/%20Rs%204%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="commerce">
+        <div class="tp" data-theme="sunset" style="--tpbg:#fff6ec;--tpside:#8a4438;--tpcard:#ffffff;--tpink:#402a20;--tpmut:#a9836f;--tpacc:#ff6b4a;--tpacc2:#ffb25e">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Orders</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Sales</small><b>$31.2k</b><em>↗ +21.8%</em></div><div class="tp-stat"><small>Orders</small><b>2,182</b><em>↘ −10.2%</em></div><div class="tp-stat"><small>Visitors</small><b>7,181</b><em>↘ −19.6%</em></div></div>
+            <div class="tp-chart"><div class="tp-bars"><i style="height:40%"></i><i style="height:94%"></i><i style="height:88%"></i><i style="height:89%"></i><i style="height:66%"></i><i style="height:70%"></i><i style="height:58%"></i></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>Sunset</h3><span class="th-for">Shops · Studios · Cafés</span></div>
+          <p class="th-desc">Warm cream background, coral buttons and soft rounded cards — friendly and sunny. Made for small shops, studios and cafés.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Sunset%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="saas">
+        <div class="tp" data-theme="minimal" style="--tpbg:#f7f7f5;--tpside:#ffffff;--tpcard:#ffffff;--tpink:#17181c;--tpmut:#8a8f98;--tpacc:#23252b;--tpacc2:#9aa0aa">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Activity</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Tasks Done</small><b>9,025</b><em>↘ −3.4%</em></div><div class="tp-stat"><small>Projects</small><b>9,051</b><em>↗ +14.3%</em></div><div class="tp-stat"><small>Team Online</small><b>4,313</b><em>↘ −3.8%</em></div></div>
+            <div class="tp-chart"><div class="tp-meters"><div class="tp-meter"><span>Organic</span><span class="tp-track"><i style="width:91%"></i></span><b>91%</b></div><div class="tp-meter"><span>Social</span><span class="tp-track"><i style="width:51%"></i></span><b>51%</b></div><div class="tp-meter"><span>Ads</span><span class="tp-track"><i style="width:86%"></i></span><b>86%</b></div><div class="tp-meter"><span>Referral</span><span class="tp-track"><i style="width:64%"></i></span><b>64%</b></div></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>Minimal Light</h3><span class="th-for">General Admin · Agencies</span></div>
+          <p class="th-desc">Clean white and charcoal, zero heavy colour — just space, type and one strong number per card. For teams that hate clutter.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Minimal%20Light%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="finance">
+        <div class="tp" data-theme="vaultx" style="--tpbg:#050607;--tpside:#0b0e11;--tpcard:#10141a;--tpink:#eaffea;--tpmut:#7d8a7d;--tpacc:#b6ff2e;--tpacc2:#8b5cff">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Trading</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Portfolio</small><b>$53.5k</b><em>↘ −22.1%</em></div><div class="tp-stat"><small>Trades</small><b>2,646</b><em>↗ +26.8%</em></div><div class="tp-stat"><small>Profit</small><b>$7.6k</b><em>↘ −23.4%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polyline class="tp-line" pathLength="100" points="0.0,3.1 16.7,27.5 33.3,14.2 50.0,17.2 66.6,25.2 83.3,32.8 100.0,31.3"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>VaultX</h3><span class="th-for">Crypto · Trading</span></div>
+          <p class="th-desc">True-black trading terminal with signal-lime and violet — neon glow, mono-style numbers and a live-feel price line. OLED dark done right.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 4,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22VaultX%22%20dashboard%20theme%20khareedna%20hai%20%28%2449%20/%20Rs%204%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="health">
+        <div class="tp" data-theme="medicore" style="--tpbg:#f2fbf9;--tpside:#0f766e;--tpcard:#ffffff;--tpink:#10312c;--tpmut:#6b9189;--tpacc:#0d9488;--tpacc2:#2dd4bf">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Patients</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Patients Today</small><b>2,817</b><em>↗ +18.9%</em></div><div class="tp-stat"><small>Appointments</small><b>2,355</b><em>↗ +21.4%</em></div><div class="tp-stat"><small>Beds Free</small><b>6,257</b><em>↗ +22.0%</em></div></div>
+            <div class="tp-chart"><div class="tp-bars"><i style="height:88%"></i><i style="height:82%"></i><i style="height:89%"></i><i style="height:32%"></i><i style="height:31%"></i><i style="height:41%"></i><i style="height:50%"></i></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>MediCore</h3><span class="th-for">Hospital · Clinic · Health</span></div>
+          <p class="th-desc">Calm white and teal clinical dashboard — patient counts, appointments and bed status at a glance. Soft, trustworthy, easy on the eyes.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$45</b><span>Rs 4,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22MediCore%22%20dashboard%20theme%20khareedna%20hai%20%28%2445%20/%20Rs%204%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="health">
+        <div class="tp" data-theme="fitpulse" style="--tpbg:#0a0a0b;--tpside:#131316;--tpcard:#17171b;--tpink:#ffffff;--tpmut:#9a9aa3;--tpacc:#c8ff16;--tpacc2:#ff5e3a">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Workouts</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Members</small><b>4,975</b><em>↗ +13.8%</em></div><div class="tp-stat"><small>Check-ins</small><b>1,047</b><em>↗ +8.0%</em></div><div class="tp-stat"><small>Classes</small><b>5,121</b><em>↘ −22.3%</em></div></div>
+            <div class="tp-chart"><div class="tp-meters"><div class="tp-meter"><span>Organic</span><span class="tp-track"><i style="width:46%"></i></span><b>46%</b></div><div class="tp-meter"><span>Social</span><span class="tp-track"><i style="width:71%"></i></span><b>71%</b></div><div class="tp-meter"><span>Ads</span><span class="tp-track"><i style="width:83%"></i></span><b>83%</b></div><div class="tp-meter"><span>Referral</span><span class="tp-track"><i style="width:35%"></i></span><b>35%</b></div></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>FitPulse</h3><span class="th-for">Gym · Fitness Coaching</span></div>
+          <p class="th-desc">Black and volt-green energy — bold numbers, progress meters and a pulse line. Built for gyms, trainers and fitness apps.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22FitPulse%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="services">
+        <div class="tp" data-theme="eduboard" style="--tpbg:#eef1ff;--tpside:#2b2f77;--tpcard:#ffffff;--tpink:#1d2150;--tpmut:#7a7fa8;--tpacc:#4f46e5;--tpacc2:#f5b93f">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Classes</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Students</small><b>2,237</b><em>↗ +3.6%</em></div><div class="tp-stat"><small>Attendance</small><b>65%</b><em>↗ +24.0%</em></div><div class="tp-stat"><small>Courses</small><b>7,576</b><em>↘ −25.7%</em></div></div>
+            <div class="tp-chart"><div class="tp-donut"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="tp-dbg" cx="32" cy="32" r="26"></circle><circle class="tp-dfg" cx="32" cy="32" r="26" style="stroke-dashoffset:78.4"></circle></svg><b>52%</b></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>EduBoard</h3><span class="th-for">School · LMS · Academy</span></div>
+          <p class="th-desc">Friendly indigo and amber school dashboard — students, attendance and courses in soft rounded cards. Parents and teachers love it.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 3,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22EduBoard%22%20dashboard%20theme%20khareedna%20hai%20%28%2439%20/%20Rs%203%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="commerce">
+        <div class="tp" data-theme="restro" style="--tpbg:#170b0b;--tpside:#2b1210;--tpcard:#22100e;--tpink:#fff4e0;--tpmut:#c7a184;--tpacc:#ff9d2e;--tpacc2:#ff5e3a">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Menu</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Orders</small><b>5,548</b><em>↗ +21.4%</em></div><div class="tp-stat"><small>Revenue</small><b>$60.9k</b><em>↗ +15.4%</em></div><div class="tp-stat"><small>Live Tables</small><b>1,081</b><em>↗ +13.7%</em></div></div>
+            <div class="tp-chart"><div class="tp-bars"><i style="height:24%"></i><i style="height:94%"></i><i style="height:95%"></i><i style="height:90%"></i><i style="height:57%"></i><i style="height:21%"></i><i style="height:95%"></i></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>RestroFlame</h3><span class="th-for">Restaurant · POS · Café</span></div>
+          <p class="th-desc">Dark maroon and gold kitchen-warm dashboard — live orders, tables and revenue with a flame-orange glow. Made for restaurants and POS.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 3,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22RestroFlame%22%20dashboard%20theme%20khareedna%20hai%20%28%2439%20/%20Rs%203%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="commerce">
+        <div class="tp" data-theme="skytrip" style="--tpbg:linear-gradient(160deg,#dff3ff,#ffffff);--tpside:#0e6fd9;--tpcard:#ffffff;--tpink:#0d2c4d;--tpmut:#6d90b5;--tpacc:#0e9fd9;--tpacc2:#ffb25e">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Trips</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Bookings</small><b>8,247</b><em>↘ −11.3%</em></div><div class="tp-stat"><small>Revenue</small><b>$79.3k</b><em>↗ +18.8%</em></div><div class="tp-stat"><small>Trips Live</small><b>1,646</b><em>↗ +15.8%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polyline class="tp-line" pathLength="100" points="0.0,22.5 16.7,14.5 33.3,14.5 50.0,25.2 66.6,3.9 83.3,29.7 100.0,11.5"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>SkyTrip</h3><span class="th-for">Travel · Booking</span></div>
+          <p class="th-desc">Sky-blue gradient and cloud-white cards — bookings, trips and revenue that feel like a holiday. For travel agencies and booking sites.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22SkyTrip%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="services">
+        <div class="tp" data-theme="estate" style="--tpbg:#0a1120;--tpside:#101a30;--tpcard:#131f38;--tpink:#f2ead8;--tpmut:#93a0bd;--tpacc:#c9a35c;--tpacc2:#e8cf8f">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Listings</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Listings</small><b>2,295</b><em>↗ +13.0%</em></div><div class="tp-stat"><small>Viewings</small><b>1,450</b><em>↘ −20.7%</em></div><div class="tp-stat"><small>Deals</small><b>3,445</b><em>↗ +9.7%</em></div></div>
+            <div class="tp-chart"><div class="tp-donut"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="tp-dbg" cx="32" cy="32" r="26"></circle><circle class="tp-dfg" cx="32" cy="32" r="26" style="stroke-dashoffset:34.3"></circle></svg><b>79%</b></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>EstatePro</h3><span class="th-for">Real Estate · Property</span></div>
+          <p class="th-desc">Midnight navy with brass-gold accents — listings, viewings and closed deals with a premium, boardroom feel.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$45</b><span>Rs 4,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22EstatePro%22%20dashboard%20theme%20khareedna%20hai%20%28%2445%20/%20Rs%204%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="creative">
+        <div class="tp" data-theme="beatwave" style="--tpbg:#12081f;--tpside:#1d0f33;--tpcard:#1c1030;--tpink:#fdfaff;--tpmut:#a58fd0;--tpacc:#ff3d8a;--tpacc2:#8b5cff">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Playlists</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Listeners</small><b>4,157</b><em>↗ +13.9%</em></div><div class="tp-stat"><small>Streams</small><b>4,163</b><em>↗ +10.2%</em></div><div class="tp-stat"><small>Artists</small><b>5,991</b><em>↘ −7.1%</em></div></div>
+            <div class="tp-chart"><div class="tp-bars"><i style="height:67%"></i><i style="height:19%"></i><i style="height:65%"></i><i style="height:78%"></i><i style="height:95%"></i><i style="height:94%"></i><i style="height:50%"></i></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>BeatWave</h3><span class="th-for">Music · Streaming · Podcasts</span></div>
+          <p class="th-desc">Ultraviolet dark with hot-pink equalizer bars that bounce like a live track. For music, podcast and creator dashboards.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22BeatWave%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="creative">
+        <div class="tp" data-theme="gamecore" style="--tpbg:#0b0f14;--tpside:#11161d;--tpcard:#141b24;--tpink:#eafcff;--tpmut:#8496a8;--tpacc:#00e0ff;--tpacc2:#ff4655">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Matches</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Players Online</small><b>3,667</b><em>↗ +26.2%</em></div><div class="tp-stat"><small>Matches</small><b>6,978</b><em>↗ +5.5%</em></div><div class="tp-stat"><small>Win Rate</small><b>63%</b><em>↗ +21.0%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polyline class="tp-line" pathLength="100" points="0.0,21.4 16.7,7.7 33.3,7.7 50.0,20.2 66.6,9.6 83.3,19.1 100.0,11.1"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>GameCore</h3><span class="th-for">Gaming · Esports</span></div>
+          <p class="th-desc">Slate-black arena UI with cyan and versus-red — player counts, matches and win rates with a sharp competitive edge.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 3,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22GameCore%22%20dashboard%20theme%20khareedna%20hai%20%28%2439%20/%20Rs%203%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="finance">
+        <div class="tp" data-theme="bankcore" style="--tpbg:#060d1d;--tpside:#0a1730;--tpcard:#0b1a36;--tpink:#eef3ff;--tpmut:#8ea3c8;--tpacc:#9db8dd;--tpacc2:#d7b56a">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Accounts</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Accounts</small><b>7,065</b><em>↗ +19.8%</em></div><div class="tp-stat"><small>Deposits</small><b>$33.6k</b><em>↗ +19.2%</em></div><div class="tp-stat"><small>Loans</small><b>8,575</b><em>↗ +2.1%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polygon class="tp-fill" points="0,42 0.0,25.9 16.7,2.8 33.3,18.0 50.0,25.2 66.6,25.2 83.3,24.8 100.0,20.6 100,42"></polygon><polyline class="tp-line" pathLength="100" points="0.0,25.9 16.7,2.8 33.3,18.0 50.0,25.2 66.6,25.2 83.3,24.8 100.0,20.6"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>BankCore</h3><span class="th-for">Banking · Fintech</span></div>
+          <p class="th-desc">Deep navy vault panels with silver-blue and a touch of gold — accounts, deposits and loans in a serious, secure layout.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 4,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22BankCore%22%20dashboard%20theme%20khareedna%20hai%20%28%2449%20/%20Rs%204%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="commerce">
+        <div class="tp" data-theme="shopkart" style="--tpbg:#fff5f8;--tpside:#ffffff;--tpcard:#ffffff;--tpink:#2b1220;--tpmut:#a87a8f;--tpacc:#ff2e7e;--tpacc2:#ff8fb8">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Products</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Sales</small><b>$20.3k</b><em>↗ +24.1%</em></div><div class="tp-stat"><small>Orders</small><b>7,648</b><em>↗ +13.6%</em></div><div class="tp-stat"><small>Returns</small><b>3,802</b><em>↗ +22.0%</em></div></div>
+            <div class="tp-chart"><div class="tp-bars"><i style="height:80%"></i><i style="height:39%"></i><i style="height:78%"></i><i style="height:75%"></i><i style="height:18%"></i><i style="height:34%"></i><i style="height:92%"></i></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>ShopKart</h3><span class="th-for">Fashion · E-Commerce</span></div>
+          <p class="th-desc">Fresh white with hot-pink energy — sales, orders and returns for fashion and lifestyle stores that live on Instagram.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22ShopKart%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="services">
+        <div class="tp" data-theme="logiflow" style="--tpbg:#10151c;--tpside:#171e28;--tpcard:#1a222d;--tpink:#f2f6ff;--tpmut:#8d9cae;--tpacc:#ffb020;--tpacc2:#ff7847">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Fleet</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Deliveries</small><b>6,498</b><em>↗ +7.6%</em></div><div class="tp-stat"><small>Vehicles</small><b>5,021</b><em>↗ +9.9%</em></div><div class="tp-stat"><small>On-Time</small><b>72%</b><em>↗ +24.3%</em></div></div>
+            <div class="tp-chart"><div class="tp-meters"><div class="tp-meter"><span>Organic</span><span class="tp-track"><i style="width:63%"></i></span><b>63%</b></div><div class="tp-meter"><span>Social</span><span class="tp-track"><i style="width:63%"></i></span><b>63%</b></div><div class="tp-meter"><span>Ads</span><span class="tp-track"><i style="width:95%"></i></span><b>95%</b></div><div class="tp-meter"><span>Referral</span><span class="tp-track"><i style="width:61%"></i></span><b>61%</b></div></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>LogiFlow</h3><span class="th-for">Logistics · Fleet · Delivery</span></div>
+          <p class="th-desc">Workhorse slate with amber signal colour — deliveries, vehicles and on-time meters for courier and fleet teams.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 3,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22LogiFlow%22%20dashboard%20theme%20khareedna%20hai%20%28%2439%20/%20Rs%203%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="services">
+        <div class="tp" data-theme="agro" style="--tpbg:#f6f3e4;--tpside:#33512a;--tpcard:#fffdf2;--tpink:#2c3a1e;--tpmut:#7d8a63;--tpacc:#5d9c3f;--tpacc2:#e3b93f">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Fields</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Sales</small><b>$60.4k</b><em>↘ −6.3%</em></div><div class="tp-stat"><small>Fields</small><b>6,367</b><em>↘ −11.7%</em></div><div class="tp-stat"><small>Harvest (kg)</small><b>9,538</b><em>↗ +14.5%</em></div></div>
+            <div class="tp-chart"><div class="tp-donut"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="tp-dbg" cx="32" cy="32" r="26"></circle><circle class="tp-dfg" cx="32" cy="32" r="26" style="stroke-dashoffset:27.8"></circle></svg><b>83%</b></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>AgroField</h3><span class="th-for">Agriculture · Farms</span></div>
+          <p class="th-desc">Earthy green and wheat-cream — crop sales, fields and harvest tracking with a warm, grounded, rural feel.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22AgroField%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="services">
+        <div class="tp" data-theme="legal" style="--tpbg:#141216;--tpside:#1d1a20;--tpcard:#201c24;--tpink:#f3eee6;--tpmut:#a79cad;--tpacc:#a63d50;--tpacc2:#c9a35c">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Cases</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Cases</small><b>5,961</b><em>↗ +27.7%</em></div><div class="tp-stat"><small>Clients</small><b>6,669</b><em>↗ +27.5%</em></div><div class="tp-stat"><small>Billable Hours</small><b>947</b><em>↗ +19.6%</em></div></div>
+            <div class="tp-chart"><div class="tp-meters"><div class="tp-meter"><span>Organic</span><span class="tp-track"><i style="width:53%"></i></span><b>53%</b></div><div class="tp-meter"><span>Social</span><span class="tp-track"><i style="width:45%"></i></span><b>45%</b></div><div class="tp-meter"><span>Ads</span><span class="tp-track"><i style="width:94%"></i></span><b>94%</b></div><div class="tp-meter"><span>Referral</span><span class="tp-track"><i style="width:53%"></i></span><b>53%</b></div></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>LegalDesk</h3><span class="th-for">Law Firms · Consultants</span></div>
+          <p class="th-desc">Charcoal chambers with burgundy and brass — cases, clients and billable hours in a quiet, dignified layout.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$45</b><span>Rs 4,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22LegalDesk%22%20dashboard%20theme%20khareedna%20hai%20%28%2445%20/%20Rs%204%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="commerce">
+        <div class="tp" data-theme="hotellux" style="--tpbg:#0c0a08;--tpside:#171310;--tpcard:#1c1712;--tpink:#f7efdd;--tpmut:#b3a284;--tpacc:#d4af6a;--tpacc2:#f0d9a0">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Rooms</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Bookings</small><b>655</b><em>↗ +6.8%</em></div><div class="tp-stat"><small>Occupancy</small><b>82%</b><em>↗ +25.1%</em></div><div class="tp-stat"><small>Guests</small><b>7,099</b><em>↘ −23.5%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polyline class="tp-line" pathLength="100" points="0.0,30.9 16.7,4.7 33.3,29.0 50.0,19.1 66.6,11.9 83.3,17.2 100.0,24.8"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>HotelLux</h3><span class="th-for">Hotels · Stays · Resorts</span></div>
+          <p class="th-desc">Black and champagne-gold luxury — bookings, occupancy and guests with a five-star, evening-lobby glow.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$45</b><span>Rs 4,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22HotelLux%22%20dashboard%20theme%20khareedna%20hai%20%28%2445%20/%20Rs%204%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="health">
+        <div class="tp" data-theme="petcare" style="--tpbg:#fff7f0;--tpside:#ffd9c2;--tpcard:#ffffff;--tpink:#43302a;--tpmut:#a8836f;--tpacc:#ff8a5c;--tpacc2:#2bb3a3">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Visits</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Appointments</small><b>2,364</b><em>↗ +21.1%</em></div><div class="tp-stat"><small>Pets</small><b>2,570</b><em>↘ −20.4%</em></div><div class="tp-stat"><small>Sales</small><b>$35.2k</b><em>↗ +13.7%</em></div></div>
+            <div class="tp-chart"><div class="tp-bars"><i style="height:41%"></i><i style="height:43%"></i><i style="height:84%"></i><i style="height:93%"></i><i style="height:87%"></i><i style="height:65%"></i><i style="height:43%"></i></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>PetCare</h3><span class="th-for">Vet · Pet Shops · Grooming</span></div>
+          <p class="th-desc">Soft peach and teal — appointments, pets and sales in the friendliest dashboard in the shop. For vets, groomers and pet shops.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22PetCare%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="services">
+        <div class="tp" data-theme="garage" style="--tpbg:#111214;--tpside:#1a1c1f;--tpcard:#1e2023;--tpink:#f2f2f2;--tpmut:#9aa0a6;--tpacc:#e8323a;--tpacc2:#ffb020">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Jobs</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Jobs Done</small><b>8,383</b><em>↗ +20.7%</em></div><div class="tp-stat"><small>Vehicles In</small><b>4,553</b><em>↗ +5.5%</em></div><div class="tp-stat"><small>Revenue</small><b>$38.9k</b><em>↘ −24.2%</em></div></div>
+            <div class="tp-chart"><div class="tp-meters"><div class="tp-meter"><span>Organic</span><span class="tp-track"><i style="width:49%"></i></span><b>49%</b></div><div class="tp-meter"><span>Social</span><span class="tp-track"><i style="width:42%"></i></span><b>42%</b></div><div class="tp-meter"><span>Ads</span><span class="tp-track"><i style="width:39%"></i></span><b>39%</b></div><div class="tp-meter"><span>Referral</span><span class="tp-track"><i style="width:42%"></i></span><b>42%</b></div></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>AutoGarage</h3><span class="th-for">Auto Workshop · Garage</span></div>
+          <p class="th-desc">Gunmetal and racing-red — jobs, vehicles in the bay and revenue with a workshop-tough, no-nonsense grid.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22AutoGarage%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="commerce">
+        <div class="tp" data-theme="salon" style="--tpbg:#fdf1f4;--tpside:#f7cfda;--tpcard:#ffffff;--tpink:#47222f;--tpmut:#b18395;--tpacc:#e75480;--tpacc2:#d4a05a">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Services</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Appointments</small><b>4,198</b><em>↘ −26.4%</em></div><div class="tp-stat"><small>Clients</small><b>939</b><em>↗ +4.0%</em></div><div class="tp-stat"><small>Sales</small><b>$59.3k</b><em>↗ +22.2%</em></div></div>
+            <div class="tp-chart"><div class="tp-donut"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="tp-dbg" cx="32" cy="32" r="26"></circle><circle class="tp-dfg" cx="32" cy="32" r="26" style="stroke-dashoffset:27.8"></circle></svg><b>83%</b></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>SalonGlow</h3><span class="th-for">Salon · Beauty · Spa</span></div>
+          <p class="th-desc">Blush pink and rose-gold — appointments, clients and sales in a soft, elegant glow. Made for salons, spas and beauty studios.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22SalonGlow%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="creative">
+        <div class="tp" data-theme="folio" style="--tpbg:#0e0e0e;--tpside:#161616;--tpcard:#1a1a1a;--tpink:#f5f5f5;--tpmut:#8f8f8f;--tpacc:#e8323a;--tpacc2:#f5f5f5">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Gallery</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Shoots</small><b>5,052</b><em>↘ −21.0%</em></div><div class="tp-stat"><small>Clients</small><b>6,535</b><em>↗ +5.1%</em></div><div class="tp-stat"><small>Bookings</small><b>2,337</b><em>↘ −27.1%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polyline class="tp-line" pathLength="100" points="0.0,21.0 16.7,3.9 33.3,6.9 50.0,14.5 66.6,8.5 83.3,5.4 100.0,16.1"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>FolioMono</h3><span class="th-for">Photography · Portfolio Admin</span></div>
+          <p class="th-desc">Gallery monochrome with a single red accent — shoots, clients and bookings in a stark, editorial, photo-first layout.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22FolioMono%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="creative">
+        <div class="tp" data-theme="newsroom" style="--tpbg:#faf7f0;--tpside:#171512;--tpcard:#ffffff;--tpink:#171512;--tpmut:#7c766a;--tpacc:#d92323;--tpacc2:#171512">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Stories</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Articles</small><b>8,664</b><em>↗ +18.7%</em></div><div class="tp-stat"><small>Readers</small><b>1,037</b><em>↗ +13.8%</em></div><div class="tp-stat"><small>Comments</small><b>7,615</b><em>↗ +20.4%</em></div></div>
+            <div class="tp-chart"><div class="tp-bars"><i style="height:98%"></i><i style="height:30%"></i><i style="height:21%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:88%"></i><i style="height:78%"></i></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>NewsRoom</h3><span class="th-for">News · Media · Blog CMS</span></div>
+          <p class="th-desc">Newsprint paper, ink black and press-red — articles, readers and comments in a bold editorial grid with hard lines.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22NewsRoom%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="services">
+        <div class="tp" data-theme="charity" style="--tpbg:#fbf8f1;--tpside:#1e5631;--tpcard:#ffffff;--tpink:#22331f;--tpmut:#7d8a72;--tpacc:#2e9e5b;--tpacc2:#f0a13f">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Campaigns</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Donations</small><b>$87.8k</b><em>↘ −3.6%</em></div><div class="tp-stat"><small>Donors</small><b>9,239</b><em>↗ +15.9%</em></div><div class="tp-stat"><small>Campaigns</small><b>9,712</b><em>↗ +4.4%</em></div></div>
+            <div class="tp-chart"><div class="tp-donut"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="tp-dbg" cx="32" cy="32" r="26"></circle><circle class="tp-dfg" cx="32" cy="32" r="26" style="stroke-dashoffset:70.3"></circle></svg><b>57%</b></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>CharityHeart</h3><span class="th-for">NGO · Donations · Community</span></div>
+          <p class="th-desc">Warm white with hopeful green and amber — donations, donors and campaigns in a kind, open, trustworthy layout.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22CharityHeart%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="services">
+        <div class="tp" data-theme="construct" style="--tpbg:#15161a;--tpside:#1d1f24;--tpcard:#22242a;--tpink:#f5f6f8;--tpmut:#9aa0ad;--tpacc:#ffd21f;--tpacc2:#ff7847">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Sites</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Projects</small><b>6,332</b><em>↗ +1.3%</em></div><div class="tp-stat"><small>Workers</small><b>9,524</b><em>↗ +18.9%</em></div><div class="tp-stat"><small>Tasks</small><b>7,950</b><em>↗ +18.1%</em></div></div>
+            <div class="tp-chart"><div class="tp-meters"><div class="tp-meter"><span>Organic</span><span class="tp-track"><i style="width:52%"></i></span><b>52%</b></div><div class="tp-meter"><span>Social</span><span class="tp-track"><i style="width:44%"></i></span><b>44%</b></div><div class="tp-meter"><span>Ads</span><span class="tp-track"><i style="width:90%"></i></span><b>90%</b></div><div class="tp-meter"><span>Referral</span><span class="tp-track"><i style="width:72%"></i></span><b>72%</b></div></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>ConstructPro</h3><span class="th-for">Construction · Projects</span></div>
+          <p class="th-desc">Site-dark grey with safety-yellow — projects, workers and task meters built like a site cabin board. Tough and clear.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 3,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22ConstructPro%22%20dashboard%20theme%20khareedna%20hai%20%28%2439%20/%20Rs%203%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="finance">
+        <div class="tp" data-theme="evvolt" style="--tpbg:#040d12;--tpside:#07202b;--tpcard:#082733;--tpink:#eafffb;--tpmut:#7fb3c2;--tpacc:#00e5c7;--tpacc2:#38bdf8">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Stations</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Charges</small><b>6,589</b><em>↘ −20.6%</em></div><div class="tp-stat"><small>Stations</small><b>1,788</b><em>↗ +17.4%</em></div><div class="tp-stat"><small>Energy (kWh)</small><b>2,774</b><em>↗ +13.8%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polyline class="tp-line" pathLength="100" points="0.0,2.8 16.7,15.3 33.3,18.0 50.0,8.1 66.6,8.1 83.3,14.2 100.0,31.6"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>EVolt</h3><span class="th-for">EV Charging · Energy Tech</span></div>
+          <p class="th-desc">Deep ocean-black with electric cyan — charging sessions, stations and energy sold in a futuristic grid glow.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 3,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22EVolt%22%20dashboard%20theme%20khareedna%20hai%20%28%2439%20/%20Rs%203%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="services">
+        <div class="tp" data-theme="peoplehr" style="--tpbg:#f1eefc;--tpside:#4c4470;--tpcard:#ffffff;--tpink:#2c2745;--tpmut:#8a84ab;--tpacc:#7c6bd9;--tpacc2:#ff9d76">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Hiring</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Employees</small><b>2,166</b><em>↘ −11.4%</em></div><div class="tp-stat"><small>Open Roles</small><b>2,938</b><em>↗ +18.3%</em></div><div class="tp-stat"><small>Interviews</small><b>1,299</b><em>↗ +18.1%</em></div></div>
+            <div class="tp-chart"><div class="tp-bars"><i style="height:29%"></i><i style="height:54%"></i><i style="height:97%"></i><i style="height:87%"></i><i style="height:73%"></i><i style="height:22%"></i><i style="height:40%"></i></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>PeopleHR</h3><span class="th-for">HR · Recruitment</span></div>
+          <p class="th-desc">Soft lavender and slate — employees, open roles and interviews in a calm, people-first pastel layout.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22PeopleHR%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="finance">
+        <div class="tp" data-theme="invoice" style="--tpbg:#eef3f8;--tpside:#274b73;--tpcard:#ffffff;--tpink:#16324f;--tpmut:#71879c;--tpacc:#2f7fd0;--tpacc2:#38c172">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Clients</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Invoices</small><b>6,812</b><em>↘ −20.2%</em></div><div class="tp-stat"><small>Paid</small><b>$70.0k</b><em>↗ +8.0%</em></div><div class="tp-stat"><small>Pending</small><b>$90.1k</b><em>↗ +27.1%</em></div></div>
+            <div class="tp-chart"><svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><polygon class="tp-fill" points="0,42 0.0,24.0 16.7,15.3 33.3,14.9 50.0,10.0 66.6,5.8 83.3,6.2 100.0,24.0 100,42"></polygon><polyline class="tp-line" pathLength="100" points="0.0,24.0 16.7,15.3 33.3,14.9 50.0,10.0 66.6,5.8 83.3,6.2 100.0,24.0"></polyline></svg></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>InvoiceFlow</h3><span class="th-for">Invoicing · Freelancers</span></div>
+          <p class="th-desc">Clean blue-grey paperwork dashboard — invoices sent, paid and pending with a smooth area chart. For freelancers and small agencies.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22InvoiceFlow%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="creative">
+        <div class="tp" data-theme="cinema" style="--tpbg:#0a0508;--tpside:#180a10;--tpcard:#1c0d14;--tpink:#ffeef2;--tpmut:#b58b98;--tpacc:#e01e37;--tpacc2:#ffb25e">
+          <div class="tp-side"><span class="tp-logo"></span><button type="button" class="tp-nav on" data-pv="0">Overview</button><button type="button" class="tp-nav" data-pv="1">Shows</button><button type="button" class="tp-nav" data-pv="2">Reports</button></div>
+          <div class="tp-main">
+            <div class="tp-top"><span class="tp-title">Overview</span><span class="tp-live" data-i18n="themes.live">● Live preview — click the sidebar</span></div>
+            <div class="tp-stats"><div class="tp-stat"><small>Tickets</small><b>7,347</b><em>↗ +23.3%</em></div><div class="tp-stat"><small>Shows</small><b>6,003</b><em>↗ +19.2%</em></div><div class="tp-stat"><small>Revenue</small><b>$69.7k</b><em>↗ +5.6%</em></div></div>
+            <div class="tp-chart"><div class="tp-donut"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="tp-dbg" cx="32" cy="32" r="26"></circle><circle class="tp-dfg" cx="32" cy="32" r="26" style="stroke-dashoffset:27.8"></circle></svg><b>83%</b></div></div>
+          </div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>CinemaBook</h3><span class="th-for">Cinema · Events · Ticketing</span></div>
+          <p class="th-desc">Midnight black with curtain-crimson — tickets, shows and revenue in a dramatic, premiere-night layout.</p>
+          <ul class="th-inc">
+            <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+            <li data-i18n="themes.inc2">All pages &amp; components included</li>
+            <li data-i18n="themes.inc3">Free updates — forever</li>
+            <li data-i18n="themes.inc4">100% original CKL design</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 3,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22CinemaBook%22%20dashboard%20theme%20khareedna%20hai%20%28%2439%20/%20Rs%203%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="th-bundle">
+      <div class="th-bundle-txt">
+        <h3 data-i18n="themes.bundle.h">All Themes Bundle</h3>
+        <p data-i18n="themes.bundle.p">Get every theme in the shop — all 32 designs, every future theme we release, and free updates forever. One payment, lifetime value.</p>
+        <ul class="th-inc">
+          <li data-i18n="themes.inc1">React + HTML/CSS/JS versions</li>
+          <li data-i18n="themes.inc3">Free updates — forever</li>
+          <li>All future themes included</li>
+        </ul>
+      </div>
+      <div class="th-bundle-buy">
+        <div class="th-price"><b>$99</b><span>Rs 9,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+        <a class="btn btn-brand" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22All%20Themes%20Bundle%22%20khareedna%20hai%20%28%2499%20/%20Rs%209%2C999%29%20%E2%80%94%20saari%20themes%20aur%20free%20future%20updates%20ke%20saath.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+      </div>
+    </article>
+
+    <article class="th-custom">
+      <div>
+        <h3 data-i18n="themes.custom.h">Request a Custom Theme</h3>
+        <p data-i18n="themes.custom.p">Need a dashboard designed only for your business — your colours, your logo, your pages? We build custom themes to order. Price on quote.</p>
+      </div>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20apne%20business%20ke%20liye%20ek%20CUSTOM%20dashboard%20theme%20banwana%20hai.%20Details%20aur%20quote%20bata%20dein."><span data-i18n="themes.custom.btn">Request on WhatsApp</span></a>
+    </article>
+
+    <p class="note" data-i18n="themes.pay">Pakistan: pay easily with JazzCash / EasyPaisa. UK / USA: order on WhatsApp and we will guide you. Files are delivered on WhatsApp after payment.</p>
+    <p class="note"><b data-i18n="themes.note">Card checkout (Gumroad) coming soon — for now order on WhatsApp.</b></p>
+  </section>
+
   <section id="smm-services" data-view="smm">
     <div class="sec-head"><h2>Social Media Marketing Services</h2></div>
     <p class="sec-sub">Monthly packages for businesses in Pakistan and the UK / USA. We handle your complete social media — posts, reels, stories, ads and your YouTube channel — so you can focus on your business. Every engagement starts with a <b>free audit &amp; consultation</b>: we review your pages first and tell you honestly what needs fixing. Monthly contract — no long lock-in.</p>
@@ -3235,6 +4170,47 @@ SEO Setup | 1 | 15000</textarea></div>
   </section>
 
   <!-- ============ EARNING ============ -->
+  <!-- ============ THEMES SHOP PROMO ============ -->
+  <section id="themes-promo" data-view="home">
+    <div class="sec-head"><h2 data-i18n="themes.promo.h">New — Dashboard Themes Shop</h2><span class="dash-live">32 Original Themes</span></div>
+    <p class="sec-sub" data-i18n="themes.promo.sub">32 original CKL dashboard themes for SaaS, finance, health, shops, travel and more — live interactive previews, one-time prices, free updates forever. Koi theme free nahi — har design premium hai.</p>
+    <div class="th-promo-grid">
+        <a class="th-swatch" href="#/themes" style="background:#171310;color:#ffffff"><span class="th-sw-dots"><i style="background:#ff6a00"></i><i style="background:#ffb25e"></i></span><b>Mercato</b><small>$39</small></a>
+        <a class="th-swatch" href="#/themes" style="background:linear-gradient(135deg,#e9e2ff,#f7f3ff);color:#2b2150"><span class="th-sw-dots"><i style="background:#7c3aed"></i><i style="background:#c084fc"></i></span><b>Glassy</b><small>$35</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#07130d;color:#eafff3"><span class="th-sw-dots"><i style="background:#2fe08c"></i><i style="background:#a7f3c9"></i></span><b>Emerald</b><small>$45</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#04101f;color:#eaf6ff"><span class="th-sw-dots"><i style="background:#22a8ff"></i><i style="background:#67e8f9"></i></span><b>Ocean</b><small>$49</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#fff6ec;color:#402a20"><span class="th-sw-dots"><i style="background:#ff6b4a"></i><i style="background:#ffb25e"></i></span><b>Sunset</b><small>$29</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#f7f7f5;color:#17181c"><span class="th-sw-dots"><i style="background:#23252b"></i><i style="background:#9aa0aa"></i></span><b>Minimal Light</b><small>$29</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#050607;color:#eaffea"><span class="th-sw-dots"><i style="background:#b6ff2e"></i><i style="background:#8b5cff"></i></span><b>VaultX</b><small>$49</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#f2fbf9;color:#10312c"><span class="th-sw-dots"><i style="background:#0d9488"></i><i style="background:#2dd4bf"></i></span><b>MediCore</b><small>$45</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#0a0a0b;color:#ffffff"><span class="th-sw-dots"><i style="background:#c8ff16"></i><i style="background:#ff5e3a"></i></span><b>FitPulse</b><small>$35</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#eef1ff;color:#1d2150"><span class="th-sw-dots"><i style="background:#4f46e5"></i><i style="background:#f5b93f"></i></span><b>EduBoard</b><small>$39</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#170b0b;color:#fff4e0"><span class="th-sw-dots"><i style="background:#ff9d2e"></i><i style="background:#ff5e3a"></i></span><b>RestroFlame</b><small>$39</small></a>
+        <a class="th-swatch" href="#/themes" style="background:linear-gradient(160deg,#dff3ff,#ffffff);color:#0d2c4d"><span class="th-sw-dots"><i style="background:#0e9fd9"></i><i style="background:#ffb25e"></i></span><b>SkyTrip</b><small>$35</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#0a1120;color:#f2ead8"><span class="th-sw-dots"><i style="background:#c9a35c"></i><i style="background:#e8cf8f"></i></span><b>EstatePro</b><small>$45</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#12081f;color:#fdfaff"><span class="th-sw-dots"><i style="background:#ff3d8a"></i><i style="background:#8b5cff"></i></span><b>BeatWave</b><small>$35</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#0b0f14;color:#eafcff"><span class="th-sw-dots"><i style="background:#00e0ff"></i><i style="background:#ff4655"></i></span><b>GameCore</b><small>$39</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#060d1d;color:#eef3ff"><span class="th-sw-dots"><i style="background:#9db8dd"></i><i style="background:#d7b56a"></i></span><b>BankCore</b><small>$49</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#fff5f8;color:#2b1220"><span class="th-sw-dots"><i style="background:#ff2e7e"></i><i style="background:#ff8fb8"></i></span><b>ShopKart</b><small>$29</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#10151c;color:#f2f6ff"><span class="th-sw-dots"><i style="background:#ffb020"></i><i style="background:#ff7847"></i></span><b>LogiFlow</b><small>$39</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#f6f3e4;color:#2c3a1e"><span class="th-sw-dots"><i style="background:#5d9c3f"></i><i style="background:#e3b93f"></i></span><b>AgroField</b><small>$29</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#141216;color:#f3eee6"><span class="th-sw-dots"><i style="background:#a63d50"></i><i style="background:#c9a35c"></i></span><b>LegalDesk</b><small>$45</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#0c0a08;color:#f7efdd"><span class="th-sw-dots"><i style="background:#d4af6a"></i><i style="background:#f0d9a0"></i></span><b>HotelLux</b><small>$45</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#fff7f0;color:#43302a"><span class="th-sw-dots"><i style="background:#ff8a5c"></i><i style="background:#2bb3a3"></i></span><b>PetCare</b><small>$29</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#111214;color:#f2f2f2"><span class="th-sw-dots"><i style="background:#e8323a"></i><i style="background:#ffb020"></i></span><b>AutoGarage</b><small>$35</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#fdf1f4;color:#47222f"><span class="th-sw-dots"><i style="background:#e75480"></i><i style="background:#d4a05a"></i></span><b>SalonGlow</b><small>$29</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#0e0e0e;color:#f5f5f5"><span class="th-sw-dots"><i style="background:#e8323a"></i><i style="background:#f5f5f5"></i></span><b>FolioMono</b><small>$35</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#faf7f0;color:#171512"><span class="th-sw-dots"><i style="background:#d92323"></i><i style="background:#171512"></i></span><b>NewsRoom</b><small>$35</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#fbf8f1;color:#22331f"><span class="th-sw-dots"><i style="background:#2e9e5b"></i><i style="background:#f0a13f"></i></span><b>CharityHeart</b><small>$29</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#15161a;color:#f5f6f8"><span class="th-sw-dots"><i style="background:#ffd21f"></i><i style="background:#ff7847"></i></span><b>ConstructPro</b><small>$39</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#040d12;color:#eafffb"><span class="th-sw-dots"><i style="background:#00e5c7"></i><i style="background:#38bdf8"></i></span><b>EVolt</b><small>$39</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#f1eefc;color:#2c2745"><span class="th-sw-dots"><i style="background:#7c6bd9"></i><i style="background:#ff9d76"></i></span><b>PeopleHR</b><small>$35</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#eef3f8;color:#16324f"><span class="th-sw-dots"><i style="background:#2f7fd0"></i><i style="background:#38c172"></i></span><b>InvoiceFlow</b><small>$29</small></a>
+        <a class="th-swatch" href="#/themes" style="background:#0a0508;color:#ffeef2"><span class="th-sw-dots"><i style="background:#e01e37"></i><i style="background:#ffb25e"></i></span><b>CinemaBook</b><small>$39</small></a>
+    </div>
+    <p style="margin-top:16px"><a class="btn btn-brand" href="#/themes">🎨 <span data-i18n="themes.viewall">View All Themes</span></a></p>
+  </section>
+
   <section id="earning" data-view="home">
     <div class="sec-head"><h2 data-i18n="earn.h">How does this website earn money?</h2></div>
     <p class="sec-sub" data-i18n="earn.sub">This website gives completely free tools — and earns in these three ways:</p>
@@ -3397,6 +4373,7 @@ SEO Setup | 1 | 15000</textarea></div>
         <li><a href="#viral-studio">AI Video Tools — Viral Subtitles &amp; AI Dubbing</a></li>
         <li><a href="#countries">Country Tools — Pakistan · UK · USA · China · Japan</a></li>
         <li><a href="#products"><span data-i18n="nav.products">Digital Products</span></a></li>
+        <li><a href="#/themes">Dashboard Themes Shop</a></li>
         <li><a href="#smm-services">Social Media Marketing Services</a></li>
         <li><a href="#website-building">Website Building</a></li>
         <li><a href="#about"><span data-i18n="nav.about">About CKL E-Com Solution</span></a></li>
@@ -5103,6 +6080,100 @@ window.__I18N.tr = {
 "f.quick.h":"Hızlı Bağlantılar","f.shopify":"Shopify Kâr Hesaplayıcı","f.community":"CKL E-Ticaret Topluluğuna Katılın","f.contact.h":"İletişim","f.addr":"Talagang Road, Kanaaf Bakers yakınında, Chakwal, Pakistan","f.timing":"Saatler: 10:30 – 17:00 (Pzt – Cmt, Cuma kapalı)"
 };
 </script>
+<script>
+/* Themes Shop ke naye alfaaz — baqi 8 zubanon ke liye tarjume.
+   Jo key kisi dictionary mein na mile, wahan English hi rehta hai (site ka apna fallback). */
+(function(){
+  if (!window.__I18N) return;
+  var TR = {
+  "ur": {
+    "nav.themes":"تھیمز شاپ","themes.h":"ڈیش بورڈ تھیمز — CKL اوریجنل","themes.sub":"پریمیم ڈیش بورڈ اور UI تھیمز، 100٪ CKL کے اپنے ڈیزائن — آج کے UI ٹرینڈز سے متاثر، کسی کی کاپی نہیں۔ ہر تھیم کا لائیو انٹرایکٹو پری ویو نیچے چل رہا ہے: منی سائیڈ بار پر کلک کر کے خود آزمائیں۔ ایک بار خریدیں، اپڈیٹس ہمیشہ مفت۔",
+    "themes.live":"● لائیو پری ویو — سائیڈ بار پر کلک کریں","themes.inc1":"React + HTML/CSS/JS ورژنز","themes.inc2":"تمام پیجز اور کمپوننٹس شامل","themes.inc3":"مفت اپڈیٹس — ہمیشہ کے لیے","themes.inc4":"100٪ اوریجنل CKL ڈیزائن",
+    "themes.buy":"ابھی خریدیں","themes.onetime":"ایک بار ادائیگی · کوئی سبسکرپشن نہیں",
+    "themes.bundle.h":"آل تھیمز بنڈل","themes.bundle.p":"دکان کی ہر تھیم حاصل کریں — تمام 32 ڈیزائن، آنے والی ہر نئی تھیم، اور ہمیشہ کے لیے مفت اپڈیٹس۔ ایک ادائیگی، زندگی بھر فائدہ۔",
+    "themes.custom.h":"کسٹم تھیم کی درخواست","themes.custom.p":"اپنے کاروبار کے لیے خاص ڈیش بورڈ چاہیے — آپ کے رنگ، آپ کا لوگو، آپ کے پیجز؟ ہم آرڈر پر کسٹم تھیم بناتے ہیں۔ قیمت کوٹ پر۔","themes.custom.btn":"WhatsApp پر درخواست کریں",
+    "themes.note":"کارڈ چیک آؤٹ (Gumroad) جلد آ رہا ہے — فی الحال WhatsApp پر آرڈر کریں۔",
+    "themes.pay":"پاکستان: JazzCash / EasyPaisa سے آسان ادائیگی۔ UK / USA: WhatsApp پر آرڈر کریں، ہم رہنمائی کریں گے۔ ادائیگی کے بعد فائلز WhatsApp پر بھیجی جاتی ہیں۔",
+    "themes.viewall":"تمام تھیمز دیکھیں","themes.promo.h":"نیا — ڈیش بورڈ تھیمز شاپ","themes.promo.sub":"SaaS، فنانس، صحت، دکانوں، سفر اور مزید کے لیے 32 اوریجنل CKL ڈیش بورڈ تھیمز — لائیو انٹرایکٹو پری ویو، ایک بار قیمت، ہمیشہ مفت اپڈیٹس۔"
+  },
+  "ar": {
+    "nav.themes":"متجر القوالب","themes.h":"قوالب لوحات التحكم — أصلية من CKL","themes.sub":"قوالب مميزة للوحات التحكم وواجهات الاستخدام، مصممة 100٪ من CKL — مستوحاة من أحدث اتجاهات التصميم، دون أي نسخ. كل قالب له معاينة تفاعلية مباشرة أدناه: انقر على الشريط الجانبي المصغر وجرّبه بنفسك. اشترِ مرة واحدة واحصل على تحديثات مجانية للأبد.",
+    "themes.live":"● معاينة مباشرة — انقر الشريط الجانبي","themes.inc1":"إصدارات React + HTML/CSS/JS","themes.inc2":"جميع الصفحات والمكونات مشمولة","themes.inc3":"تحديثات مجانية — للأبد","themes.inc4":"تصميم أصلي 100٪ من CKL",
+    "themes.buy":"اشترِ الآن","themes.onetime":"دفعة واحدة · بدون اشتراك",
+    "themes.bundle.h":"حزمة كل القوالب","themes.bundle.p":"احصل على كل قالب في المتجر — جميع التصاميم الـ32، وكل قالب جديد نصدره مستقبلاً، وتحديثات مجانية للأبد. دفعة واحدة، قيمة مدى الحياة.",
+    "themes.custom.h":"اطلب قالباً مخصصاً","themes.custom.p":"تحتاج لوحة تحكم مصممة خصيصاً لعملك — ألوانك وشعارك وصفحاتك؟ نبني قوالب مخصصة حسب الطلب. السعر حسب العرض.","themes.custom.btn":"اطلب عبر واتساب",
+    "themes.note":"الدفع بالبطاقة (Gumroad) قادم قريباً — اطلب عبر واتساب الآن.",
+    "themes.pay":"باكستان: ادفع بسهولة عبر JazzCash / EasyPaisa. المملكة المتحدة / أمريكا: اطلب عبر واتساب وسنرشدك. تُرسل الملفات عبر واتساب بعد الدفع.",
+    "themes.viewall":"عرض كل القوالب","themes.promo.h":"جديد — متجر قوالب لوحات التحكم","themes.promo.sub":"32 قالب لوحة تحكم أصلياً من CKL للبرمجيات والتمويل والصحة والمتاجر والسفر والمزيد — معاينات تفاعلية مباشرة، أسعار لمرة واحدة، تحديثات مجانية للأبد."
+  },
+  "ja": {
+    "nav.themes":"テーマショップ","themes.h":"ダッシュボードテーマ — CKLオリジナル","themes.sub":"CKLが100%自社デザインしたプレミアムなダッシュボード＆UIテーマ。今のUIトレンドにインスパイアされ、コピーは一切なし。各テーマにはライブプレビュー付き：ミニサイドバーをクリックして実際に試せます。一度買えば、アップデートは永久無料。",
+    "themes.live":"● ライブプレビュー — サイドバーをクリック","themes.inc1":"React + HTML/CSS/JS 両バージョン","themes.inc2":"全ページ・全コンポーネント収録","themes.inc3":"無料アップデート — 永久","themes.inc4":"100% CKLオリジナルデザイン",
+    "themes.buy":"今すぐ購入","themes.onetime":"買い切り · サブスクなし",
+    "themes.bundle.h":"全テーマバンドル","themes.bundle.p":"ショップの全テーマを入手 — 全32デザイン、今後リリースする新テーマもすべて、アップデートは永久無料。一度の支払いで一生の価値。",
+    "themes.custom.h":"カスタムテーマを依頼","themes.custom.p":"あなたのビジネス専用のダッシュボードが必要ですか — あなたの色、ロゴ、ページで？オーダーメイドで制作します。価格はお見積もり。","themes.custom.btn":"WhatsAppで依頼",
+    "themes.note":"カード決済（Gumroad）は近日対応 — 今はWhatsAppでご注文ください。",
+    "themes.pay":"パキスタン：JazzCash / EasyPaisaで簡単にお支払い。UK / USA：WhatsAppで注文いただければご案内します。ファイルは支払い後WhatsAppでお届けします。",
+    "themes.viewall":"全テーマを見る","themes.promo.h":"新着 — ダッシュボードテーマショップ","themes.promo.sub":"SaaS、金融、医療、店舗、旅行などのためのCKLオリジナルダッシュボードテーマ32点 — ライブプレビュー、買い切り価格、永久無料アップデート。"
+  },
+  "zh": {
+    "nav.themes":"主题商店","themes.h":"仪表盘主题 — CKL 原创","themes.sub":"由 CKL 100% 原创设计的高级仪表盘与 UI 主题——灵感来自当今 UI 趋势，绝不抄袭。每个主题下方都有实时交互预览：点击迷你侧边栏亲自试用。一次购买，永久免费更新。",
+    "themes.live":"● 实时预览 — 点击侧边栏","themes.inc1":"React + HTML/CSS/JS 双版本","themes.inc2":"包含全部页面与组件","themes.inc3":"免费更新 — 永久","themes.inc4":"100% CKL 原创设计",
+    "themes.buy":"立即购买","themes.onetime":"一次性付款 · 无订阅",
+    "themes.bundle.h":"全部主题套装","themes.bundle.p":"获得商店中的每一个主题——全部 32 款设计、未来发布的每一款新主题，以及永久免费更新。一次付款，终身价值。",
+    "themes.custom.h":"定制主题申请","themes.custom.p":"需要只为您业务设计的仪表盘——您的颜色、您的标志、您的页面？我们按订单定制主题。价格按报价。","themes.custom.btn":"通过 WhatsApp 申请",
+    "themes.note":"银行卡结账（Gumroad）即将推出 — 目前请通过 WhatsApp 下单。",
+    "themes.pay":"巴基斯坦：可通过 JazzCash / EasyPaisa 轻松付款。英国 / 美国：通过 WhatsApp 下单，我们会为您指引。付款后文件通过 WhatsApp 发送。",
+    "themes.viewall":"查看全部主题","themes.promo.h":"新品 — 仪表盘主题商店","themes.promo.sub":"32 款 CKL 原创仪表盘主题，涵盖 SaaS、金融、健康、商店、旅行等领域——实时交互预览、一次性价格、永久免费更新。"
+  },
+  "es": {
+    "nav.themes":"Tienda de Temas","themes.h":"Temas de Panel — Originales CKL","themes.sub":"Temas premium de paneles e interfaz, diseñados 100% por CKL — inspirados en las tendencias actuales de UI, nunca copiados. Cada tema tiene una vista previa interactiva en vivo abajo: haz clic en la barra lateral mini y pruébalo. Compra una vez y recibe actualizaciones gratis para siempre.",
+    "themes.live":"● Vista previa en vivo — clic en la barra lateral","themes.inc1":"Versiones React + HTML/CSS/JS","themes.inc2":"Todas las páginas y componentes incluidos","themes.inc3":"Actualizaciones gratis — para siempre","themes.inc4":"Diseño 100% original de CKL",
+    "themes.buy":"Comprar Ahora","themes.onetime":"Pago único · Sin suscripción",
+    "themes.bundle.h":"Paquete de Todos los Temas","themes.bundle.p":"Llévate todos los temas de la tienda: los 32 diseños, cada tema futuro que lancemos y actualizaciones gratis para siempre. Un solo pago, valor de por vida.",
+    "themes.custom.h":"Solicitar un Tema Personalizado","themes.custom.p":"¿Necesitas un panel diseñado solo para tu negocio: tus colores, tu logo, tus páginas? Creamos temas personalizados por encargo. Precio según cotización.","themes.custom.btn":"Solicitar por WhatsApp",
+    "themes.note":"Pago con tarjeta (Gumroad) muy pronto — por ahora pide por WhatsApp.",
+    "themes.pay":"Pakistán: paga fácilmente con JazzCash / EasyPaisa. Reino Unido / EE. UU.: pide por WhatsApp y te guiaremos. Los archivos se entregan por WhatsApp tras el pago.",
+    "themes.viewall":"Ver Todos los Temas","themes.promo.h":"Nuevo — Tienda de Temas de Panel","themes.promo.sub":"32 temas de panel originales de CKL para SaaS, finanzas, salud, tiendas, viajes y más: vistas previas interactivas, precios únicos y actualizaciones gratis para siempre."
+  },
+  "fr": {
+    "nav.themes":"Boutique de Thèmes","themes.h":"Thèmes de Tableau de Bord — Originaux CKL","themes.sub":"Des thèmes premium de tableaux de bord et d'UI, conçus à 100% par CKL — inspirés des tendances UI actuelles, jamais copiés. Chaque thème ci-dessous a un aperçu interactif en direct : cliquez sur la mini barre latérale et essayez-le. Achetez une fois, mises à jour gratuites à vie.",
+    "themes.live":"● Aperçu en direct — cliquez la barre latérale","themes.inc1":"Versions React + HTML/CSS/JS","themes.inc2":"Toutes les pages et composants inclus","themes.inc3":"Mises à jour gratuites — à vie","themes.inc4":"Design 100% original CKL",
+    "themes.buy":"Acheter","themes.onetime":"Paiement unique · Sans abonnement",
+    "themes.bundle.h":"Pack Tous les Thèmes","themes.bundle.p":"Obtenez tous les thèmes de la boutique — les 32 designs, chaque futur thème que nous sortirons, et des mises à jour gratuites à vie. Un seul paiement, une valeur à vie.",
+    "themes.custom.h":"Demander un Thème Sur Mesure","themes.custom.p":"Besoin d'un tableau de bord conçu uniquement pour votre entreprise — vos couleurs, votre logo, vos pages ? Nous créons des thèmes sur commande. Prix sur devis.","themes.custom.btn":"Demander sur WhatsApp",
+    "themes.note":"Paiement par carte (Gumroad) bientôt disponible — commandez sur WhatsApp pour le moment.",
+    "themes.pay":"Pakistan : payez facilement avec JazzCash / EasyPaisa. Royaume-Uni / USA : commandez sur WhatsApp et nous vous guiderons. Les fichiers sont livrés sur WhatsApp après paiement.",
+    "themes.viewall":"Voir Tous les Thèmes","themes.promo.h":"Nouveau — Boutique de Thèmes de Tableau de Bord","themes.promo.sub":"32 thèmes de tableau de bord originaux CKL pour SaaS, finance, santé, boutiques, voyages et plus — aperçus interactifs en direct, prix uniques, mises à jour gratuites à vie."
+  },
+  "de": {
+    "nav.themes":"Theme-Shop","themes.h":"Dashboard-Themes — CKL Originale","themes.sub":"Premium Dashboard- und UI-Themes, 100% von CKL entworfen — inspiriert von aktuellen UI-Trends, niemals kopiert. Jedes Theme unten hat eine interaktive Live-Vorschau: Klicken Sie auf die Mini-Seitenleiste und probieren Sie es aus. Einmal kaufen, Updates für immer kostenlos.",
+    "themes.live":"● Live-Vorschau — Seitenleiste anklicken","themes.inc1":"React + HTML/CSS/JS Versionen","themes.inc2":"Alle Seiten & Komponenten enthalten","themes.inc3":"Kostenlose Updates — für immer","themes.inc4":"100% originales CKL Design",
+    "themes.buy":"Jetzt Kaufen","themes.onetime":"Einmalzahlung · Kein Abo",
+    "themes.bundle.h":"Alle-Themes-Bundle","themes.bundle.p":"Alle Themes im Shop — alle 32 Designs, jedes zukünftige Theme und kostenlose Updates für immer. Eine Zahlung, lebenslanger Wert.",
+    "themes.custom.h":"Custom Theme Anfragen","themes.custom.p":"Brauchen Sie ein Dashboard nur für Ihr Unternehmen — Ihre Farben, Ihr Logo, Ihre Seiten? Wir bauen Custom Themes auf Bestellung. Preis auf Anfrage.","themes.custom.btn":"Per WhatsApp Anfragen",
+    "themes.note":"Kartenzahlung (Gumroad) kommt bald — vorerst per WhatsApp bestellen.",
+    "themes.pay":"Pakistan: einfach mit JazzCash / EasyPaisa zahlen. UK / USA: per WhatsApp bestellen, wir führen Sie durch. Dateien werden nach Zahlung per WhatsApp geliefert.",
+    "themes.viewall":"Alle Themes Ansehen","themes.promo.h":"Neu — Dashboard Theme Shop","themes.promo.sub":"32 originale CKL Dashboard-Themes für SaaS, Finanzen, Gesundheit, Shops, Reisen und mehr — interaktive Live-Vorschauen, Einmalpreise, kostenlose Updates für immer."
+  },
+  "tr": {
+    "nav.themes":"Tema Mağazası","themes.h":"Panel Temaları — CKL Orijinalleri","themes.sub":"CKL tarafından %100 tasarlanan premium panel ve arayüz temaları — günümüz UI trendlerinden ilhamla, asla kopya değil. Aşağıdaki her temanın canlı etkileşimli önizlemesi var: mini kenar çubuğuna tıklayın ve kendiniz deneyin. Bir kez alın, güncellemeler sonsuza dek ücretsiz.",
+    "themes.live":"● Canlı önizleme — kenar çubuğuna tıklayın","themes.inc1":"React + HTML/CSS/JS sürümleri","themes.inc2":"Tüm sayfalar ve bileşenler dahil","themes.inc3":"Ücretsiz güncellemeler — sonsuza dek","themes.inc4":"%100 orijinal CKL tasarımı",
+    "themes.buy":"Şimdi Al","themes.onetime":"Tek seferlik ödeme · Abonelik yok",
+    "themes.bundle.h":"Tüm Temalar Paketi","themes.bundle.p":"Mağazadaki her temayı alın — 32 tasarımın tamamı, çıkaracağımız her yeni tema ve sonsuza dek ücretsiz güncellemeler. Tek ödeme, ömür boyu değer.",
+    "themes.custom.h":"Özel Tema İste","themes.custom.p":"Sadece işletmeniz için tasarlanmış bir panel mi lazım — sizin renkleriniz, logonuz, sayfalarınız? Siparişle özel tema yapıyoruz. Fiyat teklife göre.","themes.custom.btn":"WhatsApp'tan İste",
+    "themes.note":"Kartla ödeme (Gumroad) yakında — şimdilik WhatsApp'tan sipariş verin.",
+    "themes.pay":"Pakistan: JazzCash / EasyPaisa ile kolayca ödeyin. İngiltere / ABD: WhatsApp'tan sipariş verin, size yol gösterelim. Dosyalar ödeme sonrası WhatsApp ile gönderilir.",
+    "themes.viewall":"Tüm Temaları Gör","themes.promo.h":"Yeni — Panel Tema Mağazası","themes.promo.sub":"SaaS, finans, sağlık, mağazalar, seyahat ve daha fazlası için 32 orijinal CKL panel teması — canlı etkileşimli önizlemeler, tek seferlik fiyatlar, sonsuza dek ücretsiz güncellemeler."
+  }
+  };
+  for (var lang in TR){
+    if (!window.__I18N[lang]) window.__I18N[lang] = {};
+    for (var k in TR[lang]) window.__I18N[lang][k] = TR[lang][k];
+  }
+})();
+</script>
+
 <script>
 (function(){
 "use strict";
@@ -7150,5 +8221,72 @@ jpSal();
   }
 })();
 </script>
+<script>
+/* Themes Shop — mini previews ki sidebar interactivity + category filter.
+   Har theme ka demo data neeche hai; sidebar click par stats aur chart badalte hain. */
+(function(){
+  "use strict";
+  var DATA = {"mercato": {"type": "bars", "pages": [{"t": "Overview", "s": [["Revenue", "$85.5k", "\u2198 \u22122.7%"], ["Orders", "9,058", "\u2198 \u221219.7%"], ["Products", "5,451", "\u2197 +16.5%"]], "c": [82, 53, 30, 45, 24, 73, 67]}, {"t": "Orders", "s": [["Revenue", "$50.4k", "\u2198 \u221224.7%"], ["Orders", "8,865", "\u2197 +8.1%"], ["Products", "1,942", "\u2197 +8.2%"]], "c": [75, 35, 41, 52, 41, 64, 65]}, {"t": "Reports", "s": [["Revenue", "$82.0k", "\u2198 \u22126.5%"], ["Orders", "667", "\u2197 +11.0%"], ["Products", "7,729", "\u2198 \u221216.4%"]], "c": [74, 28, 37, 31, 81, 92, 88]}]}, "glassy": {"type": "line", "pages": [{"t": "Overview", "s": [["MRR", "$30.2k", "\u2197 +14.2%"], ["Active Users", "252", "\u2197 +25.8%"], ["Churn", "43%", "\u2197 +3.3%"]], "c": [32, 55, 85, 80, 51, 27, 63]}, {"t": "Usage", "s": [["MRR", "$49.1k", "\u2197 +2.1%"], ["Active Users", "6,287", "\u2197 +28.2%"], ["Churn", "92%", "\u2197 +5.0%"]], "c": [24, 31, 93, 45, 60, 88, 97]}, {"t": "Reports", "s": [["MRR", "$48.3k", "\u2198 \u221215.5%"], ["Active Users", "2,016", "\u2197 +11.2%"], ["Churn", "41%", "\u2197 +28.2%"]], "c": [88, 58, 42, 90, 23, 54, 81]}]}, "emerald": {"type": "donut", "pages": [{"t": "Overview", "s": [["Revenue", "$79.3k", "\u2198 \u22122.4%"], ["Transactions", "7,652", "\u2198 \u221215.0%"], ["Profit", "$60.5k", "\u2197 +20.7%"]], "c": 87}, {"t": "Transactions", "s": [["Revenue", "$63.1k", "\u2197 +6.0%"], ["Transactions", "7,736", "\u2197 +9.1%"], ["Profit", "$65.6k", "\u2198 \u22127.8%"]], "c": 95}, {"t": "Reports", "s": [["Revenue", "$57.2k", "\u2197 +14.5%"], ["Transactions", "5,863", "\u2197 +1.5%"], ["Profit", "$80.5k", "\u2197 +12.7%"]], "c": 79}]}, "ocean": {"type": "area", "pages": [{"t": "Overview", "s": [["Sessions", "3,783", "\u2197 +23.8%"], ["Signups", "7,944", "\u2197 +2.4%"], ["Conversion", "86%", "\u2197 +3.4%"]], "c": [53, 45, 90, 38, 24, 82, 37]}, {"t": "Traffic", "s": [["Sessions", "4,264", "\u2197 +9.5%"], ["Signups", "2,538", "\u2197 +23.2%"], ["Conversion", "90%", "\u2198 \u221220.5%"]], "c": [63, 31, 85, 40, 51, 93, 88]}, {"t": "Reports", "s": [["Sessions", "2,461", "\u2197 +21.0%"], ["Signups", "8,026", "\u2197 +13.1%"], ["Conversion", "61%", "\u2197 +13.9%"]], "c": [90, 60, 30, 30, 23, 66, 29]}]}, "sunset": {"type": "bars", "pages": [{"t": "Overview", "s": [["Sales", "$31.2k", "\u2197 +21.8%"], ["Orders", "2,182", "\u2198 \u221210.2%"], ["Visitors", "7,181", "\u2198 \u221219.6%"]], "c": [40, 94, 88, 89, 66, 70, 58]}, {"t": "Orders", "s": [["Sales", "$52.2k", "\u2197 +25.1%"], ["Orders", "7,319", "\u2197 +12.2%"], ["Visitors", "4,821", "\u2198 \u221210.4%"]], "c": [46, 82, 18, 70, 53, 37, 51]}, {"t": "Reports", "s": [["Sales", "$51.0k", "\u2197 +19.3%"], ["Orders", "4,991", "\u2197 +3.8%"], ["Visitors", "5,148", "\u2197 +7.0%"]], "c": [78, 58, 32, 22, 89, 27, 31]}]}, "minimal": {"type": "meters", "pages": [{"t": "Overview", "s": [["Tasks Done", "9,025", "\u2198 \u22123.4%"], ["Projects", "9,051", "\u2197 +14.3%"], ["Team Online", "4,313", "\u2198 \u22123.8%"]], "c": [["Organic", 91], ["Social", 51], ["Ads", 86], ["Referral", 64]]}, {"t": "Activity", "s": [["Tasks Done", "9,789", "\u2197 +8.4%"], ["Projects", "9,393", "\u2197 +12.5%"], ["Team Online", "9,296", "\u2197 +7.3%"]], "c": [["Organic", 84], ["Social", 35], ["Ads", 55], ["Referral", 51]]}, {"t": "Reports", "s": [["Tasks Done", "7,997", "\u2197 +26.6%"], ["Projects", "4,437", "\u2198 \u221214.8%"], ["Team Online", "7,218", "\u2197 +13.5%"]], "c": [["Organic", 39], ["Social", 50], ["Ads", 84], ["Referral", 88]]}]}, "vaultx": {"type": "line", "pages": [{"t": "Overview", "s": [["Portfolio", "$53.5k", "\u2198 \u221222.1%"], ["Trades", "2,646", "\u2197 +26.8%"], ["Profit", "$7.6k", "\u2198 \u221223.4%"]], "c": [97, 33, 68, 60, 39, 19, 23]}, {"t": "Trading", "s": [["Portfolio", "$86.2k", "\u2197 +17.1%"], ["Trades", "9,738", "\u2197 +5.0%"], ["Profit", "$42.0k", "\u2197 +1.5%"]], "c": [62, 51, 26, 35, 83, 45, 41]}, {"t": "Reports", "s": [["Portfolio", "$14.4k", "\u2197 +11.8%"], ["Trades", "941", "\u2197 +19.0%"], ["Profit", "$92.9k", "\u2197 +11.7%"]], "c": [84, 24, 80, 39, 24, 73, 93]}]}, "medicore": {"type": "bars", "pages": [{"t": "Overview", "s": [["Patients Today", "2,817", "\u2197 +18.9%"], ["Appointments", "2,355", "\u2197 +21.4%"], ["Beds Free", "6,257", "\u2197 +22.0%"]], "c": [88, 82, 89, 32, 31, 41, 50]}, {"t": "Patients", "s": [["Patients Today", "2,793", "\u2197 +4.5%"], ["Appointments", "6,243", "\u2197 +11.4%"], ["Beds Free", "450", "\u2198 \u221228.2%"]], "c": [25, 68, 44, 43, 44, 18, 67]}, {"t": "Reports", "s": [["Patients Today", "9,239", "\u2197 +18.1%"], ["Appointments", "7,288", "\u2197 +6.7%"], ["Beds Free", "2,424", "\u2197 +2.9%"]], "c": [52, 76, 52, 33, 61, 62, 98]}]}, "fitpulse": {"type": "meters", "pages": [{"t": "Overview", "s": [["Members", "4,975", "\u2197 +13.8%"], ["Check-ins", "1,047", "\u2197 +8.0%"], ["Classes", "5,121", "\u2198 \u221222.3%"]], "c": [["Organic", 46], ["Social", 71], ["Ads", 83], ["Referral", 35]]}, {"t": "Workouts", "s": [["Members", "6,777", "\u2197 +11.2%"], ["Check-ins", "9,459", "\u2197 +5.8%"], ["Classes", "8,514", "\u2197 +6.1%"]], "c": [["Organic", 56], ["Social", 47], ["Ads", 96], ["Referral", 94]]}, {"t": "Reports", "s": [["Members", "1,601", "\u2197 +16.5%"], ["Check-ins", "4,013", "\u2197 +22.0%"], ["Classes", "5,402", "\u2198 \u221219.5%"]], "c": [["Organic", 81], ["Social", 82], ["Ads", 98], ["Referral", 73]]}]}, "eduboard": {"type": "donut", "pages": [{"t": "Overview", "s": [["Students", "2,237", "\u2197 +3.6%"], ["Attendance", "65%", "\u2197 +24.0%"], ["Courses", "7,576", "\u2198 \u221225.7%"]], "c": 52}, {"t": "Classes", "s": [["Students", "4,556", "\u2197 +5.0%"], ["Attendance", "70%", "\u2197 +18.5%"], ["Courses", "9,686", "\u2197 +16.1%"]], "c": 67}, {"t": "Reports", "s": [["Students", "3,084", "\u2198 \u221225.3%"], ["Attendance", "57%", "\u2197 +11.5%"], ["Courses", "5,412", "\u2198 \u22123.0%"]], "c": 80}]}, "restro": {"type": "bars", "pages": [{"t": "Overview", "s": [["Orders", "5,548", "\u2197 +21.4%"], ["Revenue", "$60.9k", "\u2197 +15.4%"], ["Live Tables", "1,081", "\u2197 +13.7%"]], "c": [24, 94, 95, 90, 57, 21, 95]}, {"t": "Menu", "s": [["Orders", "6,240", "\u2197 +16.2%"], ["Revenue", "$72.5k", "\u2198 \u221215.4%"], ["Live Tables", "5,932", "\u2198 \u22125.3%"]], "c": [27, 98, 91, 98, 81, 65, 30]}, {"t": "Reports", "s": [["Orders", "6,987", "\u2198 \u221217.2%"], ["Revenue", "$73.6k", "\u2197 +27.9%"], ["Live Tables", "3,827", "\u2197 +18.7%"]], "c": [64, 83, 37, 69, 42, 64, 80]}]}, "skytrip": {"type": "line", "pages": [{"t": "Overview", "s": [["Bookings", "8,247", "\u2198 \u221211.3%"], ["Revenue", "$79.3k", "\u2197 +18.8%"], ["Trips Live", "1,646", "\u2197 +15.8%"]], "c": [46, 67, 67, 39, 95, 27, 75]}, {"t": "Trips", "s": [["Bookings", "3,758", "\u2197 +11.2%"], ["Revenue", "$28.7k", "\u2197 +2.1%"], ["Trips Live", "5,998", "\u2197 +1.3%"]], "c": [58, 47, 39, 47, 97, 22, 62]}, {"t": "Reports", "s": [["Bookings", "112", "\u2197 +23.4%"], ["Revenue", "$10.9k", "\u2197 +4.2%"], ["Trips Live", "9,389", "\u2197 +4.2%"]], "c": [80, 80, 45, 49, 72, 82, 30]}]}, "estate": {"type": "donut", "pages": [{"t": "Overview", "s": [["Listings", "2,295", "\u2197 +13.0%"], ["Viewings", "1,450", "\u2198 \u221220.7%"], ["Deals", "3,445", "\u2197 +9.7%"]], "c": 79}, {"t": "Listings", "s": [["Listings", "906", "\u2197 +9.0%"], ["Viewings", "1,341", "\u2197 +15.4%"], ["Deals", "8,749", "\u2198 \u221216.9%"]], "c": 65}, {"t": "Reports", "s": [["Listings", "5,162", "\u2197 +16.9%"], ["Viewings", "1,270", "\u2198 \u221215.6%"], ["Deals", "99", "\u2197 +10.8%"]], "c": 87}]}, "beatwave": {"type": "bars", "pages": [{"t": "Overview", "s": [["Listeners", "4,157", "\u2197 +13.9%"], ["Streams", "4,163", "\u2197 +10.2%"], ["Artists", "5,991", "\u2198 \u22127.1%"]], "c": [67, 19, 65, 78, 95, 94, 50]}, {"t": "Playlists", "s": [["Listeners", "4,881", "\u2198 \u22124.5%"], ["Streams", "5,381", "\u2197 +16.2%"], ["Artists", "3,353", "\u2198 \u22125.3%"]], "c": [47, 65, 95, 66, 86, 78, 95]}, {"t": "Reports", "s": [["Listeners", "3,335", "\u2197 +4.5%"], ["Streams", "2,149", "\u2197 +2.4%"], ["Artists", "3,789", "\u2197 +16.5%"]], "c": [82, 21, 44, 84, 60, 89, 74]}]}, "gamecore": {"type": "line", "pages": [{"t": "Overview", "s": [["Players Online", "3,667", "\u2197 +26.2%"], ["Matches", "6,978", "\u2197 +5.5%"], ["Win Rate", "63%", "\u2197 +21.0%"]], "c": [49, 85, 85, 52, 80, 55, 76]}, {"t": "Matches", "s": [["Players Online", "3,929", "\u2197 +3.4%"], ["Matches", "3,790", "\u2197 +13.1%"], ["Win Rate", "39%", "\u2198 \u22122.1%"]], "c": [82, 80, 86, 34, 25, 65, 38]}, {"t": "Reports", "s": [["Players Online", "8,867", "\u2197 +27.0%"], ["Matches", "7,550", "\u2197 +15.2%"], ["Win Rate", "50%", "\u2197 +10.0%"]], "c": [49, 50, 96, 88, 34, 43, 45]}]}, "bankcore": {"type": "area", "pages": [{"t": "Overview", "s": [["Accounts", "7,065", "\u2197 +19.8%"], ["Deposits", "$33.6k", "\u2197 +19.2%"], ["Loans", "8,575", "\u2197 +2.1%"]], "c": [37, 98, 58, 39, 39, 40, 51]}, {"t": "Accounts", "s": [["Accounts", "2,990", "\u2197 +11.9%"], ["Deposits", "$73.7k", "\u2197 +8.6%"], ["Loans", "7,928", "\u2197 +5.8%"]], "c": [49, 26, 53, 58, 68, 36, 62]}, {"t": "Reports", "s": [["Accounts", "5,767", "\u2197 +3.3%"], ["Deposits", "$14.1k", "\u2197 +27.2%"], ["Loans", "3,373", "\u2198 \u221224.9%"]], "c": [38, 20, 88, 19, 59, 19, 43]}]}, "shopkart": {"type": "bars", "pages": [{"t": "Overview", "s": [["Sales", "$20.3k", "\u2197 +24.1%"], ["Orders", "7,648", "\u2197 +13.6%"], ["Returns", "3,802", "\u2197 +22.0%"]], "c": [80, 39, 78, 75, 18, 34, 92]}, {"t": "Products", "s": [["Sales", "$45.1k", "\u2197 +25.0%"], ["Orders", "9,368", "\u2197 +10.5%"], ["Returns", "8,060", "\u2197 +24.6%"]], "c": [83, 31, 70, 87, 45, 70, 41]}, {"t": "Reports", "s": [["Sales", "$82.6k", "\u2197 +12.5%"], ["Orders", "9,468", "\u2197 +28.1%"], ["Returns", "6,000", "\u2197 +20.3%"]], "c": [92, 89, 32, 41, 43, 95, 48]}]}, "logiflow": {"type": "meters", "pages": [{"t": "Overview", "s": [["Deliveries", "6,498", "\u2197 +7.6%"], ["Vehicles", "5,021", "\u2197 +9.9%"], ["On-Time", "72%", "\u2197 +24.3%"]], "c": [["Organic", 63], ["Social", 63], ["Ads", 95], ["Referral", 61]]}, {"t": "Fleet", "s": [["Deliveries", "6,456", "\u2197 +11.6%"], ["Vehicles", "5,742", "\u2197 +18.1%"], ["On-Time", "68%", "\u2197 +2.0%"]], "c": [["Organic", 74], ["Social", 91], ["Ads", 89], ["Referral", 30]]}, {"t": "Reports", "s": [["Deliveries", "4,936", "\u2197 +23.1%"], ["Vehicles", "4,829", "\u2197 +3.7%"], ["On-Time", "40%", "\u2197 +9.1%"]], "c": [["Organic", 73], ["Social", 31], ["Ads", 31], ["Referral", 46]]}]}, "agro": {"type": "donut", "pages": [{"t": "Overview", "s": [["Sales", "$60.4k", "\u2198 \u22126.3%"], ["Fields", "6,367", "\u2198 \u221211.7%"], ["Harvest (kg)", "9,538", "\u2197 +14.5%"]], "c": 83}, {"t": "Fields", "s": [["Sales", "$94.7k", "\u2197 +4.3%"], ["Fields", "6,522", "\u2197 +8.5%"], ["Harvest (kg)", "4,462", "\u2198 \u22129.4%"]], "c": 80}, {"t": "Reports", "s": [["Sales", "$32.9k", "\u2197 +24.9%"], ["Fields", "2,454", "\u2197 +14.0%"], ["Harvest (kg)", "9,242", "\u2197 +5.5%"]], "c": 82}]}, "legal": {"type": "meters", "pages": [{"t": "Overview", "s": [["Cases", "5,961", "\u2197 +27.7%"], ["Clients", "6,669", "\u2197 +27.5%"], ["Billable Hours", "947", "\u2197 +19.6%"]], "c": [["Organic", 53], ["Social", 45], ["Ads", 94], ["Referral", 53]]}, {"t": "Cases", "s": [["Cases", "491", "\u2197 +14.1%"], ["Clients", "6,288", "\u2198 \u221211.0%"], ["Billable Hours", "4,286", "\u2198 \u22129.6%"]], "c": [["Organic", 88], ["Social", 92], ["Ads", 43], ["Referral", 90]]}, {"t": "Reports", "s": [["Cases", "827", "\u2198 \u221212.2%"], ["Clients", "1,876", "\u2197 +13.5%"], ["Billable Hours", "3,524", "\u2197 +8.3%"]], "c": [["Organic", 93], ["Social", 69], ["Ads", 41], ["Referral", 86]]}]}, "hotellux": {"type": "line", "pages": [{"t": "Overview", "s": [["Bookings", "655", "\u2197 +6.8%"], ["Occupancy", "82%", "\u2197 +25.1%"], ["Guests", "7,099", "\u2198 \u221223.5%"]], "c": [24, 93, 29, 55, 74, 60, 40]}, {"t": "Rooms", "s": [["Bookings", "591", "\u2197 +23.6%"], ["Occupancy", "91%", "\u2197 +2.6%"], ["Guests", "5,275", "\u2197 +17.3%"]], "c": [92, 56, 85, 93, 50, 23, 88]}, {"t": "Reports", "s": [["Bookings", "5,810", "\u2197 +11.5%"], ["Occupancy", "40%", "\u2197 +5.8%"], ["Guests", "4,249", "\u2197 +27.9%"]], "c": [18, 63, 21, 25, 75, 77, 57]}]}, "petcare": {"type": "bars", "pages": [{"t": "Overview", "s": [["Appointments", "2,364", "\u2197 +21.1%"], ["Pets", "2,570", "\u2198 \u221220.4%"], ["Sales", "$35.2k", "\u2197 +13.7%"]], "c": [41, 43, 84, 93, 87, 65, 43]}, {"t": "Visits", "s": [["Appointments", "7,366", "\u2197 +18.2%"], ["Pets", "9,794", "\u2197 +24.3%"], ["Sales", "$29.9k", "\u2197 +25.4%"]], "c": [23, 70, 55, 74, 40, 57, 32]}, {"t": "Reports", "s": [["Appointments", "368", "\u2197 +13.8%"], ["Pets", "5,504", "\u2198 \u221212.1%"], ["Sales", "$57.2k", "\u2197 +27.6%"]], "c": [67, 46, 51, 97, 52, 28, 18]}]}, "garage": {"type": "meters", "pages": [{"t": "Overview", "s": [["Jobs Done", "8,383", "\u2197 +20.7%"], ["Vehicles In", "4,553", "\u2197 +5.5%"], ["Revenue", "$38.9k", "\u2198 \u221224.2%"]], "c": [["Organic", 49], ["Social", 42], ["Ads", 39], ["Referral", 42]]}, {"t": "Jobs", "s": [["Jobs Done", "4,099", "\u2197 +13.0%"], ["Vehicles In", "6,051", "\u2197 +5.4%"], ["Revenue", "$43.4k", "\u2197 +21.7%"]], "c": [["Organic", 34], ["Social", 38], ["Ads", 84], ["Referral", 43]]}, {"t": "Reports", "s": [["Jobs Done", "2,793", "\u2197 +16.8%"], ["Vehicles In", "6,248", "\u2198 \u22122.9%"], ["Revenue", "$88.9k", "\u2198 \u221224.9%"]], "c": [["Organic", 66], ["Social", 84], ["Ads", 82], ["Referral", 80]]}]}, "salon": {"type": "donut", "pages": [{"t": "Overview", "s": [["Appointments", "4,198", "\u2198 \u221226.4%"], ["Clients", "939", "\u2197 +4.0%"], ["Sales", "$59.3k", "\u2197 +22.2%"]], "c": 83}, {"t": "Services", "s": [["Appointments", "7,436", "\u2198 \u22128.5%"], ["Clients", "9,304", "\u2197 +2.4%"], ["Sales", "$46.3k", "\u2197 +27.2%"]], "c": 64}, {"t": "Reports", "s": [["Appointments", "7,958", "\u2197 +14.7%"], ["Clients", "6,105", "\u2197 +27.7%"], ["Sales", "$23.6k", "\u2197 +8.8%"]], "c": 73}]}, "folio": {"type": "line", "pages": [{"t": "Overview", "s": [["Shoots", "5,052", "\u2198 \u221221.0%"], ["Clients", "6,535", "\u2197 +5.1%"], ["Bookings", "2,337", "\u2198 \u221227.1%"]], "c": [50, 95, 87, 67, 83, 91, 63]}, {"t": "Gallery", "s": [["Shoots", "8,940", "\u2197 +21.3%"], ["Clients", "1,352", "\u2197 +21.7%"], ["Bookings", "6,523", "\u2197 +17.7%"]], "c": [48, 66, 47, 77, 19, 28, 97]}, {"t": "Reports", "s": [["Shoots", "3,440", "\u2197 +3.5%"], ["Clients", "4,817", "\u2197 +26.2%"], ["Bookings", "3,368", "\u2197 +16.0%"]], "c": [97, 93, 68, 31, 60, 83, 67]}]}, "newsroom": {"type": "bars", "pages": [{"t": "Overview", "s": [["Articles", "8,664", "\u2197 +18.7%"], ["Readers", "1,037", "\u2197 +13.8%"], ["Comments", "7,615", "\u2197 +20.4%"]], "c": [98, 30, 21, 48, 70, 88, 78]}, {"t": "Stories", "s": [["Articles", "3,764", "\u2197 +7.6%"], ["Readers", "6,271", "\u2197 +27.1%"], ["Comments", "8,625", "\u2198 \u22127.4%"]], "c": [74, 44, 29, 70, 29, 22, 32]}, {"t": "Reports", "s": [["Articles", "6,287", "\u2197 +2.7%"], ["Readers", "3,133", "\u2198 \u221225.9%"], ["Comments", "5,845", "\u2197 +22.0%"]], "c": [84, 77, 96, 89, 97, 24, 31]}]}, "charity": {"type": "donut", "pages": [{"t": "Overview", "s": [["Donations", "$87.8k", "\u2198 \u22123.6%"], ["Donors", "9,239", "\u2197 +15.9%"], ["Campaigns", "9,712", "\u2197 +4.4%"]], "c": 57}, {"t": "Campaigns", "s": [["Donations", "$13.3k", "\u2198 \u221219.6%"], ["Donors", "8,001", "\u2198 \u221220.2%"], ["Campaigns", "5,026", "\u2198 \u221213.8%"]], "c": 96}, {"t": "Reports", "s": [["Donations", "$25.5k", "\u2197 +12.7%"], ["Donors", "639", "\u2198 \u221212.1%"], ["Campaigns", "9,586", "\u2197 +19.8%"]], "c": 52}]}, "construct": {"type": "meters", "pages": [{"t": "Overview", "s": [["Projects", "6,332", "\u2197 +1.3%"], ["Workers", "9,524", "\u2197 +18.9%"], ["Tasks", "7,950", "\u2197 +18.1%"]], "c": [["Organic", 52], ["Social", 44], ["Ads", 90], ["Referral", 72]]}, {"t": "Sites", "s": [["Projects", "8,946", "\u2197 +4.3%"], ["Workers", "9,754", "\u2197 +22.7%"], ["Tasks", "8,407", "\u2197 +23.7%"]], "c": [["Organic", 94], ["Social", 58], ["Ads", 39], ["Referral", 30]]}, {"t": "Reports", "s": [["Projects", "8,641", "\u2198 \u221224.7%"], ["Workers", "9,783", "\u2197 +17.0%"], ["Tasks", "2,996", "\u2197 +25.3%"]], "c": [["Organic", 76], ["Social", 71], ["Ads", 72], ["Referral", 83]]}]}, "evvolt": {"type": "line", "pages": [{"t": "Overview", "s": [["Charges", "6,589", "\u2198 \u221220.6%"], ["Stations", "1,788", "\u2197 +17.4%"], ["Energy (kWh)", "2,774", "\u2197 +13.8%"]], "c": [98, 65, 58, 84, 84, 68, 22]}, {"t": "Stations", "s": [["Charges", "5,302", "\u2197 +12.7%"], ["Stations", "2,267", "\u2198 \u221214.9%"], ["Energy (kWh)", "6,254", "\u2197 +11.7%"]], "c": [83, 63, 90, 91, 47, 55, 34]}, {"t": "Reports", "s": [["Charges", "8,730", "\u2197 +21.8%"], ["Stations", "1,341", "\u2197 +11.3%"], ["Energy (kWh)", "5,560", "\u2197 +28.3%"]], "c": [54, 61, 48, 29, 91, 68, 24]}]}, "peoplehr": {"type": "bars", "pages": [{"t": "Overview", "s": [["Employees", "2,166", "\u2198 \u221211.4%"], ["Open Roles", "2,938", "\u2197 +18.3%"], ["Interviews", "1,299", "\u2197 +18.1%"]], "c": [29, 54, 97, 87, 73, 22, 40]}, {"t": "Hiring", "s": [["Employees", "5,043", "\u2197 +8.1%"], ["Open Roles", "4,044", "\u2197 +11.5%"], ["Interviews", "4,049", "\u2197 +9.6%"]], "c": [54, 21, 58, 84, 66, 56, 26]}, {"t": "Reports", "s": [["Employees", "1,701", "\u2197 +6.1%"], ["Open Roles", "3,536", "\u2197 +3.4%"], ["Interviews", "4,922", "\u2197 +6.3%"]], "c": [69, 96, 58, 72, 66, 90, 86]}]}, "invoice": {"type": "area", "pages": [{"t": "Overview", "s": [["Invoices", "6,812", "\u2198 \u221220.2%"], ["Paid", "$70.0k", "\u2197 +8.0%"], ["Pending", "$90.1k", "\u2197 +27.1%"]], "c": [42, 65, 66, 79, 90, 89, 42]}, {"t": "Clients", "s": [["Invoices", "5,875", "\u2197 +11.2%"], ["Paid", "$60.4k", "\u2197 +2.5%"], ["Pending", "$54.0k", "\u2197 +12.5%"]], "c": [62, 85, 56, 86, 72, 76, 39]}, {"t": "Reports", "s": [["Invoices", "1,014", "\u2197 +14.7%"], ["Paid", "$29.7k", "\u2197 +26.3%"], ["Pending", "$83.3k", "\u2197 +9.2%"]], "c": [86, 98, 73, 54, 89, 60, 20]}]}, "cinema": {"type": "donut", "pages": [{"t": "Overview", "s": [["Tickets", "7,347", "\u2197 +23.3%"], ["Shows", "6,003", "\u2197 +19.2%"], ["Revenue", "$69.7k", "\u2197 +5.6%"]], "c": 83}, {"t": "Shows", "s": [["Tickets", "9,704", "\u2197 +3.9%"], ["Shows", "5,621", "\u2197 +17.8%"], ["Revenue", "$72.4k", "\u2197 +14.0%"]], "c": 75}, {"t": "Reports", "s": [["Tickets", "1,450", "\u2197 +24.9%"], ["Shows", "3,441", "\u2198 \u221212.8%"], ["Revenue", "$13.6k", "\u2197 +8.1%"]], "c": 64}]}};
+  function pts(vals){
+    return vals.map(function(v, i){ return (i * 16.66).toFixed(1) + "," + (42 - (v / 100) * 38 - 2).toFixed(1); }).join(" ");
+  }
+  function chartHTML(type, c){
+    if (type === "bars"){
+      return '<div class="tp-bars">' + c.map(function(v){ return '<i style="height:' + v + '%"></i>'; }).join("") + "</div>";
+    }
+    if (type === "line" || type === "area"){
+      var p = pts(c);
+      var fill = type === "area" ? '<polygon class="tp-fill" points="0,42 ' + p + ' 100,42"></polygon>' : "";
+      return '<svg class="tp-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true">' + fill +
+        '<polyline class="tp-line" pathLength="100" points="' + p + '"></polyline></svg>';
+    }
+    if (type === "donut"){
+      var off = (163.4 * (1 - c / 100)).toFixed(1);
+      return '<div class="tp-donut"><svg viewBox="0 0 64 64" aria-hidden="true">' +
+        '<circle class="tp-dbg" cx="32" cy="32" r="26"></circle>' +
+        '<circle class="tp-dfg" cx="32" cy="32" r="26" style="stroke-dashoffset:' + off + '"></circle></svg><b>' + c + "%</b></div>";
+    }
+    return '<div class="tp-meters">' + c.map(function(m){
+      return '<div class="tp-meter"><span>' + m[0] + '</span><span class="tp-track"><i style="width:' + m[1] + '%"></i></span><b>' + m[1] + "%</b></div>";
+    }).join("") + "</div>";
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target && e.target.closest ? e.target.closest(".tp-nav") : null;
+    if (!btn) return;
+    var tp = btn.closest(".tp");
+    if (!tp) return;
+    var d = DATA[tp.getAttribute("data-theme")];
+    if (!d) return;
+    var page = d.pages[parseInt(btn.getAttribute("data-pv"), 10) || 0];
+    if (!page) return;
+    var navs = tp.querySelectorAll(".tp-nav");
+    for (var i = 0; i < navs.length; i++) navs[i].classList.toggle("on", navs[i] === btn);
+    tp.querySelector(".tp-title").textContent = page.t;
+    var stats = tp.querySelectorAll(".tp-stat");
+    page.s.forEach(function(s, j){
+      if (!stats[j]) return;
+      stats[j].querySelector("small").textContent = s[0];
+      stats[j].querySelector("b").textContent = s[1];
+      stats[j].querySelector("em").textContent = s[2];
+    });
+    tp.querySelector(".tp-chart").innerHTML = chartHTML(d.type, page.c);
+    tp.classList.remove("swap");
+    void tp.offsetWidth;
+    tp.classList.add("swap");
+  });
+  var fbtns = document.querySelectorAll(".th-filter button");
+  var cards = document.querySelectorAll(".theme-card");
+  for (var k = 0; k < fbtns.length; k++){
+    fbtns[k].addEventListener("click", function(){
+      var f = this.getAttribute("data-f");
+      for (var a = 0; a < fbtns.length; a++) fbtns[a].classList.toggle("on", fbtns[a] === this);
+      for (var b = 0; b < cards.length; b++){
+        cards[b].classList.toggle("hide", f !== "all" && cards[b].getAttribute("data-cat") !== f);
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
