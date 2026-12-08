@@ -686,7 +686,7 @@
   .donut{width:100%;height:100%;transform:rotate(-90deg)}
   .donut circle{fill:none;stroke-width:13}
   .donut-bg{stroke:var(--surface2)}
-  .donut-fg{stroke:url(#donutGrad);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:0;animation:donutSweep 3s .3s cubic-bezier(.22,.68,.32,1) backwards}
+  .donut-fg{stroke:url(#donutGrad);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:0;animation:donutSweep 4.5s .3s cubic-bezier(.22,.68,.32,1) backwards}
   @keyframes donutSweep{from{stroke-dashoffset:326.7}to{stroke-dashoffset:0}}
   .donut-centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
   .donut-centre b{font-family:"Bricolage Grotesque",sans-serif;font-size:2.05rem;line-height:1}
@@ -790,7 +790,7 @@
   #dash.play .vbar{animation-name:vGrow;animation-duration:.9s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
   #dash .donut-fg{animation-name:none}
   #dash:not(.play) .donut-fg{stroke-dashoffset:326.7}
-  #dash.play .donut-fg{animation-name:donutSweep;animation-duration:3s;animation-delay:.3s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
+  #dash.play .donut-fg{animation-name:donutSweep;animation-duration:4.5s;animation-delay:.3s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
   /* View switch — naya page halka sa fade + slide se aata hai */
   @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
   .view-in{animation:viewIn .45s cubic-bezier(.22,.68,.32,1)}
@@ -7724,8 +7724,16 @@ jpSal();
 </div>
 
 <script>
-/* ===== Dashboard overview — KPI count-up + bars/donut animation HAR dafa
-   chalte hain jab dashboard view mein aaye (sirf pehli dafa nahi).
+/* ===== Dashboard overview — KPI count-up (4 second) + donut sweep
+   (4.5 second) HAR dafa dobara chalte hain jab woh hissa viewport mein
+   aaye — upar se neeche scroll ho ya neeche se upar, dono taraf se.
+   Poori lambi #dash section observe karne ki bajaye numbers wali patti
+   (.dash-kpis) aur chart/donut wale panels (.dash-panels) ALAG ALAG
+   observe hote hain: section-level trigger par neeche se upar scroll
+   mein animation tab chal jati thi jab donut abhi screen par aaya hi
+   nahi hota tha — nazar aane se pehle hi khatam ho jati thi.
+   Hissa poori tarah bahar jaye to sab reset (numbers 0, donut khaali),
+   taake dobara aane par replay saaf nazar aaye.
    prefers-reduced-motion par final values foran. ===== */
 (function(){
   "use strict";
@@ -7733,6 +7741,7 @@ jpSal();
   if (!dash) return;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var nums = dash.querySelectorAll("[data-count]");
+  var COUNT_MS = 4000; /* count-up ki muddat — 4 second, wazeh slow */
   function countUp(elm){
     var target = parseInt(elm.getAttribute("data-count"), 10) || 0;
     if (elm._crf) cancelAnimationFrame(elm._crf);
@@ -7740,31 +7749,53 @@ jpSal();
     var t0 = null;
     function tick(ts){
       if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / 2800), e = 1 - Math.pow(1 - p, 3);
+      var p = Math.min(1, (ts - t0) / COUNT_MS), e = 1 - Math.pow(1 - p, 3);
       elm.textContent = Math.round(target * e);
       if (p < 1) elm._crf = requestAnimationFrame(tick); else elm.textContent = target;
     }
     elm.textContent = 0;
     elm._crf = requestAnimationFrame(tick);
   }
-  function play(){
+  function playNums(){
+    for (var i = 0; i < nums.length; i++) countUp(nums[i]);
+  }
+  function resetNums(){
+    for (var i = 0; i < nums.length; i++){
+      if (nums[i]._crf) cancelAnimationFrame(nums[i]._crf);
+      nums[i].textContent = 0;
+    }
+  }
+  function playCharts(){
     dash.classList.remove("play");
     void dash.offsetWidth; /* animation restart ke liye reflow */
     dash.classList.add("play");
-    for (var i = 0; i < nums.length; i++) countUp(nums[i]);
   }
   if (reduce || !("IntersectionObserver" in window)){
     dash.classList.add("play");
     for (var i = 0; i < nums.length; i++) nums[i].textContent = parseInt(nums[i].getAttribute("data-count"), 10) || 0;
     return;
   }
-  var io = new IntersectionObserver(function(es){
-    for (var i = 0; i < es.length; i++){
-      if (es[i].isIntersecting) play();
-      else dash.classList.remove("play");
-    }
-  }, { threshold: 0.15 });
-  io.observe(dash);
+  /* Hissa ~30% nazar aaye to us ki animation chalao; poori tarah bahar
+     jane par reset — taake dobara entry (kisi bhi direction se) par
+     replay ho. State flag is liye ke aadha dikhne par baar baar
+     restart na ho. */
+  function watch(elm, onIn, onOut){
+    if (!elm) return;
+    var inside = false;
+    var io = new IntersectionObserver(function(es){
+      for (var i = 0; i < es.length; i++){
+        var en = es[i];
+        if (!inside && en.isIntersecting && en.intersectionRatio >= 0.3){
+          inside = true; onIn();
+        } else if (inside && !en.isIntersecting){
+          inside = false; onOut();
+        }
+      }
+    }, { threshold: [0, 0.3, 0.6] });
+    io.observe(elm);
+  }
+  watch(dash.querySelector(".dash-kpis"), playNums, resetNums);
+  watch(dash.querySelector(".dash-panels"), playCharts, function(){ dash.classList.remove("play"); });
 })();
 </script>
 <script>
