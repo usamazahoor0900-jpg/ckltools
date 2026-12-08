@@ -753,6 +753,63 @@
     .tool:hover,.prod:hover,.pkg:hover,.cat-card:hover,.link-card:hover,.web-card:hover,.demo-panel:hover,.group-nav-card:hover,.vs-step:hover,.kpi:hover,.sw-stat:hover{transform:none}
     .btn-brand:hover,.btn-wa:hover,.music-btn:hover,.hero-inside a:hover,.tb-bell:hover{transform:none}
   }
+
+  /* ===== FX v2 — lo-fi dock, tun-tun clicks, richer Mercato motion ===== */
+  /* Floating glow orbs — bohat halke, slow drift, content ke peeche */
+  .orb{position:fixed;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(64px)}
+  .orb-a{width:330px;height:330px;top:-110px;inset-inline-end:-80px;background:radial-gradient(circle at 35% 35%,rgba(255,122,26,.20),rgba(255,106,0,0) 68%);animation:orbA 26s ease-in-out infinite alternate}
+  .orb-b{width:270px;height:270px;bottom:-90px;inset-inline-start:-70px;background:radial-gradient(circle at 60% 60%,rgba(255,160,46,.15),rgba(255,106,0,0) 68%);animation:orbB 32s ease-in-out infinite alternate}
+  @keyframes orbA{from{transform:translate(0,0)}to{transform:translate(-52px,64px)}}
+  @keyframes orbB{from{transform:translate(0,0)}to{transform:translate(58px,-46px)}}
+  @media (max-width:640px){.orb-a{width:220px;height:220px}.orb-b{width:180px;height:180px}}
+  /* Audio dock — music + sound buttons, neeche dayein kone mein */
+  .audio-dock{position:fixed;inset-inline-end:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;gap:10px;align-items:center}
+  .audio-dock .music-btn{position:static}
+  .sound-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease,opacity .25s ease}
+  .sound-btn:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .sound-btn.off{opacity:.55}
+  @media (max-width:520px){.sound-btn{padding:11px 13px}.sound-btn .sound-lbl{display:none}.audio-dock .music-btn{padding:11px 14px}}
+  /* Scroll reveal — JS .rv lagata hai, nazar aane par .rv-in (fade + slide up) */
+  .rv{opacity:0;transform:translateY(24px);filter:blur(5px);transition:opacity .55s ease,transform .6s cubic-bezier(.22,.68,.32,1),filter .55s ease}
+  .rv.rv-in{opacity:1;transform:translateY(0);filter:blur(0)}
+  .fx-on [data-view] .kpi,.fx-on [data-view] .dash-card,.fx-on [data-view] .cat-card,.fx-on [data-view] .group-nav-card,.fx-on [data-view] .tool,.fx-on [data-view] .prod,.fx-on [data-view] .pkg,.fx-on [data-view] .web-card,.fx-on [data-view] .demo-panel,.fx-on [data-view] .link-card,.fx-on [data-view] .course,.fx-on [data-view] .vs-step,.fx-on [data-view] .sw-stat{animation:none}
+  /* Charts — sirf .play par animate hote hain, taake dashboard har dafa
+     view mein aane par bars grow aur donut sweep dobara chale */
+  #dash .vbar{animation-name:none}
+  #dash:not(.play) .vbar{transform:scaleY(0)}
+  #dash.play .vbar{animation-name:vGrow;animation-duration:.9s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
+  #dash .donut-fg{animation-name:none}
+  #dash:not(.play) .donut-fg{stroke-dashoffset:326.7}
+  #dash.play .donut-fg{animation-name:donutSweep;animation-duration:1.25s;animation-delay:.15s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
+  /* View switch — naya page halka sa fade + slide se aata hai */
+  @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .view-in{animation:viewIn .45s cubic-bezier(.22,.68,.32,1)}
+  /* Sidebar nav — orange pill active item ke peeche slide karti hai */
+  .chips-inner{position:relative}
+  .nav-pill{position:absolute;top:0;left:0;border-radius:999px;background:linear-gradient(135deg,#ff6a00,#ff9a2e);box-shadow:0 10px 24px rgba(255,106,0,.40);opacity:0;pointer-events:none;z-index:0;transition:transform .38s cubic-bezier(.22,.68,.32,1),width .38s cubic-bezier(.22,.68,.32,1),height .38s cubic-bezier(.22,.68,.32,1),opacity .25s ease}
+  @media (min-width:1100px){.nav-pill{border-radius:12px}}
+  .chips-inner .chip{position:relative;z-index:1}
+  .chips-inner.has-pill .chip.active{background:transparent;border-color:transparent;box-shadow:none}
+  /* Cards hover — 5px lift ke saath soft orange glow (tilt JS se aata hai) */
+  .tool:hover,.prod:hover,.pkg:hover,.cat-card:hover,.link-card:hover,.web-card:hover,.demo-panel:hover,.group-nav-card:hover,.vs-step:hover,.kpi:hover{box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,138,30,.30),0 10px 36px rgba(255,106,0,.22)}
+  .sw-stat:hover{box-shadow:0 20px 38px rgba(74,50,20,.18),0 0 0 1px rgba(240,100,0,.35),0 8px 28px rgba(240,100,0,.18)}
+  .tilt-on{transition:transform .16s ease-out,box-shadow .3s ease,border-color .3s ease}
+  /* Buttons — dabane par press-down + click ripple */
+  .btn:active,.chip:active,.back-btn:active,.music-btn:active,.sound-btn:active,.tb-bell:active,.demo-item .mini:active,.subnav a:active{transform:scale(.94)}
+  .rip-host{position:relative;overflow:hidden}
+  .rip{position:absolute;border-radius:50%;background:rgba(255,106,0,.26);transform:scale(0);opacity:.9;pointer-events:none;z-index:2;animation:ripGo .6s ease-out forwards}
+  .btn-brand .rip,.btn-wa .rip,.chip.active .rip,.music-btn.on .rip,.community .rip{background:rgba(255,255,255,.45)}
+  @keyframes ripGo{to{transform:scale(2.4);opacity:0}}
+  @media (prefers-reduced-motion: reduce){
+    .orb{animation:none}
+    .view-in{animation:none}
+    .nav-pill{transition:none}
+    .rip{display:none}
+    #dash:not(.play) .vbar{transform:scaleY(1)}
+    #dash:not(.play) .donut-fg{stroke-dashoffset:0}
+    .btn:active,.chip:active,.back-btn:active,.music-btn:active,.sound-btn:active,.tb-bell:active,.demo-item .mini:active,.subnav a:active{transform:none}
+    .sound-btn:hover{transform:none}
+  }
 </style>
 <script>
 /* Category router — landing page par sirf main cheezein, har category ka apna view.
@@ -783,14 +840,26 @@
     }
     return "home";
   }
+  var lastView = null;
   function setView(v){
     v = valid(v);
+    var changed = lastView !== null && lastView !== v;
+    lastView = v;
     document.documentElement.setAttribute("data-active-view", v);
     var links = document.querySelectorAll("[data-view-link]");
     for (var i = 0; i < links.length; i++){
       var on = links[i].getAttribute("data-view-link") === v;
       links[i].classList.toggle("active", on);
       if (on) links[i].setAttribute("aria-current", "page"); else links[i].removeAttribute("aria-current");
+    }
+    /* Naya view halke fade + slide ke saath aaye (sirf asal tabdeeli par) */
+    if (changed){
+      var els = document.querySelectorAll('[data-view="' + v + '"]');
+      for (var j = 0; j < els.length; j++){
+        els[j].classList.remove("view-in");
+        void els[j].offsetWidth;
+        els[j].classList.add("view-in");
+      }
     }
   }
   function handleHash(){
@@ -836,6 +905,9 @@
 </script>
 </head>
 <body>
+
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
 
 <div class="wrap">
   <div class="langbar">
@@ -3732,7 +3804,7 @@ window.__I18N.ur = {
 "doc.title":"دنیا بھر کے لیے مفت ای کامرس منافع کیلکولیٹر — Amazon FBA، Shopify، eBay، Walmart، Etsy، AliExpress، Alibaba اور Daraz | CKL Tools",
 "js.profit":"منافع","js.perOrder":" فی آرڈر","js.perUnit":" فی یونٹ","js.afterReturns":" (واپسی کے بعد)","js.perMonth":" / مہینہ","js.copied":"✔ لنک کاپی ہو گیا!",
 "lang.label":"زبان",
-"music.btn":"موسیقی",
+"music.btn":"موسیقی","sound.btn":"آواز",
 "dash.h":"ڈیش بورڈ — جائزہ","dash.sub":"اس ویب سائٹ کے تمام ٹولز، سافٹ ویئر اور خدمات — ایک ہی ڈیش بورڈ پر۔ کسی بھی بار یا ٹول پر کلک کریں، سیدھا وہاں پہنچ جائیں۔",
 "dash.k1":"مفت ٹولز","dash.k1s":"کیلکولیٹر · فائل · ویڈیو · ملکی ٹولز","dash.k2":"سیلر پلیٹ فارم","dash.k2s":"Shopify · Amazon · eBay · Daraz + مزید 4","dash.k3":"سافٹ ویئر لائیو ڈیمو","dash.k3s":"سیلون · ریستوراں · جم · سکول · ہسپتال","dash.k4":"زبانیں","dash.k4s":"انگریزی · اردو · عربی + مزید 6",
 "dash.chart":"ہر کیٹیگری میں ٹولز","dash.note":"کسی بھی بار پر کلک کریں — سیدھا اس کیٹیگری کا صفحہ کھل جائے گا۔","dash.top":"سب سے زیادہ استعمال ہونے والے ٹولز",
@@ -6611,116 +6683,226 @@ jpSal();
 })();
 </script>
 
-<!-- Background music toggle — soft instrumental, default OFF (browser autoplay policy) -->
-<button id="musicBtn" class="music-btn" type="button" aria-pressed="false" aria-label="Background music on or off">
-  <span aria-hidden="true">🎵</span><span data-i18n="music.btn">Music</span>
-  <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-</button>
+<!-- Audio dock — lo-fi music toggle (default OFF, browser autoplay policy)
+     + button sound toggle (tun-tun clicks, default ON, visitor mute kar sakta hai) -->
+<div class="audio-dock">
+  <button id="soundBtn" class="sound-btn" type="button" aria-pressed="true" aria-label="Button sounds on or off">
+    <span class="sound-ico" aria-hidden="true">🔊</span><span class="sound-lbl" data-i18n="sound.btn">Sound</span>
+  </button>
+  <button id="musicBtn" class="music-btn" type="button" aria-pressed="false" aria-label="Background music on or off">
+    <span aria-hidden="true">🎵</span><span data-i18n="music.btn">Music</span>
+    <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+</div>
 
 <script>
-/* ===== Dashboard overview — bars animate + KPI count-up (one-shot, jab
-   dashboard nazar aaye). prefers-reduced-motion par final values foran. ===== */
+/* ===== Dashboard overview — KPI count-up + bars/donut animation HAR dafa
+   chalte hain jab dashboard view mein aaye (sirf pehli dafa nahi).
+   prefers-reduced-motion par final values foran. ===== */
 (function(){
   "use strict";
   var dash = document.getElementById("dash");
   if (!dash) return;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var done = false;
-  function fill(){
-    if (done) return; done = true;
-    var fills = dash.querySelectorAll(".dash-bar-fill");
-    for (var i = 0; i < fills.length; i++) fills[i].style.width = fills[i].getAttribute("data-w") + "%";
-    var nums = dash.querySelectorAll("[data-count]");
-    for (var j = 0; j < nums.length; j++){
-      (function(elm){
-        var target = parseInt(elm.getAttribute("data-count"), 10) || 0;
-        if (reduce || !window.requestAnimationFrame){ elm.textContent = target; return; }
-        var t0 = null;
-        function tick(ts){
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
-          elm.textContent = Math.round(target * e);
-          if (p < 1) requestAnimationFrame(tick); else elm.textContent = target;
-        }
-        requestAnimationFrame(tick);
-      })(nums[j]);
+  var nums = dash.querySelectorAll("[data-count]");
+  function countUp(elm){
+    var target = parseInt(elm.getAttribute("data-count"), 10) || 0;
+    if (elm._crf) cancelAnimationFrame(elm._crf);
+    if (reduce || !window.requestAnimationFrame){ elm.textContent = target; return; }
+    var t0 = null;
+    function tick(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
+      elm.textContent = Math.round(target * e);
+      if (p < 1) elm._crf = requestAnimationFrame(tick); else elm.textContent = target;
     }
+    elm.textContent = 0;
+    elm._crf = requestAnimationFrame(tick);
   }
-  if (reduce || !("IntersectionObserver" in window)){ fill(); return; }
+  function play(){
+    dash.classList.remove("play");
+    void dash.offsetWidth; /* animation restart ke liye reflow */
+    dash.classList.add("play");
+    for (var i = 0; i < nums.length; i++) countUp(nums[i]);
+  }
+  if (reduce || !("IntersectionObserver" in window)){
+    dash.classList.add("play");
+    for (var i = 0; i < nums.length; i++) nums[i].textContent = parseInt(nums[i].getAttribute("data-count"), 10) || 0;
+    return;
+  }
   var io = new IntersectionObserver(function(es){
-    for (var i = 0; i < es.length; i++) if (es[i].isIntersecting){ fill(); io.disconnect(); }
-  }, { threshold: 0.2 });
+    for (var i = 0; i < es.length; i++){
+      if (es[i].isIntersecting) play();
+      else dash.classList.remove("play");
+    }
+  }, { threshold: 0.15 });
   io.observe(dash);
 })();
 </script>
 <script>
-/* ===== Background music — soft royalty-free instrumental pad, browser mein
-   hi Web Audio se banta hai (koi file nahi, koi copyright nahi). Default OFF;
-   visitor khud button dabaye to chalti hai. ===== */
+/* ===== Background music — chill lo-fi / hip-hop beat (Code XR reel wali
+   feel: soft kick, snare, hats, warm Rhodes chords, halki vinyl crackle).
+   Sab Web Audio se browser mein hi banta hai — koi file nahi, reel ka
+   copyright song bilkul copy nahi. Default OFF; visitor khud button
+   dabaye to chalti hai. ===== */
 (function(){
   "use strict";
   var btn = document.getElementById("musicBtn");
   if (!btn) return;
   var ctx = null, master = null, timer = null, step = 0, playing = false;
+  var BPM = 84, SPB = 60 / BPM / 4; /* ek 16th note ka waqt — relaxed tempo */
   var CHORDS = [
-    [261.63, 329.63, 392.00, 493.88], /* C maj7 */
-    [220.00, 261.63, 329.63, 392.00], /* A min7 */
     [174.61, 220.00, 261.63, 329.63], /* F maj7 */
-    [196.00, 246.94, 293.66, 392.00]  /* G */
+    [164.81, 196.00, 246.94, 293.66], /* E min7 */
+    [146.83, 174.61, 220.00, 261.63], /* D min7 */
+    [130.81, 164.81, 196.00, 246.94]  /* C maj7 */
   ];
+  var ROOTS = [87.31, 82.41, 73.42, 65.41]; /* F2 · E2 · D2 · C2 */
+  var KICKS = [0, 7, 10], SNARES = [4, 12];
+  var noiseBuf = null, padBus = null, crackle = null, nextT = 0;
   function ensureCtx(){
     if (ctx) return true;
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
     ctx = new AC();
-    var filt = ctx.createBiquadFilter();
-    filt.type = "lowpass"; filt.frequency.value = 1100; filt.Q.value = 0.4;
     master = ctx.createGain(); master.gain.value = 0;
-    master.connect(filt); filt.connect(ctx.destination);
+    master.connect(ctx.destination);
+    /* Chords + bass ke liye warm low-pass bus — baaki drums seedha master par */
+    var pf = ctx.createBiquadFilter();
+    pf.type = "lowpass"; pf.frequency.value = 1150; pf.Q.value = 0.4;
+    padBus = ctx.createGain(); padBus.gain.value = 0.9;
+    padBus.connect(pf); pf.connect(master);
+    var len = ctx.sampleRate * 2;
+    noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = noiseBuf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     return true;
   }
-  function pad(freqs, t, dur){
+  function noiseSrc(t, dur){
+    var s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+    s.start(t); s.stop(t + dur + 0.05);
+    return s;
+  }
+  function kick(t){
+    var o = ctx.createOscillator(); o.type = "sine";
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.5, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + 0.3);
+  }
+  function snare(t){
+    var n = noiseSrc(t, 0.16);
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 0.8;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.16, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+    n.connect(bp); bp.connect(g); g.connect(master);
+    var o = ctx.createOscillator(); o.type = "triangle"; o.frequency.value = 188;
+    var og = ctx.createGain();
+    og.gain.setValueAtTime(0.07, t);
+    og.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    o.connect(og); og.connect(master);
+    o.start(t); o.stop(t + 0.1);
+  }
+  function hat(t, open){
+    var n = noiseSrc(t, open ? 0.24 : 0.05);
+    var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 7600;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(open ? 0.035 : 0.05, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + (open ? 0.22 : 0.045));
+    n.connect(hp); hp.connect(g); g.connect(master);
+  }
+  function bassN(f, t){
+    var o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.13, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + SPB * 7);
+    o.connect(g); g.connect(padBus);
+    o.start(t); o.stop(t + SPB * 7 + 0.05);
+  }
+  function chordPad(freqs, t){
+    var dur = SPB * 16; /* poora ek bar */
     freqs.forEach(function(f, i){
-      var o = ctx.createOscillator();
-      o.type = i === 0 ? "sine" : "triangle";
-      o.frequency.value = f;
-      var peak = i === 0 ? 0.14 : 0.055;
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(peak, t + 1.5);
-      g.gain.setValueAtTime(peak, t + Math.max(1.6, dur - 1.7));
-      g.gain.linearRampToValueAtTime(0, t + dur);
-      o.connect(g); g.connect(master);
-      o.start(t); o.stop(t + dur + 0.1);
+      [0, 5].forEach(function(det){
+        var o = ctx.createOscillator();
+        o.type = "triangle"; o.frequency.value = f; o.detune.value = det - 2.5;
+        var g = ctx.createGain();
+        var peak = i === 0 ? 0.05 : 0.034;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(peak, t + 0.5);
+        g.gain.setValueAtTime(peak, t + Math.max(0.6, dur - 0.7));
+        g.gain.linearRampToValueAtTime(0, t + dur + 0.35);
+        o.connect(g); g.connect(padBus);
+        o.start(t); o.stop(t + dur + 0.45);
+      });
     });
-    var b = ctx.createOscillator(); b.type = "sine"; b.frequency.value = freqs[0] / 2;
-    var bg = ctx.createGain();
-    bg.gain.setValueAtTime(0, t);
-    bg.gain.linearRampToValueAtTime(0.07, t + 1.5);
-    bg.gain.setValueAtTime(0.07, t + Math.max(1.6, dur - 1.7));
-    bg.gain.linearRampToValueAtTime(0, t + dur);
-    b.connect(bg); bg.connect(master);
-    b.start(t); b.stop(t + dur + 0.1);
+  }
+  function startCrackle(){
+    if (crackle) return;
+    var len = ctx.sampleRate * 3;
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0), lp = 0;
+    for (var i = 0; i < len; i++){
+      lp = lp * 0.94 + (Math.random() * 2 - 1) * 0.06;
+      d[i] = lp * 0.35;
+      if (Math.random() < 0.00035) d[i] += (Math.random() * 2 - 1) * 0.5;
+    }
+    var s = ctx.createBufferSource(); s.buffer = buf; s.loop = true;
+    var f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 4200;
+    var g = ctx.createGain(); g.gain.value = 0.05;
+    s.connect(f); f.connect(g); g.connect(master);
+    s.start();
+    crackle = { src: s, gain: g };
+  }
+  function stopCrackle(){
+    if (!crackle) return;
+    try {
+      crackle.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.1);
+      crackle.src.stop(ctx.currentTime + 0.45);
+    } catch (e) {}
+    crackle = null;
+  }
+  function scheduleStep(s, t){
+    var bar = Math.floor(s / 16) % 4, st = s % 16;
+    var tt = t + (st % 2 === 1 ? SPB * 0.16 : 0); /* halka lo-fi swing */
+    if (st === 0) chordPad(CHORDS[bar], t);
+    if (KICKS.indexOf(st) >= 0) kick(tt);
+    if (SNARES.indexOf(st) >= 0) snare(tt);
+    if (st % 2 === 0) hat(tt, st === 14);
+    if (st === 0 || st === 10) bassN(ROOTS[bar], tt);
   }
   function schedule(){
     if (!playing || !ctx) return;
-    pad(CHORDS[step % CHORDS.length], ctx.currentTime + 0.05, 4.4);
-    step++;
-    timer = setTimeout(schedule, 4000);
+    step = 0;
+    nextT = ctx.currentTime + 0.08;
+    startCrackle();
+    timer = setInterval(function(){
+      if (!playing || !ctx) return;
+      while (nextT < ctx.currentTime + 0.16){
+        scheduleStep(step, nextT);
+        nextT += SPB;
+        step++;
+      }
+    }, 42);
   }
   function start(){
     if (!ensureCtx()) return;
     if (ctx.resume) ctx.resume();
     playing = true;
     master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(0.55, ctx.currentTime, 0.4);
+    master.gain.setTargetAtTime(0.5, ctx.currentTime, 0.4);
     schedule();
     btn.classList.add("on");
     btn.setAttribute("aria-pressed", "true");
   }
   function stop(){
     playing = false;
-    if (timer){ clearTimeout(timer); timer = null; }
+    if (timer){ clearInterval(timer); timer = null; }
+    stopCrackle();
     if (ctx && master) master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
     btn.classList.remove("on");
     btn.setAttribute("aria-pressed", "false");
@@ -6798,6 +6980,174 @@ jpSal();
   document.addEventListener("click", function(e){
     if (!box.hidden && !e.target.closest(".tb-search")) close();
   });
+})();
+</script>
+<script>
+/* ===== FX — scroll reveal, sliding nav pill, click ripple, card tilt,
+   aur "tun tun" button sounds. Sab halka aur tez; reduced-motion ki
+   poori izzat. Koi data save nahi hota — state sirf is session ki hai. ===== */
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var html = document.documentElement;
+
+  /* ---------- Scroll reveal — har section nazar aane par fade + slide up,
+     grid ke andar staggered ---------- */
+  var SEL = ".sec-head,.sec-sub,.group-head,.country-head,.region-head,.batch-h,.kpi,.dash-card,.cat-card,.group-nav-card,.tool,.prod,.pkg,.web-card,.demo-panel,.link-card,.course,.vs-step,.sw-stat,.cta-band,.community,.about-card,.svc-includes,.svc-cta,.view-top-row,.subnav,.demo-notice-banner,footer .cols > div";
+  if (!reduce && "IntersectionObserver" in window){
+    html.classList.add("fx-on");
+    var els = Array.prototype.slice.call(document.querySelectorAll(SEL));
+    els.forEach(function(elm){
+      var i = 0, n = elm;
+      while ((n = n.previousElementSibling) && i < 6){
+        if (n.matches && n.matches(SEL)) i++;
+      }
+      var d = Math.min(i * 70, 420);
+      elm._rvDelay = d;
+      elm.style.transitionDelay = d + "ms";
+      elm.classList.add("rv");
+    });
+    var rio = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var elm = en.target;
+        rio.unobserve(elm);
+        elm.classList.add("rv-in");
+        setTimeout(function(){
+          elm.classList.remove("rv", "rv-in");
+          elm.style.transitionDelay = "";
+        }, (elm._rvDelay || 0) + 820);
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -36px 0px" });
+    els.forEach(function(elm){ rio.observe(elm); });
+  }
+
+  /* ---------- Sidebar / top nav — orange pill active item tak slide ---------- */
+  var inner = document.querySelector(".chips-inner");
+  if (inner){
+    var pill = document.createElement("span");
+    pill.className = "nav-pill";
+    pill.setAttribute("aria-hidden", "true");
+    inner.appendChild(pill);
+    inner.classList.add("has-pill");
+    var placePill = function(){
+      var act = inner.querySelector(".chip.active");
+      if (!act){ pill.style.opacity = "0"; return; }
+      pill.style.width = act.offsetWidth + "px";
+      pill.style.height = act.offsetHeight + "px";
+      pill.style.transform = "translate(" + act.offsetLeft + "px," + act.offsetTop + "px)";
+      pill.style.opacity = "1";
+    };
+    if (window.MutationObserver){
+      new MutationObserver(placePill).observe(html, { attributes: true, attributeFilter: ["data-active-view"] });
+      new MutationObserver(placePill).observe(inner, { characterData: true, subtree: true, childList: true });
+    }
+    window.addEventListener("resize", placePill);
+    window.addEventListener("load", placePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+    setTimeout(placePill, 60);
+    setTimeout(placePill, 450);
+  }
+
+  /* ---------- Click ripple — button dabane par halki si leher ---------- */
+  if (!reduce){
+    document.addEventListener("pointerdown", function(e){
+      var t = e.target && e.target.closest ? e.target.closest("button, .btn, .chip, .back-btn, .subnav a, .tb-bell") : null;
+      if (!t || t.disabled) return;
+      var r = t.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      t.classList.add("rip-host");
+      var s = document.createElement("span");
+      s.className = "rip";
+      var d = Math.max(r.width, r.height) * 1.15;
+      s.style.width = d + "px";
+      s.style.height = d + "px";
+      s.style.left = (e.clientX - r.left - d / 2) + "px";
+      s.style.top = (e.clientY - r.top - d / 2) + "px";
+      t.appendChild(s);
+      setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 680);
+    });
+  }
+
+  /* ---------- Card tilt — sirf mouse wale devices par, bohat halka ---------- */
+  if (!reduce && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+    var tiltEls = document.querySelectorAll(".kpi,.cat-card,.pkg,.link-card,.sw-stat");
+    Array.prototype.forEach.call(tiltEls, function(elm){
+      elm.addEventListener("pointerenter", function(){ elm.classList.add("tilt-on"); });
+      elm.addEventListener("pointermove", function(e){
+        var r = elm.getBoundingClientRect();
+        if (!r.width) return;
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        elm.style.transform = "translateY(-5px) perspective(720px) rotateX(" + (-y * 3.2).toFixed(2) + "deg) rotateY(" + (x * 3.2).toFixed(2) + "deg)";
+      });
+      elm.addEventListener("pointerleave", function(){
+        elm.style.transform = "";
+        elm.classList.remove("tilt-on");
+      });
+    });
+  }
+
+  /* ---------- Tun-tun button sounds — Web Audio se synthesized soft pop,
+     do-note wali. Pehli interaction se pehle kabhi nahi bajti; Sound
+     button se band ho sakti hai. ---------- */
+  var sBtn = document.getElementById("soundBtn");
+  var sLbl = sBtn ? sBtn.querySelector(".sound-lbl") : null;
+  var sIco = sBtn ? sBtn.querySelector(".sound-ico") : null;
+  var sOn = true, sCtx = null, sMaster = null;
+  var SOUND_LBL = { en: "Sound", ur: "آواز", ar: "الصوت", es: "Sonido", fr: "Son", de: "Ton", tr: "Ses", ja: "サウンド", zh: "声音" };
+  function syncSoundLbl(){
+    if (!sLbl) return;
+    var l = html.getAttribute("lang") || "en";
+    sLbl.textContent = SOUND_LBL[l] || "Sound";
+  }
+  if (window.MutationObserver) new MutationObserver(syncSoundLbl).observe(html, { attributes: true, attributeFilter: ["lang"] });
+  syncSoundLbl();
+  function sEnsure(){
+    if (sCtx) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    sCtx = new AC();
+    var f = sCtx.createBiquadFilter();
+    f.type = "lowpass"; f.frequency.value = 5200;
+    sMaster = sCtx.createGain(); sMaster.gain.value = 0.5;
+    sMaster.connect(f); f.connect(sCtx.destination);
+    return true;
+  }
+  function pop(f0, f1, t, dur, vol){
+    var o = sCtx.createOscillator();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    var g = sCtx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    o.connect(g); g.connect(sMaster);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function tun(){
+    if (!sOn || !sEnsure()) return;
+    if (sCtx.resume) sCtx.resume();
+    var t = sCtx.currentTime + 0.01;
+    pop(920, 540, t, 0.085, 0.20);
+    pop(1240, 760, t + 0.075, 0.1, 0.15);
+  }
+  document.addEventListener("click", function(e){
+    if (!sOn) return;
+    var t = e.target && e.target.closest ? e.target.closest("button, a, select, summary, [role='button']") : null;
+    if (!t || t.disabled || t.id === "soundBtn") return;
+    tun();
+  });
+  if (sBtn){
+    sBtn.addEventListener("click", function(){
+      sOn = !sOn;
+      sBtn.setAttribute("aria-pressed", sOn ? "true" : "false");
+      sBtn.classList.toggle("off", !sOn);
+      if (sIco) sIco.textContent = sOn ? "🔊" : "🔇";
+      if (sOn) tun();
+    });
+  }
 })();
 </script>
 </body>
