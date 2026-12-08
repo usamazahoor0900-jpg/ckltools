@@ -62,7 +62,7 @@
   .langbar select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
   /* Hero */
   .hero{padding:26px 0 10px}
-  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,920px);gap:28px;align-items:start}
   .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;letter-spacing:-.01em}
   .hero h1 .hl{color:var(--brand)}
   .hero h1 .hl2{color:var(--orange)}
@@ -677,7 +677,7 @@
   .donut{width:100%;height:100%;transform:rotate(-90deg)}
   .donut circle{fill:none;stroke-width:13}
   .donut-bg{stroke:var(--surface2)}
-  .donut-fg{stroke:url(#donutGrad);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:0;animation:donutSweep 1.25s .15s cubic-bezier(.22,.68,.32,1) backwards}
+  .donut-fg{stroke:url(#donutGrad);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:0;animation:donutSweep 3s .3s cubic-bezier(.22,.68,.32,1) backwards}
   @keyframes donutSweep{from{stroke-dashoffset:326.7}to{stroke-dashoffset:0}}
   .donut-centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
   .donut-centre b{font-family:"Bricolage Grotesque",sans-serif;font-size:2.05rem;line-height:1}
@@ -781,7 +781,7 @@
   #dash.play .vbar{animation-name:vGrow;animation-duration:.9s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
   #dash .donut-fg{animation-name:none}
   #dash:not(.play) .donut-fg{stroke-dashoffset:326.7}
-  #dash.play .donut-fg{animation-name:donutSweep;animation-duration:1.25s;animation-delay:.15s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
+  #dash.play .donut-fg{animation-name:donutSweep;animation-duration:3s;animation-delay:.3s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
   /* View switch — naya page halka sa fade + slide se aata hai */
   @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
   .view-in{animation:viewIn .45s cubic-bezier(.22,.68,.32,1)}
@@ -1043,17 +1043,6 @@
     <div>
       <h1><span data-i18n="hero.h1a">CKL Tools —</span> <span class="hl" data-i18n="hero.h1b">Every Tool a Seller Needs.</span> <span class="hl2" data-i18n="hero.h1c">All in One Place.</span></h1>
       <p class="lead" data-i18n="hero.lead">Free profit calculators for Shopify, Amazon, Daraz, eBay, Etsy and more — plus currency, EMI, QR and WhatsApp tools, file and image tools, business software, SMM services and website building. Everything a seller needs, free, in one place.</p>
-      <div class="hero-inside" aria-label="What is inside this website">
-        <a href="#/calculators">🧮 Profit Calculators</a>
-        <a href="#/file-tools">🗂️ File &amp; Image Tools</a>
-        <a href="#/video-tools">🎬 AI Video Tools — Subtitles &amp; Dubbing</a>
-        <a href="#/countries">🌍 Country Tools</a>
-        <a href="#/software">💻 Business Software — Live Demos</a>
-        <a href="#/smm">📣 SMM Services</a>
-        <a href="#/website">🌐 Website Building</a>
-        <a href="#/products">📦 Digital Products</a>
-        <a href="#/themes">🎨 Dashboard Themes — New Shop</a>
-      </div>
       <div class="hero-cta">
         <a class="btn btn-brand" href="#profit-calculators">📊 <span data-i18n="nav.profit">Profit Calculators</span></a>
         <a class="btn btn-ghost" href="#/software">💻 Try Software Demos</a>
@@ -1061,20 +1050,6 @@
         <a class="btn btn-wa" href="https://wa.me/923104430089?text=Assalam-o-Alaikum!%20Mujhe%20CKL%20ke%20digital%20products%20aur%20courses%20ki%20maloomat%20chahiye." target="_blank" rel="noopener"><span data-i18n="hero.cta3">Contact us on WhatsApp</span></a>
       </div>
     </div>
-    <aside class="hero-card" aria-label="Everything inside this website, in order">
-      <h3>Everything Inside — Ek Nazar Mein</h3>
-      <div class="hero-tools-list">
-        <a href="#profit-calculators"><div class="earn-row"><div class="earn-num">1</div><div><b data-i18n="nav.profit">Profit Calculators</b><span>Shopify · Amazon · eBay · Walmart · Etsy · AliExpress · Alibaba · Daraz</span></div></div></a>
-        <a href="#file-tools"><div class="earn-row"><div class="earn-num">2</div><div><b>File &amp; Image Tools</b><span>PDF Merge · Background Remover · Invoice · Compressor · CV Builder · 15 tools</span></div></div></a>
-        <a href="#/video-tools"><div class="earn-row"><div class="earn-num" style="background:#fde3ef;color:#b3125f">★</div><div><b>AI Video Tools — NEW</b><span>Viral Subtitles · AI Dubbing — video par stylish captions, SRT/VTT download, doosri zuban mein dub preview</span></div></div></a>
-        <a href="#countries"><div class="earn-row"><div class="earn-num">3</div><div><b>Country Tools</b><span>Pakistan · UK · USA · China · Japan — har country apni language mein</span></div></div></a>
-        <a href="#/software"><div class="earn-row"><div class="earn-num" style="background:#fde8dd;color:#c62f3b">4</div><div><b>Business Software — Live Demos Inside</b><span>SalonBook · RestoFlow · GymDesk · SchoolDesk · CareFlow — booking, orders, attendance, fees &amp; tokens yahin chala kar dekhein</span></div></div></a>
-        <a href="#/smm"><div class="earn-row"><div class="earn-num" style="background:#3a2410;color:#ffa25e">5</div><div><b>Social Media Marketing</b><span>Monthly packages — Pakistan + UK / USA</span></div></div></a>
-        <a href="#/website"><div class="earn-row"><div class="earn-num" style="background:#fde8dd;color:#e85d1f">6</div><div><b>Website Building</b><span>Landing page · Business website · Online store</span></div></div></a>
-        <a href="#/products"><div class="earn-row"><div class="earn-num" style="background:#fdf0d3;color:#8a5f04">7</div><div><b>Digital Products</b><span>Canva Templates · Shopify Checklist · Daraz Guide · Freelancing Pack</span></div></div></a>
-        <a href="#/themes"><div class="earn-row"><div class="earn-num" style="background:#3a2410;color:#ffa25e">8</div><div><b>Dashboard Themes Shop — NEW</b><span>32 original themes · Mercato · Glassy · Emerald · Ocean + 28 more — live previews, one-time price</span></div></div></a>
-      </div>
-    </aside>
   </div>
 </div>
 
@@ -1167,20 +1142,6 @@
       <a class="cat-card" href="#/software" style="--cat:#c62f3b"><span class="cat-ico">💻</span><span><b>Business Software</b><small>Salon · Restaurant · Gym · School · Hospital — free registration, 14-day free trial, monthly plans</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/products" style="--cat:#b8860b"><span class="cat-ico">📦</span><span><b>Digital Products</b><small>Canva Templates · Shopify Checklist · Daraz Guide · Freelancing Pack · Shopify Themes</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/proposal" style="--cat:#ff6a00"><span class="cat-ico">📄</span><span><b>Client Proposal</b><small>Website building + social media handling — UK / USA &amp; Pakistan packages, full admin panel included</small></span><span class="cat-arrow">→</span></a>
-    </div>
-  </section>
-
-  <!-- ============ TOOLS — MAIN FOCUS ============ -->
-  <section id="tools" class="tools-intro" data-view="home">
-    <div class="sec-head"><h2 data-i18n="tools.h">Free Tools — The Heart of This Website</h2></div>
-    <p class="sec-sub" data-i18n="tools.sub">This website is built for tools. Everything below runs right here on this page — enter a number and the answer appears instantly. Nothing to download or install. The tools are arranged in order: first the profit calculators, then currency &amp; EMI, then the generators.</p>
-    <div class="group-nav" aria-label="Tool groups">
-      <a class="group-nav-card" href="#profit-calculators"><span class="group-nav-num">1</span><span><b data-i18n="nav.profit">Profit Calculators</b><small>Shopify · Amazon · eBay · Walmart · Etsy · AliExpress · Alibaba · Daraz</small></span></a>
-      <a class="group-nav-card" href="#money-tools"><span class="group-nav-num">2</span><span><b data-i18n="nav.money">Currency &amp; EMI</b><small data-i18n="groupnav.money.small">Currency Converter · EMI Calculator</small></span></a>
-      <a class="group-nav-card" href="#ft-gen"><span class="group-nav-num">3</span><span><b data-i18n="nav.generators">Generators</b><small data-i18n="groupnav.gen.small">WhatsApp Link Generator · QR Code Generator</small></span></a>
-      <a class="group-nav-card" href="#file-tools"><span class="group-nav-num">4</span><span><b>File &amp; Image Tools</b><small>PDF Merge · Background Remover · Invoice Generator · Image Compressor · CV Builder · Password Generator — 15 everyday problem-solving tools</small></span></a>
-      <a class="group-nav-card" href="#countries"><span class="group-nav-num">5</span><span><b>Country Tools</b><small>Pakistan · UK · USA · China · Japan — har country ke apne tools, usi ki language mein</small></span></a>
-      <a class="group-nav-card" href="#viral-studio"><span class="group-nav-num" style="background:#db2777">6</span><span><b>AI Video Tools — NEW</b><small>Viral Subtitles · AI Dubbing — Reels, Shorts aur TikTok ke liye captions aur dubbing</small></span></a>
     </div>
   </section>
 
@@ -7769,7 +7730,7 @@ jpSal();
     var t0 = null;
     function tick(ts){
       if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
+      var p = Math.min(1, (ts - t0) / 2800), e = 1 - Math.pow(1 - p, 3);
       elm.textContent = Math.round(target * e);
       if (p < 1) elm._crf = requestAnimationFrame(tick); else elm.textContent = target;
     }
@@ -8050,7 +8011,7 @@ jpSal();
 
   /* ---------- Scroll reveal — har section nazar aane par fade + slide up,
      grid ke andar staggered ---------- */
-  var SEL = ".sec-head,.sec-sub,.group-head,.country-head,.region-head,.batch-h,.kpi,.dash-card,.cat-card,.group-nav-card,.tool,.prod,.pkg,.web-card,.demo-panel,.link-card,.course,.vs-step,.sw-stat,.cta-band,.community,.about-card,.svc-includes,.svc-cta,.view-top-row,.subnav,.demo-notice-banner,footer .cols > div";
+  var SEL = ".sec-head,.sec-sub,.group-head,.country-head,.region-head,.batch-h,.kpi,.cat-card,.group-nav-card,.tool,.prod,.pkg,.web-card,.demo-panel,.link-card,.course,.vs-step,.sw-stat,.cta-band,.community,.about-card,.svc-includes,.svc-cta,.view-top-row,.subnav,.demo-notice-banner,footer .cols > div";
   if (!reduce && "IntersectionObserver" in window){
     html.classList.add("fx-on");
     var els = Array.prototype.slice.call(document.querySelectorAll(SEL));
@@ -8077,6 +8038,21 @@ jpSal();
       });
     }, { threshold: 0.1, rootMargin: "0px 0px -36px 0px" });
     els.forEach(function(elm){ rio.observe(elm); });
+    /* Safety sweep — koi bhi element (khaas taur par links wala card)
+       hamesha ke liye opacity 0 par na atka rahe: 2 second baad jo
+       abhi tak reveal nahi hua, use bhi dikha do */
+    setTimeout(function(){
+      els.forEach(function(elm){
+        if (elm.classList.contains("rv") && !elm.classList.contains("rv-in")){
+          rio.unobserve(elm);
+          elm.classList.add("rv-in");
+          setTimeout(function(){
+            elm.classList.remove("rv", "rv-in");
+            elm.style.transitionDelay = "";
+          }, (elm._rvDelay || 0) + 820);
+        }
+      });
+    }, 2000);
   }
 
   /* ---------- Sidebar / top nav — orange pill active item tak slide ---------- */
