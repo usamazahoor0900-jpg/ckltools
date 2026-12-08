@@ -61,7 +61,7 @@
   .langbar select{padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;max-width:70vw}
   .langbar select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
   /* Hero */
-  .hero{padding:26px 0 10px}
+  .hero{padding:24px 0 0}
   .hero-grid{display:grid;grid-template-columns:minmax(0,920px);gap:28px;align-items:start}
   .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;letter-spacing:-.01em}
   .hero h1 .hl{color:var(--brand)}
@@ -236,13 +236,22 @@
   .link-card .lk-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem}
   .link-card .lk-desc{font-size:.88rem;color:var(--muted)}
   .link-card .lk-url{font-size:.8rem;color:var(--brand-dark);font-weight:700;word-break:break-all;margin-top:auto;padding-top:8px}
-  /* Footer */
-  footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.92rem}
-  footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  footer h4{color:var(--ink);margin:0 0 8px;font-size:1rem}
-  footer a{color:var(--brand-dark);font-weight:600}
+  /* Footer — teen barabar columns + bottom bar; neeche itni padding ke
+     fixed Sound/Music dock footer ke content se kabhi na takraye */
+  footer{margin-top:48px;border-top:1px solid var(--line);background:var(--surface);padding:40px 0 calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:.92rem}
+  footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  footer h4{color:var(--ink);margin:0 0 14px;font-size:1.02rem;font-family:"Bricolage Grotesque","Manrope",sans-serif}
+  html[lang="ur"] footer h4{font-family:"Noto Nastaliq Urdu",sans-serif}
+  footer p{line-height:1.7;max-width:36ch}
+  footer a{color:var(--brand-dark);font-weight:600;text-decoration:none}
+  footer a:hover{text-decoration:underline}
   footer ul{list-style:none;margin:0;padding:0}
-  footer li{margin:4px 0}
+  footer li{margin:9px 0;line-height:1.55}
+  .f-links{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  .f-links ul{min-width:0}
+  .f-links li{margin:7px 0}
+  .f-num{white-space:nowrap}
+  .f-bottom{margin-top:38px;border-top:1px solid var(--line);padding-top:20px;text-align:center;font-size:.87rem;color:var(--muted)}
   .copied{font-size:.85rem;color:var(--brand-dark);font-weight:700;min-height:1.2em}
   /* New tools (batches + countries) */
   .batch-h{font-size:1.15rem;font-weight:800;margin:26px 0 12px;padding-top:18px;border-top:1px dashed var(--line)}
@@ -640,7 +649,7 @@
   .tb-ptext small{display:block;color:var(--muted);font-size:.76rem;font-weight:600}
   @media (max-width:640px){.tb-ptext{display:none}.tb-search{max-width:none}.tb-cta{flex:1 1 auto}}
   /* ===== Dashboard overview (home) — Mercato stat cards + charts ===== */
-  #dash{padding-top:26px}
+  #dash{padding-top:12px}
   .dash-live{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--brand-soft);color:var(--brand-dark);padding:4px 10px;border-radius:999px}
   html[lang="ur"] .dash-live,html[lang="ar"] .dash-live{letter-spacing:0;text-transform:none}
   .dash-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);animation:dashPulse 2s ease-in-out infinite}
@@ -1043,12 +1052,6 @@
     <div>
       <h1><span data-i18n="hero.h1a">CKL Tools —</span> <span class="hl" data-i18n="hero.h1b">Every Tool a Seller Needs.</span> <span class="hl2" data-i18n="hero.h1c">All in One Place.</span></h1>
       <p class="lead" data-i18n="hero.lead">Free profit calculators for Shopify, Amazon, Daraz, eBay, Etsy and more — plus currency, EMI, QR and WhatsApp tools, file and image tools, business software, SMM services and website building. Everything a seller needs, free, in one place.</p>
-      <div class="hero-cta">
-        <a class="btn btn-brand" href="#profit-calculators">📊 <span data-i18n="nav.profit">Profit Calculators</span></a>
-        <a class="btn btn-ghost" href="#/software">💻 Try Software Demos</a>
-        <a class="btn btn-ghost" href="#money-tools">💱 <span data-i18n="nav.money">Currency &amp; EMI</span></a>
-        <a class="btn btn-wa" href="https://wa.me/923104430089?text=Assalam-o-Alaikum!%20Mujhe%20CKL%20ke%20digital%20products%20aur%20courses%20ki%20maloomat%20chahiye." target="_blank" rel="noopener"><span data-i18n="hero.cta3">Contact us on WhatsApp</span></a>
-      </div>
     </div>
   </div>
 </div>
@@ -4310,35 +4313,41 @@ SEO Setup | 1 | 15000</textarea></div>
     </div>
     <div>
       <h4 data-i18n="f.quick.h">Quick Links</h4>
-      <ul>
-        <li><a href="#profit-calculators"><span data-i18n="nav.profit">Profit Calculators</span></a></li>
-        <li><a href="#shopify-calc"><span data-i18n="f.shopify">Shopify Profit Calculator</span></a></li>
-        <li><a href="#profit-calculators">Amazon · eBay · Walmart · Etsy · AliExpress · Alibaba · Daraz</a></li>
-        <li><a href="#money-tools"><span data-i18n="nav.money">Currency &amp; EMI</span></a></li>
-        <li><a href="#ft-gen"><span data-i18n="nav.generators">Generators</span></a></li>
-        <li><a href="#file-tools">File &amp; Image Tools (PDF, Invoice, CV)</a></li>
-        <li><a href="#viral-studio">AI Video Tools — Viral Subtitles &amp; AI Dubbing</a></li>
-        <li><a href="#countries">Country Tools — Pakistan · UK · USA · China · Japan</a></li>
-        <li><a href="#products"><span data-i18n="nav.products">Digital Products</span></a></li>
-        <li><a href="#/themes">Dashboard Themes Shop</a></li>
-        <li><a href="#smm-services">Social Media Marketing Services</a></li>
-        <li><a href="#website-building">Website Building</a></li>
-        <li><a href="#about"><span data-i18n="nav.about">About CKL E-Com Solution</span></a></li>
-        <li><a href="#links"><span data-i18n="nav.links">Our Links</span></a></li>
-        <li><a href="#community"><span data-i18n="f.community">Join CKL E-Commerce Community</span></a></li>
-        <li><a href="#courses"><span data-i18n="nav.courses">Courses — Coming Soon</span></a></li>
-      </ul>
+      <div class="f-links">
+        <ul>
+          <li><a href="#profit-calculators"><span data-i18n="nav.profit">Profit Calculators</span></a></li>
+          <li><a href="#shopify-calc"><span data-i18n="f.shopify">Shopify Calculator</span></a></li>
+          <li><a href="#profit-calculators">Marketplace Calculators</a></li>
+          <li><a href="#money-tools"><span data-i18n="nav.money">Currency &amp; EMI</span></a></li>
+          <li><a href="#ft-gen"><span data-i18n="nav.generators">Generators</span></a></li>
+          <li><a href="#file-tools">File &amp; Image Tools</a></li>
+          <li><a href="#viral-studio">AI Video Tools</a></li>
+          <li><a href="#countries">Country Tools</a></li>
+        </ul>
+        <ul>
+          <li><a href="#products"><span data-i18n="nav.products">Digital Products</span></a></li>
+          <li><a href="#/themes">Themes Shop</a></li>
+          <li><a href="#smm-services">SMM Services</a></li>
+          <li><a href="#website-building">Website Building</a></li>
+          <li><a href="#about"><span data-i18n="nav.about">About Us</span></a></li>
+          <li><a href="#links"><span data-i18n="nav.links">Our Links</span></a></li>
+          <li><a href="#community"><span data-i18n="f.community">CKL Community</span></a></li>
+          <li><a href="#courses"><span data-i18n="nav.courses">Courses — Coming Soon</span></a></li>
+        </ul>
+      </div>
     </div>
     <div>
       <h4 data-i18n="f.contact.h">Contact</h4>
       <ul>
-        <li>WhatsApp: <a href="https://wa.me/923104430089" target="_blank" rel="noopener">+92 310 4430089 (Normal WhatsApp)</a> · <a href="https://wa.me/923065414419" target="_blank" rel="noopener">+92 306 5414419 (Business WhatsApp)</a></li>
+        <li>WhatsApp (Normal): <a class="f-num" href="https://wa.me/923104430089" target="_blank" rel="noopener">+92 310 4430089</a></li>
+        <li>WhatsApp (Business): <a class="f-num" href="https://wa.me/923065414419" target="_blank" rel="noopener">+92 306 5414419</a></li>
         <li>Email: <a href="mailto:cklecomsolution@gmail.com">cklecomsolution@gmail.com</a></li>
         <li data-i18n="f.addr">Talagang Road, near Kanaaf Bakers, Chakwal, Pakistan</li>
         <li data-i18n="f.timing">Timing: 10:30 AM – 5:00 PM (Mon – Sat, Friday closed)</li>
       </ul>
     </div>
   </div>
+  <div class="wrap f-bottom">© 2026 CKL E-Com Solution · Chakwal, Pakistan</div>
 </footer>
 
 <script>
@@ -7701,8 +7710,9 @@ jpSal();
 })();
 </script>
 
-<!-- Audio dock — lo-fi music toggle (default OFF, browser autoplay policy)
-     + button sound toggle (tun-tun clicks, default ON, visitor mute kar sakta hai) -->
+<!-- Audio dock — lo-fi music (visitor ke pehle click par AUTO start,
+     Music button se band bhi ho sakta hai) + button sound toggle
+     (tun-tun clicks, default ON, visitor mute kar sakta hai) -->
 <div class="audio-dock">
   <button id="soundBtn" class="sound-btn" type="button" aria-pressed="true" aria-label="Button sounds on or off">
     <span class="sound-ico" aria-hidden="true">🔊</span><span class="sound-lbl" data-i18n="sound.btn">Sound</span>
@@ -7761,8 +7771,9 @@ jpSal();
 /* ===== Background music — chill lo-fi / hip-hop beat (Code XR reel wali
    feel: soft kick, snare, hats, warm Rhodes chords, halki vinyl crackle).
    Sab Web Audio se browser mein hi banta hai — koi file nahi, reel ka
-   copyright song bilkul copy nahi. Default OFF; visitor khud button
-   dabaye to chalti hai. ===== */
+   copyright song bilkul copy nahi. Browser ki autoplay policy ki wajah
+   se page khulte hi nahi bajti — visitor ke PEHLE click par khud start
+   ho jati hai; Music button se band / dobara on ho sakti hai. ===== */
 (function(){
   "use strict";
   var btn = document.getElementById("musicBtn");
@@ -7925,7 +7936,21 @@ jpSal();
     btn.classList.remove("on");
     btn.setAttribute("aria-pressed", "false");
   }
-  btn.addEventListener("click", function(){ if (playing) stop(); else start(); });
+  btn.addEventListener("click", function(){
+    if (playing){ stop(); userOff = true; } else start();
+  });
+  /* AUTO start — visitor ke pehle click par music khud chal padta hai
+     (browser ki autoplay policy: pehle click se pehle awaaz nahi baj
+     sakti, is liye page khulte hi nahi, pehle click par). Dock ke apne
+     buttons is se bahar hain — un ka toggle khud kaam karta hai.
+     Visitor music band kar de to phir auto start dobara nahi hota. */
+  var autoArmed = true, userOff = false;
+  document.addEventListener("pointerdown", function(e){
+    if (!autoArmed || playing || userOff) return;
+    if (e.target && e.target.closest && e.target.closest("#musicBtn, #soundBtn")) return;
+    autoArmed = false;
+    start();
+  }, true);
 })();
 </script>
 <script>
@@ -8168,8 +8193,10 @@ jpSal();
   }
   document.addEventListener("click", function(e){
     if (!sOn) return;
-    var t = e.target && e.target.closest ? e.target.closest("button, a, select, summary, [role='button']") : null;
-    if (!t || t.disabled || t.id === "soundBtn") return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#soundBtn")) return;
+    if (t.closest("input, textarea")) return;
     tun();
   });
   if (sBtn){
