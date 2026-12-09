@@ -40,7 +40,7 @@
 </script>
 <style>
   /* Mercato V32 palette — dark charcoal, one orange accent, brown sidebar.
-     The light feel comes from the light-grey software section, not a light theme. */
+     Poori site ek hi dark theme hai — software section bhi isi palette par hai. */
   :root{
     color-scheme:dark;
     --bg:#15120e; --surface:#211d17; --surface2:#2b261e; --ink:#ffffff; --ink2:#ded7cc;
@@ -247,7 +247,8 @@
   /* Footer — teen barabar columns + bottom bar; neeche itni padding ke
      fixed Sound/Music dock footer ke content se kabhi na takraye */
   footer{margin-top:48px;border-top:1px solid var(--line);background:var(--surface);padding:40px 0 calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:.92rem}
-  footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  footer .cols{display:grid;grid-template-columns:1.25fr .95fr .95fr 1.2fr;gap:40px;align-items:start}
+  @media (max-width:1080px){footer .cols{grid-template-columns:1fr 1fr;gap:34px 40px}}
   footer h4{color:var(--ink);margin:0 0 14px;font-size:1.02rem;font-family:"Bricolage Grotesque","Manrope",sans-serif}
   html[lang="ur"] footer h4{font-family:"Noto Nastaliq Urdu",sans-serif}
   footer p{line-height:1.7;max-width:36ch}
@@ -255,9 +256,7 @@
   footer a:hover{text-decoration:underline}
   footer ul{list-style:none;margin:0;padding:0}
   footer li{margin:9px 0;line-height:1.55}
-  .f-links{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
-  .f-links ul{min-width:0}
-  .f-links li{margin:7px 0}
+  .f-about-links{margin-top:14px}
   .f-num{white-space:nowrap}
   .f-bottom{margin-top:38px;border-top:1px solid var(--line);padding-top:20px;text-align:center;font-size:.87rem;color:var(--muted)}
   .copied{font-size:.85rem;color:var(--brand-dark);font-weight:700;min-height:1.2em}
@@ -368,6 +367,7 @@
   html[data-active-view="products"] [data-view="products"]{display:block}
   html[data-active-view="proposal"] [data-view="proposal"]{display:block}
   html[data-active-view="themes"] [data-view="themes"]{display:block}
+  html[data-active-view="shopify-themes"] [data-view="shopify-themes"]{display:block}
   .chip.active{background:var(--chip,var(--brand));border-color:transparent;color:#fff}
   /* Category page top bar — back button + sub-category shortcuts */
   .view-top{padding:20px 0 2px}
@@ -504,7 +504,7 @@
   .demo-live{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--brand-soft);color:var(--brand-dark);padding:4px 10px;border-radius:999px;margin-inline-start:auto}
   .demo-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand)}
   .demo-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;margin-top:14px}
-  .demo-form{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .demo-form{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
   .demo-form h4,.demo-board h4{font-family:"Bricolage Grotesque","Manrope",sans-serif;font-size:1rem;margin:0 0 12px}
   .demo-board{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
   .demo-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
@@ -521,15 +521,15 @@
   .st-wait{background:var(--gold-soft);color:#8a5f04}
   .st-live{background:var(--blue-soft);color:var(--blue)}
   .st-done{background:var(--brand-soft);color:var(--brand-dark)}
-  .st-due{background:#fde8dd;color:#c2410c}
+  .st-due{background:rgba(255,122,107,.16);color:var(--red)}
   @media (prefers-color-scheme: dark){.st-wait{color:var(--gold)}.st-due{color:var(--orange)}}
   .demo-item .mini{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;color:var(--ink)}
   .demo-item .mini:hover{border-color:var(--brand);color:var(--brand-dark)}
   .demo-empty{color:var(--muted);font-size:.9rem;padding:10px 2px}
   .demo-total{display:flex;justify-content:space-between;gap:10px;border-top:2px dashed var(--line);margin-top:12px;padding-top:10px;font-weight:800}
   .demo-note{font-size:.82rem;color:var(--muted);margin-top:12px}
-  .demo-notice-banner{background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 18px;font-size:.95rem;color:var(--ink2)}
-  .demo-notice-banner strong{display:block;font-size:1.03rem;color:var(--ink);margin-bottom:4px}
+  .demo-notice-banner{background:var(--surface);border:1.5px solid var(--brand);border-radius:14px;padding:14px 16px;margin:0 0 18px;font-size:.95rem;color:var(--ink2)}
+  .demo-notice-banner strong{display:block;font-size:1.03rem;color:var(--brand-dark);margin-bottom:4px}
   .demo-disclaimer{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:.88rem;color:var(--ink2);margin:10px 0 2px}
   .demo-disclaimer b{color:var(--ink)}
   .demo-reset{cursor:pointer}
@@ -553,8 +553,8 @@
   }
 
   /* ===== Mercato V32 theme — dark charcoal + orange, warm brown sidebar =====
-     Screen 1 (dark analytics): charcoal cards, orange vertical bars + donut.
-     Screen 2 (light): the software section on light grey #F0F0F3, white cards. */
+     Dark analytics: charcoal cards, orange vertical bars + donut.
+     Software section bhi yehi dark palette use karti hai — koi alag light theme nahi. */
   ::selection{background:#ff6a00;color:#fff}
   /* Hero headline — white with orange-to-amber gradient accent words */
   .hero h1 .hl{background:linear-gradient(92deg,#ff6a00 10%,#ffb020 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -712,6 +712,33 @@
   .dash-top b{display:block;font-size:.93rem;line-height:1.3}
   .dash-top small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
   .dash-top .go{margin-inline-start:auto;color:var(--brand);font-weight:800}
+  /* Most Used Tools — rich cards, barabar height wali even grid */
+  .mu-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .mu-card{display:flex;flex-direction:column;gap:9px;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);transition:transform .35s cubic-bezier(.22,.68,.32,1),box-shadow .35s ease,border-color .35s ease}
+  .mu-card:hover{transform:translateY(-4px);border-color:rgba(255,138,30,.55);box-shadow:0 16px 32px rgba(0,0,0,.45)}
+  .mu-ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.35rem;background:linear-gradient(135deg,#ff6a00,#ff9a2e);box-shadow:0 8px 18px rgba(255,106,0,.35)}
+  .mu-card b{font-family:"Bricolage Grotesque","Manrope",sans-serif;font-size:1rem;line-height:1.3}
+  html[lang="ur"] .mu-card b{font-family:"Noto Nastaliq Urdu",sans-serif;line-height:1.8}
+  .mu-card small{color:var(--muted);font-size:.83rem;line-height:1.5}
+  .mu-open{margin-top:auto;align-self:flex-start;background:var(--brand);color:#fff;font-weight:800;font-size:.85rem;padding:7px 15px;border-radius:999px}
+  @media (max-width:1080px){.mu-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:640px){.mu-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:420px){.mu-grid{grid-template-columns:1fr}}
+  /* ===== Shopify Themes — 40 Dark Themes (DEMO) ===== */
+  .st-badge{background:linear-gradient(135deg,#ff6a00,#ff9a2e);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.08em;padding:5px 13px;border-radius:999px;align-self:center}
+  .st-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .st-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .st-stat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center}
+  .st-stat b{display:block;font-family:"Bricolage Grotesque","Manrope",sans-serif;font-size:1.45rem;color:var(--brand-dark);line-height:1.15}
+  .st-stat span{display:block;color:var(--muted);font-size:.83rem;font-weight:700;margin-top:3px}
+  .st-note{background:var(--brand-soft);border:1px dashed rgba(255,138,30,.5);border-radius:14px;padding:14px 16px;line-height:1.6;color:var(--ink2);font-size:.95rem;margin:0}
+  .st-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  @media (max-width:700px){.st-stats{grid-template-columns:1fr 1fr}.st-card{padding:20px}}
+  /* Calculators subnav — pills har line mein barabar failti hain, akela pill doosri line par nahi bachta */
+  .subnav-even a{flex:1 1 118px;justify-content:center}
+  /* Audio dock (Sound / Music) ke liye page ke aakhir mein jagah — aakhri card / footer ka text dock ke neeche kabhi nahi chhupta, aur anchor scroll par bhi neeche jagah rehti hai */
+  body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html{scroll-padding-bottom:110px}
   @media (max-width:860px){
     .dash-kpis{grid-template-columns:1fr 1fr}
     .dash-panels{grid-template-columns:1fr}
@@ -721,11 +748,10 @@
     .vlabel{font-size:.66rem}
   }
   @media (max-width:520px){.dash-kpis{grid-template-columns:1fr}}
-  /* ===== Light section — software, Mercato ki doosri screen ===== */
-  .view-top[data-view="software"],#software{--bg:#e9e9ee;--surface:#ffffff;--surface2:#eef0f3;--ink:#221d16;--ink2:#4c463e;--muted:#7e766b;--line:#ddd8cf;--brand:#f06400;--brand-dark:#bc4a00;--brand-soft:#fde9d8;--gold-soft:#fdf0d3;--shadow:0 12px 28px rgba(74,50,20,.10);color:var(--ink)}
-  .view-top[data-view="software"]{background:#f0f0f3;border-radius:26px 26px 0 0;padding:22px 24px 4px;margin-top:16px}
-  #software{background:#f0f0f3;border-radius:0 0 26px 26px;padding:14px 24px 26px;margin-top:0}
-  #software .tool:hover,#software .prod:hover,#software .demo-panel:hover{box-shadow:0 20px 38px rgba(74,50,20,.16)}
+  /* ===== Software section — baqi poori site ki tarah Mercato dark charcoal + orange ===== */
+  #software{min-width:0}
+  #software .sec-head{max-width:100%}
+  #software .sec-head h2{max-width:100%;overflow-wrap:break-word}
   .sw-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 20px}
   .sw-stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;transition:transform .35s cubic-bezier(.22,.68,.32,1),box-shadow .35s ease,border-color .35s ease}
   .sw-stat:hover{transform:translateY(-5px);border-color:rgba(240,100,0,.5)}
@@ -735,8 +761,6 @@
   .sw-stat small{display:block;color:var(--muted);font-size:.8rem;line-height:1.45;margin-top:2px}
   @media (max-width:860px){
     .sw-stats{grid-template-columns:1fr 1fr}
-    .view-top[data-view="software"]{padding:18px 16px 4px}
-    #software{padding:12px 16px 20px}
   }
   /* Client Proposal — package card CTA row */
   .pkg .pkg-cta{display:flex;flex-wrap:wrap;gap:8px}
@@ -810,7 +834,7 @@
   .chips-inner.has-pill .chip.active{background:transparent;border-color:transparent;box-shadow:none}
   /* Cards hover — 5px lift ke saath soft orange glow (tilt JS se aata hai) */
   .tool:hover,.prod:hover,.pkg:hover,.cat-card:hover,.link-card:hover,.web-card:hover,.demo-panel:hover,.group-nav-card:hover,.vs-step:hover,.kpi:hover{box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,138,30,.30),0 10px 36px rgba(255,106,0,.22)}
-  .sw-stat:hover{box-shadow:0 20px 38px rgba(74,50,20,.18),0 0 0 1px rgba(240,100,0,.35),0 8px 28px rgba(240,100,0,.18)}
+  .sw-stat:hover{box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,138,30,.30),0 10px 36px rgba(255,106,0,.22)}
   .tilt-on{transition:transform .16s ease-out,box-shadow .3s ease,border-color .3s ease}
   /* Buttons — dabane par press-down + click ripple */
   .btn:active,.chip:active,.back-btn:active,.music-btn:active,.sound-btn:active,.tb-bell:active,.demo-item .mini:active,.subnav a:active{transform:scale(.94)}
@@ -930,7 +954,7 @@
    anchor links khud sahi view khol kar wahan scroll karte hain. */
 (function(){
   "use strict";
-  var VIEWS = ["home","calculators","file-tools","video-tools","countries","website","smm","software","products","proposal","themes","prompts","prompts-fighting","prompts-cartoon","prompts-anime","prompts-logo","prompts-product","prompts-cinematic","prompts-usage","prompts-content","prompts-desi","prompts-animals","prompts-islamic","prompts-skits","prompts-emotional","prompts-viral","live"];
+  var VIEWS = ["home","calculators","file-tools","video-tools","countries","website","smm","software","products","proposal","themes","shopify-themes","prompts","prompts-fighting","prompts-cartoon","prompts-anime","prompts-logo","prompts-product","prompts-cinematic","prompts-usage","prompts-content","prompts-desi","prompts-animals","prompts-islamic","prompts-skits","prompts-emotional","prompts-viral","live"];
   var IDVIEW = {};
   [["calculators","profit-calculators","money-tools","shopify-calc","amazon-calc","ebay-calc","walmart-calc","etsy-calc","aliexpress-calc","alibaba-calc","daraz-calc","currency","emi"],
    ["file-tools","file-tools","ft-pdf","ft-image","ft-text","ft-gen","generators","walink","qrgen","tool-pdf-merge","tool-bg-remove","tool-invoice","tool-img-compress","tool-pdf-compress","tool-img-resize","tool-cv","tool-word-counter","tool-pdf-split","tool-img2pdf","tool-password","tool-img-convert","tool-age","tool-pdf2img","tool-quotation","tool-roman-urdu","ft-seller","tool-bg-pro","tool-upscaler","tool-desc-gen","tool-hashtag-gen","tool-invoice-pro"],
@@ -942,6 +966,7 @@
    ["software","software","demo-salon","demo-resto","demo-gym","demo-school","demo-hospital"],
    ["products","products"],
    ["themes","themes"],
+   ["shopify-themes","shopify-themes"],
    ["home","dash","categories","themes-promo","earning","community","links","about","courses"],
    ["prompts","prompts"],
    ["prompts-fighting","prompt-fighting"],
@@ -1070,10 +1095,10 @@ html[data-active-view="live"] [data-view="live"]{display:block}
 .tp-nav{min-height:44px;display:flex;align-items:center}
 .th-filter button{min-height:44px}
 
-/* --- Software currency buttons contrast (USD / GBP ab saaf dikhte hain) --- */
-#software .sw-cur{background:#ffffff;border:2px solid #b9b0a0;color:#221d16;font-weight:800;box-shadow:0 2px 8px rgba(74,50,20,.12)}
-#software .sw-cur:hover{border-color:#f06400;color:#bc4a00}
-#software .sw-cur.active{background:linear-gradient(135deg,#f06400,#ff8a1e);border-color:transparent;color:#fff}
+/* --- Software currency buttons — dark site chips, active par orange gradient --- */
+#software .sw-cur{background:var(--surface);border:2px solid var(--line);color:var(--ink);font-weight:800}
+#software .sw-cur:hover{border-color:var(--brand);color:var(--brand-dark)}
+#software .sw-cur.active{background:linear-gradient(135deg,#ff6a00,#ff8a1e);border-color:transparent;color:#fff}
 
 /* --- Mobile top bar + hamburger --- */
 .mobile-bar{display:none}
@@ -1242,6 +1267,25 @@ html[data-active-view="live"] [data-view="live"]{display:block}
   .chips.open .side-foot{display:block!important}
 }
 </style>
+<style id="ckl-dock-fix">
+/* ===== Audio dock — FINAL FIX: floating khatam, dock ab page ke flow mein =====
+   Fixed dock har scroll position par kisi na kisi card ke upar aata tha —
+   desktop par "Free Tools — Hamesha Free" donut card ki heading dhak jati
+   thi. Neeche padding se ye masla hal nahi hota, kyun ke overlap page ke
+   beech mein hota hai, aakhir mein nahi. Ab dock footer ke neeche apni alag
+   jagah par static hai: content ke upar float hi nahi karta, is liye kisi
+   bhi scroll position par — desktop ho ya mobile — kisi card ya heading ka
+   text kabhi nahi dhak sakta. Buttons compact bhi kar diye hain. */
+.audio-dock{position:static;inset:auto;z-index:auto;display:flex;justify-content:center;align-items:center;gap:10px;margin:26px auto 36px;padding:0 18px}
+.audio-dock .music-btn{position:static;padding:9px 14px;font-size:.88rem;gap:7px}
+.audio-dock .sound-btn{padding:9px 14px;font-size:.88rem;gap:7px}
+.audio-dock .music-eq{display:none}
+/* Dock ke liye rakhi gayi bottom padding (body + footer) ab zaroori nahi —
+   page normal jagah par khatam hota hai, neeche khaali strip nahi banti */
+body{padding-bottom:0}
+html{scroll-padding-bottom:24px}
+footer{padding-bottom:44px}
+</style>
 
 </head>
 <body>
@@ -1305,6 +1349,7 @@ html[data-active-view="live"] [data-view="live"]{display:block}
     <a class="chip" href="#/software" data-view-link="software" style="--chip:#c62f3b">💻 Software</a>
     <a class="chip" href="#/products" data-view-link="products" style="--chip:#b8860b">📦 Digital Products</a>
     <a class="chip" href="#/themes" data-view-link="themes" style="--chip:#ff6a00">🎨 <span data-i18n="nav.themes">Themes Shop</span></a>
+    <a class="chip" href="#/shopify-themes" data-view-link="shopify-themes" style="--chip:#ff6a00">🛍️ <span data-i18n="nav.shopifythemes">Shopify Themes</span></a>
     <a class="chip" href="#/prompts" data-view-link="prompts" style="--chip:#ff6a00">✍️ Prompts Library</a>
     <a class="chip" href="#/live" data-view-link="live" style="--chip:#34d399">📡 Live Data Tools</a>
     <a class="chip" href="#/proposal" data-view-link="proposal" style="--chip:#ff6a00">📄 Client Proposal</a>
@@ -1360,13 +1405,13 @@ html[data-active-view="live"] [data-view="live"]{display:block}
     </div>
     <div class="dash-card dash-most">
       <h3 data-i18n="dash.top">Most Used Tools</h3>
-      <ul class="dash-top dash-top-grid">
-        <li><a href="#shopify-calc"><span class="n">1</span><span><b data-i18n="dash.t1">Shopify Profit Calculator</b><small data-i18n="dash.t1s">Pehle munafa nikaalein, phir bechein</small></span><span class="go">→</span></a></li>
-        <li><a href="#qrgen"><span class="n">2</span><span><b data-i18n="dash.t2">QR Code Generator</b><small data-i18n="dash.t2s">Link, WhatsApp, shop — PNG download ke saath</small></span><span class="go">→</span></a></li>
-        <li><a href="#currency"><span class="n">3</span><span><b data-i18n="dash.t3">Currency Converter</b><small data-i18n="dash.t3s">12 currencies, foran hisaab</small></span><span class="go">→</span></a></li>
-        <li><a href="#walink"><span class="n">4</span><span><b data-i18n="dash.t4">WhatsApp Link Generator</b><small data-i18n="dash.t4s">Ek click mein chat link</small></span><span class="go">→</span></a></li>
-        <li><a href="#viral-studio"><span class="n">5</span><span><b data-i18n="dash.t5">Viral Subtitle Studio</b><small data-i18n="dash.t5s">Video par viral style captions</small></span><span class="go">→</span></a></li>
-      </ul>
+      <div class="mu-grid">
+        <a class="mu-card" href="#shopify-calc"><span class="mu-ico" aria-hidden="true">🛍️</span><b data-i18n="dash.t1">Shopify Profit Calculator</b><small data-i18n="dash.t1s">Pehle munafa nikaalein, phir bechein</small><span class="mu-open">Open →</span></a>
+        <a class="mu-card" href="#qrgen"><span class="mu-ico" aria-hidden="true">🔲</span><b data-i18n="dash.t2">QR Code Generator</b><small data-i18n="dash.t2s">Link, WhatsApp, shop — PNG download ke saath</small><span class="mu-open">Open →</span></a>
+        <a class="mu-card" href="#currency"><span class="mu-ico" aria-hidden="true">💱</span><b data-i18n="dash.t3">Currency Converter</b><small data-i18n="dash.t3s">12 currencies, foran hisaab</small><span class="mu-open">Open →</span></a>
+        <a class="mu-card" href="#walink"><span class="mu-ico" aria-hidden="true">💬</span><b data-i18n="dash.t4">WhatsApp Link Generator</b><small data-i18n="dash.t4s">Ek click mein chat link</small><span class="mu-open">Open →</span></a>
+        <a class="mu-card" href="#viral-studio"><span class="mu-ico" aria-hidden="true">🎬</span><b data-i18n="dash.t5">Viral Subtitle Studio</b><small data-i18n="dash.t5s">Video par viral style captions</small><span class="mu-open">Open →</span></a>
+      </div>
     </div>
   </section>
 
@@ -1383,6 +1428,7 @@ html[data-active-view="live"] [data-view="live"]{display:block}
       <a class="cat-card" href="#/smm" style="--cat:#ff6a00"><span class="cat-ico">📣</span><span><b>Social Media Marketing</b><small>Monthly packages — posts, reels, ads aur YouTube channel handling, Pakistan + UK / USA</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/software" style="--cat:#c62f3b"><span class="cat-ico">💻</span><span><b>Business Software</b><small>Salon · Restaurant · Gym · School · Hospital — free registration, 14-day free trial, monthly plans</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/products" style="--cat:#b8860b"><span class="cat-ico">📦</span><span><b>Digital Products</b><small>Canva Templates · Shopify Checklist · Daraz Guide · Freelancing Pack · Shopify Themes</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/shopify-themes" style="--cat:#ff6a00"><span class="cat-ico">🛍️</span><span><b>Shopify Themes — NEW</b><small>40 original dark Shopify themes · 17 categories · har theme ka full cinematic live demo · $39–59 · Complete Dark Bundle $199 · DEMO</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/proposal" style="--cat:#ff6a00"><span class="cat-ico">📄</span><span><b>Client Proposal</b><small>Website building + social media handling — UK / USA &amp; Pakistan packages, full admin panel included</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/prompts" style="--cat:#ff6a00"><span class="cat-ico">✍️</span><span><b>Prompts Library — NEW</b><small>560 professional AI prompts — 14 categories × 40: Fighting · Cartoon · Anime · Logo · Product Ads · Cinematic · Product Usage · Content Creation · Desi Comedy · Animal Stories · Islamic Stories · Funny Skits · Emotional Stories · Viral Trends — ek click copy</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/live" style="--cat:#34d399"><span class="cat-ico">📡</span><span><b>Live Data Tools — NEW</b><small>Crypto prices live · Currency converter live rates ke saath · Weather live — CoinGecko · ExchangeRate-API · Open-Meteo</small></span><span class="cat-arrow">→</span></a>
@@ -1394,7 +1440,7 @@ html[data-active-view="live"] [data-view="live"]{display:block}
       <a class="back-btn" href="#/home">← Home</a>
       <span class="view-title" style="color:#0e7a4a">🧮 Calculators</span>
     </div>
-    <nav class="subnav" aria-label="Sub-categories">
+    <nav class="subnav subnav-even" aria-label="Sub-categories">
       <a href="#shopify-calc"><i class="dot" style="background:#0e7a4a"></i>Shopify</a>
       <a href="#amazon-calc"><i class="dot" style="background:#ff9900"></i>Amazon FBA</a>
       <a href="#ebay-calc"><i class="dot" style="background:#0064d2"></i>eBay</a>
@@ -3565,6 +3611,32 @@ Social Media Package (1 month) | 1 | 299</textarea></div>
 
     <p class="note">Gumroad wale themes: card se payment karein aur files foran download karein — WhatsApp par aane ki zaroorat nahi. Pakistan: JazzCash / EasyPaisa se bhi order ho sakta hai — WhatsApp par order karein, payment ke baad files WhatsApp par mil jayengi.</p>
     <p class="note"><b>10 products Gumroad par live hain — seedha card checkout aur instant download. Baqi themes ke Gumroad links un ki listing bante hi yahan lag jayenge; tab tak woh themes WhatsApp par order karein.</b></p>
+  </section>
+
+  <!-- ============ SHOPIFY THEMES — 40 DARK THEMES (DEMO) ============ -->
+  <div class="view-top" data-view="shopify-themes">
+    <div class="view-top-row">
+      <a class="back-btn" href="#/home">← Home</a>
+      <span class="view-title" style="color:#ff8a3d">🛍️ Shopify Themes</span>
+    </div>
+  </div>
+  <section id="shopify-themes" data-view="shopify-themes">
+    <div class="sec-head"><h2>Shopify Themes — 40 Dark Themes</h2><span class="st-badge">DEMO</span></div>
+    <p class="sec-sub">Dashboard themes se alag — ye asli Shopify stores ke liye hain. CKL ki 40 original dark Shopify themes, 17 categories mein, har theme ka full cinematic live demo. Pehle demo dekhein, phir theme chunein: har theme $39–59, ya poori collection ek saath — Complete Dark Bundle sirf $199.</p>
+    <div class="st-card">
+      <div class="st-stats">
+        <div class="st-stat"><b>40</b><span>Original Dark Themes</span></div>
+        <div class="st-stat"><b>17</b><span>Categories</span></div>
+        <div class="st-stat"><b>$39–59</b><span>Har Theme ki Price</span></div>
+        <div class="st-stat"><b>$199</b><span>Complete Dark Bundle</span></div>
+      </div>
+      <p class="st-note"><b>DEMO:</b> ye abhi demos hain — har theme ka cinematic live demo chal raha hai taake aap design, colours aur feel pehle dekh lein. Asli Shopify Liquid theme files abhi tayyar ho rahi hain; ready hote hi purchase aur download yahin se mile ga.</p>
+      <div class="st-cta">
+        <a class="btn btn-brand" href="https://muse.ai/s/ckl-dark-themes-40-shopify-themes-ea75expzxf7vxk/QlzN_HcWB0lj6VDQpB7afBlOMKx5b0-o7RvTNWtTO-I" target="_blank" rel="noopener">🎬 40 Themes ke Live Demos Dekhein</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum!%20Mujhe%20CKL%20ke%20Shopify%20Themes%20%2840%20Dark%20Themes%29%20ke%20baare%20mein%20maloomat%20chahiye.">WhatsApp par poochhein</a>
+      </div>
+    </div>
+    <p class="note">Dashboard / admin themes chahiyein? Woh alag hain — <a href="#/themes">Themes Shop</a> mein 32 dashboard themes live previews ke saath maujood hain.</p>
   </section>
 
   <!-- ============ PROMPTS LIBRARY — HUB ============ -->
@@ -12133,40 +12205,41 @@ Negative Prompt: no text, no watermark, no logo, no distorted hands, no extra fi
     <div>
       <h4>CKL E-Com Solution</h4>
       <p data-i18n="f.about.p">From Chakwal, Pakistan, for sellers all over the world — start your online business with practical e-commerce training and free tools.</p>
+      <ul class="f-about-links">
+        <li><a href="#about"><span data-i18n="nav.about">About Us</span></a></li>
+        <li><a href="#community"><span data-i18n="f.community">CKL Community</span></a></li>
+      </ul>
     </div>
     <div>
-      <h4 data-i18n="f.quick.h">Quick Links</h4>
-      <div class="f-links">
-        <ul>
-          <li><a href="#profit-calculators"><span data-i18n="nav.profit">Profit Calculators</span></a></li>
-          <li><a href="#shopify-calc"><span data-i18n="f.shopify">Shopify Calculator</span></a></li>
-          <li><a href="#profit-calculators">Marketplace Calculators</a></li>
-          <li><a href="#money-tools"><span data-i18n="nav.money">Currency &amp; EMI</span></a></li>
-          <li><a href="#ft-gen"><span data-i18n="nav.generators">Generators</span></a></li>
-          <li><a href="#file-tools">File &amp; Image Tools</a></li>
-          <li><a href="#viral-studio">AI Video Tools</a></li>
-          <li><a href="#countries">Country Tools</a></li>
-        </ul>
-        <ul>
-          <li><a href="#products"><span data-i18n="nav.products">Digital Products</span></a></li>
-          <li><a href="#/themes">Themes Shop</a></li>
-          <li><a href="#smm-services">SMM Services</a></li>
-          <li><a href="#website-building">Website Building</a></li>
-          <li><a href="#about"><span data-i18n="nav.about">About Us</span></a></li>
-          <li><a href="#links"><span data-i18n="nav.links">Our Links</span></a></li>
-          <li><a href="#community"><span data-i18n="f.community">CKL Community</span></a></li>
-          <li><a href="#/prompts">Prompts Library — 560 Prompts</a></li><li><a href="#/prompts-fighting">Fighting Prompts</a></li><li><a href="#/prompts-cartoon">Cartoon Prompts</a></li><li><a href="#/prompts-anime">Anime Prompts</a></li><li><a href="#/prompts-logo">Logo &amp; Brand Prompts</a></li><li><a href="#/prompts-product">Product Ad Prompts</a></li><li><a href="#/prompts-cinematic">Cinematic Reel Prompts</a></li><li><a href="#/prompts-usage">Product Usage Prompts</a></li><li><a href="#/prompts-content">Content Creation Prompts</a></li><li><a href="#/prompts-desi">Desi Comedy Prompts</a></li><li><a href="#/prompts-islamic">Islamic Stories Prompts</a></li><li><a href="#/prompts-animals">Animal Stories Prompts</a></li><li><a href="#/prompts-skits">Funny Skits Prompts</a></li><li><a href="#/prompts-emotional">Emotional Stories Prompts</a></li><li><a href="#/prompts-viral">Viral Trends Prompts</a></li><li><a href="#courses"><span data-i18n="nav.courses">Courses — Coming Soon</span></a></li>
-        </ul>
-      </div>
+      <h4 data-i18n="f.tools.h">Tools</h4>
+      <ul>
+        <li><a href="#profit-calculators"><span data-i18n="nav.profit">Profit Calculators</span></a></li>
+        <li><a href="#shopify-calc"><span data-i18n="f.shopify">Shopify Calculator</span></a></li>
+        <li><a href="#money-tools"><span data-i18n="nav.money">Currency &amp; EMI</span></a></li>
+        <li><a href="#ft-gen"><span data-i18n="nav.generators">Generators</span></a></li>
+        <li><a href="#file-tools">File &amp; Image Tools</a></li>
+        <li><a href="#viral-studio">AI Video Tools</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="f.services.h">Services</h4>
+      <ul>
+        <li><a href="#smm-services">SMM Services</a></li>
+        <li><a href="#website-building">Website Building</a></li>
+        <li><a href="#/software">Software</a></li>
+        <li><a href="#/themes">Themes</a></li>
+        <li><a href="#courses"><span data-i18n="nav.courses">Courses</span></a></li>
+        <li><a href="#/prompts">Prompts Library (560 Prompts)</a></li>
+      </ul>
     </div>
     <div>
       <h4 data-i18n="f.contact.h">Contact</h4>
       <ul>
+        <li data-i18n="f.addr">Talagang Road, near Kanaaf Bakers, Chakwal, Pakistan</li>
+        <li data-i18n="f.timing">Timing: 10:30 AM – 5:00 PM (Mon – Sat, Friday closed)</li>
         <li>WhatsApp (Normal): <a class="f-num" href="https://wa.me/923104430089" target="_blank" rel="noopener">+92 310 4430089</a></li>
         <li>WhatsApp (Business): <a class="f-num" href="https://wa.me/923065414419" target="_blank" rel="noopener">+92 306 5414419</a></li>
         <li>Email: <a href="mailto:cklecomsolution@gmail.com">cklecomsolution@gmail.com</a></li>
-        <li data-i18n="f.addr">Talagang Road, near Kanaaf Bakers, Chakwal, Pakistan</li>
-        <li data-i18n="f.timing">Timing: 10:30 AM – 5:00 PM (Mon – Sat, Friday closed)</li>
       </ul>
     </div>
   </div>
@@ -12662,7 +12735,7 @@ window.__I18N.ur = {
 "lk.linkedin.d":"اسامہ ظہور — CKL E-Com Solution، پیشہ ورانہ پروفائل","lk.ytckl.d":"کورس ویڈیوز، طلبہ کی کہانیاں اور ای کامرس اسباق","lk.ytdl.d":"60 سیکنڈ میں مالی اسباق — امریکی سامعین کے لیے پیسے کی ٹپس","lk.tiktok.d":"روزانہ مختصر ویڈیوز — ڈیجیٹل مارکیٹنگ اور ای کامرس ٹپس","lk.fb.d":"ہمارا سرکاری Facebook پیج — پوسٹس، ویڈیوز اور کورس اپڈیٹس","lk.blog1.d":"Dollar Lab چینل کے پیسے اور مالیات پر مضامین","lk.blog2.d":"دبئی انٹیریئر، فرنیچر اور گھڑیاں — مضامین اور منتخب چیزیں",
 "courses.h":"کورسز جلد آ رہے ہیں","courses.p":"کورسز جلد آ رہے ہیں — داخلے کے لیے WhatsApp پر رابطہ کریں: +92 310 4430089 (Normal WhatsApp) | +92 306 5414419 (Business WhatsApp)",
 "f.about.p":"چکوال، پاکستان سے، دنیا بھر کے بیچنے والوں کے لیے — عملی ای کامرس تربیت اور مفت ٹولز کے ساتھ اپنا آن لائن کاروبار شروع کریں۔",
-"f.quick.h":"فوری لنکس","f.shopify":"Shopify منافع کیلکولیٹر","f.community":"CKL ای کامرس کمیونٹی میں شامل ہوں","f.contact.h":"رابطہ","f.addr":"تلہ گنگ روڈ، کناف بیکرز کے قریب، چکوال، پاکستان","f.timing":"اوقات: صبح 10:30 – شام 5:00 (پیر – ہفتہ، جمعہ بند)"
+"f.quick.h":"فوری لنکس","f.tools.h":"ٹولز","f.services.h":"خدمات","f.shopify":"Shopify منافع کیلکولیٹر","f.community":"CKL ای کامرس کمیونٹی میں شامل ہوں","f.contact.h":"رابطہ","f.addr":"تلہ گنگ روڈ، کناف بیکرز کے قریب، چکوال، پاکستان","f.timing":"اوقات: صبح 10:30 – شام 5:00 (پیر – ہفتہ، جمعہ بند)"
 };
 </script>
 <script>
@@ -12691,6 +12764,10 @@ if (window.__I18N && window.__I18N.ur) {
 }
 window.__UR_TEXT = {
 "← Home": "← ہوم",
+"Open →": "کھولیں →",
+"🛍️ Shopify Themes": "🛍️ Shopify تھیمز",
+"Shopify Themes — 40 Dark Themes": "Shopify تھیمز — 40 ڈارک تھیمز",
+"Shopify Themes — NEW": "Shopify تھیمز — نیا",
 "🧮 Profit Calculators": "🧮 منافع کیلکولیٹر",
 "🗂️ File & Image Tools": "🗂️ فائل و امیج ٹولز",
 "🎬 AI Video Tools — Subtitles & Dubbing": "🎬 AI ویڈیو ٹولز — سب ٹائٹلز و ڈبنگ",
@@ -13362,7 +13439,7 @@ window.__I18N.ar = {
 "lk.linkedin.d":"أسامة زهور — CKL E-Com Solution، ملف مهني","lk.ytckl.d":"فيديوهات الدورات وقصص الطلاب ودروس التجارة الإلكترونية","lk.ytdl.d":"دروس مالية في 60 ثانية — نصائح مالية لجمهور أمريكي","lk.tiktok.d":"فيديوهات قصيرة يومية — نصائح التسويق الرقمي والتجارة الإلكترونية","lk.fb.d":"صفحتنا الرسمية على Facebook — منشورات وفيديوهات وتحديثات الدورات","lk.blog1.d":"مقالات عن المال والتمويل من قناة Dollar Lab","lk.blog2.d":"تصميم دبي الداخلي والأثاث والساعات — مقالات ومختارات",
 "courses.h":"الدورات قادمة قريبًا","courses.p":"الدورات قادمة قريبًا — للتسجيل تواصل معنا عبر واتساب: +92 310 4430089 (Normal WhatsApp) | +92 306 5414419 (Business WhatsApp)",
 "f.about.p":"من تشاكوال، باكستان، للبائعين في جميع أنحاء العالم — ابدأ عملك عبر الإنترنت بتدريب عملي في التجارة الإلكترونية وأدوات مجانية.",
-"f.quick.h":"روابط سريعة","f.shopify":"حاسبة ربح Shopify","f.community":"انضم إلى مجتمع CKL للتجارة الإلكترونية","f.contact.h":"تواصل","f.addr":"طريق تالاغانغ، بالقرب من مخابز كناف، تشاكوال، باكستان","f.timing":"الأوقات: 10:30 صباحًا – 5:00 مساءً (الاثنين – السبت، الجمعة مغلق)"
+"f.quick.h":"روابط سريعة","f.tools.h":"الأدوات","f.services.h":"الخدمات","f.shopify":"حاسبة ربح Shopify","f.community":"انضم إلى مجتمع CKL للتجارة الإلكترونية","f.contact.h":"تواصل","f.addr":"طريق تالاغانغ، بالقرب من مخابز كناف، تشاكوال، باكستان","f.timing":"الأوقات: 10:30 صباحًا – 5:00 مساءً (الاثنين – السبت، الجمعة مغلق)"
 };
 </script>
 <script>
@@ -13446,7 +13523,7 @@ window.__I18N.ja = {
 "lk.linkedin.d":"Usama Zahoor — CKL E-Com Solution、プロフェッショナルプロフィール","lk.ytckl.d":"コース動画、学生のストーリー、ECレッスン","lk.ytdl.d":"60秒のファイナンスレッスン — アメリカの視聴者向けお金のヒント","lk.tiktok.d":"毎日のショート動画 — デジタルマーケティングとECのヒント","lk.fb.d":"公式Facebookページ — 投稿、動画、コース情報","lk.blog1.d":"Dollar Labチャンネルのお金とファイナンスの記事","lk.blog2.d":"ドバイのインテリア、家具、時計 — 記事とセレクト",
 "courses.h":"コースは近日公開","courses.p":"コースは近日公開です — 受講申し込みはWhatsAppでご連絡ください：+92 310 4430089 (Normal WhatsApp) | +92 306 5414419 (Business WhatsApp)",
 "f.about.p":"パキスタンのチャクワールから、世界中の販売者のために — 実践的なECトレーニングと無料ツールでオンラインビジネスを始めましょう。",
-"f.quick.h":"クイックリンク","f.shopify":"Shopify利益計算ツール","f.community":"CKL ECコミュニティに参加","f.contact.h":"お問い合わせ","f.addr":"パキスタン、チャクワール、タラガン通り、カナーフ・ベイカーズ近く","f.timing":"営業時間：10:30〜17:00（月〜土、金曜休み）"
+"f.quick.h":"クイックリンク","f.tools.h":"ツール","f.services.h":"サービス","f.shopify":"Shopify利益計算ツール","f.community":"CKL ECコミュニティに参加","f.contact.h":"お問い合わせ","f.addr":"パキスタン、チャクワール、タラガン通り、カナーフ・ベイカーズ近く","f.timing":"営業時間：10:30〜17:00（月〜土、金曜休み）"
 };
 </script>
 <script>
@@ -13530,7 +13607,7 @@ window.__I18N.zh = {
 "lk.linkedin.d":"Usama Zahoor — CKL E-Com Solution，职业档案","lk.ytckl.d":"课程视频、学生故事和电商课程","lk.ytdl.d":"60 秒金融课程 — 面向美国观众的理财贴士","lk.tiktok.d":"每日短视频 — 数字营销和电商贴士","lk.fb.d":"我们的官方 Facebook 主页 — 帖子、视频和课程动态","lk.blog1.d":"来自 Dollar Lab 频道的金钱与金融文章","lk.blog2.d":"迪拜室内设计、家具和手表 — 文章与精选",
 "courses.h":"课程即将推出","courses.p":"课程即将推出 — 如需报名，请通过 WhatsApp 联系我们：+92 310 4430089 (Normal WhatsApp) | +92 306 5414419 (Business WhatsApp)",
 "f.about.p":"来自巴基斯坦恰克瓦尔，服务全球卖家 — 通过实用的电商培训和免费工具开启您的在线业务。",
-"f.quick.h":"快速链接","f.shopify":"Shopify 利润计算器","f.community":"加入 CKL 电商社区","f.contact.h":"联系方式","f.addr":"巴基斯坦恰克瓦尔，塔拉冈路，Kanaaf Bakers 附近","f.timing":"时间：上午 10:30 – 下午 5:00（周一至周六，周五休息）"
+"f.quick.h":"快速链接","f.tools.h":"工具","f.services.h":"服务","f.shopify":"Shopify 利润计算器","f.community":"加入 CKL 电商社区","f.contact.h":"联系方式","f.addr":"巴基斯坦恰克瓦尔，塔拉冈路，Kanaaf Bakers 附近","f.timing":"时间：上午 10:30 – 下午 5:00（周一至周六，周五休息）"
 };
 </script>
 <script>
@@ -13614,7 +13691,7 @@ window.__I18N.es = {
 "lk.linkedin.d":"Usama Zahoor — CKL E-Com Solution, perfil profesional","lk.ytckl.d":"Vídeos de cursos, historias de estudiantes y lecciones de comercio electrónico","lk.ytdl.d":"Lecciones de finanzas en 60 segundos: consejos de dinero para el público de EE. UU.","lk.tiktok.d":"Vídeos cortos diarios: consejos de marketing digital y comercio electrónico","lk.fb.d":"Nuestra página oficial de Facebook: publicaciones, vídeos y novedades de cursos","lk.blog1.d":"Artículos sobre dinero y finanzas del canal Dollar Lab","lk.blog2.d":"Interiorismo, muebles y relojes de Dubái: artículos y selecciones",
 "courses.h":"Cursos próximamente","courses.p":"Los cursos llegan pronto: para inscribirte, contáctanos por WhatsApp: +92 310 4430089 (Normal WhatsApp) | +92 306 5414419 (Business WhatsApp)",
 "f.about.p":"Desde Chakwal, Pakistán, para vendedores de todo el mundo: inicia tu negocio en línea con formación práctica en comercio electrónico y herramientas gratuitas.",
-"f.quick.h":"Enlaces rápidos","f.shopify":"Calculadora de ganancias de Shopify","f.community":"Únete a la comunidad de comercio electrónico de CKL","f.contact.h":"Contacto","f.addr":"Talagang Road, cerca de Kanaaf Bakers, Chakwal, Pakistán","f.timing":"Horario: 10:30 – 17:00 (lun. – sáb., viernes cerrado)"
+"f.quick.h":"Enlaces rápidos","f.tools.h":"Herramientas","f.services.h":"Servicios","f.shopify":"Calculadora de ganancias de Shopify","f.community":"Únete a la comunidad de comercio electrónico de CKL","f.contact.h":"Contacto","f.addr":"Talagang Road, cerca de Kanaaf Bakers, Chakwal, Pakistán","f.timing":"Horario: 10:30 – 17:00 (lun. – sáb., viernes cerrado)"
 };
 </script>
 <script>
@@ -13698,7 +13775,7 @@ window.__I18N.fr = {
 "lk.linkedin.d":"Usama Zahoor — CKL E-Com Solution, profil professionnel","lk.ytckl.d":"Vidéos de cours, histoires d'étudiants et leçons e-commerce","lk.ytdl.d":"Des leçons de finance en 60 secondes — conseils argent pour un public américain","lk.tiktok.d":"Vidéos courtes quotidiennes — conseils marketing digital et e-commerce","lk.fb.d":"Notre page Facebook officielle — publications, vidéos et actualités des cours","lk.blog1.d":"Articles sur l'argent et la finance de la chaîne Dollar Lab","lk.blog2.d":"Intérieur, meubles et montres de Dubaï — articles et sélection",
 "courses.h":"Cours bientôt disponibles","courses.p":"Les cours arrivent bientôt — pour vous inscrire, contactez-nous sur WhatsApp : +92 310 4430089 (Normal WhatsApp) | +92 306 5414419 (Business WhatsApp)",
 "f.about.p":"Depuis Chakwal, au Pakistan, pour les vendeurs du monde entier — lancez votre entreprise en ligne avec une formation e-commerce pratique et des outils gratuits.",
-"f.quick.h":"Liens rapides","f.shopify":"Calculateur de profit Shopify","f.community":"Rejoindre la communauté e-commerce CKL","f.contact.h":"Contact","f.addr":"Talagang Road, près de Kanaaf Bakers, Chakwal, Pakistan","f.timing":"Horaires : 10h30 – 17h00 (lun. – sam., vendredi fermé)"
+"f.quick.h":"Liens rapides","f.tools.h":"Outils","f.services.h":"Services","f.shopify":"Calculateur de profit Shopify","f.community":"Rejoindre la communauté e-commerce CKL","f.contact.h":"Contact","f.addr":"Talagang Road, près de Kanaaf Bakers, Chakwal, Pakistan","f.timing":"Horaires : 10h30 – 17h00 (lun. – sam., vendredi fermé)"
 };
 </script>
 <script>
@@ -13782,7 +13859,7 @@ window.__I18N.de = {
 "lk.linkedin.d":"Usama Zahoor — CKL E-Com Solution, berufliches Profil","lk.ytckl.d":"Kursvideos, Studierendengeschichten und E-Commerce-Lektionen","lk.ytdl.d":"Finanzlektionen in 60 Sekunden — Geldtipps für ein US-Publikum","lk.tiktok.d":"Tägliche Kurzvideos — Tipps zu digitalem Marketing und E-Commerce","lk.fb.d":"Unsere offizielle Facebook-Seite — Beiträge, Videos und Kurs-Updates","lk.blog1.d":"Artikel über Geld und Finanzen vom Dollar-Lab-Kanal","lk.blog2.d":"Dubai Interieur, Möbel und Uhren — Artikel und Auswahl",
 "courses.h":"Kurse bald verfügbar","courses.p":"Kurse sind bald verfügbar — zur Anmeldung kontaktieren Sie uns per WhatsApp: +92 310 4430089 (Normal WhatsApp) | +92 306 5414419 (Business WhatsApp)",
 "f.about.p":"Aus Chakwal, Pakistan, für Verkäufer auf der ganzen Welt — starten Sie Ihr Online-Geschäft mit praktischem E-Commerce-Training und kostenlosen Tools.",
-"f.quick.h":"Schnellzugriff","f.shopify":"Shopify-Gewinnrechner","f.community":"Der CKL E-Commerce-Community beitreten","f.contact.h":"Kontakt","f.addr":"Talagang Road, nahe Kanaaf Bakers, Chakwal, Pakistan","f.timing":"Zeiten: 10:30 – 17:00 Uhr (Mo – Sa, Fr geschlossen)"
+"f.quick.h":"Schnellzugriff","f.tools.h":"Tools","f.services.h":"Leistungen","f.shopify":"Shopify-Gewinnrechner","f.community":"Der CKL E-Commerce-Community beitreten","f.contact.h":"Kontakt","f.addr":"Talagang Road, nahe Kanaaf Bakers, Chakwal, Pakistan","f.timing":"Zeiten: 10:30 – 17:00 Uhr (Mo – Sa, Fr geschlossen)"
 };
 </script>
 <script>
@@ -13866,7 +13943,7 @@ window.__I18N.tr = {
 "lk.linkedin.d":"Usama Zahoor — CKL E-Com Solution, profesyonel profil","lk.ytckl.d":"Kurs videoları, öğrenci hikayeleri ve e-ticaret dersleri","lk.ytdl.d":"60 saniyede finans dersleri — ABD kitlesi için para ipuçları","lk.tiktok.d":"Günlük kısa videolar — dijital pazarlama ve e-ticaret ipuçları","lk.fb.d":"Resmi Facebook Sayfamız — gönderiler, videolar ve kurs güncellemeleri","lk.blog1.d":"Dollar Lab kanalından para ve finans makaleleri","lk.blog2.d":"Dubai iç mekân, mobilya ve saatler — makaleler ve seçimler",
 "courses.h":"Kurslar yakında geliyor","courses.p":"Kurslar yakında geliyor — kayıt için WhatsApp'tan bize ulaşın: +92 310 4430089 (Normal WhatsApp) | +92 306 5414419 (Business WhatsApp)",
 "f.about.p":"Pakistan, Chakwal'dan, dünyanın her yerindeki satıcılar için — pratik e-ticaret eğitimi ve ücretsiz araçlarla çevrimiçi işinizi başlatın.",
-"f.quick.h":"Hızlı Bağlantılar","f.shopify":"Shopify Kâr Hesaplayıcı","f.community":"CKL E-Ticaret Topluluğuna Katılın","f.contact.h":"İletişim","f.addr":"Talagang Road, Kanaaf Bakers yakınında, Chakwal, Pakistan","f.timing":"Saatler: 10:30 – 17:00 (Pzt – Cmt, Cuma kapalı)"
+"f.quick.h":"Hızlı Bağlantılar","f.tools.h":"Araçlar","f.services.h":"Hizmetler","f.shopify":"Shopify Kâr Hesaplayıcı","f.community":"CKL E-Ticaret Topluluğuna Katılın","f.contact.h":"İletişim","f.addr":"Talagang Road, Kanaaf Bakers yakınında, Chakwal, Pakistan","f.timing":"Saatler: 10:30 – 17:00 (Pzt – Cmt, Cuma kapalı)"
 };
 </script>
 <script>
@@ -13876,7 +13953,7 @@ window.__I18N.tr = {
   if (!window.__I18N) return;
   var TR = {
   "ur": {
-    "nav.themes":"تھیمز شاپ","themes.h":"ڈیش بورڈ تھیمز — CKL اوریجنل","themes.sub":"پریمیم ڈیش بورڈ اور UI تھیمز، 100٪ CKL کے اپنے ڈیزائن — آج کے UI ٹرینڈز سے متاثر، کسی کی کاپی نہیں۔ ہر تھیم کا لائیو انٹرایکٹو پری ویو نیچے چل رہا ہے: منی سائیڈ بار پر کلک کر کے خود آزمائیں۔ ایک بار خریدیں، اپڈیٹس ہمیشہ مفت۔",
+    "nav.themes":"تھیمز شاپ","nav.shopifythemes":"Shopify تھیمز","themes.h":"ڈیش بورڈ تھیمز — CKL اوریجنل","themes.sub":"پریمیم ڈیش بورڈ اور UI تھیمز، 100٪ CKL کے اپنے ڈیزائن — آج کے UI ٹرینڈز سے متاثر، کسی کی کاپی نہیں۔ ہر تھیم کا لائیو انٹرایکٹو پری ویو نیچے چل رہا ہے: منی سائیڈ بار پر کلک کر کے خود آزمائیں۔ ایک بار خریدیں، اپڈیٹس ہمیشہ مفت۔",
     "themes.live":"● لائیو پری ویو — سائیڈ بار پر کلک کریں","themes.inc1":"React + HTML/CSS/JS ورژنز","themes.inc2":"تمام پیجز اور کمپوننٹس شامل","themes.inc3":"مفت اپڈیٹس — ہمیشہ کے لیے","themes.inc4":"100٪ اوریجنل CKL ڈیزائن",
     "themes.buy":"ابھی خریدیں","themes.onetime":"ایک بار ادائیگی · کوئی سبسکرپشن نہیں",
     "themes.bundle.h":"آل تھیمز بنڈل","themes.bundle.p":"دکان کی ہر تھیم حاصل کریں — تمام 32 ڈیزائن، آنے والی ہر نئی تھیم، اور ہمیشہ کے لیے مفت اپڈیٹس۔ ایک ادائیگی، زندگی بھر فائدہ۔",
