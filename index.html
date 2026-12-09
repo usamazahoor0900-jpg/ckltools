@@ -4,11 +4,19 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Free profit calculators for Shopify, Amazon, Daraz, eBay, Etsy and more — plus currency, EMI, QR and WhatsApp tools, file and image tools, business software, SMM services and website building. Everything a seller needs, free, in one place. By CKL E-Com Solution." />
+<meta name="description" content="Free profit calculators for Shopify, Amazon, Daraz, eBay and Etsy — plus live currency, QR and file tools, business software, SMM services and websites." />
 <meta name="keywords" content="profit calculator, Amazon FBA calculator, Shopify profit calculator, eBay fee calculator, Walmart seller calculator, Etsy fee calculator, AliExpress profit calculator, Alibaba profit calculator, Daraz fee calculator, currency converter, salon software, restaurant software, gym software, school software, hospital software, social media marketing packages, website building" />
 <meta property="og:title" content="CKL Tools — Every Tool a Seller Needs. All in One Place." />
-<meta property="og:description" content="Free profit calculators for Shopify, Amazon, Daraz, eBay, Etsy and more — plus currency, EMI, QR and WhatsApp tools, file and image tools, business software, SMM services and website building. Everything a seller needs, free, in one place." />
+<meta property="og:description" content="Free profit calculators for Shopify, Amazon, Daraz, eBay and Etsy — plus live currency, QR and file tools, business software, SMM services and websites." />
 <meta property="og:type" content="website" />
+<link rel="canonical" href="https://ckltools.com/" />
+<meta property="og:url" content="https://ckltools.com/" />
+<meta property="og:image" content="https://ckltools.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="CKL Tools — Every Tool a Seller Needs. All in One Place." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ckltools.com/og-image.png" />
 <link rel="icon" href="data:," />
 <title>CKL Tools — Every Tool a Seller Needs. All in One Place.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -922,7 +930,7 @@
    anchor links khud sahi view khol kar wahan scroll karte hain. */
 (function(){
   "use strict";
-  var VIEWS = ["home","calculators","file-tools","video-tools","countries","website","smm","software","products","proposal","themes"];
+  var VIEWS = ["home","calculators","file-tools","video-tools","countries","website","smm","software","products","proposal","themes","prompts","prompts-fighting","prompts-cartoon","prompts-anime","prompts-logo","prompts-product","prompts-cinematic","live"];
   var IDVIEW = {};
   [["calculators","profit-calculators","money-tools","shopify-calc","amazon-calc","ebay-calc","walmart-calc","etsy-calc","aliexpress-calc","alibaba-calc","daraz-calc","currency","emi"],
    ["file-tools","file-tools","ft-pdf","ft-image","ft-text","ft-gen","generators","walink","qrgen","tool-pdf-merge","tool-bg-remove","tool-invoice","tool-img-compress","tool-pdf-compress","tool-img-resize","tool-cv","tool-word-counter","tool-pdf-split","tool-img2pdf","tool-password","tool-img-convert","tool-age","tool-pdf2img","tool-quotation","tool-roman-urdu"],
@@ -933,7 +941,16 @@
    ["smm","smm-services"],
    ["software","software","demo-salon","demo-resto","demo-gym","demo-school","demo-hospital"],
    ["products","products"],
-   ["themes","themes"]].forEach(function(g){
+   ["themes","themes"],
+   ["home","dash","categories","themes-promo","earning","community","links","about","courses"],
+   ["prompts","prompts"],
+   ["prompts-fighting","prompt-fighting"],
+   ["prompts-cartoon","prompt-cartoon"],
+   ["prompts-anime","prompt-anime"],
+   ["prompts-logo","prompt-logo"],
+   ["prompts-product","prompt-product"],
+   ["prompts-cinematic","prompt-cinematic"],
+   ["live","live-tools","live-crypto","live-currency","live-weather"]].forEach(function(g){
     for (var i = 1; i < g.length; i++) IDVIEW[g[i]] = g[0];
   });
   function valid(v){ return VIEWS.indexOf(v) >= 0 ? v : "home"; }
@@ -954,7 +971,8 @@
     document.documentElement.setAttribute("data-active-view", v);
     var links = document.querySelectorAll("[data-view-link]");
     for (var i = 0; i < links.length; i++){
-      var on = links[i].getAttribute("data-view-link") === v;
+      var lv = links[i].getAttribute("data-view-link");
+      var on = lv === v || (lv === "prompts" && v.indexOf("prompts") === 0);
       links[i].classList.toggle("active", on);
       if (on) links[i].setAttribute("aria-current", "page"); else links[i].removeAttribute("aria-current");
     }
@@ -1009,12 +1027,146 @@
   document.documentElement.setAttribute("data-active-view", valid(v0));
 })();
 </script>
+<style id="ckl-update-dec9">
+/* ===== Dec 9 update — Prompts Library, Live Tools, mobile fixes ===== */
+/* New views visibility */
+html[data-active-view="prompts"] [data-view="prompts"],
+html[data-active-view="prompts-fighting"] [data-view="prompts-fighting"],
+html[data-active-view="prompts-cartoon"] [data-view="prompts-cartoon"],
+html[data-active-view="prompts-anime"] [data-view="prompts-anime"],
+html[data-active-view="prompts-logo"] [data-view="prompts-logo"],
+html[data-active-view="prompts-product"] [data-view="prompts-product"],
+html[data-active-view="prompts-cinematic"] [data-view="prompts-cinematic"],
+html[data-active-view="live"] [data-view="live"]{display:block}
+
+/* --- Price spacing fix: "$39Rs 3,999" jam khatam --- */
+.th-price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}
+.th-price b{margin-inline-end:0}
+.th-price small{flex:1 1 100%}
+.th-bundle-buy .th-price{margin-bottom:4px}
+
+/* --- Hero blur fix: entrance animation ab blur ke baghair --- */
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.rv{filter:none}
+.rv.rv-in{filter:none}
+
+/* --- Theme preview tap targets (44px) --- */
+.tp-nav{min-height:44px;display:flex;align-items:center}
+.th-filter button{min-height:44px}
+
+/* --- Software currency buttons contrast (USD / GBP ab saaf dikhte hain) --- */
+#software .sw-cur{background:#ffffff;border:2px solid #b9b0a0;color:#221d16;font-weight:800;box-shadow:0 2px 8px rgba(74,50,20,.12)}
+#software .sw-cur:hover{border-color:#f06400;color:#bc4a00}
+#software .sw-cur.active{background:linear-gradient(135deg,#f06400,#ff8a1e);border-color:transparent;color:#fff}
+
+/* --- Mobile top bar + hamburger --- */
+.mobile-bar{display:none}
+.nav-backdrop{display:none}
+@media (max-width:1099px){
+  .mobile-bar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:65;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:10px 18px;border-bottom:1px solid var(--line)}
+  .menu-btn{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#ff6a00,#ff9a2e);border:none;color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 8px 20px rgba(255,106,0,.35);min-height:44px}
+  .mobile-bar b{font-family:"Bricolage Grotesque","Manrope",sans-serif;font-size:1.08rem}
+  .mobile-bar small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;line-height:1.2}
+  .nav-backdrop{display:block;position:fixed;inset:0;background:rgba(10,6,2,.6);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .nav-backdrop.show{opacity:1;pointer-events:auto}
+  /* Default: sticky chip row mobile-bar ke neeche (hamesha reachable).
+     Hamburger dabane par .open ke saath full drawer ban jata hai. */
+  .chips{top:65px;z-index:60}
+  .chips.open{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(302px,84vw);z-index:80;background:linear-gradient(180deg,#48331f 0%,#2e2013 68%,#271a10 100%);padding:20px 16px;overflow-y:auto;box-shadow:18px 0 44px rgba(0,0,0,.5);backdrop-filter:none}
+  .chips.open .side-brand{display:flex}
+  .chips.open .wrap{max-width:none;padding:0}
+  .chips.open .chips-inner{flex-direction:column;flex-wrap:nowrap;gap:5px;overflow:visible;padding-bottom:0}
+  .chips.open .chip{justify-content:flex-start;padding:11px 14px;border-radius:12px;border-color:transparent;background:transparent;color:#f3e7d7;font-size:.93rem;white-space:normal;min-height:44px;flex:0 0 auto}
+  .chips.open .chip:hover{background:rgba(255,255,255,.09);color:#fff}
+  .chips.open .side-foot{display:block;margin-top:20px;padding:16px 6px 4px;border-top:1px solid rgba(255,255,255,.13)}
+  .chips.open .side-wa{width:100%;margin-bottom:10px}
+  .chips.open .side-foot small{display:block;color:#c9b096;font-size:.78rem;text-align:center}
+  /* Sliding pill sirf desktop par — mobile par ghalat highlight ka sabab wahi thi */
+  .nav-pill{display:none!important}
+  .chips-inner.has-pill .chip.active{background:linear-gradient(135deg,#ff6a00,#ff9a2e);border-color:transparent;box-shadow:0 8px 22px rgba(255,106,0,.35);color:#fff}
+  section[id],article[id]{scroll-margin-top:84px}
+  h3[id]{scroll-margin-top:84px}
+}
+
+/* --- Mobile single-column fixes --- */
+@media (max-width:860px){
+  .row2,.row3{grid-template-columns:1fr}
+  .dash-kpis{grid-template-columns:1fr 1fr}
+  .vchart{height:200px}
+  .vlabel{font-size:.68rem}
+  .cat-card small{overflow-wrap:break-word}
+  .pkg .pkg-cta .btn{flex:1 1 100%}
+  .th-order{flex-direction:column;align-items:stretch}
+  .th-order .btn{text-align:center}
+  .th-bundle,.th-custom{flex-direction:column;align-items:stretch}
+  .th-bundle-buy{align-items:stretch}
+  .th-bundle-buy .btn{text-align:center}
+}
+@media (max-width:520px){
+  .dash-kpis{grid-template-columns:1fr}
+  .hero h1{font-size:1.8rem;line-height:1.25}
+  /* Music dock compact — footer / cards ke upar nahi aata, width bhi aadhi se kam */
+  .audio-dock{inset-inline-end:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:8px}
+  .audio-dock .music-btn{padding:9px 12px;font-size:.84rem;gap:6px}
+  .audio-dock .sound-btn{padding:9px 12px;font-size:.84rem}
+  .audio-dock .music-eq{display:none}
+  footer{padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+
+/* ===== Prompts Library ===== */
+.prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:860px){.prompt-grid{grid-template-columns:1fr}}
+.prompt-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column}
+.prompt-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.prompt-head h3{font-size:1.14rem;flex:1 1 auto}
+.prompt-tag{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--brand-soft);color:var(--brand-dark);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.prompt-use{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.prompt-text{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.93rem;line-height:1.65;color:var(--ink2);white-space:pre-wrap;overflow-wrap:break-word;margin-bottom:12px}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:14px}
+.prompt-actions{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.copy-ok{font-size:.88rem;font-weight:800;color:var(--brand-dark);min-height:1.2em}
+.prompt-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:18px}
+.formula h3{font-size:1.1rem;margin-bottom:10px}
+.formula ol{margin:0;padding-inline-start:20px;color:var(--ink2);font-size:.94rem}
+.formula li{margin:5px 0}
+
+/* ===== Live Tools ===== */
+.live-status{font-size:.88rem;font-weight:700;color:var(--muted);margin-top:10px}
+.live-status b{color:var(--brand-dark)}
+.coin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin-top:6px}
+.coin{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.coin .c-name{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.95rem;margin-bottom:6px}
+.coin .c-sym{font-size:.72rem;font-weight:800;background:var(--brand-soft);color:var(--brand-dark);padding:2px 8px;border-radius:999px}
+.coin .c-usd{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;font-weight:800;line-height:1.2}
+.coin .c-pkr{font-size:.85rem;color:var(--muted);font-weight:700}
+.coin .chg{font-size:.85rem;font-weight:800;margin-top:4px}
+.chg.up{color:#34d399}
+.chg.dn{color:var(--red)}
+.wx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.wx-now{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;margin-bottom:14px}
+.wx-now .wx-temp{font-family:"Bricolage Grotesque",sans-serif;font-size:2.4rem;font-weight:800;line-height:1}
+.wx-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.wx-day{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.wx-day b{display:block;font-size:.88rem}
+.wx-day .wx-ico{font-size:1.35rem;display:block;margin:4px 0}
+.wx-day span{font-size:.85rem;color:var(--muted);font-weight:700}
+</style>
+
+<style id="ckl-audit-fix">
+@media (max-width:860px){
+  .audio-dock{position:static;justify-content:center;margin:22px auto 30px;padding:0 18px}
+  footer{padding-bottom:36px}
+}
+</style>
 </head>
 <body>
 
 <div class="orb orb-a" aria-hidden="true"></div>
 <div class="orb orb-b" aria-hidden="true"></div>
 
+<div class="mobile-bar"><button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Menu kholein ya band karein">☰ Menu</button><span><b>CKL Tools</b><small>CKL E-Com Solution</small></span></div>
+<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 <div class="wrap">
   <div class="langbar">
     <label for="langSel">🌐 <span data-i18n="lang.label">Language</span></label>
@@ -1056,7 +1208,7 @@
   </div>
 </div>
 
-<nav class="chips" aria-label="Categories">
+<nav class="chips" id="mainNav" aria-label="Categories">
   <div class="side-brand"><span class="side-logo" aria-hidden="true">CKL</span><span class="side-brand-text"><b>CKL Tools</b><small>CKL E-Com Solution</small></span></div>
   <div class="wrap chips-inner">
     <a class="chip" href="#/home" data-view-link="home" style="--chip:#0e7a4a">🏠 Home</a>
@@ -1069,7 +1221,10 @@
     <a class="chip" href="#/software" data-view-link="software" style="--chip:#c62f3b">💻 Software</a>
     <a class="chip" href="#/products" data-view-link="products" style="--chip:#b8860b">📦 Digital Products</a>
     <a class="chip" href="#/themes" data-view-link="themes" style="--chip:#ff6a00">🎨 <span data-i18n="nav.themes">Themes Shop</span></a>
+    <a class="chip" href="#/prompts" data-view-link="prompts" style="--chip:#ff6a00">✍️ Prompts Library</a>
+    <a class="chip" href="#/live" data-view-link="live" style="--chip:#34d399">📡 Live Data Tools</a>
     <a class="chip" href="#/proposal" data-view-link="proposal" style="--chip:#ff6a00">📄 Client Proposal</a>
+    <a class="chip" href="https://ckltools.com/blog/" target="_blank" rel="noopener" style="--chip:#ff6a00">📝 Blog</a>
     <a class="chip" href="#about">🏢 <span data-i18n="nav.about">About Us</span></a>
     <a class="chip" href="#courses">🎓 <span data-i18n="nav.courses">Courses — Coming Soon</span></a>
   </div>
@@ -1083,7 +1238,7 @@
     <div class="sec-head"><h2 data-i18n="dash.h">Dashboard Overview</h2><span class="dash-live">Live Overview</span></div>
     <p class="sec-sub" data-i18n="dash.sub">Is website ke tamam tools, software aur services — ek hi dashboard par. Kisi bhi bar ya tool par click karein, seedha wahan pahunchein.</p>
     <div class="dash-kpis">
-      <div class="kpi"><span class="kpi-ico">🧮</span><span class="kpi-label" data-i18n="dash.k1">Free Tools</span><b><span data-count="41">41</span></b><small data-i18n="dash.k1s">Calculators · File · Video · Country tools</small><span class="kpi-delta">↗ 100% free · no sign-up</span></div>
+      <div class="kpi"><span class="kpi-ico">🧮</span><span class="kpi-label" data-i18n="dash.k1">Free Tools</span><b><span data-count="44">44</span></b><small data-i18n="dash.k1s">Calculators · File · Video · Country tools</small><span class="kpi-delta">↗ 100% free · no sign-up</span></div>
       <div class="kpi"><span class="kpi-ico">🛍️</span><span class="kpi-label" data-i18n="dash.k2">Seller Platforms</span><b><span data-count="8">8</span></b><small data-i18n="dash.k2s">Shopify · Amazon · eBay · Daraz + 4 more</small><span class="kpi-delta">↗ Profit calculators ready</span></div>
       <div class="kpi"><span class="kpi-ico">💻</span><span class="kpi-label" data-i18n="dash.k3">Software Live Demos</span><b><span data-count="5">5</span></b><small data-i18n="dash.k3s">Salon · Restaurant · Gym · School · Hospital</small><span class="kpi-delta">↗ Live demos — try now</span></div>
       <div class="kpi"><span class="kpi-ico">🌐</span><span class="kpi-label" data-i18n="dash.k4">Languages</span><b><span data-count="9">9</span></b><small data-i18n="dash.k4s">English · Urdu · Arabic + 6 more</small><span class="kpi-delta">↗ Urdu bhi shamil hai</span></div>
@@ -1116,7 +1271,7 @@
           </svg>
           <div class="donut-centre"><b>100%</b><span>Free</span></div>
         </div>
-        <p class="donut-sub">41 mein se 41 tools bilkul free hain — koi sign-up nahi, koi card nahi. Sirf business software ke live demo ke baad monthly plan lagta hai.</p>
+        <p class="donut-sub">44 mein se 44 tools bilkul free hain — koi sign-up nahi, koi card nahi. Sirf business software ke live demo ke baad monthly plan lagta hai.</p>
       </div>
     </div>
     <div class="dash-card dash-most">
@@ -1145,6 +1300,8 @@
       <a class="cat-card" href="#/software" style="--cat:#c62f3b"><span class="cat-ico">💻</span><span><b>Business Software</b><small>Salon · Restaurant · Gym · School · Hospital — free registration, 14-day free trial, monthly plans</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/products" style="--cat:#b8860b"><span class="cat-ico">📦</span><span><b>Digital Products</b><small>Canva Templates · Shopify Checklist · Daraz Guide · Freelancing Pack · Shopify Themes</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/proposal" style="--cat:#ff6a00"><span class="cat-ico">📄</span><span><b>Client Proposal</b><small>Website building + social media handling — UK / USA &amp; Pakistan packages, full admin panel included</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/prompts" style="--cat:#ff6a00"><span class="cat-ico">✍️</span><span><b>Prompts Library — NEW</b><small>Fighting · Cartoon · Anime · Logo · Product Ads · Cinematic — professional AI prompts, har type ka apna page, ek click copy</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/live" style="--cat:#34d399"><span class="cat-ico">📡</span><span><b>Live Data Tools — NEW</b><small>Crypto prices live · Currency converter live rates ke saath · Weather live — CoinGecko · ExchangeRate-API · Open-Meteo</small></span><span class="cat-arrow">→</span></a>
     </div>
   </section>
 
@@ -1449,7 +1606,7 @@
             </select></div>
         </div>
         <div class="result"><div class="big" id="curOut">—</div><div class="line"><span><span data-i18n="cur.rate">Rate</span> (1 <span id="curRateFrom">USD</span>)</span><b id="curRateOut">—</b></div></div>
-        <p class="note" data-i18n="cur.note">Rates are indicative, not live — market rates around 30 Nov 2026: 1 USD ≈ 278.5 PKR · 1 GBP ≈ 365 PKR · 1 EUR ≈ 322 PKR · 1 AED ≈ 75.8 PKR · 1 SAR ≈ 74.2 PKR · 1 INR ≈ 3.15 PKR · 1 BDT ≈ 2.28 PKR · 1 CAD ≈ 199 PKR · 1 AUD ≈ 181 PKR · 1 CNY ≈ 39.2 PKR · 1 TRY ≈ 6.63 PKR. Always confirm the real rate with your bank or exchange.</p>
+        <p class="note" id="curNote" data-i18n="cur.note">Rates are indicative, not live — market rates around 30 Nov 2026: 1 USD ≈ 278.5 PKR · 1 GBP ≈ 365 PKR · 1 EUR ≈ 322 PKR · 1 AED ≈ 75.8 PKR · 1 SAR ≈ 74.2 PKR · 1 INR ≈ 3.15 PKR · 1 BDT ≈ 2.28 PKR · 1 CAD ≈ 199 PKR · 1 AUD ≈ 181 PKR · 1 CNY ≈ 39.2 PKR · 1 TRY ≈ 6.63 PKR. Always confirm the real rate with your bank or exchange.</p>
       </article>
 
       <!-- EMI -->
@@ -2417,7 +2574,7 @@ SEO Setup | 1 | 15000</textarea></div>
           </ul>
           <div class="th-order">
             <div class="th-price"><b>$39</b><span>Rs 3,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Mercato%22%20dashboard%20theme%20khareedna%20hai%20%28%2439%20/%20Rs%203%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+            <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/dudecu"><span>Buy on Gumroad</span></a>
           </div>
         </div>
       </article>
@@ -2442,7 +2599,7 @@ SEO Setup | 1 | 15000</textarea></div>
           </ul>
           <div class="th-order">
             <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Glassy%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+            <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/omvbm"><span>Buy on Gumroad</span></a>
           </div>
         </div>
       </article>
@@ -2467,7 +2624,7 @@ SEO Setup | 1 | 15000</textarea></div>
           </ul>
           <div class="th-order">
             <div class="th-price"><b>$45</b><span>Rs 4,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Emerald%22%20dashboard%20theme%20khareedna%20hai%20%28%2445%20/%20Rs%204%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+            <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/wtyzvd"><span>Buy on Gumroad</span></a>
           </div>
         </div>
       </article>
@@ -2492,7 +2649,7 @@ SEO Setup | 1 | 15000</textarea></div>
           </ul>
           <div class="th-order">
             <div class="th-price"><b>$49</b><span>Rs 4,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Ocean%22%20dashboard%20theme%20khareedna%20hai%20%28%2449%20/%20Rs%204%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+            <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/uficze"><span>Buy on Gumroad</span></a>
           </div>
         </div>
       </article>
@@ -2517,7 +2674,7 @@ SEO Setup | 1 | 15000</textarea></div>
           </ul>
           <div class="th-order">
             <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Sunset%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+            <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/fnvsrs"><span>Buy on Gumroad</span></a>
           </div>
         </div>
       </article>
@@ -2542,7 +2699,7 @@ SEO Setup | 1 | 15000</textarea></div>
           </ul>
           <div class="th-order">
             <div class="th-price"><b>$29</b><span>Rs 2,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22Minimal%20Light%22%20dashboard%20theme%20khareedna%20hai%20%28%2429%20/%20Rs%202%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+            <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/dooyo"><span>Buy on Gumroad</span></a>
           </div>
         </div>
       </article>
@@ -2567,7 +2724,7 @@ SEO Setup | 1 | 15000</textarea></div>
           </ul>
           <div class="th-order">
             <div class="th-price"><b>$49</b><span>Rs 4,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22VaultX%22%20dashboard%20theme%20khareedna%20hai%20%28%2449%20/%20Rs%204%2C999%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+            <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/raqgr"><span>Buy on Gumroad</span></a>
           </div>
         </div>
       </article>
@@ -2592,7 +2749,7 @@ SEO Setup | 1 | 15000</textarea></div>
           </ul>
           <div class="th-order">
             <div class="th-price"><b>$45</b><span>Rs 4,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22MediCore%22%20dashboard%20theme%20khareedna%20hai%20%28%2445%20/%20Rs%204%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+            <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/rcaxks"><span>Buy on Gumroad</span></a>
           </div>
         </div>
       </article>
@@ -2617,7 +2774,7 @@ SEO Setup | 1 | 15000</textarea></div>
           </ul>
           <div class="th-order">
             <div class="th-price"><b>$35</b><span>Rs 3,499</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22FitPulse%22%20dashboard%20theme%20khareedna%20hai%20%28%2435%20/%20Rs%203%2C499%29.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+            <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/opvald"><span>Buy on Gumroad</span></a>
           </div>
         </div>
       </article>
@@ -3210,7 +3367,7 @@ SEO Setup | 1 | 15000</textarea></div>
       </div>
       <div class="th-bundle-buy">
         <div class="th-price"><b>$99</b><span>Rs 9,999</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
-        <a class="btn btn-brand" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20%22All%20Themes%20Bundle%22%20khareedna%20hai%20%28%2499%20/%20Rs%209%2C999%29%20%E2%80%94%20saari%20themes%20aur%20free%20future%20updates%20ke%20saath.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">Buy Now</span></a>
+        <a class="btn btn-brand" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/kwdmz"><span>Buy on Gumroad</span></a>
       </div>
     </article>
 
@@ -3222,8 +3379,347 @@ SEO Setup | 1 | 15000</textarea></div>
       <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20apne%20business%20ke%20liye%20ek%20CUSTOM%20dashboard%20theme%20banwana%20hai.%20Details%20aur%20quote%20bata%20dein."><span data-i18n="themes.custom.btn">Request on WhatsApp</span></a>
     </article>
 
-    <p class="note" data-i18n="themes.pay">Pakistan: pay easily with JazzCash / EasyPaisa. UK / USA: order on WhatsApp and we will guide you. Files are delivered on WhatsApp after payment.</p>
-    <p class="note"><b data-i18n="themes.note">Card checkout (Gumroad) coming soon — for now order on WhatsApp.</b></p>
+    <p class="note">Gumroad wale themes: card se payment karein aur files foran download karein — WhatsApp par aane ki zaroorat nahi. Pakistan: JazzCash / EasyPaisa se bhi order ho sakta hai — WhatsApp par order karein, payment ke baad files WhatsApp par mil jayengi.</p>
+    <p class="note"><b>10 products Gumroad par live hain — seedha card checkout aur instant download. Baqi themes ke Gumroad links un ki listing bante hi yahan lag jayenge; tab tak woh themes WhatsApp par order karein.</b></p>
+  </section>
+
+  <!-- ============ PROMPTS LIBRARY — HUB ============ -->
+  <div class="view-top" data-view="prompts">
+    <div class="view-top-row">
+      <a class="back-btn" href="#/home">← Home</a>
+      <span class="view-title" style="color:#ff8a3d">✍️ Prompts Library</span>
+    </div>
+  </div>
+  <section id="prompts" data-view="prompts">
+    <div class="sec-head"><h2>Professional AI Prompts — Har Type, Apna Page</h2></div>
+    <p class="sec-sub">Ye prompts CKL ne khud likhe hain — har prompt mein subject, action, camera, lighting aur style pehle se set hai, taake aap ko sirf apna naam / product badalna pare. Kisi bhi AI image ya video tool (Google Flow, Runway, Kling, Midjourney, DALL·E) mein paste karein aur result dekhein. Har category ka apna page hai — prompt copy karne ke liye ek click ka button har card par hai.</p>
+    <div class="prompt-cats">
+      <a class="cat-card" href="#/prompts-fighting" style="--cat:#e01e37"><span class="cat-ico">🥊</span><span><b>Fighting Prompts</b><small>MMA · Boxing · Martial arts brands — entrances, gym promos, fight-night posters</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/prompts-cartoon" style="--cat:#f59e0b"><span class="cat-ico">🎨</span><span><b>Cartoon Prompts</b><small>3D characters · Kids learning cartoons · Brand mascots &amp; stickers</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/prompts-anime" style="--cat:#7c6bd9"><span class="cat-ico">⛩️</span><span><b>Anime Prompts</b><small>Action scenes · Original character sheets · Lo-fi loops</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/prompts-logo" style="--cat:#b8860b"><span class="cat-ico">💎</span><span><b>Logo &amp; Brand Prompts</b><small>Minimal logos · Luxury monograms · Mascot logos</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/prompts-product" style="--cat:#0e7a4a"><span class="cat-ico">📸</span><span><b>Product Ad Prompts</b><small>Hero shots · UGC videos · Food commercials</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/prompts-cinematic" style="--cat:#22a8ff"><span class="cat-ico">🎬</span><span><b>Cinematic Reel Prompts</b><small>Macro B-roll · Before / after · Founder stories</small></span><span class="cat-arrow">→</span></a>
+    </div>
+    <div class="formula">
+      <h3>CKL Prompt Formula — har achha prompt in 6 cheezon se banta hai</h3>
+      <ol>
+        <li><b>Subject</b> — kaun / kya hai (fighter, product, character) — pehli line mein wazeh.</li>
+        <li><b>Action</b> — kya ho raha hai (chal raha hai, punch maar raha hai, muskura raha hai).</li>
+        <li><b>Camera</b> — angle aur movement (slow push-in, tracking shot, macro orbit).</li>
+        <li><b>Lighting &amp; mood</b> — (golden hour, dramatic rim light, soft studio light).</li>
+        <li><b>Style</b> — (cinematic commercial, Pixar-style 3D, flat vector, UGC phone look).</li>
+        <li><b>Negative prompt</b> — jo NAHI chahiye: no text, no watermark, no distorted hands, no extra fingers.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PROMPTS — FIGHTING ============ -->
+  <div class="view-top" data-view="prompts-fighting">
+    <div class="view-top-row">
+      <a class="back-btn" href="#/prompts">← Prompts Library</a>
+      <span class="view-title" style="color:#ff5b74">🥊 Fighting Prompts</span>
+    </div>
+    <nav class="subnav" aria-label="Prompt categories">
+      <a href="#/prompts-cartoon">🎨 Cartoon</a><a href="#/prompts-anime">⛩️ Anime</a><a href="#/prompts-logo">💎 Logo &amp; Brand</a><a href="#/prompts-product">📸 Product Ads</a><a href="#/prompts-cinematic">🎬 Cinematic Reels</a>
+    </nav>
+  </div>
+  <section id="prompt-fighting" data-view="prompts-fighting">
+    <div class="sec-head"><h2>Fighting &amp; Combat Sports Prompts</h2></div>
+    <p class="sec-sub">MMA, boxing aur martial-arts brands ke liye — gym promos, fighter intros aur event posters. Apne gym / brand ka naam aur colours badal kar use karein.</p>
+    <div class="prompt-grid">
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Champion Entrance — MMA Brand Intro</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: gym / MMA brand ki intro reel, fighter profile video.</p>
+        <div class="prompt-text">Cinematic slow-motion shot of a professional MMA fighter walking through a dark tunnel toward a bright octagon, hood up, hands wrapped, focused expression, light haze in the air, dramatic rim lighting in deep red and gold, camera tracking backwards at waist height, blurred crowd bokeh in the background, ultra-detailed skin texture, light film grain, epic sports-brand commercial style</div>
+        <div class="prompt-meta"><span>Aspect: 9:16 ya 16:9</span><span>Negative: no text, no watermark, no distorted hands</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Boxing Gym Promo — Heavy Bag Work</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: boxing gym ki ad reel, training-center promo.</p>
+        <div class="prompt-text">Dynamic orbiting shot around a boxer hitting a heavy bag in a gritty industrial gym, chalk dust floating in shafts of window light, sweat particles frozen mid-air, black and orange brand palette, fast push-in on the final power punch, shallow depth of field, high-contrast cinematic colour grade</div>
+        <div class="prompt-meta"><span>Aspect: 9:16</span><span>Negative: no text, no logo, no extra people</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Fight Night Poster — Event Key Art</h3><span class="prompt-tag">Image</span></div>
+        <p class="prompt-use">Best for: fight event poster, match announcement post (upar title ki jagah khaali rakhi gayi hai).</p>
+        <div class="prompt-text">Professional fight-event key art: two fighters standing back to back in fighting stances, dramatic split lighting — cool blue on one side, warm orange on the other — dark smoky arena background with a single spotlight cone from above, empty copy space at the top for the event title, ultra sharp details, magazine poster quality</div>
+        <div class="prompt-meta"><span>Aspect: 4:5</span><span>Negative: no text, no watermark, no crowd faces</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Martial Arts Academy — Kids Class Promo</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: karate / taekwondo academy ki family-friendly ad.</p>
+        <div class="prompt-text">Bright, positive video of young martial-arts students in clean white uniforms practising a synchronised kata in a modern dojo, instructor guiding them with a smile, soft natural light from large windows, camera slowly dollying sideways, safe and disciplined atmosphere, academy brand colours on the wall padding, wholesome commercial style</div>
+        <div class="prompt-meta"><span>Aspect: 16:9 ya 9:16</span><span>Negative: no text, no aggressive mood, no weapons</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROMPTS — CARTOON ============ -->
+  <div class="view-top" data-view="prompts-cartoon">
+    <div class="view-top-row">
+      <a class="back-btn" href="#/prompts">← Prompts Library</a>
+      <span class="view-title" style="color:#ffb020">🎨 Cartoon Prompts</span>
+    </div>
+    <nav class="subnav" aria-label="Prompt categories">
+      <a href="#/prompts-fighting">🥊 Fighting</a><a href="#/prompts-anime">⛩️ Anime</a><a href="#/prompts-logo">💎 Logo &amp; Brand</a><a href="#/prompts-product">📸 Product Ads</a><a href="#/prompts-cinematic">🎬 Cinematic Reels</a>
+    </nav>
+  </div>
+  <section id="prompt-cartoon" data-view="prompts-cartoon">
+    <div class="sec-head"><h2>Cartoon Prompts</h2></div>
+    <p class="sec-sub">Kids channels, explainer videos aur brand mascots ke liye — har prompt mein style, palette aur background pehle se set hai.</p>
+    <div class="prompt-grid">
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>3D Explainer Character — Shopkeeper</h3><span class="prompt-tag">Image / Video</span></div>
+        <p class="prompt-use">Best for: business explainer videos, product ke saath khara character.</p>
+        <div class="prompt-text">Friendly 3D animated cartoon character of a young shopkeeper with a big smile, waving at the camera with one hand and pointing with the other to the empty space beside him (kept free for product placement), soft studio lighting, smooth Pixar-style render, bright orange and cream colour palette, clean simple background, cheerful expression</div>
+        <div class="prompt-meta"><span>Aspect: 16:9 ya 1:1</span><span>Negative: no text, no scary expressions, no extra fingers</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Kids Learning — Counting with Animals</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: bachon ke learning channel ki counting / ABC videos.</p>
+        <div class="prompt-text">Colourful 2D cartoon scene for a children's learning video: cute cartoon animals counting bright red apples on a tree, one apple bouncing in with a soft pop for each new number, rounded friendly shapes, pastel colours, gentle slow camera zoom, playful and safe style for ages 3 to 6, clean empty sky area at the top for adding numbers later</div>
+        <div class="prompt-meta"><span>Aspect: 16:9</span><span>Negative: no text, no letters, no dark colours</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Brand Mascot — Sticker Style</h3><span class="prompt-tag">Image</span></div>
+        <p class="prompt-use">Best for: WhatsApp stickers, social media mascot, delivery / service brands.</p>
+        <div class="prompt-text">Cute cartoon mascot of a happy delivery rider on a small scooter giving a thumbs up, thick clean outlines, flat vector sticker style with a bold white border, orange helmet and jacket, plain white background, centred composition, designed to work as a WhatsApp sticker and social media mascot</div>
+        <div class="prompt-meta"><span>Aspect: 1:1</span><span>Negative: no text, no photo-realism, no busy background</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Comic Panel — 4-Frame Story</h3><span class="prompt-tag">Image</span></div>
+        <p class="prompt-use">Best for: Instagram comic posts, moral-story carousels.</p>
+        <div class="prompt-text">Four-panel cartoon comic strip with the same two characters in every panel (a clever fox and a slow tortoise) telling a short visual story about patience, consistent character design and outfits across all panels, bright flat colours, clean panel borders with white gutters, empty speech bubbles to fill in later</div>
+        <div class="prompt-meta"><span>Aspect: 1:1</span><span>Negative: no written words inside bubbles, no style change between panels</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROMPTS — ANIME ============ -->
+  <div class="view-top" data-view="prompts-anime">
+    <div class="view-top-row">
+      <a class="back-btn" href="#/prompts">← Prompts Library</a>
+      <span class="view-title" style="color:#a794ff">⛩️ Anime Prompts</span>
+    </div>
+    <nav class="subnav" aria-label="Prompt categories">
+      <a href="#/prompts-fighting">🥊 Fighting</a><a href="#/prompts-cartoon">🎨 Cartoon</a><a href="#/prompts-logo">💎 Logo &amp; Brand</a><a href="#/prompts-product">📸 Product Ads</a><a href="#/prompts-cinematic">🎬 Cinematic Reels</a>
+    </nav>
+  </div>
+  <section id="prompt-anime" data-view="prompts-anime">
+    <div class="sec-head"><h2>Anime Prompts</h2></div>
+    <p class="sec-sub">Anime channels aur fan-art pages ke liye — action scenes, original characters aur loop backgrounds. Apne original characters banayein, kisi mashhoor series ke characters copy na karein.</p>
+    <div class="prompt-grid">
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Anime Duel — Rainy Rooftop Clash</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: anime edit channels, action AMV intros.</p>
+        <div class="prompt-text">High-energy anime action scene: two original swordsmen clash on a rainy Tokyo rooftop at night, sparks flying on blade impact, neon signs reflecting on wet concrete, dramatic speed lines, one slow-motion close-up of determined eyes, studio-quality 2D anime, cinematic composition</div>
+        <div class="prompt-meta"><span>Aspect: 16:9</span><span>Negative: no text, no watermark, no existing anime characters</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Original Hero — Character Sheet</h3><span class="prompt-tag">Image</span></div>
+        <p class="prompt-use">Best for: apna original anime character design karna (series / manga ki bunyad).</p>
+        <div class="prompt-text">Original anime character design sheet: front, side and back views of a teenage hero with spiky dark hair and a red scarf, school-uniform-inspired outfit mixed with modern streetwear, clean line art, flat colour palette swatches shown beside the character, plain white background, professional model-sheet layout</div>
+        <div class="prompt-meta"><span>Aspect: 16:9</span><span>Negative: no text, no logos, no copied character designs</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Lo-Fi Anime Loop — Rainy Study Room</h3><span class="prompt-tag">Video · Loop</span></div>
+        <p class="prompt-use">Best for: lo-fi / study channels ke background loops, live-stream screens.</p>
+        <div class="prompt-text">Cosy lo-fi anime loop: a girl studying at a wooden desk beside a rainy window at dusk, warm lamp light, steam rising from a cup of tea, small plants on the windowsill, gentle rain animation on the glass, muted warm colours, seamless 10-second loop, calm relaxing mood</div>
+        <div class="prompt-meta"><span>Aspect: 16:9</span><span>Negative: no text, no camera movement, no sudden changes</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROMPTS — LOGO & BRAND ============ -->
+  <div class="view-top" data-view="prompts-logo">
+    <div class="view-top-row">
+      <a class="back-btn" href="#/prompts">← Prompts Library</a>
+      <span class="view-title" style="color:#f5b93f">💎 Logo &amp; Brand Prompts</span>
+    </div>
+    <nav class="subnav" aria-label="Prompt categories">
+      <a href="#/prompts-fighting">🥊 Fighting</a><a href="#/prompts-cartoon">🎨 Cartoon</a><a href="#/prompts-anime">⛩️ Anime</a><a href="#/prompts-product">📸 Product Ads</a><a href="#/prompts-cinematic">🎬 Cinematic Reels</a>
+    </nav>
+  </div>
+  <section id="prompt-logo" data-view="prompts-logo">
+    <div class="sec-head"><h2>Logo &amp; Brand Identity Prompts</h2></div>
+    <p class="sec-sub">Logo prompts ka golden rule: hamesha "plain background, vector, no mockup" likhein — warna AI visiting-card aur signboard ki photo bana deta hai, asal logo nahi.</p>
+    <div class="prompt-grid">
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Minimal Tech Logo — Geometric Mark</h3><span class="prompt-tag">Image</span></div>
+        <p class="prompt-use">Best for: software, agency aur tech startup logos.</p>
+        <div class="prompt-text">Minimalist logo design for a technology brand: a geometric falcon head formed from sharp clean triangles, single-weight confident lines, deep navy and orange colour pairing, centred on a plain white background, flat vector logo style, presentation-ready, generous empty space around the mark</div>
+        <div class="prompt-meta"><span>Aspect: 1:1</span><span>Negative: no text, no mockup, no 3D, no gradients on background</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Luxury Gold Monogram</h3><span class="prompt-tag">Image</span></div>
+        <p class="prompt-use">Best for: jewellery, perfume, premium boutique brands. Apne initials prompt mein badal dein.</p>
+        <div class="prompt-text">Elegant luxury logo: interlocked gold monogram letters "A Z" inside a thin double circle, subtle embossed foil effect, on a dark charcoal background, premium jewellery-brand feel, perfectly symmetrical, ultra-clean vector style, high detail</div>
+        <div class="prompt-meta"><span>Aspect: 1:1</span><span>Negative: no extra text, no mockup, no photograph of objects</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Mascot Logo — Gym / Sports Brand</h3><span class="prompt-tag">Image</span></div>
+        <p class="prompt-use">Best for: gym, fighting club, esports team logos.</p>
+        <div class="prompt-text">Bold mascot logo of a roaring lion head wearing a sports headband, strong angular vector shapes, orange black and white palette, fierce but clean expression, centred on a plain solid background, esports logo style, sharp edges, ready to place on shirts and banners</div>
+        <div class="prompt-meta"><span>Aspect: 1:1</span><span>Negative: no text, no photo-realism, no extra animals</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROMPTS — PRODUCT ADS ============ -->
+  <div class="view-top" data-view="prompts-product">
+    <div class="view-top-row">
+      <a class="back-btn" href="#/prompts">← Prompts Library</a>
+      <span class="view-title" style="color:#4ade80">📸 Product Ad Prompts</span>
+    </div>
+    <nav class="subnav" aria-label="Prompt categories">
+      <a href="#/prompts-fighting">🥊 Fighting</a><a href="#/prompts-cartoon">🎨 Cartoon</a><a href="#/prompts-anime">⛩️ Anime</a><a href="#/prompts-logo">💎 Logo &amp; Brand</a><a href="#/prompts-cinematic">🎬 Cinematic Reels</a>
+    </nav>
+  </div>
+  <section id="prompt-product" data-view="prompts-product">
+    <div class="sec-head"><h2>Product Ad Prompts</h2></div>
+    <p class="sec-sub">Shopify / Daraz sellers ke liye — apni product photo ko reference bana kar ye prompts use karein, taake ad bilkul aap ki hi product jaisa lage.</p>
+    <div class="prompt-grid">
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Product Hero Shot — Premium Perfume</h3><span class="prompt-tag">Image</span></div>
+        <p class="prompt-use">Best for: perfume, cosmetics, premium product ki main ad image.</p>
+        <div class="prompt-text">Premium product photography of a luxury perfume bottle standing on wet black stone, dramatic side lighting, fine mist in the air, water droplets on the glass, deep shadows with a warm golden glow behind the bottle, advertising-campaign quality, centred composition with empty copy space at the top</div>
+        <div class="prompt-meta"><span>Aspect: 4:5</span><span>Negative: no text, no hands, no extra bottles</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>UGC Video — Skincare Review Style</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: TikTok / Reels style product ads jo "ad" na lagein.</p>
+        <div class="prompt-text">Realistic UGC-style vertical video: a young woman in natural home lighting holds a skincare jar close to the camera as if recommending it to a friend, then applies a small amount on her cheek with a satisfied smile, authentic phone-video look, soft daylight from a window, casual and trustworthy energy</div>
+        <div class="prompt-meta"><span>Aspect: 9:16</span><span>Negative: no text overlays, no studio lighting, no filters look</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Food Ad — Burger Steam Shot</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: restaurant / fast-food reels aur menu ads.</p>
+        <div class="prompt-text">Appetising food commercial shot: a gourmet burger on a dark wooden board, steam rising from the patty, a slow cheese pull as the top bun lifts, warm kitchen lights blurred in the background, slow push-in camera movement, rich saturated colours, restaurant advertising quality</div>
+        <div class="prompt-meta"><span>Aspect: 9:16 ya 1:1</span><span>Negative: no text, no hands, no plastic-looking food</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROMPTS — CINEMATIC ============ -->
+  <div class="view-top" data-view="prompts-cinematic">
+    <div class="view-top-row">
+      <a class="back-btn" href="#/prompts">← Prompts Library</a>
+      <span class="view-title" style="color:#7ab5e8">🎬 Cinematic Reel Prompts</span>
+    </div>
+    <nav class="subnav" aria-label="Prompt categories">
+      <a href="#/prompts-fighting">🥊 Fighting</a><a href="#/prompts-cartoon">🎨 Cartoon</a><a href="#/prompts-anime">⛩️ Anime</a><a href="#/prompts-logo">💎 Logo &amp; Brand</a><a href="#/prompts-product">📸 Product Ads</a>
+    </nav>
+  </div>
+  <section id="prompt-cinematic" data-view="prompts-cinematic">
+    <div class="sec-head"><h2>Cinematic Reel Prompts</h2></div>
+    <p class="sec-sub">Brands ki reels ke liye film-grade prompts — macro B-roll, transformation videos aur founder stories.</p>
+    <div class="prompt-grid">
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Macro B-Roll — Luxury Watch</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: watch, jewellery aur premium product reels.</p>
+        <div class="prompt-text">Extreme macro cinematic shot of a luxury wristwatch, camera slowly orbiting the dial as a sweep of light travels across brushed metal and glass, reflections dancing on the surface, dark elegant background, shallow depth of field, high-end commercial grade</div>
+        <div class="prompt-meta"><span>Aspect: 9:16</span><span>Negative: no text, no hands, no fast movement</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Before / After — Interior Makeover</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: interior design, furniture aur renovation brands (Dubai Interior style pages ke liye perfect).</p>
+        <div class="prompt-text">Cinematic transformation video of a living room changing from plain and empty to a warm modern interior, camera gliding forward in one continuous shot, light shifting from cold grey to golden as furniture, curtains and décor appear smoothly one by one, interior-design brand reel style</div>
+        <div class="prompt-meta"><span>Aspect: 9:16</span><span>Negative: no text, no people, no jump cuts</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+      <article class="prompt-card">
+        <div class="prompt-head"><h3>Founder Story — Workshop Portrait</h3><span class="prompt-tag">Video · 10s</span></div>
+        <p class="prompt-use">Best for: business ki "hamari kahani" wali brand reels.</p>
+        <div class="prompt-text">Cinematic portrait video of a craftsman in his workshop who looks up from his work and smiles at the camera, golden-hour light streaming through a dusty window, tools softly blurred in the background, slow dolly-in movement, honest documentary feel, brand-story quality</div>
+        <div class="prompt-meta"><span>Aspect: 9:16 ya 16:9</span><span>Negative: no text, no acting look, no fast cuts</span></div>
+        <div class="prompt-actions"><button type="button" class="btn btn-brand copy-btn">📋 Copy Prompt</button><span class="copy-ok" aria-live="polite"></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ LIVE DATA TOOLS ============ -->
+  <div class="view-top" data-view="live">
+    <div class="view-top-row">
+      <a class="back-btn" href="#/home">← Home</a>
+      <span class="view-title" style="color:#34d399">📡 Live Data Tools</span>
+    </div>
+    <nav class="subnav" aria-label="Live tools">
+      <a href="#live-crypto"><i class="dot" style="background:#f5b93f"></i>Crypto Prices — Live</a>
+      <a href="#live-currency"><i class="dot" style="background:#34d399"></i>Currency — Live Rates</a>
+      <a href="#live-weather"><i class="dot" style="background:#7ab5e8"></i>Weather — Live</a>
+    </nav>
+  </div>
+  <section id="live-tools" data-view="live">
+    <div class="sec-head"><h2>Live Data Tools</h2><span class="dash-live">Live</span></div>
+    <p class="sec-sub">Ye teeno tools asal live data use karte hain — crypto prices CoinGecko se, currency rates ExchangeRate-API (open.er-api.com) se aur weather Open-Meteo se, seedha aap ke browser mein. Koi sign-up nahi, koi key nahi.</p>
+    <div class="tools-grid">
+      <article class="tool wide" id="live-crypto">
+        <span class="tool-tag tag-gold">CoinGecko · Live</span>
+        <h3>🪙 Crypto Prices — Live</h3>
+        <p class="desc">Bitcoin, Ethereum aur top coins ki live qeemat USD aur PKR mein, 24 ghante ki tabdeeli ke saath. Har 60 second mein khud refresh hoti hai.</p>
+        <div class="coin-grid" id="cryptoGrid"><p class="note">Live prices load ho rahi hain…</p></div>
+        <p class="live-status" id="cryptoStatus">Status: connecting…</p>
+        <div class="actions"><button type="button" class="btn btn-brand" id="cryptoRefresh">↻ Refresh Prices</button></div>
+      </article>
+
+      <article class="tool wide" id="live-currency">
+        <span class="tool-tag tag-green">open.er-api.com · Live Rates</span>
+        <h3>💱 Currency Converter — Live Rates</h3>
+        <p class="desc">Page khulte hi taaza exchange rates load hote hain — neeche "Updated" mein rate ki date bhi dikhti hai. Agar internet ki wajah se live rate na mile to purane indicative rates par hisaab hota hai aur wazeh likha aata hai.</p>
+        <div class="row3">
+          <div class="field"><label for="lvAmt">Amount</label><input id="lvAmt" type="number" inputmode="decimal" value="100" min="0" /></div>
+          <div class="field"><label for="lvFrom">From</label>
+            <select id="lvFrom">
+              <option value="USD" selected>USD — US Dollar</option><option value="PKR">PKR — Pakistani Rupee</option><option value="GBP">GBP — British Pound</option><option value="EUR">EUR — Euro</option><option value="AED">AED — UAE Dirham</option><option value="SAR">SAR — Saudi Riyal</option><option value="INR">INR — Indian Rupee</option><option value="BDT">BDT — Bangladeshi Taka</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="CNY">CNY — Chinese Yuan</option><option value="TRY">TRY — Turkish Lira</option>
+            </select></div>
+          <div class="field"><label for="lvTo">To</label>
+            <select id="lvTo">
+              <option value="PKR" selected>PKR — Pakistani Rupee</option><option value="USD">USD — US Dollar</option><option value="GBP">GBP — British Pound</option><option value="EUR">EUR — Euro</option><option value="AED">AED — UAE Dirham</option><option value="SAR">SAR — Saudi Riyal</option><option value="INR">INR — Indian Rupee</option><option value="BDT">BDT — Bangladeshi Taka</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="CNY">CNY — Chinese Yuan</option><option value="TRY">TRY — Turkish Lira</option>
+            </select></div>
+        </div>
+        <div class="result"><div class="big" id="lvOut">—</div><div class="line"><span>Rate (1 <span id="lvRateFrom">USD</span>)</span><b id="lvRateOut">—</b></div></div>
+        <p class="live-status" id="lvStatus">Status: live rates load ho rahe hain…</p>
+        <div class="actions"><button type="button" class="btn btn-ghost" id="lvSwap">⇄ Swap Currencies</button><button type="button" class="btn btn-brand" id="lvRefresh">↻ Reload Live Rates</button></div>
+      </article>
+
+      <article class="tool wide" id="live-weather">
+        <span class="tool-tag tag-blue">Open-Meteo · Live</span>
+        <h3>🌦️ Weather — Live</h3>
+        <p class="desc">Duniya ke kisi bhi sheher ka live weather — abhi ka temperature, mehsoos hone wala darja, hawa, nami — aur agle 7 din ki forecast.</p>
+        <div class="wx-chips">
+          <button type="button" class="chip wx-chip" data-city="Chakwal">Chakwal</button>
+          <button type="button" class="chip wx-chip" data-city="Lahore">Lahore</button>
+          <button type="button" class="chip wx-chip" data-city="Karachi">Karachi</button>
+          <button type="button" class="chip wx-chip" data-city="Islamabad">Islamabad</button>
+          <button type="button" class="chip wx-chip" data-city="Dubai">Dubai</button>
+          <button type="button" class="chip wx-chip" data-city="London">London</button>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="wxCity">Sheher ka naam (English)</label><input id="wxCity" type="text" value="Chakwal" placeholder="e.g. Multan, Riyadh, New York" /></div>
+          <div class="field"><label aria-hidden="true">&nbsp;</label><button type="button" class="btn btn-brand" id="wxBtn" style="width:100%">🔍 Live Weather Dekhein</button></div>
+        </div>
+        <div id="wxOut"><p class="note">Weather load ho raha hai…</p></div>
+      </article>
+    </div>
   </section>
 
   <section id="smm-services" data-view="smm">
@@ -4243,6 +4739,11 @@ SEO Setup | 1 | 15000</textarea></div>
         <span class="lk-desc" data-i18n="lk.fb.d">Our official Facebook Page — posts, videos and course updates</span>
         <span class="lk-url">facebook.com — CKL E-Com Solution Page</span>
       </a>
+      <a class="link-card" href="https://ckltools.com/blog/" target="_blank" rel="noopener">
+        <span class="lk-name">Blog — CKL Tools</span>
+        <span class="lk-desc">E-commerce guides, calculator tips and seller articles from CKL</span>
+        <span class="lk-url">ckltools.com/blog</span>
+      </a>
       <a class="link-card" href="https://dollarlabmoney.blogspot.com" target="_blank" rel="noopener">
         <span class="lk-name">Blog — Dollar Lab</span>
         <span class="lk-desc" data-i18n="lk.blog1.d">Money and finance articles from the Dollar Lab channel</span>
@@ -4483,6 +4984,16 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     el("curRateOut").textContent = "= " + to + " " + (PKRper[from] / PKRper[to]).toLocaleString("en-US",{maximumFractionDigits:4});
   }
   bind(["curAmt","curFrom","curTo"], currency);
+  /* Live rates — open.er-api.com se; fail ho to indicative rates hi rehte hain */
+  try {
+    fetch("https://open.er-api.com/v6/latest/USD").then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.rates || !d.rates.PKR) return;
+      Object.keys(PKRper).forEach(function(k){ if (d.rates[k]) PKRper[k] = d.rates.PKR / d.rates[k]; });
+      currency();
+      var cn = el("curNote");
+      if (cn) cn.textContent = "Live rates — abhi update hue (source: open.er-api.com" + (d.time_last_update_utc ? ", " + d.time_last_update_utc : "") + "). Bank / exchange ka rate thora mukhtalif ho sakta hai.";
+    }).catch(function(){});
+  } catch (e) {}
 
   /* ---- EMI ---- */
   function emi(){
@@ -7742,7 +8253,7 @@ jpSal();
   if (!dash) return;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var nums = dash.querySelectorAll("[data-count]");
-  var COUNT_MS = 4000; /* count-up ki muddat — 4 second, wazeh slow */
+  var COUNT_MS = 2400; /* count-up ki muddat — mobile par 0 par atke na rahein */
   function countUp(elm){
     var target = parseInt(elm.getAttribute("data-count"), 10) || 0;
     if (elm._crf) cancelAnimationFrame(elm._crf);
@@ -7763,7 +8274,7 @@ jpSal();
   function resetNums(){
     for (var i = 0; i < nums.length; i++){
       if (nums[i]._crf) cancelAnimationFrame(nums[i]._crf);
-      nums[i].textContent = 0;
+      nums[i].textContent = parseInt(nums[i].getAttribute("data-count"), 10) || 0;
     }
   }
   function playCharts(){
@@ -8306,6 +8817,183 @@ jpSal();
       }
     });
   }
+})();
+</script>
+
+<script>
+/* ===== Dec 9 update — hamburger menu, prompt copy, live tools ===== */
+(function(){
+  "use strict";
+  /* ---------- Hamburger drawer (mobile) ---------- */
+  var nav = document.querySelector(".chips");
+  var menuBtn = document.getElementById("menuBtn");
+  var backdrop = document.getElementById("navBackdrop");
+  function setMenu(open){
+    if (!nav) return;
+    nav.classList.toggle("open", open);
+    if (backdrop) backdrop.classList.toggle("show", open);
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  if (menuBtn) menuBtn.addEventListener("click", function(){ setMenu(!nav.classList.contains("open")); });
+  if (backdrop) backdrop.addEventListener("click", function(){ setMenu(false); });
+  if (nav) nav.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+
+  /* ---------- Prompt copy buttons ---------- */
+  document.addEventListener("click", function(e){
+    var btn = e.target && e.target.closest ? e.target.closest(".copy-btn") : null;
+    if (!btn) return;
+    var card = btn.closest(".prompt-card");
+    if (!card) return;
+    var txt = card.querySelector(".prompt-text");
+    var ok = card.querySelector(".copy-ok");
+    if (!txt) return;
+    var text = txt.textContent.replace(/\s+/g, " ").trim();
+    function done(){
+      if (ok){ ok.textContent = "✓ Copied — ab apne AI tool mein paste karein"; setTimeout(function(){ ok.textContent = ""; }, 3200); }
+      btn.textContent = "✓ Copied";
+      setTimeout(function(){ btn.textContent = "📋 Copy Prompt"; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (err) { if (ok) ok.textContent = "Copy nahi ho saka — text select karke khud copy karein"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- Crypto — CoinGecko live ---------- */
+  var COINS = [
+    ["bitcoin","Bitcoin","BTC"],["ethereum","Ethereum","ETH"],["tether","Tether","USDT"],
+    ["binancecoin","BNB","BNB"],["solana","Solana","SOL"],["ripple","XRP","XRP"],
+    ["dogecoin","Dogecoin","DOGE"],["cardano","Cardano","ADA"]
+  ];
+  var cryptoGrid = document.getElementById("cryptoGrid");
+  var cryptoStatus = document.getElementById("cryptoStatus");
+  function fmtUSD(v){ return "$" + Number(v).toLocaleString("en-US",{maximumFractionDigits: v < 1 ? 4 : 2, minimumFractionDigits: v < 1 ? 2 : 2}); }
+  function fmtPKR(v){ return "Rs " + Math.round(Number(v)).toLocaleString("en-US"); }
+  function loadCrypto(){
+    if (!cryptoGrid) return;
+    if (cryptoStatus) cryptoStatus.textContent = "Status: live prices load ho rahi hain…";
+    fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,binancecoin,solana,ripple,dogecoin,cardano&vs_currencies=usd,pkr&include_24hr_change=true&include_last_updated_at=true")
+      .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(d){
+        cryptoGrid.innerHTML = "";
+        var updated = null;
+        COINS.forEach(function(c){
+          var p = d[c[0]]; if (!p) return;
+          if (p.last_updated_at) updated = p.last_updated_at;
+          var chg = p.usd_24h_change || 0;
+          var div = document.createElement("div");
+          div.className = "coin";
+          div.innerHTML = '<div class="c-name">' + c[1] + ' <span class="c-sym">' + c[2] + '</span></div>' +
+            '<div class="c-usd">' + fmtUSD(p.usd) + '</div>' +
+            '<div class="c-pkr">' + fmtPKR(p.pkr) + '</div>' +
+            '<div class="chg ' + (chg >= 0 ? "up" : "dn") + '">' + (chg >= 0 ? "▲ +" : "▼ ") + chg.toFixed(2) + '% · 24h</div>';
+          cryptoGrid.appendChild(div);
+        });
+        if (cryptoStatus) cryptoStatus.innerHTML = "Status: <b>LIVE</b> · Source: CoinGecko" + (updated ? " · Updated: " + new Date(updated * 1000).toLocaleTimeString() : "") + " · Auto-refresh: 60s";
+      })
+      .catch(function(){
+        if (cryptoStatus) cryptoStatus.textContent = "Status: live prices load nahi ho sakin (CoinGecko limit ya internet) — Refresh dabayein.";
+        if (!cryptoGrid.children.length || cryptoGrid.querySelector(".note")) cryptoGrid.innerHTML = '<p class="note">Abhi data nahi mila — thodi der mein Refresh karein.</p>';
+      });
+  }
+  var crBtn = document.getElementById("cryptoRefresh");
+  if (crBtn) crBtn.addEventListener("click", loadCrypto);
+  if (cryptoGrid){ loadCrypto(); setInterval(loadCrypto, 60000); }
+
+  /* ---------- Currency — live rates (open.er-api.com) ---------- */
+  var lvRates = null, lvUpdated = "";
+  var FALLBACK = { USD:1, PKR:278.5, GBP:0.763, EUR:0.865, AED:3.6725, SAR:3.75, INR:88.4, BDT:122.2, CAD:1.40, AUD:1.538, CNY:7.11, TRY:42.0 };
+  var lvAmt = document.getElementById("lvAmt"), lvFrom = document.getElementById("lvFrom"), lvTo = document.getElementById("lvTo");
+  var lvOut = document.getElementById("lvOut"), lvRateOut = document.getElementById("lvRateOut"), lvRateFrom = document.getElementById("lvRateFrom"), lvStatus = document.getElementById("lvStatus");
+  function lvConvert(){
+    if (!lvAmt || !lvOut) return;
+    var rates = lvRates || FALLBACK;
+    var amt = parseFloat(lvAmt.value) || 0, f = lvFrom.value, t = lvTo.value;
+    if (!rates[f] || !rates[t]) return;
+    var out = amt / rates[f] * rates[t];
+    var dec = (t === "PKR" || t === "INR" || t === "BDT") ? 0 : 2;
+    lvOut.textContent = t + " " + out.toLocaleString("en-US",{minimumFractionDigits:dec, maximumFractionDigits:dec});
+    lvRateFrom.textContent = f;
+    lvRateOut.textContent = "= " + t + " " + (rates[t] / rates[f]).toLocaleString("en-US",{maximumFractionDigits:4});
+  }
+  function loadRates(){
+    if (lvStatus) lvStatus.textContent = "Status: live rates load ho rahe hain…";
+    fetch("https://open.er-api.com/v6/latest/USD")
+      .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(d){
+        if (!d || !d.rates || !d.rates.PKR) throw new Error("bad data");
+        lvRates = d.rates; lvUpdated = d.time_last_update_utc || "";
+        lvConvert();
+        if (lvStatus) lvStatus.innerHTML = "Status: <b>LIVE rates</b> · Source: open.er-api.com" + (lvUpdated ? " · Updated: " + lvUpdated : "");
+      })
+      .catch(function(){
+        lvRates = null; lvConvert();
+        if (lvStatus) lvStatus.textContent = "Status: live rates nahi mile — indicative rates (30 Nov 2026) par hisaab ho raha hai. Reload dabayein.";
+      });
+  }
+  if (lvAmt){
+    [lvAmt, lvFrom, lvTo].forEach(function(el){ el.addEventListener("input", lvConvert); el.addEventListener("change", lvConvert); });
+    var sw = document.getElementById("lvSwap");
+    if (sw) sw.addEventListener("click", function(){ var v = lvFrom.value; lvFrom.value = lvTo.value; lvTo.value = v; lvConvert(); });
+    var rf = document.getElementById("lvRefresh");
+    if (rf) rf.addEventListener("click", loadRates);
+    lvConvert(); loadRates();
+  }
+
+  /* ---------- Weather — Open-Meteo live ---------- */
+  var wxOut = document.getElementById("wxOut");
+  var WXC = {0:["☀️","Saaf aasman"],1:["🌤️","Zyada tar saaf"],2:["⛅","Thode badal"],3:["☁️","Badal chhaye"],45:["🌫️","Dhund"],48:["🌫️","Dhund"],51:["🌦️","Halki boonda-bandi"],53:["🌦️","Boonda-bandi"],55:["🌦️","Boonda-bandi"],61:["🌧️","Halki barish"],63:["🌧️","Barish"],65:["🌧️","Tez barish"],66:["🌧️","Jamti barish"],67:["🌧️","Jamti barish"],71:["🌨️","Halki barf"],73:["🌨️","Barf"],75:["🌨️","Tez barf"],77:["🌨️","Barf ke daane"],80:["🌦️","Barish ke jhakkar"],81:["🌧️","Barish ke jhakkar"],82:["⛈️","Shadeed jhakkar"],85:["🌨️","Barf ke jhakkar"],86:["🌨️","Barf ke jhakkar"],95:["⛈️","Garaj chamak"],96:["⛈️","Olay ke saath toofan"],99:["⛈️","Olay ke saath toofan"]};
+  function wxInfo(code){ return WXC[code] || ["🌡️","—"]; }
+  function loadWeather(city){
+    if (!wxOut) return;
+    city = (city || "").trim();
+    if (!city){ wxOut.innerHTML = '<p class="note">Pehle sheher ka naam likhein.</p>'; return; }
+    wxOut.innerHTML = '<p class="note">"' + city + '" ka live weather load ho raha hai…</p>';
+    fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json")
+      .then(function(r){ return r.json(); })
+      .then(function(g){
+        if (!g || !g.results || !g.results.length) throw new Error("city not found");
+        var p = g.results[0];
+        return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto")
+          .then(function(r){ return r.json(); })
+          .then(function(w){ return { place: p, wx: w }; });
+      })
+      .then(function(res){
+        var p = res.place, w = res.wx, cur = w.current;
+        var ci = wxInfo(cur.weather_code);
+        var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+        var html = '<div class="wx-now"><span class="wx-temp">' + Math.round(cur.temperature_2m) + '°C</span>' +
+          '<span><b>' + p.name + (p.country ? ", " + p.country : "") + '</b> — ' + ci[0] + ' ' + ci[1] + '<br>' +
+          '<span style="color:var(--muted);font-weight:700;font-size:.9rem">Mehsoos: ' + Math.round(cur.apparent_temperature) + '°C · Nami: ' + cur.relative_humidity_2m + '% · Hawa: ' + Math.round(cur.wind_speed_10m) + ' km/h</span></span></div>';
+        html += '<div class="wx-days">';
+        for (var i = 0; i < w.daily.time.length; i++){
+          var di = wxInfo(w.daily.weather_code[i]);
+          var dt = new Date(w.daily.time[i] + "T12:00:00");
+          html += '<div class="wx-day"><b>' + (i === 0 ? "Aaj" : days[dt.getDay()]) + '</b><span class="wx-ico">' + di[0] + '</span><span>' + Math.round(w.daily.temperature_2m_max[i]) + '° / ' + Math.round(w.daily.temperature_2m_min[i]) + '°</span></div>';
+        }
+        html += '</div><p class="live-status">Source: <b>Open-Meteo</b> · Live data · Timezone: ' + (w.timezone || "local") + '</p>';
+        wxOut.innerHTML = html;
+      })
+      .catch(function(){
+        wxOut.innerHTML = '<p class="note">Weather load nahi ho saka — sheher ka naam English spelling mein dobara likhein, ya internet check karein.</p>';
+      });
+  }
+  var wxBtn = document.getElementById("wxBtn");
+  if (wxBtn) wxBtn.addEventListener("click", function(){ loadWeather(document.getElementById("wxCity").value); });
+  var wxCity = document.getElementById("wxCity");
+  if (wxCity) wxCity.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); loadWeather(wxCity.value); } });
+  document.querySelectorAll(".wx-chip").forEach(function(ch){
+    ch.addEventListener("click", function(){ if (wxCity) wxCity.value = ch.getAttribute("data-city"); loadWeather(ch.getAttribute("data-city")); });
+  });
+  if (wxOut) loadWeather("Chakwal");
 })();
 </script>
 
