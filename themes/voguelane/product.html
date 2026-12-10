@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sculpted Wool Coat — $189 · VogueLane Demo Store</title>
+<meta name="description" content="Demo product page for VogueLane, an elegant dark fashion Shopify theme by CKL E-Com Solution. Visual demo only — no real checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1713;--ink2:#171310;--cream:#faf7f1;--cream2:#f1e9dd;--line:#e5ddd0;--muted:#6f655c;--wine:#8f1d2c;--gold:#c9a24b;--white:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Assistant',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif}
+.demo-bar{background:var(--gold);color:#221a05;text-align:center;font-size:13px;font-weight:700;letter-spacing:.04em;padding:9px 14px}
+.demo-bar a{text-decoration:underline}
+.announce{background:var(--ink);color:#e9dcc3;text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px}
+header.site{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--line)}
+.header-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
+.logo{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:900;letter-spacing:.06em}
+.logo span{color:var(--wine)}
+nav.main{display:flex;gap:28px;font-weight:600;font-size:15px}
+nav.main a{padding:6px 2px;border-bottom:2px solid transparent}
+nav.main a:hover{border-color:var(--gold)}
+.header-icons{display:flex;gap:18px;align-items:center;font-size:18px}
+.cart-count{background:var(--wine);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px;vertical-align:top}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.crumbs{padding:22px 0 6px;font-size:14px;color:var(--muted)}
+.crumbs a{text-decoration:underline}
+.product{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;padding:18px 0 64px}
+.gallery-main{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.gallery-main img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.thumbs{display:flex;gap:12px;margin-top:12px}
+.thumbs button{border:2px solid var(--line);border-radius:4px;overflow:hidden;padding:0;background:#fff;cursor:pointer;width:92px}
+.thumbs button.on{border-color:var(--gold)}
+.thumbs img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.buy h1{font-size:clamp(30px,4vw,42px);line-height:1.15}
+.buy .cat{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stars{color:var(--gold);letter-spacing:.15em;margin:10px 0 4px}
+.stars span{color:var(--muted);letter-spacing:0;font-size:14px}
+.price{font-size:28px;font-weight:700;color:var(--wine)}
+.price s{color:var(--muted);font-weight:400;font-size:19px;margin-left:8px}
+.price .save{background:#f6e7c8;color:#6b4d05;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;vertical-align:middle;margin-left:10px}
+.buy p.desc{color:#3d362e;margin:16px 0 22px;max-width:520px}
+.opt-label{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 8px}
+.sizes{display:flex;gap:10px;flex-wrap:wrap}
+.sizes button{min-width:52px;padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:2px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+.sizes button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.qty-row{display:flex;gap:14px;align-items:stretch;margin-top:22px;flex-wrap:wrap}
+.qty{display:flex;border:1px solid var(--line);border-radius:2px;background:#fff}
+.qty button{width:44px;font-size:20px;background:none;border:0;cursor:pointer;font-family:inherit}
+.qty input{width:48px;text-align:center;border:0;font-size:16px;font-weight:700;font-family:inherit}
+.btn{display:inline-block;background:var(--gold);color:#221a05;font-weight:700;padding:14px 30px;border-radius:2px;letter-spacing:.05em;border:1px solid var(--gold);cursor:pointer;font-size:15px;font-family:inherit}
+.btn.wine{background:var(--wine);border-color:var(--wine);color:#fff;flex:1;min-width:220px}
+.btn:hover{filter:brightness(1.07)}
+.toast{margin-top:14px;background:#e9f4e4;border:1px solid #bcd8ae;color:#2c5a1e;border-radius:4px;padding:12px 16px;font-weight:600;display:none}
+.toast.show{display:block}
+.perks{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}
+.perks b{color:var(--ink)}
+.acc{border-top:1px solid var(--line);margin-top:26px}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-item button{width:100%;text-align:left;background:none;border:0;padding:16px 4px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;justify-content:space-between}
+.acc-item .body{display:none;padding:0 4px 18px;color:#3d362e;font-size:15px}
+.acc-item.open .body{display:block}
+.section{padding:56px 0}
+.section-head{margin-bottom:28px}
+.section-head h2{font-size:clamp(26px,3.6vw,36px)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.card-body{padding:14px 16px 18px}
+.card-body h3{font-size:19px}
+.card-body .price{font-size:18px;margin-top:4px}
+.card-body .cat{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+footer.site{background:var(--ink2);color:#cfc4b2}
+.foot-in{max-width:1200px;margin:0 auto;padding:56px 20px 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.foot-in h4{color:var(--cream);font-family:'Playfair Display',Georgia,serif;font-size:19px;margin-bottom:14px}
+.foot-in a{display:block;padding:4px 0;font-size:14px}
+.foot-in a:hover{color:var(--gold)}
+.foot-in p{font-size:14px}
+.foot-bottom{border-top:1px solid #33291f;padding:18px 20px;text-align:center;font-size:13px;color:#9b8f7d}
+.foot-bottom a{color:var(--gold);text-decoration:underline}
+@media(max-width:900px){
+  .product{grid-template-columns:1fr;gap:28px}
+  .grid3{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr 1fr}
+  nav.main{display:none}
+}
+@media(max-width:520px){.foot-in{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">DEMO PREVIEW — VogueLane Shopify theme by CKL E-Com Solution. This is a visual demo store, no real checkout. <a href="./">← Back to the demo store</a></div>
+<div class="announce">Free shipping on orders over $50</div>
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="./">Vogue<span>Lane</span></a>
+    <nav class="main">
+      <a href="./#collection">Shop</a>
+      <a href="./#collection">Collections</a>
+      <a href="./#edit">The Edit</a>
+      <a href="./#about">About</a>
+    </nav>
+    <div class="header-icons">
+      <span title="Search (demo)">🔍</span>
+      <span title="Bag (demo)">🛍️ <span class="cart-count" id="cartCount">2</span></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="crumbs"><a href="./">Home</a> / <a href="./#collection">Shop</a> / The Sculpted Wool Coat</nav>
+  <div class="product">
+    <div class="gallery">
+      <div class="gallery-main"><img id="mainImg" src="images/coat.webp" alt="The Sculpted Wool Coat — product photo"></div>
+      <div class="thumbs">
+        <button class="on" data-src="images/coat.webp" aria-label="Product photo"><img src="images/coat.webp" alt=""></button>
+        <button data-src="images/hero.webp" aria-label="Worn on model"><img src="images/hero.webp" alt=""></button>
+      </div>
+    </div>
+    <div class="buy">
+      <div class="cat">Outerwear · New season</div>
+      <h1>The Sculpted Wool Coat</h1>
+      <div class="stars">★★★★★ <span>4.9 · 128 reviews</span></div>
+      <div class="price">$189 <s>$240</s> <span class="save">Save $51</span></div>
+      <p class="desc">A floor-skimming wool coat with a sculpted, wrap-style front that holds its shape all day. Cut in soft cream wool with a clean lapel, hidden closure and deep pockets — the piece the whole collection is built around.</p>
+      <div class="opt-label">Size — <span id="sizeLabel">M</span></div>
+      <div class="sizes" id="sizes">
+        <button data-size="XS">XS</button><button data-size="S">S</button><button data-size="M" class="on">M</button><button data-size="L">L</button><button data-size="XL">XL</button>
+      </div>
+      <div class="qty-row">
+        <div class="qty">
+          <button id="qtyMinus" aria-label="Decrease quantity">−</button>
+          <input id="qty" value="1" readonly aria-label="Quantity">
+          <button id="qtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn wine" id="addBtn">Add to bag — $189</button>
+      </div>
+      <div class="toast" id="toast">✓ Added to bag — demo only. No order was placed and no payment was taken.</div>
+      <div class="perks"><span>🚚 <b>Free shipping</b> over $50</span><span>↩️ <b>30-day</b> returns</span><span>🔒 <b>Secure</b> checkout (demo)</span></div>
+      <div class="acc">
+        <div class="acc-item open">
+          <button type="button">Details <span>−</span></button>
+          <div class="body">Sculpted wrap front, notch lapel, hidden button closure, two deep side pockets. Fully lined. Model is 5'9" and wears size S.</div>
+        </div>
+        <div class="acc-item">
+          <button type="button">Shipping &amp; returns <span>+</span></button>
+          <div class="body">Ships in 2–4 business days. Free shipping on orders over $50. Returns accepted within 30 days, unworn with tags attached.</div>
+        </div>
+        <div class="acc-item">
+          <button type="button">Fabric &amp; care <span>+</span></button>
+          <div class="body">80% wool, 20% recycled cashmere. Dry clean only. Store on a wide hanger to keep the sculpted shoulder.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2>You may also like</h2></div>
+    <div class="grid3">
+      <article class="card">
+        <img src="images/dress.webp" alt="The Silk Slip Dress">
+        <div class="card-body"><div class="cat">Dresses</div><h3>The Silk Slip Dress</h3><div class="price">$129</div></div>
+      </article>
+      <article class="card">
+        <img src="images/bag.webp" alt="Leather Top-Handle Bag">
+        <div class="card-body"><div class="cat">Accessories</div><h3>Leather Top-Handle Bag</h3><div class="price">$149</div></div>
+      </article>
+      <article class="card">
+        <a href="./"><img src="images/hero.webp" alt="The Vogue Edit — runway look"></a>
+        <div class="card-body"><div class="cat">The Edit</div><h3>The Vogue Edit — Look 01</h3><div class="price">$219</div></div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="foot-in">
+    <div>
+      <h4>VogueLane</h4>
+      <p>An elegant fashion storefront by CKL E-Com Solution — colour-world hero, product stage, cart drawer and mobile sticky buy bar included.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="./#collection">New arrivals</a><a href="./#collection">Coats</a><a href="./#collection">Dresses</a><a href="./#collection">Accessories</a>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <a href="./">Shipping &amp; returns</a><a href="./">Size guide</a><a href="./">Fabric &amp; care</a><a href="./">Contact</a>
+    </div>
+    <div>
+      <h4>This theme</h4>
+      <p>VogueLane — $49 one-time on CKL Tools. Demo only here; no real checkout.</p>
+      <p style="margin-top:10px"><a href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22VogueLane%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein." style="color:var(--gold);text-decoration:underline">Order VogueLane on WhatsApp →</a></p>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 VogueLane demo store · Theme by <a href="../../#/shopify-themes">CKL E-Com Solution</a> · <a href="./">← Back to the demo store</a> · Demo only — no real orders or payments.</div>
+</footer>
+<script>
+// Thumbnail gallery
+document.querySelectorAll('.thumbs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.thumbs button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    document.getElementById('mainImg').src=b.getAttribute('data-src');
+  });
+});
+// Size selector
+document.querySelectorAll('#sizes button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#sizes button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    document.getElementById('sizeLabel').textContent=b.getAttribute('data-size');
+  });
+});
+// Quantity stepper
+var qty=1;
+function setQty(n){qty=Math.max(1,Math.min(9,n));document.getElementById('qty').value=qty;document.getElementById('addBtn').textContent='Add to bag — $'+(189*qty);}
+document.getElementById('qtyMinus').addEventListener('click',function(){setQty(qty-1)});
+document.getElementById('qtyPlus').addEventListener('click',function(){setQty(qty+1)});
+// Add to bag (demo only)
+document.getElementById('addBtn').addEventListener('click',function(){
+  document.getElementById('toast').classList.add('show');
+  var c=document.getElementById('cartCount');
+  c.textContent=parseInt(c.textContent,10)+qty;
+});
+// Accordions
+document.querySelectorAll('.acc-item > button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var item=b.parentElement, open=item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(function(x){x.classList.remove('open');x.querySelector('button span').textContent='+';});
+    if(!open){item.classList.add('open');b.querySelector('span').textContent='−';}
+  });
+});
+</script>
+</body>
+</html>

@@ -36,6 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="manifest" href="/manifest.json" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1218,10 +1219,9 @@ html[data-active-view="live"] [data-view="live"]{display:block}
 .th-price small{flex:1 1 100%}
 .th-bundle-buy .th-price{margin-bottom:4px}
 
-/* --- Hero blur fix: entrance animation ab blur ke baghair --- */
-@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.rv{filter:none}
-.rv.rv-in{filter:none}
+/* --- Blur reveal wapas (10 Dec — Usama: scroll par blur fade-in chahiye).
+   Neeche wala riseIn (blur 9px) aur .rv (blur 5px) hi asal animation hain;
+   ye override unhe khatam kar raha tha, is liye hata diya. --- */
 
 /* --- Theme preview tap targets (44px) --- */
 .tp-nav{min-height:44px;display:flex;align-items:center}
@@ -1371,9 +1371,11 @@ main.wrap{width:100%}
   /* Product thumb tap flip */
   @keyframes thumbFlip{0%{transform:perspective(600px) rotateX(0)}45%{transform:perspective(600px) rotateX(24deg) scale(1.03)}100%{transform:perspective(600px) rotateX(0)}}
   .prod .thumb.thumb-pop{animation:thumbFlip .55s cubic-bezier(.22,.68,.32,1)}
-  /* Scroll reveal — JS .rvx lagata hai, .inview par reveal (JS na ho to sab waisa hi dikhta hai) */
-  .rvx{opacity:0;transform:translateY(16px)}
-  .rvx.inview{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,.68,.32,1)}
+  /* Scroll reveal — JS .rvx lagata hai, .inview par reveal (JS na ho to sab waisa hi dikhta hai).
+     Blur bhi wapas (10 Dec): card blur ho ke aata hai; transition base par taake
+     bahar nikalte waqt bhi smooth fade-out ho, ek dum gayab na ho. */
+  .rvx{opacity:0;transform:translateY(16px);filter:blur(4px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.68,.32,1),filter .55s ease}
+  .rvx.inview{opacity:1;transform:none;filter:blur(0)}
   /* Halki floating animation — category icons aur live dot */
   @keyframes floaty{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
   .cat-ico{animation:floaty 3.6s ease-in-out infinite alternate}
@@ -1382,9 +1384,13 @@ main.wrap{width:100%}
   /* Card tap lift + glow */
   .tap-lift{transform:translateY(-4px)!important;border-color:rgba(255,138,30,.65)!important;box-shadow:0 20px 40px rgba(0,0,0,.5),0 10px 32px rgba(255,106,0,.28)!important}
 }
+/* Speed (10 Dec) — bade grids ki off-screen cards ka render scroll par ho,
+   pehli paint aur scroll halka. contain-intrinsic-size jagah reserve
+   rakhta hai taake scrollbar na kudke. */
+.theme-card,.prompt-card{content-visibility:auto;contain-intrinsic-size:auto 560px}
 @media (prefers-reduced-motion: reduce){
   .btn-pop,.cart-bounce,.theme-card.th-in,.prod .thumb.thumb-pop{animation:none!important}
-  .rvx{opacity:1;transform:none}
+  .rvx{opacity:1;transform:none;filter:none}
   .cat-ico{animation:none}
 }
 </style>
@@ -4836,6 +4842,7 @@ Soft memory-foam ear cushions
           <div class="th-order">
             <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
             <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22VogueLane%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+            <a class="btn" style="background:#1c1713;color:#faf7f1;border:1px solid #c9a24b" href="themes/voguelane/">Demo dekhein</a>
           </div>
         </div>
       </article>
@@ -18328,30 +18335,31 @@ jpSal();
     });
     var rio = new IntersectionObserver(function(es){
       es.forEach(function(en){
-        if (!en.isIntersecting) return;
         var elm = en.target;
-        rio.unobserve(elm);
-        elm.classList.add("rv-in");
-        setTimeout(function(){
-          elm.classList.remove("rv", "rv-in");
-          elm.style.transitionDelay = "";
-        }, (elm._rvDelay || 0) + 820);
+        if (en.isIntersecting){
+          elm.classList.add("rv-in");
+        } else {
+          /* Bahar nikalte hi wapas chhupa do — dobara scroll karne
+             (upar ya neeche, kisi bhi direction) par animation replay ho.
+             Pehle observer unobserve kar deta tha aur classes mita deta
+             tha, is liye dobara scroll par kuch nahi hota tha. */
+          elm.classList.remove("rv-in");
+        }
       });
     }, { threshold: 0.1, rootMargin: "0px 0px -36px 0px" });
     els.forEach(function(elm){ rio.observe(elm); });
-    /* Safety sweep — koi bhi element (khaas taur par links wala card)
-       hamesha ke liye opacity 0 par na atka rahe: 2 second baad jo
-       abhi tak reveal nahi hua, use bhi dikha do */
+    /* Safety sweep — SIRF jo element abhi screen par dikh raha hai use
+       dikha do, taake koi card hamesha ke liye opacity 0 par na atke.
+       Neeche wale (abhi nazar na aane wale) elements ko chhedo mat —
+       pehle sweep 2s mein SAB ko reveal kar deta tha, is liye scroll
+       karne par kisi cheez ki animation bachti hi nahi thi.
+       Display:none views ke elements ko bhi skip karo. */
     setTimeout(function(){
       els.forEach(function(elm){
-        if (elm.classList.contains("rv") && !elm.classList.contains("rv-in")){
-          rio.unobserve(elm);
-          elm.classList.add("rv-in");
-          setTimeout(function(){
-            elm.classList.remove("rv", "rv-in");
-            elm.style.transitionDelay = "";
-          }, (elm._rvDelay || 0) + 820);
-        }
+        if (!elm.classList.contains("rv") || elm.classList.contains("rv-in")) return;
+        if (!elm.getClientRects().length) return;
+        var r = elm.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) elm.classList.add("rv-in");
       });
     }, 2000);
   }
@@ -19119,17 +19127,23 @@ jpSal();
   if (!reduce && "IntersectionObserver" in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if (en.isIntersecting){ en.target.classList.add("inview"); io.unobserve(en.target); }
+        /* Nazar aaye to dikhao, bahar nikle to wapas chhupao — taake
+           dobara scroll (upar/neeche) par card ki animation replay ho. */
+        if (en.isIntersecting){ en.target.classList.add("inview"); }
+        else { en.target.classList.remove("inview"); }
       });
     }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
     document.querySelectorAll(".tool, .prod, .pkg, .cat-card, .link-card, .demo-panel, .theme-card, .prompt-card, .web-card, .group-nav-card").forEach(function(elm){
       elm.classList.add("rvx"); io.observe(elm);
     });
-    /* Jo pehle se screen par hain wo foran reveal — 1.2s safety fallback */
+    /* Jo pehle se screen par hain wo foran reveal — 1.2s safety fallback.
+       SIRF dikhai dene wale elements; display:none views aur neeche wale
+       cards ko mat chhedo, warna un ki scroll animation pehle hi khatam. */
     setTimeout(function(){
       document.querySelectorAll(".rvx:not(.inview)").forEach(function(elm){
+        if (!elm.getClientRects().length) return;
         var r = elm.getBoundingClientRect();
-        if (r.top < window.innerHeight) elm.classList.add("inview");
+        if (r.top < window.innerHeight && r.bottom > 0) elm.classList.add("inview");
       });
     }, 1200);
   }
@@ -19783,5 +19797,18 @@ html[data-theme="dark"] .tool-error{background:#3d1712;border-color:#7a352b;colo
   <p>🍪 No advertising or tracking cookies — your inputs and files stay in your browser, never uploaded. See our <a href="#/privacy-policy">Privacy Policy</a>.</p>
   <button type="button" class="btn btn-brand" id="cookieAccept">Accept</button>
 </div>
+<script>
+/* PWA — service worker register (10 Dec speed fix): sw.js pehle se maujood
+   tha par kabhi register hi nahi hua tha, is liye repeat visits par bhi
+   poora 1.9 MB dobara download hota tha. Ab shell cache se instant
+   mile ga; API calls (live rates/crypto/weather) SW se nahi guzarte,
+   wo hamesha fresh rehte hain. Load ke baad register taake pehli
+   paint se takrao na ho. */
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("/sw.js").catch(function(){});
+  });
+}
+</script>
 </body>
 </html>
