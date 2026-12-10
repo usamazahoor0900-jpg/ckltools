@@ -47,7 +47,7 @@
     {"@type":"Product","position":3,"name":"Daraz Seller Guide — E-Book","brand":{"@type":"Brand","name":"CKL E-Com Solution"},"category":"E-Book"},
     {"@type":"Product","position":4,"name":"Freelancing Starter Pack — Proposals & Gig Templates","brand":{"@type":"Brand","name":"CKL E-Com Solution"},"category":"Digital Templates"},
     {"@type":"Product","position":5,"name":"NFTs — Digital Art & Collectibles (Coming Soon)","brand":{"@type":"Brand","name":"CKL E-Com Solution"},"category":"Digital Collectibles"},
-    {"@type":"Product","position":6,"name":"Shopify Themes — 3D Animation Store Themes (Coming Soon)","brand":{"@type":"Brand","name":"CKL E-Com Solution"},"category":"Website Themes"},
+    {"@type":"Product","position":6,"name":"Shopify Themes — 40 Original Dark Store Themes (DEMO)","brand":{"@type":"Brand","name":"CKL E-Com Solution"},"category":"Website Themes"},
     {"@type":"Product","position":7,"name":"QR Code Generation — Custom QR Codes for Links, WhatsApp, YouTube and Shops","brand":{"@type":"Brand","name":"CKL E-Com Solution"},"category":"Digital Service"}
   ]
 }
@@ -748,6 +748,42 @@
   .st-stat span{display:block;color:var(--muted);font-size:.83rem;font-weight:700;margin-top:3px}
   .st-note{background:var(--brand-soft);border:1px dashed rgba(255,138,30,.5);border-radius:14px;padding:14px 16px;line-height:1.6;color:var(--ink2);font-size:.95rem;margin:0}
   .st-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  /* ===== Shopify themes — native storefront preview (CSS miniature) ===== */
+  .sp{border-radius:14px;overflow:hidden;background:hsl(var(--sh,30) 28% 10%);color:#f4f1ea;min-height:212px;margin-bottom:14px;border:1px solid rgba(127,127,127,.25);font-size:.8rem}
+  .sp-ann{background:linear-gradient(90deg,hsl(var(--sh,30) 85% 48%),hsl(var(--sh,30) 85% 58%));color:#fff;font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:4px 10px}
+  .sp-head{display:flex;align-items:center;gap:8px;padding:8px 10px}
+  .sp-logo{width:18px;height:18px;border-radius:6px;background:hsl(var(--sh,30) 85% 52%);flex:0 0 auto}
+  .sp-head b{font-size:.8rem}
+  .sp-nav{display:flex;gap:5px}
+  .sp-nav i{width:16px;height:5px;border-radius:99px;background:rgba(255,255,255,.22)}
+  .sp-nav i:first-child{background:hsl(var(--sh,30) 85% 55%)}
+  .sp-cart{margin-inline-start:auto;font-size:.68rem;font-weight:700;color:rgba(255,255,255,.75);white-space:nowrap}
+  .sp-hero{padding:12px;min-height:84px;display:flex;gap:10px}
+  .sp-word{display:block;font-size:2rem;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px hsl(var(--sh,30) 85% 60%);white-space:nowrap}
+  .sp-serif .sp-word{font-family:Georgia,"Times New Roman",serif}
+  .sp-tech .sp-word{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0}
+  .sp-round .sp-word{letter-spacing:.05em}
+  .sp-hero-txt{display:flex;flex-direction:column;gap:6px;align-items:flex-start;justify-content:center;min-width:0}
+  .sp-hero-txt small{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .sp-btn{display:inline-block;background:hsl(var(--sh,30) 85% 50%);color:#fff;padding:5px 11px;border-radius:999px;font-size:.62rem;font-weight:800;white-space:nowrap}
+  .sp-hero-split{flex-direction:row;align-items:center;justify-content:space-between}
+  .sp-hero-split .sp-hero-txt{align-items:flex-end;text-align:end}
+  .sp-hero-center{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .sp-hero-center .sp-hero-txt{align-items:center}
+  .sp-hero-banner{background:linear-gradient(120deg,hsl(var(--sh,30) 85% 42%),hsl(var(--sh,30) 85% 58%));flex-direction:column;align-items:flex-start;justify-content:center}
+  .sp-hero-banner .sp-word{color:#fff;-webkit-text-stroke:0}
+  .sp-hero-banner .sp-hero-txt small{color:rgba(255,255,255,.85)}
+  .sp-hero-banner .sp-btn{background:rgba(0,0,0,.35)}
+  .sp-hero-editorial{flex-direction:column;align-items:flex-start;justify-content:center}
+  .sp-hero-editorial .sp-hero-txt{flex-direction:row;align-items:center;gap:10px}
+  .sp-prods{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 12px 10px}
+  .sp-prod i{display:block;height:42px;border-radius:8px}
+  .sp-prod:nth-child(1) i{background:linear-gradient(135deg,hsl(var(--sh,30) 85% 55%),hsl(var(--sh,30) 85% 40%))}
+  .sp-prod:nth-child(2) i{background:linear-gradient(135deg,hsl(var(--sh,30) 60% 30%),hsl(var(--sh,30) 70% 55%))}
+  .sp-prod:nth-child(3) i{background:linear-gradient(135deg,hsl(var(--sh,30) 75% 65%),hsl(var(--sh,30) 45% 28%))}
+  .sp-bar{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:5px}
+  .sp-bar.short{width:55%}
+  .sp-foot{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;border-top:1px solid rgba(255,255,255,.08);font-size:.58rem;font-weight:700;color:rgba(255,255,255,.55)}
   @media (max-width:700px){.st-stats{grid-template-columns:1fr 1fr}.st-card{padding:20px}}
   /* Calculators subnav — pills har line mein barabar failti hain, akela pill doosri line par nahi bachta */
   .subnav-even a{flex:1 1 118px;justify-content:center}
@@ -1536,7 +1572,7 @@ footer{padding-bottom:44px}
       <a class="cat-card" href="#/smm" style="--cat:#ff6a00"><span class="cat-ico">📣</span><span><b>Social Media Marketing</b><small>Monthly packages — posts, reels, ads aur YouTube channel handling, Pakistan + UK / USA</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/software" style="--cat:#c62f3b"><span class="cat-ico">💻</span><span><b>Business Software</b><small>Salon · Restaurant · Gym · School · Hospital — free registration, 14-day free trial, monthly plans</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/products" style="--cat:#b8860b"><span class="cat-ico">📦</span><span><b>Digital Products</b><small>Canva Templates · Shopify Checklist · Daraz Guide · Freelancing Pack · Shopify Themes</small></span><span class="cat-arrow">→</span></a>
-      <a class="cat-card" href="#/shopify-themes" style="--cat:#ff6a00"><span class="cat-ico">🛍️</span><span><b>Shopify Themes — NEW</b><small>40 original dark Shopify themes · 17 categories · har theme ka full cinematic live demo · $39–59 · Complete Dark Bundle $199 · DEMO</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/shopify-themes" style="--cat:#ff6a00"><span class="cat-ico">🛍️</span><span><b>Shopify Themes — NEW</b><small>40 original dark Shopify themes · 17 categories · har theme ka live preview · $39–59 · Complete Dark Bundle $199 · DEMO</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/proposal" style="--cat:#ff6a00"><span class="cat-ico">📄</span><span><b>Client Proposal</b><small>Website building + social media handling — UK / USA &amp; Pakistan packages</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/prompts" style="--cat:#ff6a00"><span class="cat-ico">✍️</span><span><b>Prompts Library — NEW</b><small>560 professional AI prompts — 14 categories × 40: Fighting · Cartoon · Anime · Logo · Product Ads · Cinematic · Product Usage · Content Creation · Desi Comedy · Animal Stories · Islamic Stories · Funny Skits · Emotional Stories · Viral Trends — ek click copy</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/live" style="--cat:#34d399"><span class="cat-ico">📡</span><span><b>Live Data Tools — NEW</b><small>Crypto prices live · Currency converter live rates ke saath · Weather live — CoinGecko · ExchangeRate-API · Open-Meteo</small></span><span class="cat-arrow">→</span></a>
@@ -4766,7 +4802,7 @@ Soft memory-foam ear cushions
   </div>
   <section id="shopify-themes" data-view="shopify-themes">
     <div class="sec-head"><h2>Shopify Themes — 40 Dark Themes</h2><span class="st-badge">DEMO</span></div>
-    <p class="sec-sub">Dashboard themes se alag — ye asli Shopify stores ke liye hain. CKL ki 40 original dark Shopify themes, 17 categories mein, har theme ka full cinematic live demo. Pehle demo dekhein, phir theme chunein: har theme $39–59, ya poori collection ek saath — Complete Dark Bundle sirf $199.</p>
+    <p class="sec-sub">Dashboard themes se alag — ye asli Shopify stores ke liye hain. CKL ki 40 original dark Shopify themes, 17 categories mein, har theme ka live preview. Pehle demo dekhein, phir theme chunein: har theme $39–59, ya poori collection ek saath — Complete Dark Bundle sirf $199.</p>
     <div class="st-card">
       <div class="st-stats">
         <div class="st-stat"><b>40</b><span>Original Dark Themes</span></div>
@@ -4774,12 +4810,951 @@ Soft memory-foam ear cushions
         <div class="st-stat"><b>$39–59</b><span>Har Theme ki Price</span></div>
         <div class="st-stat"><b>$199</b><span>Complete Dark Bundle</span></div>
       </div>
-      <p class="st-note"><b>DEMO:</b> ye abhi demos hain — har theme ka cinematic live demo chal raha hai taake aap design, colours aur feel pehle dekh lein. Asli Shopify Liquid theme files abhi tayyar ho rahi hain; ready hote hi purchase aur download yahin se mile ga.</p>
+      <p class="st-note"><b>DEMO:</b> ye themes abhi visual demos hain — har theme ka live preview isi page par dekh lein. Asli Shopify Liquid (installable) theme files abhi tayyar ho rahi hain; aap abhi WhatsApp par pre-order kar sakte hain — files ready hote hi download link yahin se mile ga. Price one-time hai, koi subscription nahi.</p>
       <div class="st-cta">
-        <a class="btn btn-brand" href="https://muse.ai/s/ckl-dark-themes-40-shopify-themes-ea75expzxf7vxk/QlzN_HcWB0lj6VDQpB7afBlOMKx5b0-o7RvTNWtTO-I" target="_blank" rel="noopener">🎬 40 Themes ke Live Demos Dekhein</a>
         <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum!%20Mujhe%20CKL%20ke%20Shopify%20Themes%20%2840%20Dark%20Themes%29%20ke%20baare%20mein%20maloomat%20chahiye.">WhatsApp par poochhein</a>
       </div>
     </div>
+    <div class="th-filter" role="group" aria-label="Filter Shopify themes by category"><button type="button" data-f="all" class="on">All Themes</button><button type="button" data-f="fashion">Fashion</button><button type="button" data-f="beauty">Beauty</button><button type="button" data-f="electronics">Electronics</button><button type="button" data-f="food">Food</button><button type="button" data-f="home">Home</button><button type="button" data-f="jewelry">Jewelry</button><button type="button" data-f="fitness">Fitness</button><button type="button" data-f="kids">Kids</button><button type="button" data-f="multipurpose">Multipurpose</button><button type="button" data-f="single-product">Single Product</button><button type="button" data-f="dropshipping">Dropshipping</button><button type="button" data-f="digital">Digital</button><button type="button" data-f="health">Health</button><button type="button" data-f="pet">Pet</button><button type="button" data-f="books-art">Books and Art</button><button type="button" data-f="auto">Auto</button><button type="button" data-f="b2b">B2B</button></div>
+    <div class="th-grid">
+      <article class="theme-card fxgrow" data-cat="fashion">
+        <div class="sp sp-serif sp-hero-split" style="--sh:28">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>VogueLane</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">VOGUE</span><div class="sp-hero-txt"><small>Fashion</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>VogueLane</h3><span class="th-for">Fashion</span></div>
+          <p class="th-desc">Boutique fashion labels that sell a look, not just a garment.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22VogueLane%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="fashion">
+        <div class="sp sp-serif sp-hero-center" style="--sh:268">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>StreetPulse</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">PULSE</span><div class="sp-hero-txt"><small>Fashion</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>StreetPulse</h3><span class="th-for">Fashion</span></div>
+          <p class="th-desc">Streetwear drops, hoodies and limited-run sneakers.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22StreetPulse%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="fashion">
+        <div class="sp sp-serif sp-hero-banner" style="--sh:40">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>ModaGrid</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">GRID</span><div class="sp-hero-txt"><small>Fashion</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>ModaGrid</h3><span class="th-for">Fashion</span></div>
+          <p class="th-desc">Minimalist clothing brands with clean, calm catalogues.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22ModaGrid%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="fashion">
+        <div class="sp sp-serif sp-hero-editorial" style="--sh:160">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>ThreadLine</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">THREAD</span><div class="sp-hero-txt"><small>Fashion</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>ThreadLine</h3><span class="th-for">Fashion</span></div>
+          <p class="th-desc">Everyday essentials and basics stores with big ranges.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22ThreadLine%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="fashion">
+        <div class="sp sp-serif sp-hero-split" style="--sh:330">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>RunwayOne</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">RUNWAY</span><div class="sp-hero-txt"><small>Fashion</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>RunwayOne</h3><span class="th-for">Fashion</span></div>
+          <p class="th-desc">High-fashion houses that launch one collection at a time.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$59</b><span>Rs 16,400 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22RunwayOne%22%20%28%2459%20%2F%20Rs%2016%2C400%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="beauty">
+        <div class="sp sp-sans sp-hero-center" style="--sh:24">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>GlowLab</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">GLOW</span><div class="sp-hero-txt"><small>Beauty</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>GlowLab</h3><span class="th-for">Beauty</span></div>
+          <p class="th-desc">Skincare brands built on routines and results.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22GlowLab%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="beauty">
+        <div class="sp sp-sans sp-hero-banner" style="--sh:340">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>VelvetHue</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">VELVET</span><div class="sp-hero-txt"><small>Beauty</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>VelvetHue</h3><span class="th-for">Beauty</span></div>
+          <p class="th-desc">Makeup labels that sell colour stories, shade by shade.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22VelvetHue%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="beauty">
+        <div class="sp sp-sans sp-hero-editorial" style="--sh:140">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>PureForm</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">PURE</span><div class="sp-hero-txt"><small>Beauty</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>PureForm</h3><span class="th-for">Beauty</span></div>
+          <p class="th-desc">Clean-beauty and fragrance stores with a calm shelf.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22PureForm%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="beauty">
+        <div class="sp sp-sans sp-hero-split" style="--sh:95">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>HerbGlow</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">HERB</span><div class="sp-hero-txt"><small>Beauty</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>HerbGlow</h3><span class="th-for">Beauty</span></div>
+          <p class="th-desc">Herbal, ayurvedic and natural-care brands.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22HerbGlow%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="electronics">
+        <div class="sp sp-tech sp-hero-center" style="--sh:210">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>VoltEdge</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">VOLT</span><div class="sp-hero-txt"><small>Electronics</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>VoltEdge</h3><span class="th-for">Electronics</span></div>
+          <p class="th-desc">Audio and gadget stores that live on one hero product.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22VoltEdge%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="electronics">
+        <div class="sp sp-tech sp-hero-banner" style="--sh:190">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>TechNova</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">NOVA</span><div class="sp-hero-txt"><small>Electronics</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>TechNova</h3><span class="th-for">Electronics</span></div>
+          <p class="th-desc">Consumer tech stores with wide, fast-moving ranges.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22TechNova%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="electronics">
+        <div class="sp sp-tech sp-hero-editorial" style="--sh:18">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>AudioForge</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">FORGE</span><div class="sp-hero-txt"><small>Electronics</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>AudioForge</h3><span class="th-for">Electronics</span></div>
+          <p class="th-desc">Premium sound brands, headphones, amps and speakers.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$59</b><span>Rs 16,400 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22AudioForge%22%20%28%2459%20%2F%20Rs%2016%2C400%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="food">
+        <div class="sp sp-sans sp-hero-split" style="--sh:110">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>FreshKart</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">FRESH</span><div class="sp-hero-txt"><small>Food</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>FreshKart</h3><span class="th-for">Food</span></div>
+          <p class="th-desc">Grocery and fresh-food delivery stores.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+            <li>COD + WhatsApp order ready</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22FreshKart%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="food">
+        <div class="sp sp-sans sp-hero-center" style="--sh:12">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>SpiceRoute</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">SPICE</span><div class="sp-hero-txt"><small>Food</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>SpiceRoute</h3><span class="th-for">Food</span></div>
+          <p class="th-desc">Spice, tea and pantry brands with rich colour stories.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+            <li>COD + WhatsApp order ready</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22SpiceRoute%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="food">
+        <div class="sp sp-sans sp-hero-banner" style="--sh:32">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>BakeHouse</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">BAKE</span><div class="sp-hero-txt"><small>Food</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>BakeHouse</h3><span class="th-for">Food</span></div>
+          <p class="th-desc">Bakeries and dessert shops selling by the box.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22BakeHouse%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="food">
+        <div class="sp sp-sans sp-hero-editorial" style="--sh:26">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>BrewBar</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">BREW</span><div class="sp-hero-txt"><small>Food</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>BrewBar</h3><span class="th-for">Food</span></div>
+          <p class="th-desc">Coffee roasters and cafe supply stores.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22BrewBar%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="home">
+        <div class="sp sp-serif sp-hero-split" style="--sh:30">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>NestCraft</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">NEST</span><div class="sp-hero-txt"><small>Home</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>NestCraft</h3><span class="th-for">Home</span></div>
+          <p class="th-desc">Furniture and homeware brands with warm, lived-in rooms.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22NestCraft%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="home">
+        <div class="sp sp-serif sp-hero-center" style="--sh:24">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>WoodWorks</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">WOOD</span><div class="sp-hero-txt"><small>Home</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>WoodWorks</h3><span class="th-for">Home</span></div>
+          <p class="th-desc">Handmade wooden furniture and workshop-made pieces.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$59</b><span>Rs 16,400 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22WoodWorks%22%20%28%2459%20%2F%20Rs%2016%2C400%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="home">
+        <div class="sp sp-serif sp-hero-banner" style="--sh:44">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>LumenHome</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">LUMEN</span><div class="sp-hero-txt"><small>Home</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>LumenHome</h3><span class="th-for">Home</span></div>
+          <p class="th-desc">Lighting stores, lamps, pendants and smart light.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22LumenHome%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="jewelry">
+        <div class="sp sp-serif sp-hero-editorial" style="--sh:42">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>GoldLeaf</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">GOLD</span><div class="sp-hero-txt"><small>Jewelry</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>GoldLeaf</h3><span class="th-for">Jewelry</span></div>
+          <p class="th-desc">Fine gold jewellery houses and bridal collections.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$59</b><span>Rs 16,400 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22GoldLeaf%22%20%28%2459%20%2F%20Rs%2016%2C400%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="jewelry">
+        <div class="sp sp-serif sp-hero-split" style="--sh:280">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>GemStone</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">GEM</span><div class="sp-hero-txt"><small>Jewelry</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>GemStone</h3><span class="th-for">Jewelry</span></div>
+          <p class="th-desc">Gemstone and statement-piece jewellers.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$59</b><span>Rs 16,400 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22GemStone%22%20%28%2459%20%2F%20Rs%2016%2C400%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="jewelry">
+        <div class="sp sp-serif sp-hero-center" style="--sh:200">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>PearlLine</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">PEARL</span><div class="sp-hero-txt"><small>Jewelry</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>PearlLine</h3><span class="th-for">Jewelry</span></div>
+          <p class="th-desc">Pearl and minimalist everyday jewellery brands.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22PearlLine%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="fitness">
+        <div class="sp sp-sans sp-hero-banner" style="--sh:0">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>IronPulse</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">IRON</span><div class="sp-hero-txt"><small>Fitness</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>IronPulse</h3><span class="th-for">Fitness</span></div>
+          <p class="th-desc">Strength equipment and hardcore gym-gear stores.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22IronPulse%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="fitness">
+        <div class="sp sp-sans sp-hero-editorial" style="--sh:150">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>FlexFit</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">FLEX</span><div class="sp-hero-txt"><small>Fitness</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>FlexFit</h3><span class="th-for">Fitness</span></div>
+          <p class="th-desc">Yoga, athleisure and home-workout brands.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22FlexFit%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="kids">
+        <div class="sp sp-round sp-hero-split" style="--sh:350">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>TinyTots</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">TINY</span><div class="sp-hero-txt"><small>Kids</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>TinyTots</h3><span class="th-for">Kids</span></div>
+          <p class="th-desc">Kids clothing and toy stores full of play.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22TinyTots%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="kids">
+        <div class="sp sp-round sp-hero-center" style="--sh:190">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>BabyNest</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">BABY</span><div class="sp-hero-txt"><small>Kids</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>BabyNest</h3><span class="th-for">Kids</span></div>
+          <p class="th-desc">Baby essentials, nurseries, feeding and first years.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22BabyNest%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="multipurpose">
+        <div class="sp sp-sans sp-hero-banner" style="--sh:220">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>MegaMart</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">MEGA</span><div class="sp-hero-txt"><small>Multipurpose</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>MegaMart</h3><span class="th-for">Multipurpose</span></div>
+          <p class="th-desc">Big-range general stores that sell a bit of everything.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22MegaMart%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="multipurpose">
+        <div class="sp sp-sans sp-hero-editorial" style="--sh:255">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>ShopSphere</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">SPHERE</span><div class="sp-hero-txt"><small>Multipurpose</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>ShopSphere</h3><span class="th-for">Multipurpose</span></div>
+          <p class="th-desc">Marketplace-style stores with many departments.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22ShopSphere%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="multipurpose">
+        <div class="sp sp-sans sp-hero-split" style="--sh:180">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>UrbanStore</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">URBAN</span><div class="sp-hero-txt"><small>Multipurpose</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>UrbanStore</h3><span class="th-for">Multipurpose</span></div>
+          <p class="th-desc">City lifestyle stores, fashion, tech and home mixed.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22UrbanStore%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="single-product">
+        <div class="sp sp-sans sp-hero-center" style="--sh:16">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>OneShot</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">ONE</span><div class="sp-hero-txt"><small>Single Product</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>OneShot</h3><span class="th-for">Single Product</span></div>
+          <p class="th-desc">One product, one page, one job: sell it.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22OneShot%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="single-product">
+        <div class="sp sp-sans sp-hero-banner" style="--sh:205">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>HeroSell</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">HERO</span><div class="sp-hero-txt"><small>Single Product</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>HeroSell</h3><span class="th-for">Single Product</span></div>
+          <p class="th-desc">Hero-product brands built around a single star item.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22HeroSell%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="dropshipping">
+        <div class="sp sp-sans sp-hero-editorial" style="--sh:265">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>DropDash</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">DROP</span><div class="sp-hero-txt"><small>Dropshipping</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>DropDash</h3><span class="th-for">Dropshipping</span></div>
+          <p class="th-desc">Fast-testing dropshipping stores with quick product swaps.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22DropDash%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="dropshipping">
+        <div class="sp sp-sans sp-hero-split" style="--sh:320">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>SwiftSell</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">SWIFT</span><div class="sp-hero-txt"><small>Dropshipping</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>SwiftSell</h3><span class="th-for">Dropshipping</span></div>
+          <p class="th-desc">Trend-product stores that ride what is viral this week.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22SwiftSell%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="digital">
+        <div class="sp sp-tech sp-hero-center" style="--sh:230">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>DigiVault</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">VAULT</span><div class="sp-hero-txt"><small>Digital</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>DigiVault</h3><span class="th-for">Digital</span></div>
+          <p class="th-desc">Digital downloads, ebooks, presets, templates, licences.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22DigiVault%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="health">
+        <div class="sp sp-sans sp-hero-banner" style="--sh:130">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>VitaBoost</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">VITA</span><div class="sp-hero-txt"><small>Health</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>VitaBoost</h3><span class="th-for">Health</span></div>
+          <p class="th-desc">Supplement and wellness brands with routine-based selling.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22VitaBoost%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="health">
+        <div class="sp sp-sans sp-hero-editorial" style="--sh:80">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>NutriLab</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">NUTRI</span><div class="sp-hero-txt"><small>Health</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>NutriLab</h3><span class="th-for">Health</span></div>
+          <p class="th-desc">Nutrition, protein and clean-snack stores.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22NutriLab%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxgrow" data-cat="pet">
+        <div class="sp sp-round sp-hero-split" style="--sh:28">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>PawMart</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">PAW</span><div class="sp-hero-txt"><small>Pet</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>PawMart</h3><span class="th-for">Pet</span></div>
+          <p class="th-desc">Pet food, toys and care stores owners trust.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22PawMart%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxdraw" data-cat="books-art">
+        <div class="sp sp-serif sp-hero-center" style="--sh:36">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>PageTurn</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">PAGE</span><div class="sp-hero-txt"><small>Books and Art</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>PageTurn</h3><span class="th-for">Books and Art</span></div>
+          <p class="th-desc">Bookshops, art prints and stationery stores.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$39</b><span>Rs 10,850 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22PageTurn%22%20%28%2439%20%2F%20Rs%2010%2C850%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxsweep" data-cat="auto">
+        <div class="sp sp-tech sp-hero-banner" style="--sh:205">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>AutoGrid</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">AUTO</span><div class="sp-hero-txt"><small>Auto</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>AutoGrid</h3><span class="th-for">Auto</span></div>
+          <p class="th-desc">Car accessories and detailing stores.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$49</b><span>Rs 13,650 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22AutoGrid%22%20%28%2449%20%2F%20Rs%2013%2C650%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="theme-card fxslide" data-cat="b2b">
+        <div class="sp sp-tech sp-hero-editorial" style="--sh:215">
+          <div class="sp-ann">New drop · Demo preview</div>
+          <div class="sp-head"><span class="sp-logo"></span><b>BulkBay</b><span class="sp-nav"><i></i><i></i><i></i></span><span class="sp-cart">🛒 2</span></div>
+          <div class="sp-hero"><span class="sp-word">BULK</span><div class="sp-hero-txt"><small>B2B</small><span class="sp-btn">Shop now</span></div></div>
+          <div class="sp-prods"><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div><div class="sp-prod"><i></i><span class="sp-bar"></span><span class="sp-bar short"></span></div></div>
+          <div class="sp-foot"><span>Demo store preview</span><span>CKL Original</span></div>
+        </div>
+        <div class="th-body">
+          <div class="th-name-row"><h3>BulkBay</h3><span class="th-for">B2B</span></div>
+          <p class="th-desc">Wholesale and bulk-order stores for trade buyers.</p>
+          <ul class="th-inc">
+            <li>Original CKL dark design</li>
+            <li>Live preview on this page</li>
+            <li>Mobile-first layout</li>
+          </ul>
+          <div class="th-order">
+            <div class="th-price"><b>$59</b><span>Rs 16,400 · Pakistan Price</span><small data-i18n="themes.onetime">One-time payment · No subscription</small></div>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ki%20Shopify%20theme%20%22BulkBay%22%20%28%2459%20%2F%20Rs%2016%2C400%29%20khareedni%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span data-i18n="themes.buy">WhatsApp par order karein</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="th-bundle">
+      <div class="th-bundle-txt">
+        <h3>Complete Dark Bundle — All 40 Themes</h3>
+        <p>Poori collection ek saath — 40 original dark Shopify themes, 17 categories, har theme ka live preview isi page par. Alag alag khareedein to $1,870 bante hain; bundle mein sirf $199.</p>
+        <ul class="th-inc">
+          <li>All 40 themes included</li>
+          <li>Free updates — forever</li>
+          <li>One-time payment · No subscription</li>
+        </ul>
+      </div>
+      <div class="th-bundle-buy">
+        <div class="th-price"><b>$199</b><span>Rs 55,322 · Pakistan Price</span><small>One-time payment · No subscription</small></div>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum%21%20Mujhe%20CKL%20ka%20Complete%20Dark%20Bundle%20%2840%20Shopify%20Themes%29%20%28%24199%20%2F%20Rs%2055%2C322%29%20khareedna%20hai.%20Payment%20aur%20delivery%20ki%20details%20bata%20dein."><span>WhatsApp par order karein</span></a>
+      </div>
+    </article>
     <p class="note">Dashboard / admin themes chahiyein? Woh alag hain — <a href="#/themes">Themes Shop</a> mein 32 dashboard themes live previews ke saath maujood hain.</p>
   </section>
 
@@ -17565,11 +18540,15 @@ jpSal();
     tp.classList.add("swap");
   });
   var fbtns = document.querySelectorAll(".th-filter button");
-  var cards = document.querySelectorAll(".theme-card");
   for (var k = 0; k < fbtns.length; k++){
     fbtns[k].addEventListener("click", function(){
+      /* Scope per section: dashboard filter sirf #themes cards, Shopify filter sirf #shopify-themes cards. */
+      var group = this.closest(".th-filter");
+      var scope = this.closest("section") || document;
       var f = this.getAttribute("data-f");
-      for (var a = 0; a < fbtns.length; a++) fbtns[a].classList.toggle("on", fbtns[a] === this);
+      var gbtns = group ? group.querySelectorAll("button") : [this];
+      for (var a = 0; a < gbtns.length; a++) gbtns[a].classList.toggle("on", gbtns[a] === this);
+      var cards = scope.querySelectorAll(".theme-card");
       for (var b = 0; b < cards.length; b++){
         cards[b].classList.toggle("hide", f !== "all" && cards[b].getAttribute("data-cat") !== f);
       }
