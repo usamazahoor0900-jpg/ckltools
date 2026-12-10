@@ -1427,6 +1427,41 @@ body{padding-bottom:0}
 html{scroll-padding-bottom:24px}
 footer{padding-bottom:44px}
 </style>
+<style id="ckl-mobile-responsive">
+/* ===== Mobile responsiveness — 11 Dec 2026, verified on a real 375px render =====
+   Breakages found (headless Chromium, iPhone viewport, 375px):
+   1. Theme cards were 594px wide on a 375px screen — the grid track was
+      forced open by the cards' automatic min-content size, so the preview,
+      description, price line and Buy button were cut off on the right.
+      Fix: min-width:0 on the card/preview/body + minmax(0,1fr) track.
+   2. Software demo rows overflowed: .mini action buttons reached 616px and
+      the SchoolDesk report table was 420px wide, both cut off.
+      Fix: demo rows wrap; the table scrolls inside its own panel.
+   3. Calculator subnav pills, theme preview tabs and demo buttons were
+      28–38px tall — under the 44px tap target. Footer links were 20px.
+   Desktop layout, content and prices are untouched by this block. */
+@media (max-width:860px){
+  .theme-card{min-width:0}
+  .tp{min-width:0}
+  .th-body{min-width:0}
+  .tp-live{white-space:normal;text-align:end;line-height:1.35}
+  .tp-nav{min-height:44px}
+  .demo-item{flex-wrap:wrap}
+  .demo-item .grow{flex:1 1 55%}
+  .demo-item .mini{min-height:44px}
+  .rep-table{display:block;overflow-x:auto;max-width:100%}
+  .subnav a{min-height:44px;padding:10px 15px}
+  footer .cols a{display:inline-block;padding-block:8px}
+  .vlabel{font-size:.72rem}
+}
+@media (max-width:760px){
+  .th-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .tp-side{width:78px}
+  .tp-stats{gap:5px}
+}
+</style>
 
 </head>
 <body>

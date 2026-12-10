@@ -2,7 +2,7 @@
    visits and offline calculator / text-tool use. All tools run client-side;
    no user file or input is ever uploaded. Versioned cache: bump CACHE when
    the shell changes. */
-var CACHE = 'ckl-tools-shell-v2';
+var CACHE = 'ckl-tools-shell-v3';
 var SHELL = [
   '/',
  '/index.html',
