@@ -66,6 +66,18 @@ header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(20,18,16
 .section-head{text-align:center;margin:56px 0 30px}
 .section-head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800}
 .section-head p{color:var(--muted);margin-top:6px}
+/* catalog tabs */
+.catalog-tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 16px;margin:-8px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.catalog-tabs::-webkit-scrollbar{display:none}
+@media(min-width:821px){.catalog-tabs{justify-content:center;flex-wrap:wrap}}
+.cat-tab{flex:none;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);font-family:inherit;font-weight:800;font-size:.92rem;padding:11px 18px;border-radius:999px;cursor:pointer;transition:.25s;white-space:nowrap}
+.cat-tab:hover{border-color:rgba(255,154,46,.55);color:var(--text);transform:translateY(-1px)}
+.cat-tab.active{background:linear-gradient(135deg,var(--orange),var(--amber));color:#1c1005;border-color:transparent;box-shadow:0 8px 20px rgba(255,106,0,.35)}
+.cat-count{background:rgba(255,255,255,.13);color:inherit;font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:999px;line-height:1.4}
+.cat-tab.active .cat-count{background:rgba(28,16,5,.22)}
+.card.hide{display:none}
+@keyframes cardPop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.card.pop{animation:cardPop .45s ease both}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px;padding-bottom:10px;perspective:1200px}
 .card{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;transform-style:preserve-3d;will-change:transform}
 .card:hover{border-color:rgba(255,154,46,.55);box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(255,154,46,.15)}
@@ -89,7 +101,8 @@ header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(20,18,16
 .g-thumb.active{border-color:var(--amber);opacity:1}
 @media(hover:hover) and (min-width:821px){.card .g-thumbs{display:flex;max-height:0;overflow:hidden;padding-top:0;opacity:0;transition:.35s ease}.card:hover .g-thumbs{max-height:76px;padding-top:10px;opacity:1}}
 .card-body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card-cat{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.card-cat{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:rgba(255,106,0,.13);border:1px solid rgba(255,154,46,.45);border-radius:999px;padding:4px 11px;font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);cursor:pointer;font-family:inherit;transition:.2s}
+.card-cat:hover{background:rgba(255,106,0,.28);color:#ffc38a}
 .card h3{font-size:1.08rem;font-weight:700;line-height:1.3}
 .card .desc{color:var(--muted);font-size:.9rem;flex:1}
 .price-row{display:flex;align-items:baseline;gap:8px;margin-top:8px}
@@ -208,8 +221,9 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
   <section>
     <div class="section-head">
       <h2>Our Products</h2>
-      <p>Har product ki asal tasveerein dekhein, “Order Now” dabayein aur form bhar dein — bas.</p>
+      <p>Apni catalog choose karein, product ki asal tasveerein dekhein, “Order Now” dabayein aur form bhar dein — bas.</p>
     </div>
+    <div class="catalog-tabs" id="catalogTabs" role="tablist" aria-label="Product catalogs"></div>
     <div class="grid" id="productGrid"></div>
   </section>
 
@@ -296,10 +310,20 @@ function imgs(prefix, picks){
   });
 }
 
+/* catalogs — id is used in ?cat= links, e.g. /shop?cat=beauty */
+const CATEGORIES = [
+  { id: "all",      label: "Sab Products" },
+  { id: "kitchen",  label: "Kitchen" },
+  { id: "beauty",   label: "Beauty" },
+  { id: "grooming", label: "Grooming" },
+  { id: "perfume",  label: "Perfume" }
+];
+
 const PRODUCTS = [
   {
     name: "Electric Juicer Blender",
-    cat: "Kitchenware",
+    cat: "Kitchen",
+    catId: "kitchen",
     price: 2399,
     desc: "Portable electric blender — fresh juice aur shakes kahin bhi, kabhi bhi. Ghar aur travel dono ke liye best.",
     images: imgs("943-120-MZ94300001475PMGTIM-790492001", [1,2,4,5])
@@ -307,27 +331,31 @@ const PRODUCTS = [
   {
     name: "909 Hair Straightener Brush",
     cat: "Beauty",
+    catId: "beauty",
     price: 2499,
     desc: "Salon jaisay smooth, straight baal ghar par — brush karte karte styling. Rozana use ke liye asaan aur tez.",
     images: imgs("943-404-MZ94300001491PMGTIM-790965001", [1,5,6,8])
   },
   {
     name: "Luxury Nude Makeup Kit – Complete Beauty Collection",
-    cat: "Cosmetics",
+    cat: "Beauty",
+    catId: "beauty",
     price: 2999,
     desc: "Complete beauty collection ek hi kit mein — rozana aur party makeup ke liye mukammal set.",
     images: imgs("550-287-MZ55000000037EISHAS-790971001", [1,2])
   },
   {
     name: "T9 Trimmer",
-    cat: "Personal Care",
+    cat: "Grooming",
+    catId: "grooming",
     price: 1950,
     desc: "Rechargeable metal trimmer — saaf, tez aur precise cutting. Beard aur hair styling ke liye perfect.",
     images: imgs("3526-49-MZ3526200256GECS-790393001", [1,2,4])
   },
   {
     name: "J. 5 Pcs Men Perfume Set",
-    cat: "Perfumes",
+    cat: "Perfume",
+    catId: "perfume",
     price: 1990,
     desc: "5 mukhtalif khushbuon ka gift set — apne liye bhi, gift ke liye bhi. Har mood ke liye ek fragrance.",
     images: imgs("700-206-MZ70000000886RSCN-784155001", [3,4,1])
@@ -390,10 +418,10 @@ function initGallery(scope){
 }
 
 document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p, idx){
-  return '<article class="card">' +
+  return '<article class="card" data-cat="' + p.catId + '">' +
     galleryHTML(p, idx === 0) +
     '<div class="card-body">' +
-      '<div class="card-cat">' + p.cat + '</div>' +
+      '<button type="button" class="card-cat" data-cat-link="' + p.catId + '" title="' + p.cat + ' catalog dekhein">' + p.cat + '</button>' +
       '<h3>' + p.name + '</h3>' +
       '<p class="desc">' + p.desc + '</p>' +
       '<div class="price-row"><span class="price"><small>Rs</small> ' + fmt(p.price) + '</span></div>' +
@@ -404,6 +432,67 @@ document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p, idx)
     '</div></article>';
 }).join("");
 initGallery(document);
+
+/* ===== catalog tabs + filtering (?cat=beauty opens a catalog directly) ===== */
+(function(){
+  var tabsBox = document.getElementById("catalogTabs");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#productGrid .card"));
+  function countFor(id){
+    return id === "all" ? PRODUCTS.length
+      : PRODUCTS.filter(function(p){ return p.catId === id; }).length;
+  }
+  tabsBox.innerHTML = CATEGORIES.map(function(c){
+    return '<button type="button" class="cat-tab" role="tab" data-cat-tab="' + c.id + '" aria-selected="false">' +
+      c.label + '<span class="cat-count">' + countFor(c.id) + '</span></button>';
+  }).join("");
+  var tabs = Array.prototype.slice.call(tabsBox.querySelectorAll("[data-cat-tab]"));
+
+  function applyFilter(id, updateUrl){
+    if (!CATEGORIES.some(function(c){ return c.id === id; })) id = "all";
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-cat-tab") === id;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      if (on && tabsBox.scrollWidth > tabsBox.clientWidth){
+        tabsBox.scrollTo({
+          left: t.offsetLeft - (tabsBox.clientWidth - t.clientWidth) / 2,
+          behavior: updateUrl ? "smooth" : "auto"
+        });
+      }
+    });
+    var delay = 0;
+    cards.forEach(function(card){
+      var show = id === "all" || card.getAttribute("data-cat") === id;
+      card.classList.toggle("hide", !show);
+      card.classList.remove("pop");
+      if (show){
+        card.style.animationDelay = delay + "ms";
+        delay += 60;
+        void card.offsetWidth; /* restart the pop animation */
+        card.classList.add("pop");
+      }
+    });
+    if (updateUrl && window.history && history.replaceState){
+      var url = id === "all" ? location.pathname : location.pathname + "?cat=" + id;
+      history.replaceState(null, "", url);
+    }
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ applyFilter(t.getAttribute("data-cat-tab"), true); });
+  });
+  document.querySelectorAll("[data-cat-link]").forEach(function(b){
+    b.addEventListener("click", function(){
+      applyFilter(b.getAttribute("data-cat-link"), true);
+      tabsBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+  var startCat = "all";
+  try {
+    var q = new URLSearchParams(location.search).get("cat");
+    if (q) startCat = q.toLowerCase();
+  } catch(e){}
+  applyFilter(startCat, false);
+})();
 
 /* ===== in-page checkout ===== */
 (function(){
