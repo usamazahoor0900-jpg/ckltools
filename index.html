@@ -680,7 +680,9 @@
   html[lang="ur"] .dash-live,html[lang="ar"] .dash-live{letter-spacing:0;text-transform:none}
   .dash-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);animation:dashPulse 2s ease-in-out infinite}
   @keyframes dashPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,106,0,.45)}50%{box-shadow:0 0 0 6px rgba(255,106,0,0)}}
-  .dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+  .dash-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}
+  .kpi-store{border-color:rgba(255,138,30,.65)!important;text-decoration:none;color:inherit;box-shadow:0 0 0 1px rgba(255,138,30,.25),0 14px 34px rgba(255,106,0,.14)}
+  @media (max-width:860px){.dash-kpis .kpi-store{grid-column:1/-1}}
   .kpi{display:flex;flex-direction:column;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;transition:transform .35s cubic-bezier(.22,.68,.32,1),box-shadow .35s ease,border-color .35s ease}
   .kpi:hover{transform:translateY(-5px);border-color:rgba(255,138,30,.55);box-shadow:0 20px 40px rgba(0,0,0,.5)}
   .kpi-ico{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:var(--brand-soft);border:1px solid rgba(255,138,30,.35)}
@@ -1589,6 +1591,7 @@ footer{padding-bottom:44px}
       <div class="kpi"><span class="kpi-ico">🛍️</span><span class="kpi-label" data-i18n="dash.k2">Seller Platforms</span><b><span data-count="8">8</span></b><small data-i18n="dash.k2s">Shopify · Amazon · eBay · Daraz + 4 more</small><span class="kpi-delta">↗ Profit calculators ready</span></div>
       <div class="kpi"><span class="kpi-ico">💻</span><span class="kpi-label" data-i18n="dash.k3">Software Live Demos</span><b><span data-count="5">5</span></b><small data-i18n="dash.k3s">Salon · Restaurant · Gym · School · Hospital</small><span class="kpi-delta">↗ Live demos — try now</span></div>
       <div class="kpi"><span class="kpi-ico">🌐</span><span class="kpi-label" data-i18n="dash.k4">Languages</span><b><span data-count="9">9</span></b><small data-i18n="dash.k4s">English · Urdu · Arabic + 6 more</small><span class="kpi-delta">↗ Urdu bhi shamil hai</span></div>
+      <a class="kpi kpi-store" href="https://ckltools.com/shop"><span class="kpi-ico">🛒</span><span class="kpi-label">CKL Store</span><b><span data-count="5">5</span></b><small>Kitchen · Beauty · Grooming · Perfume</small><span class="kpi-delta">↗ Cash on Delivery — order karein</span></a>
     </div>
     <div class="dash-panels">
       <div class="dash-card">
