@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viral Radar — Content Intelligence for Sellers & Creators | CKL Tools</title>
+<meta name="description" content="Viral Radar by CKL Tools: 72 ready-made viral hooks, a trending topic checker, a competitor ad explorer for Meta Ad Library, and a competitor watchlist. Built for sellers, freelancers and creators in Pakistan, UK and USA.">
+<meta property="og:title" content="Viral Radar — Content Intelligence | CKL Tools">
+<meta property="og:description" content="Ready-made viral hooks, trending topic checker and competitor ad explorer. See what is working before you post.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ckltools.com/viral-radar/">
+<meta property="og:image" content="https://ckltools.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Viral Radar — Content Intelligence | CKL Tools">
+<meta name="twitter:description" content="Ready-made viral hooks, trending topic checker and competitor ad explorer. See what is working before you post.">
+<meta name="twitter:image" content="https://ckltools.com/og-image.png">
+<link rel="canonical" href="https://ckltools.com/viral-radar/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Viral Radar by CKL Tools?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Viral Radar is a content intelligence tool for sellers, freelancers and creators. It gives you a library of ready-made viral hooks, a trending topic checker that opens live public trend data, a competitor ad explorer that builds ready-made Meta Ad Library searches for your niche, and a watchlist to track competitors daily." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Viral Radar scrape TikTok, Instagram or Meta data?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Viral Radar does not scrape any platform. It prepares the right public searches for you — Google Trends, YouTube, TikTok search and the Meta Ad Library — so you see live data directly from the official source, and it gives you proven hook formats you can copy and adapt." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find competitor ads that are actually working?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open the Competitor Ad Explorer, pick your niche and country, and it opens the Meta Ad Library with the right search. Ads that have been running for many weeks are usually the ones making money, because advertisers stop ads that do not work. Study their hook, offer and creative angle, then make your own original version." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Viral Radar free or paid?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The preview is free: 24 hooks, the trending checker, the ad explorer and the watchlist. The full hook library with all 72 hooks and future updates is a one-time paid unlock. There is no monthly subscription." }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is Viral Radar for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Shopify and Daraz sellers, freelancers, course creators, social media managers and small business owners in Pakistan, the UK and the USA who want to post content that has a real chance to perform instead of guessing." }
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#121418; --bg2:#171a20; --card:#1c2027; --card2:#22272f;
+    --line:#2b313c; --text:#f3f5f8; --muted:#a7b0bf; --orange:#ff7a1a;
+    --orange2:#ffa04d; --green:#25d366; --red:#e3121b; --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  a{color:var(--orange2);text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;z-index:50;background:rgba(18,20,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--text)}
+  .logo-badge{width:38px;height:38px;border-radius:50%;background:#000;border:3px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;letter-spacing:.5px}
+  .logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:1.5px}
+  .nav nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+  .nav nav a{color:var(--muted);font-size:14px;font-weight:600}
+  .nav nav a:hover{color:var(--orange2)}
+  .btn{display:inline-block;background:var(--orange);color:#16181d;font-weight:800;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-size:15px}
+  .btn:hover{background:var(--orange2)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.small{padding:8px 16px;font-size:13px}
+  .hero{padding:64px 0 44px;background:radial-gradient(900px 420px at 80% -60px,rgba(255,122,26,.22),transparent 60%),radial-gradient(700px 380px at 8% 0,rgba(227,18,27,.12),transparent 60%)}
+  .pill{display:inline-block;background:rgba(255,122,26,.14);color:var(--orange2);border:1px solid rgba(255,122,26,.4);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+  h1{font-size:clamp(32px,5.4vw,56px);line-height:1.12;margin:18px 0 14px;font-weight:900}
+  h1 .hl{color:var(--orange)}
+  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:760px}
+  .hero-cta{display:flex;gap:12px;margin:26px 0 30px;flex-wrap:wrap}
+  .stats{display:flex;gap:12px;flex-wrap:wrap}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 20px;min-width:150px}
+  .stat b{font-size:24px;color:var(--orange);display:block}
+  .stat span{color:var(--muted);font-size:13px}
+  section{padding:52px 0}
+  section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(24px,3.6vw,36px);font-weight:900;margin-bottom:8px}
+  h2 .hl{color:var(--orange)}
+  .sub{color:var(--muted);max-width:780px;margin-bottom:26px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .tab{background:var(--card);color:var(--muted);border:1px solid var(--line);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px}
+  .tab.active{background:var(--orange);color:#16181d;border-color:var(--orange)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .hook{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px}
+  .hook .cat{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--orange2)}
+  .hook p{font-size:16px;font-weight:600;flex:1}
+  .hook .row{display:flex;justify-content:space-between;align-items:center}
+  .copy{background:var(--card2);color:var(--text);border:1px solid var(--line);padding:7px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px}
+  .copy:hover{border-color:var(--orange);color:var(--orange2)}
+  .free-tag{font-size:11px;font-weight:800;color:var(--green);letter-spacing:.5px}
+  .hook.locked{position:relative;overflow:hidden;min-height:196px}
+  .hook.locked p{filter:blur(5px);user-select:none}
+  .lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(18,20,24,.45);text-align:center;padding:14px}
+  .lock-overlay .lock{font-size:26px}
+  .lock-overlay b{font-size:15px}
+  .lock-overlay span{color:var(--muted);font-size:13px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .form-row{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=text],select{background:var(--bg2);border:1px solid var(--line);color:var(--text);padding:13px 16px;border-radius:12px;font-size:15px}
+  input[type=text]{flex:1;min-width:220px}
+  select{min-width:150px}
+  .link-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .link-btn{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px}
+  .link-btn:hover{border-color:var(--orange);color:var(--orange2)}
+  .check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+  .check-item{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .check-item input{margin-top:3px;width:18px;height:18px;accent-color:var(--orange)}
+  .check-item b{display:block;font-size:14px}
+  .check-item span{color:var(--muted);font-size:13px}
+  .score-box{margin-top:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .score-num{font-size:44px;font-weight:900;color:var(--orange);min-width:110px}
+  .score-bar{flex:1;min-width:200px;height:14px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .score-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--orange),var(--green));transition:width .4s}
+  .score-label{color:var(--muted);font-size:14px;max-width:420px}
+  .niche-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:18px}
+  .niche{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;cursor:pointer;color:var(--text)}
+  .niche:hover{border-color:var(--orange)}
+  .niche b{display:block;font-size:16px;margin-bottom:4px}
+  .niche span{color:var(--muted);font-size:13px}
+  .watch-list{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .watch-item{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .watch-item .info{flex:1;min-width:180px}
+  .watch-item b{display:block}
+  .watch-item span{color:var(--muted);font-size:13px}
+  .watch-item label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+  .watch-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
+  .del{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;cursor:pointer}
+  .del:hover{color:#ff6b6b;border-color:#ff6b6b}
+  .empty{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;max-width:860px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .price.pro{border:2px solid var(--orange);position:relative}
+  .price .tag{position:absolute;top:-13px;right:20px;background:var(--orange);color:#16181d;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px}
+  .price h3{font-size:20px;margin-bottom:6px}
+  .price .amount{font-size:42px;font-weight:900}
+  .price .amount small{font-size:15px;color:var(--muted);font-weight:600}
+  .price ul{list-style:none;margin:18px 0 22px;display:flex;flex-direction:column;gap:10px}
+  .price li{color:var(--muted);font-size:15px;padding-left:26px;position:relative}
+  .price li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+  .price li.no::before{content:"✕";color:#ff6b6b}
+  .faq-item{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;background:var(--card);overflow:hidden}
+  .faq-q{width:100%;text-align:left;background:none;border:0;color:var(--text);font-size:16px;font-weight:700;padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+  .faq-a{display:none;padding:0 20px 18px;color:var(--muted)}
+  .faq-item.open .faq-a{display:block}
+  .cta{background:radial-gradient(800px 360px at 50% -40px,rgba(255,122,26,.25),transparent 65%),var(--bg2);border-top:1px solid var(--line);text-align:center}
+  .cta h2{margin-bottom:10px}
+  .cta p{color:var(--muted);max-width:640px;margin:0 auto 24px}
+  .wa-btn{display:inline-block;background:var(--green);color:#0b2013;font-weight:900;padding:14px 28px;border-radius:999px;margin:4px}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+  .toast{position:fixed;bottom:22px;left:50%;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(80px);background:var(--orange);color:#16181d;font-weight:800;padding:12px 24px;border-radius:999px;transition:transform .3s,opacity .3s;z-index:99}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .nav nav{display:none}
+    section{padding:38px 0}
+    .stat{min-width:calc(50% - 6px)}
+  }
+
+  /* --- Professional polish --- */
+  ::selection{background:var(--orange);color:#16181d}
+  body{overflow-x:hidden}
+  .btn,.copy,.tab,.link-btn,.niche,.hook,.stat,.price,.faq-item{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,122,26,.35)}
+  .btn:active{transform:translateY(0)}
+  .btn:focus-visible,.copy:focus-visible,.tab:focus-visible,.link-btn:focus-visible,.niche:focus-visible,.faq-q:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .hook:hover,.niche:hover,.stat:hover{transform:translateY(-4px);border-color:rgba(255,122,26,.55);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .price:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .price.pro{box-shadow:0 0 0 1px rgba(255,122,26,.35),0 18px 44px rgba(255,122,26,.14)}
+  h1 .hl,h2 .hl{background:linear-gradient(92deg,var(--orange),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero{position:relative}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000 30%,transparent 90%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 90%)}
+  .hero .wrap{position:relative;z-index:1}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+  .tab:hover{border-color:var(--orange);color:var(--orange2)}
+  .tab.active:hover{color:#16181d}
+  .faq-item.open{border-color:rgba(255,122,26,.5)}
+  .faq-a{display:block;max-height:0;overflow:hidden;padding:0 20px;transition:max-height .35s ease,padding .35s ease}
+  .faq-item.open .faq-a{max-height:320px;padding:0 20px 18px}
+  input[type=text]:focus,select:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 3px rgba(255,122,26,.18)}
+  .wa-btn{transition:transform .25s ease,box-shadow .25s ease}
+  .wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(37,211,102,.3)}
+  .sticky-cta{display:none}
+  @media(max-width:640px){
+    .hero{padding:44px 0 34px}
+    .hero-cta .btn{flex:1;text-align:center}
+    .form-row>*{width:100%}
+    .form-row .btn{text-align:center}
+    .score-num{min-width:0;font-size:36px}
+    .sticky-cta{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
+    .sticky-cta a{flex:1;text-align:center;padding:14px 10px;border-radius:999px;font-weight:900;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+    .sticky-cta .sc-pro{background:var(--orange);color:#16181d}
+    .sticky-cta .sc-wa{background:var(--green);color:#0b2013}
+    body{padding-bottom:76px}
+    .toast{bottom:88px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="https://ckltools.com">
+      <span class="logo-badge">CKL</span>
+      <span>CKL Tools<small>E-COM SOLUTION</small></span>
+    </a>
+    <nav>
+      <a href="#hooks">Viral Hooks</a>
+      <a href="#trending">Trending Checker</a>
+      <a href="#ads">Competitor Ads</a>
+      <a href="#watchlist">Watchlist</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="#pricing">Get Full Access</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="pill">New Tool — Content Intelligence</span>
+    <h1>Viral Radar: post what is <span class="hl">already working</span>, not what you hope works.</h1>
+    <p class="lead">Ready-made viral hooks for sellers and creators, a trending topic checker, and a competitor ad explorer that shows you which ads in your niche have been running for weeks — the ones actually making money. Built by CKL E-Com Solution, Chakwal.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#hooks">Browse Free Hooks</a>
+      <a class="btn ghost" href="#ads">Explore Competitor Ads</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="72">72</b><span>Ready-made hooks</span></div>
+      <div class="stat"><b data-count="6">6</b><span>Categories</span></div>
+      <div class="stat"><b data-count="24">24</b><span>Hooks free</span></div>
+      <div class="stat"><b data-count="3">3</b><span>Countries: PK · UK · USA</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="hooks">
+  <div class="wrap reveal">
+    <h2>Viral Hooks <span class="hl">Library</span></h2>
+    <p class="sub">The first 3 seconds decide if your video lives or dies. Pick a category, copy a hook, fill in your product or topic, and shoot. 24 hooks are free — the full library of 72 unlocks with Pro.</p>
+    <div class="tabs" id="hookTabs"></div>
+    <div class="grid" id="hookGrid"></div>
+  </div>
+</section>
+
+<section id="trending" class="alt">
+  <div class="wrap reveal">
+    <h2>Trending Topic <span class="hl">Checker</span></h2>
+    <p class="sub">Type any topic and open its live public data — Google Trends, YouTube, TikTok and Google — in one click. Then run the 30-second self-check to score how viral-ready your idea is before you shoot.</p>
+    <div class="panel">
+      <div class="form-row">
+        <input type="text" id="topicInput" placeholder="Type a topic — e.g. Daraz selling, Shopify store, perfume business">
+        <select id="topicCountry">
+          <option value="PK">Pakistan</option>
+          <option value="GB">United Kingdom</option>
+          <option value="US">USA</option>
+          <option value="">Worldwide</option>
+        </select>
+        <button class="btn" id="topicBtn">Check Topic</button>
+      </div>
+      <div class="link-btns" id="topicLinks"></div>
+      <div class="check-grid" id="scoreChecks">
+        <label class="check-item"><input type="checkbox" data-score="30"><span><b>People are searching for it</b><span>Google Trends line is rising or steady, not flat at zero.</span></span></label>
+        <label class="check-item"><input type="checkbox" data-score="25"><span><b>Top videos have real views</b><span>YouTube/TikTok top results cross 50k+ views in your country.</span></span></label>
+        <label class="check-item"><input type="checkbox" data-score="25"><span><b>You can show it on camera</b><span>Product demo, before/after, screen recording — visual beats talking.</span></span></label>
+        <label class="check-item"><input type="checkbox" data-score="20"><span><b>It connects to money</b><span>Viewer can buy, enroll or hire after watching — not just entertainment.</span></span></label>
+      </div>
+      <div class="score-box">
+        <div class="score-num" id="scoreNum">0/100</div>
+        <div class="score-bar"><div class="score-fill" id="scoreFill"></div></div>
+        <div class="score-label" id="scoreLabel">Tick the checks above after opening the live data. This is a self-check score based on your answers — the links above show the real public numbers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ads">
+  <div class="wrap reveal">
+    <h2>Competitor Ad <span class="hl">Explorer</span></h2>
+    <p class="sub">Advertisers stop ads that lose money. So an ad running for many weeks is almost always a winning ad. Pick your niche and country — we open the official Meta Ad Library with the right search. Study the hook, offer and angle, then make your own original version. Exact orders per ad are only visible inside the advertiser's own Ads Manager — ad age is the public signal everyone can read.</p>
+    <div class="form-row">
+      <select id="adCountry">
+        <option value="PK">Pakistan</option>
+        <option value="GB">United Kingdom</option>
+        <option value="US">USA</option>
+      </select>
+      <input type="text" id="adCustom" placeholder="Or type your own keyword — e.g. perfume, jewellery, salon">
+      <button class="btn" id="adCustomBtn">Search Ad Library</button>
+    </div>
+    <div class="niche-grid" id="nicheGrid"></div>
+  </div>
+</section>
+
+<section id="watchlist" class="alt">
+  <div class="wrap reveal">
+    <h2>Competitor <span class="hl">Watchlist</span></h2>
+    <p class="sub">Save the competitors you want to watch. Every day, open their page, tick the checklist, and note what changed — new offer, new ad, new price. Winners are not lucky; they are watched. Your list is saved in this browser.</p>
+    <div class="panel">
+      <div class="form-row">
+        <input type="text" id="watchName" placeholder="Competitor name — e.g. ABC Institute, XYZ Store">
+        <select id="watchPlatform">
+          <option>Facebook Page</option>
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>YouTube</option>
+          <option>Website</option>
+        </select>
+        <input type="text" id="watchLink" placeholder="Page link (https://...)">
+        <button class="btn" id="watchAdd">Add to Watchlist</button>
+      </div>
+      <div class="watch-list" id="watchList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap reveal">
+    <h2>Simple <span class="hl">Pricing</span></h2>
+    <p class="sub">Start free. Unlock the full library once — no monthly subscription, no hidden charges.</p>
+    <div class="price-grid">
+      <div class="price">
+        <h3>Free Preview</h3>
+        <div class="amount">$0 <small>forever</small></div>
+        <ul>
+          <li>24 viral hooks (4 per category)</li>
+          <li>Trending Topic Checker</li>
+          <li>Competitor Ad Explorer</li>
+          <li>Competitor Watchlist</li>
+          <li class="no">Full 72-hook library</li>
+          <li class="no">New hooks every month</li>
+        </ul>
+        <a class="btn ghost" href="#hooks">Use Free Preview</a>
+      </div>
+      <div class="price pro">
+        <span class="tag">LAUNCH PRICE</span>
+        <h3>Viral Radar Pro</h3>
+        <div class="amount">$12 <small>one-time · regular $19</small></div>
+        <ul>
+          <li>All 72 viral hooks unlocked</li>
+          <li>New hooks added every month</li>
+          <li>Trending Topic Checker</li>
+          <li>Competitor Ad Explorer</li>
+          <li>Competitor Watchlist</li>
+          <li>Pay once, use forever</li>
+        </ul>
+        <a class="btn" href="https://wa.me/923104430089?text=I%20want%20Viral%20Radar%20Pro" target="_blank" rel="noopener">Get Pro on WhatsApp</a>
+        <p style="color:var(--muted);font-size:13px;margin-top:12px">Pakistan: WhatsApp par order karein, JazzCash / EasyPaisa se payment. International buyers: card payment jald aa raha hai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap reveal">
+    <h2>Frequently Asked <span class="hl">Questions</span></h2>
+    <p class="sub">Straight answers, no hype.</p>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <h2>Want to learn the full system?</h2>
+    <p>Viral Radar gives you the hooks. CKL E-Com Solution, Chakwal teaches you the complete skill — Daraz, Shopify, Freelancing, Canva Designing, Social Media Marketing and Meta Ads. Seats are limited in every batch.</p>
+    <a class="wa-btn" href="https://wa.me/923104430089" target="_blank" rel="noopener">WhatsApp 0310 4430089</a>
+    <a class="wa-btn" href="https://wa.me/923065414419" target="_blank" rel="noopener">WhatsApp 0306 5414419</a>
+    <p style="margin-top:18px"><a href="https://ckltools.com">ckltools.com</a> — Every Tool a Seller Needs. All in One Place.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Viral Radar by CKL E-Com Solution, Chakwal, Pakistan · <a href="https://ckltools.com">ckltools.com</a><br>
+    Viral Radar does not scrape any platform. Trend and ad data opens on the official public sources (Google Trends, YouTube, TikTok, Meta Ad Library).
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="sc-pro" href="#pricing">Get Pro $12</a>
+  <a class="sc-wa" href="https://wa.me/923104430089" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<div class="toast" id="toast">Hook copied!</div>
+
+<script>
+var HOOKS = {
+  "E-Commerce": [
+    "Ye [product] itna kaam ka hai ke log ise chhupa kar rakhte hain.",
+    "Stop scrolling if you sell [product] online — this one change doubled my orders.",
+    "POV: Aap ka pehla order aaya hai aur aap ko yaqeen nahi aa raha.",
+    "3 galtiyan jo har naya seller karta hai — teesri sab se mehngi hai.",
+    "I tested [product] for 30 days. Day 7 changed everything.",
+    "Agar aap ka store sales nahi kar raha, masla product nahi hai.",
+    "Ye cheez [price] mein milti hai lekin lagti [10x price] ki hai.",
+    "Nobody talks about this side of selling online...",
+    "Customer ne order cancel kiya, phir jo hua wo aap ko hairan kar dega.",
+    "How I pack 50 orders a day from one small room.",
+    "Aap ke competitor ye kar rahe hain, aap kyun nahi?",
+    "Watch till the end — the last tip saved me Rs 20,000 a month."
+  ],
+  "Shopify / Daraz": [
+    "Daraz par pehla order lene ka sab se asaan tareeqa — bina ads ke.",
+    "Your Shopify store looks good but sells nothing. Here's why.",
+    "Ye 5 settings on kar do, Daraz ranking khud upar jayegi.",
+    "I copied a winning store's layout (not their product) — sales tripled.",
+    "Product lagaya, order nahi aaya? Ye check karo pehle.",
+    "The 3-second rule every product page must pass.",
+    "COD returns kha rahe hain profit? Ye system lagao.",
+    "What Rs 500/day ads actually look like on Daraz.",
+    "Store ban gaya, ab customer kahan se aaye ga? 4 free tareeqay.",
+    "Stop using supplier photos. Do this instead.",
+    "Ek product, teen shehar, zero return — mera formula.",
+    "If I started Shopify again in 2026, I'd do only these 5 things."
+  ],
+  "Courses": [
+    "Chakwal walo, ghar baithe online kaam seekhna hai?",
+    "Degree hai, skill nahi — yahi asal masla hai.",
+    "30 din mein ek skill, phir pehla client — mera roadmap.",
+    "Stop watching free videos randomly. Learn in this order.",
+    "Student se freelancer banne mein kitna time lagta hai? Sach bata raha hoon.",
+    "Ye skill 2026 mein sab se zyada demand mein hai.",
+    "Maine 100 students ko ye sikhaya, result dekh lo.",
+    "Raaton raat ameer banne ka wada nahi — hunar sikhate hain.",
+    "Mobile se seekho, laptop baad mein — shuru aaj se.",
+    "What nobody tells you about learning digital marketing.",
+    "Ek course, teen income streams — kaise?",
+    "Seats kam hain, batch shuru honay wala hai."
+  ],
+  "Freelancing": [
+    "Pehla client lene ke liye portfolio nahi, ye chahiye.",
+    "I sent 100 proposals. 3 replies taught me everything.",
+    "Fiverr par gig hai lekin order nahi? Ye 2 cheezein badlo.",
+    "Client ko price nahi, result becho.",
+    "How I reply to 'your price is too high' — copy this.",
+    "Ghar baithe dollar kamana hai to pehle ye seekho.",
+    "The profile photo mistake costing you clients.",
+    "Ek client se mahina ka kharcha — mera system.",
+    "Stop lowering your price. Raise your proof.",
+    "Upwork par naya account rank karne ka tareeqa.",
+    "What $1,000/month freelancers do differently.",
+    "Client message aaya hai — ab galti mat karna."
+  ],
+  "Social Media": [
+    "Video par views nahi aa rahe? Pehle 3 second badlo.",
+    "I posted daily for 60 days. Here's the honest result.",
+    "Ye hook har niche mein kaam karta hai.",
+    "Followers nahi, customers chahiyein — farq samjho.",
+    "Stop posting at random times. Post when your buyers scroll.",
+    "Ek video, teen platforms — mera repurpose system.",
+    "Caption mein ye line likho, comments double.",
+    "Why your reel dies at 200 views.",
+    "Trending audio se zyada zaroori ye hai.",
+    "Camera ke samne sharam aati hai? Ye tareeqa try karo.",
+    "The comment trick that brings free reach.",
+    "30 din ka content ek din mein — mera calendar."
+  ],
+  "Business": [
+    "Dukaan hai lekin customer nahi? Masla ye hai.",
+    "How small shops compete with big brands in 2026.",
+    "WhatsApp par order lene ka professional tareeqa.",
+    "Price kam karna hal nahi hai — ye karo.",
+    "Ek offer jo customer ko mana karne na de.",
+    "Your Google profile is your new shop board.",
+    "Purane customer ko wapas lana naye se sasta hai.",
+    "Staff manage karna mushkil hai? Ye system lagao.",
+    "What busy restaurants do that empty ones don't.",
+    "Roz ka hisaab mobile par — bina register ke.",
+    "Brand banna hai to pehle ye 3 cheezein theek karo.",
+    "Chhota business, bara system — shuruaat yahan se."
+  ]
+};
+var FREE_PER_CAT = 4;
+var tabsEl = document.getElementById('hookTabs');
+var gridEl = document.getElementById('hookGrid');
+var cats = Object.keys(HOOKS);
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+function copyText(text){
+  toast('Hook copied!');
+  function done(){ toast('Hook copied!'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+function renderHooks(cat){
+  gridEl.innerHTML = '';
+  HOOKS[cat].forEach(function(hook, i){
+    var locked = i >= FREE_PER_CAT;
+    var card = document.createElement('div');
+    card.className = 'hook' + (locked ? ' locked' : '');
+    var catEl = document.createElement('div');
+    catEl.className = 'cat'; catEl.textContent = cat;
+    var p = document.createElement('p'); p.textContent = hook;
+    card.appendChild(catEl); card.appendChild(p);
+    if (locked) {
+      var ov = document.createElement('div');
+      ov.className = 'lock-overlay';
+      ov.innerHTML = '<div class="lock">🔒</div><b>Pro Hook</b><span>Unlock all 72 hooks with Viral Radar Pro</span>';
+      var b = document.createElement('a');
+      b.className = 'btn small'; b.href = '#pricing'; b.textContent = 'Unlock — $12';
+      ov.appendChild(b);
+      card.appendChild(ov);
+    } else {
+      var row = document.createElement('div');
+      row.className = 'row';
+      var tag = document.createElement('span');
+      tag.className = 'free-tag'; tag.textContent = 'FREE';
+      var btn = document.createElement('button');
+      btn.className = 'copy'; btn.textContent = 'Copy Hook';
+      btn.addEventListener('click', function(){ copyText(hook); });
+      row.appendChild(tag); row.appendChild(btn);
+      card.appendChild(row);
+    }
+    gridEl.appendChild(card);
+  });
+}
+cats.forEach(function(cat, idx){
+  var t = document.createElement('button');
+  t.className = 'tab' + (idx === 0 ? ' active' : '');
+  t.textContent = cat;
+  t.addEventListener('click', function(){
+    tabsEl.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+    t.classList.add('active');
+    renderHooks(cat);
+  });
+  tabsEl.appendChild(t);
+});
+renderHooks(cats[0]);
+
+/* Trending checker */
+function topicLinks(){
+  var topic = document.getElementById('topicInput').value.trim();
+  var country = document.getElementById('topicCountry').value;
+  var box = document.getElementById('topicLinks');
+  if (!topic) { toast('Pehle topic likhein'); return; }
+  var q = encodeURIComponent(topic);
+  var trends = 'https://trends.google.com/trends/explore?q=' + q + (country ? '&geo=' + country : '');
+  var yt = 'https://www.youtube.com/results?search_query=' + q + '&sp=CAMSAhAB';
+  var tt = 'https://www.tiktok.com/search?q=' + q;
+  var gg = 'https://www.google.com/search?q=' + q;
+  var ads = 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=' + (country || 'PK') + '&q=' + q + '&search_type=keyword_unordered&media_type=all';
+  var links = [
+    ['Google Trends — demand graph', trends],
+    ['YouTube — top viewed videos', yt],
+    ['TikTok — live search', tt],
+    ['Google — web results', gg],
+    ['Meta Ad Library — running ads', ads]
+  ];
+  box.innerHTML = '';
+  links.forEach(function(l){
+    var a = document.createElement('a');
+    a.className = 'link-btn'; a.href = l[1]; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = l[0] + ' ↗';
+    box.appendChild(a);
+  });
+}
+document.getElementById('topicBtn').addEventListener('click', topicLinks);
+document.getElementById('topicInput').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') topicLinks();
+});
+document.querySelectorAll('#scoreChecks input').forEach(function(cb){
+  cb.addEventListener('change', function(){
+    var total = 0;
+    document.querySelectorAll('#scoreChecks input:checked').forEach(function(c){
+      total += parseInt(c.getAttribute('data-score'), 10);
+    });
+    document.getElementById('scoreNum').textContent = total + '/100';
+    document.getElementById('scoreFill').style.width = total + '%';
+    var label;
+    if (total === 0) label = 'Tick the checks above after opening the live data. This is a self-check score based on your answers — the links above show the real public numbers.';
+    else if (total < 50) label = 'Weak signal. Demand or proof is missing — improve the angle or pick another topic before shooting.';
+    else if (total < 80) label = 'Good potential. Shoot it this week with a strong hook from the library above.';
+    else label = 'Strong viral-ready topic. Shoot today, post at peak time, and pin your first comment with your link.';
+    document.getElementById('scoreLabel').textContent = label;
+  });
+});
+
+/* Competitor ad explorer */
+var NICHES = [
+  ['Shopify Store', 'shopify store', 'Stores selling products online'],
+  ['Daraz Seller', 'daraz seller', 'Daraz marketplace sellers'],
+  ['Digital Marketing Course', 'digital marketing course', 'Institutes and course sellers'],
+  ['Freelancing Course', 'freelancing course', 'Freelancing trainers'],
+  ['Perfume Business', 'perfume', 'Perfume brands and sellers'],
+  ['Clothing Brand', 'clothing brand sale', 'Fashion and clothing stores'],
+  ['Salon & Beauty', 'salon offer', 'Salons and beauty services'],
+  ['Restaurant', 'restaurant deal', 'Restaurants and food deals'],
+  ['Gym & Fitness', 'gym membership', 'Gyms and fitness coaches'],
+  ['Real Estate', 'property for sale', 'Property dealers and projects'],
+  ['Jewellery', 'jewellery sale', 'Jewellery shops and brands'],
+  ['Website Services', 'website design services', 'Agencies selling websites']
+];
+function adLibraryUrl(keyword, country){
+  return 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=' + country +
+    '&q=' + encodeURIComponent(keyword) + '&search_type=keyword_unordered&media_type=all';
+}
+var nicheGrid = document.getElementById('nicheGrid');
+NICHES.forEach(function(n){
+  var b = document.createElement('button');
+  b.className = 'niche';
+  b.innerHTML = '<b></b><span></span>';
+  b.querySelector('b').textContent = n[0];
+  b.querySelector('span').textContent = n[2] + ' — open Ad Library ↗';
+  b.addEventListener('click', function(){
+    var country = document.getElementById('adCountry').value;
+    window.open(adLibraryUrl(n[1], country), '_blank');
+  });
+  nicheGrid.appendChild(b);
+});
+document.getElementById('adCustomBtn').addEventListener('click', function(){
+  var kw = document.getElementById('adCustom').value.trim();
+  if (!kw) { toast('Pehle keyword likhein'); return; }
+  window.open(adLibraryUrl(kw, document.getElementById('adCountry').value), '_blank');
+});
+
+/* Watchlist */
+var WATCH_KEY = 'viralRadarWatchlist';
+function loadWatch(){
+  try { return JSON.parse(localStorage.getItem(WATCH_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveWatch(list){ localStorage.setItem(WATCH_KEY, JSON.stringify(list)); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function renderWatch(){
+  var list = loadWatch();
+  var box = document.getElementById('watchList');
+  box.innerHTML = '';
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">No competitors yet. Add your first competitor above — the institute, store or creator you want to beat.</div>';
+    return;
+  }
+  list.forEach(function(item, idx){
+    var row = document.createElement('div');
+    row.className = 'watch-item';
+    var info = document.createElement('div');
+    info.className = 'info';
+    var b = document.createElement('b'); b.textContent = item.name;
+    var s = document.createElement('span'); s.textContent = item.platform;
+    info.appendChild(b); info.appendChild(s);
+    row.appendChild(info);
+    if (item.link) {
+      var a = document.createElement('a');
+      a.className = 'link-btn'; a.href = item.link; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Open Page ↗';
+      row.appendChild(a);
+    }
+    var label = document.createElement('label');
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = item.checkedDate === todayStr();
+    cb.addEventListener('change', function(){
+      var l = loadWatch();
+      l[idx].checkedDate = cb.checked ? todayStr() : '';
+      saveWatch(l);
+      toast(cb.checked ? 'Checked today ✓' : 'Unchecked');
+    });
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode('Checked today'));
+    row.appendChild(label);
+    var del = document.createElement('button');
+    del.className = 'del'; del.textContent = 'Remove';
+    del.addEventListener('click', function(){
+      var l = loadWatch(); l.splice(idx, 1); saveWatch(l); renderWatch();
+    });
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+document.getElementById('watchAdd').addEventListener('click', function(){
+  var name = document.getElementById('watchName').value.trim();
+  var platform = document.getElementById('watchPlatform').value;
+  var link = document.getElementById('watchLink').value.trim();
+  if (!name) { toast('Competitor ka naam likhein'); return; }
+  if (link && link.indexOf('http') !== 0) link = 'https://' + link;
+  var list = loadWatch();
+  list.push({ name: name, platform: platform, link: link, checkedDate: '' });
+  saveWatch(list);
+  document.getElementById('watchName').value = '';
+  document.getElementById('watchLink').value = '';
+  renderWatch();
+  toast('Watchlist mein add ho gaya');
+});
+renderWatch();
+
+/* FAQ */
+var FAQS = [
+  ['What is Viral Radar by CKL Tools?',
+   'Viral Radar is a content intelligence tool for sellers, freelancers and creators. It gives you a library of ready-made viral hooks, a trending topic checker that opens live public trend data, a competitor ad explorer that builds ready-made Meta Ad Library searches for your niche, and a watchlist to track competitors daily.'],
+  ['Does Viral Radar scrape TikTok, Instagram or Meta data?',
+   'No. Viral Radar does not scrape any platform. It prepares the right public searches for you — Google Trends, YouTube, TikTok search and the Meta Ad Library — so you see live data directly from the official source, and it gives you proven hook formats you can copy and adapt.'],
+  ['How do I find competitor ads that are actually working?',
+   'Open the Competitor Ad Explorer, pick your niche and country, and it opens the Meta Ad Library with the right search. Ads that have been running for many weeks are usually the ones making money, because advertisers stop ads that do not work. Study their hook, offer and creative angle, then make your own original version.'],
+  ['Is Viral Radar free or paid?',
+   'The preview is free: 24 hooks, the trending checker, the ad explorer and the watchlist. The full hook library with all 72 hooks and future updates is a one-time paid unlock. There is no monthly subscription.'],
+  ['Who is Viral Radar for?',
+   'Shopify and Daraz sellers, freelancers, course creators, social media managers and small business owners in Pakistan, the UK and the USA who want to post content that has a real chance to perform instead of guessing.']
+];
+var faqList = document.getElementById('faqList');
+FAQS.forEach(function(f){
+  var item = document.createElement('div');
+  item.className = 'faq-item';
+  var q = document.createElement('button');
+  q.className = 'faq-q';
+  q.innerHTML = '<span></span><span>+</span>';
+  q.querySelector('span').textContent = f[0];
+  var a = document.createElement('div');
+  a.className = 'faq-a'; a.textContent = f[1];
+  q.addEventListener('click', function(){ item.classList.toggle('open'); });
+  item.appendChild(q); item.appendChild(a);
+  faqList.appendChild(item);
+});
+
+/* Reveal on scroll + count-up */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+    },{threshold:.05,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('visible'); }); }
+  setTimeout(function(){ els.forEach(function(el){ el.classList.add('visible'); }); },3500);
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseInt(el.getAttribute('data-count'),10), start=null;
+    function step(ts){
+      if(!start) start=ts;
+      var p=Math.min((ts-start)/900,1);
+      el.textContent=Math.round(target*p);
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+</body>
+</html>
