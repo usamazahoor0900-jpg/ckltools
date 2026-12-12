@@ -110,6 +110,48 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:rgba(0,0,0,.2
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 12px 28px rgba(37,211,102,.45);transition:.25s}
 .float-wa:hover{transform:scale(1.08)}
 .float-wa svg{width:30px;height:30px;fill:#fff}
+button.btn{border:none;cursor:pointer;font-family:inherit}
+
+/* checkout modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,6,5,.72);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{background:linear-gradient(165deg,#241e19,#1a1613);border:1px solid rgba(255,154,46,.35);border-radius:24px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;padding:26px 24px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.65);animation:rise .35s ease both}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font-size:1.05rem;cursor:pointer;line-height:1}
+.modal-close:hover{background:rgba(255,255,255,.14)}
+.modal h2{font-size:1.35rem;font-weight:800;margin-bottom:4px;padding-right:36px}
+.modal .sub{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.co-product{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:16px}
+.co-product img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none}
+.co-product .tile-sm{width:64px;height:64px;border-radius:12px;background:radial-gradient(120% 120% at 50% 0%,#2b241e,#191512);display:grid;place-items:center;flex:none}
+.co-product .tile-sm svg{width:34px;height:34px;stroke:var(--amber);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.co-product b{display:block;line-height:1.3}
+.co-product .co-price{color:var(--amber);font-weight:800}
+.qty-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.qty-row label{font-weight:700;font-size:.95rem}
+.qty-ctrl{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qty-ctrl button{width:40px;height:40px;border:none;background:rgba(255,106,0,.15);color:var(--amber);font-size:1.2rem;font-weight:800;cursor:pointer}
+.qty-ctrl button:hover{background:rgba(255,106,0,.3)}
+.qty-ctrl span{min-width:44px;text-align:center;font-weight:800;font-size:1.05rem}
+.co-lines{border-top:1px dashed var(--line);padding-top:12px;margin-bottom:18px;font-size:.95rem}
+.co-lines div{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+.co-lines .total{color:var(--text);font-weight:800;font-size:1.12rem;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.co-lines .total span:last-child{color:var(--amber)}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:5px}
+.field input,.field textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:inherit;font-size:1rem;padding:12px 14px;outline:none;transition:border-color .2s}
+.field input:focus,.field textarea:focus{border-color:var(--amber)}
+.field textarea{resize:vertical;min-height:64px}
+.field .err{display:none;color:#ff8a7a;font-size:.82rem;margin-top:4px;font-weight:600}
+.field.invalid input,.field.invalid textarea{border-color:#ff6a55}
+.field.invalid .err{display:block}
+.btn-confirm{width:100%;padding:15px;font-size:1.02rem;border-radius:14px;margin-top:6px}
+.co-note{text-align:center;color:var(--muted);font-size:.82rem;margin-top:11px}
+.thanks{text-align:center;padding:18px 4px 6px}
+.thanks .tick{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:rgba(37,211,102,.15);border:2px solid var(--green);display:grid;place-items:center}
+.thanks .tick svg{width:36px;height:36px;stroke:var(--green);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.thanks h2{padding:0}
+.thanks p{color:var(--muted);margin:8px 0 20px}
+@media(max-width:560px){.modal-backdrop{padding:0;align-items:flex-end}.modal{max-width:none;max-height:100dvh;height:100dvh;border-radius:0;padding:22px 18px}}
 
 @media(max-width:820px){.trust{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr;gap:26px}}
 @media(max-width:520px){.hero{padding:48px 0 24px}.grid{grid-template-columns:1fr 1fr;gap:14px}.card-body{padding:13px}.card h3{font-size:.95rem}.price{font-size:1.18rem}.btns{grid-template-columns:1fr}.nav-wa span{display:none}.nav-wa{padding:9px 12px}}
@@ -186,11 +228,64 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:rgba(0,0,0,.2
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
 </a>
 
+<div class="modal-backdrop" id="checkoutBackdrop" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="modal">
+    <button class="modal-close" id="coClose" aria-label="Close">✕</button>
+    <div id="coFormView">
+      <h2 id="coTitle">Order Confirm Karein</h2>
+      <p class="sub">Cash on Delivery — payment parcel milne par. Koi advance nahi.</p>
+      <div class="co-product" id="coProduct"></div>
+      <div class="qty-row">
+        <label for="coQty">Quantity</label>
+        <div class="qty-ctrl">
+          <button type="button" id="qtyMinus" aria-label="Quantity kam karein">−</button>
+          <span id="coQty">1</span>
+          <button type="button" id="qtyPlus" aria-label="Quantity barhayein">+</button>
+        </div>
+      </div>
+      <div class="co-lines">
+        <div><span id="coLineLabel">Product</span><span id="coLinePrice">Rs 0</span></div>
+        <div><span>Delivery (3–5 din)</span><span>Rs 99</span></div>
+        <div class="total"><span>Total — Cash on Delivery</span><span id="coTotal">Rs 0</span></div>
+      </div>
+      <form id="coForm" novalidate>
+        <div class="field" id="fName">
+          <label for="inName">Poora Naam *</label>
+          <input id="inName" type="text" autocomplete="name" placeholder="Masalan: Ahmed Khan">
+          <div class="err">Apna poora naam likhein.</div>
+        </div>
+        <div class="field" id="fMobile">
+          <label for="inMobile">Mobile Number *</label>
+          <input id="inMobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="03xx-xxxxxxx">
+          <div class="err">Sahi mobile number likhein (03xx-xxxxxxx).</div>
+        </div>
+        <div class="field" id="fAddress">
+          <label for="inAddress">Poora Address *</label>
+          <textarea id="inAddress" autocomplete="street-address" placeholder="Ghar number, gali, mohalla, qareebi mashhoor jagah"></textarea>
+          <div class="err">Poora address likhein taake parcel asani se pohanchay.</div>
+        </div>
+        <div class="field" id="fCity">
+          <label for="inCity">Sheher (City) *</label>
+          <input id="inCity" type="text" autocomplete="address-level2" placeholder="Masalan: Chakwal">
+          <div class="err">Apna sheher likhein.</div>
+        </div>
+        <button type="submit" class="btn btn-order btn-confirm">Order Confirm Karein — Cash on Delivery</button>
+        <p class="co-note">Order ke baad hum call/WhatsApp par confirm karenge. Delivery 3–5 din.</p>
+      </form>
+    </div>
+    <div id="coThanksView" class="thanks" style="display:none">
+      <div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+      <h2>Shukriya!</h2>
+      <p>Aap ka order mil gaya hai. Hum call/WhatsApp par confirm karenge.<br>Delivery 3–5 din, Cash on Delivery.</p>
+      <button type="button" class="btn btn-order btn-confirm" id="thanksClose">Theek Hai</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ===== STORE SETTINGS — change name/products here only ===== */
 const STORE_NAME = "CKL Store";            // temporary name, Usama will finalize
 const WHATSAPP = "923104430089";
-const SHOP_BASE = "https://cklecomsolution.incart.pk";
 const DELIVERY_RS = 99;
 
 const PRODUCTS = [
@@ -200,8 +295,7 @@ const PRODUCTS = [
     cat: "Kitchenware",
     price: 2399,
     desc: "Portable electric blender — fresh juice aur shakes kahin bhi, kabhi bhi. Ghar aur travel dono ke liye best.",
-    img: "https://static.markaz.app/pakistan/thumbnails/products/943-120-MZ94300001475PMGTIM-790492001-product-1.webp",
-    url: SHOP_BASE + "/products/electric-juicer-blender/790492"
+    img: "https://static.markaz.app/pakistan/thumbnails/products/943-120-MZ94300001475PMGTIM-790492001-product-1.webp"
   },
   {
     name: "909 Hair Straightener Brush",
@@ -209,8 +303,7 @@ const PRODUCTS = [
     price: 2499,
     desc: "Salon jaisay smooth, straight baal ghar par — brush karte karte styling. Rozana use ke liye asaan aur tez.",
     img: null,
-    icon: '<path d="M14 3v18M10 5v14M18 5v14M6 8v8M22 8v8" transform="translate(-1,0)"/><path d="M9 21h6"/>',
-    url: SHOP_BASE + "/products/909hair-straightener-brush/790965"
+    icon: '<path d="M14 3v18M10 5v14M18 5v14M6 8v8M22 8v8" transform="translate(-1,0)"/><path d="M9 21h6"/>'
   },
   {
     name: "Luxury Nude Makeup Kit – Complete Beauty Collection",
@@ -218,8 +311,7 @@ const PRODUCTS = [
     cat: "Cosmetics",
     price: 2999,
     desc: "Complete beauty collection ek hi kit mein — rozana aur party makeup ke liye mukammal set.",
-    img: "https://static.markaz.app/pakistan/thumbnails/products/550-287-MZ55000000037EISHAS-790971001-product-1.webp",
-    url: SHOP_BASE + "/products/luxury-nude-makeup-kit-complete-beauty-collection/790971"
+    img: "https://static.markaz.app/pakistan/thumbnails/products/550-287-MZ55000000037EISHAS-790971001-product-1.webp"
   },
   {
     name: "T9 Trimmer",
@@ -227,8 +319,7 @@ const PRODUCTS = [
     price: 1950,
     desc: "Rechargeable metal trimmer — saaf, tez aur precise cutting. Beard aur hair styling ke liye perfect.",
     img: null,
-    icon: '<rect x="8" y="3" width="8" height="18" rx="2.5"/><path d="M8 7h8M10.5 3v3M13.5 3v3M12 12v4"/>',
-    url: SHOP_BASE + "/products/t9-trimmer/790393"
+    icon: '<rect x="8" y="3" width="8" height="18" rx="2.5"/><path d="M8 7h8M10.5 3v3M13.5 3v3M12 12v4"/>'
   },
   {
     name: "J. 5 Pcs Men Perfume Set",
@@ -236,8 +327,7 @@ const PRODUCTS = [
     cat: "Perfumes",
     price: 1990,
     desc: "5 mukhtalif khushbuon ka gift set — apne liye bhi, gift ke liye bhi. Har mood ke liye ek fragrance.",
-    img: "https://static.markaz.app/pakistan/thumbnails/products/700-206-MZ70000000886RSCN-784155001-product-1.webp",
-    url: SHOP_BASE + "/products/j-5-pcs-men-perfume-set-mix-perfume-1-set/784155"
+    img: "https://static.markaz.app/pakistan/thumbnails/products/700-206-MZ70000000886RSCN-784155001-product-1.webp"
   }
 ];
 /* ===== end settings ===== */
@@ -246,7 +336,7 @@ const WA_ICON = '<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2
 
 function fmt(n){ return n.toLocaleString("en-PK"); }
 
-document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p){
+document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p, idx){
   const tile = '<div class="tile"><svg viewBox="0 0 24 24">' + p.icon + '</svg></div>';
   const media = p.img
     ? '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy" onerror="this.nextElementSibling.style.display=\'block\';this.remove()"><div style="display:none">' + tile + '</div>'
@@ -261,11 +351,97 @@ document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p){
       '<div class="price-row"><span class="price"><small>Rs</small> ' + fmt(p.price) + '</span></div>' +
       '<div class="delivery-note">+ Rs ' + DELIVERY_RS + ' delivery · Cash on Delivery</div>' +
       '<div class="btns">' +
-        '<a class="btn btn-order" href="' + p.url + '" target="_blank" rel="noopener">Order Now</a>' +
+        '<button type="button" class="btn btn-order" data-order="' + idx + '">Order Now</button>' +
         '<a class="btn btn-wa" href="https://wa.me/' + WHATSAPP + '?text=' + waText + '" target="_blank" rel="noopener">' + WA_ICON + 'WhatsApp</a>' +
       '</div>' +
     '</div></article>';
 }).join("");
+
+/* ===== in-page checkout ===== */
+(function(){
+  var backdrop = document.getElementById("checkoutBackdrop");
+  var formView = document.getElementById("coFormView");
+  var thanksView = document.getElementById("coThanksView");
+  var current = null, qty = 1, lastFocus = null;
+
+  function totals(){
+    var sub = current.price * qty;
+    document.getElementById("coQty").textContent = qty;
+    document.getElementById("coLineLabel").textContent = current.name + " × " + qty;
+    document.getElementById("coLinePrice").textContent = "Rs " + fmt(sub);
+    document.getElementById("coTotal").textContent = "Rs " + fmt(sub + DELIVERY_RS);
+  }
+  function openCheckout(p){
+    current = p; qty = 1;
+    var tileSm = '<div class="tile-sm"><svg viewBox="0 0 24 24">' + p.icon + '</svg></div>';
+    var media = p.img
+      ? '<img src="' + p.img + '" alt="" onerror="this.outerHTML=window.__tileSm">' 
+      : tileSm;
+    window.__tileSm = tileSm;
+    document.getElementById("coProduct").innerHTML = media +
+      '<div><b>' + p.name + '</b><span class="co-price">Rs ' + fmt(p.price) + '</span></div>';
+    formView.style.display = ""; thanksView.style.display = "none";
+    totals();
+    lastFocus = document.activeElement;
+    backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("inName").focus();
+  }
+  function closeCheckout(){
+    backdrop.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-order]").forEach(function(btn){
+    btn.addEventListener("click", function(){ openCheckout(PRODUCTS[+btn.getAttribute("data-order")]); });
+  });
+  document.getElementById("coClose").addEventListener("click", closeCheckout);
+  document.getElementById("thanksClose").addEventListener("click", closeCheckout);
+  backdrop.addEventListener("click", function(e){ if (e.target === backdrop) closeCheckout(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && backdrop.classList.contains("open")) closeCheckout();
+  });
+  document.getElementById("qtyMinus").addEventListener("click", function(){ if (qty > 1){ qty--; totals(); } });
+  document.getElementById("qtyPlus").addEventListener("click", function(){ if (qty < 5){ qty++; totals(); } });
+
+  function setValid(id, ok){
+    document.getElementById(id).classList.toggle("invalid", !ok);
+    return ok;
+  }
+  document.getElementById("coForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("inName").value.trim();
+    var mobileRaw = document.getElementById("inMobile").value.trim();
+    var address = document.getElementById("inAddress").value.trim();
+    var city = document.getElementById("inCity").value.trim();
+    var digits = mobileRaw.replace(/[\s-]/g, "").replace(/^\+92/, "0");
+    var ok = true;
+    ok = setValid("fName", name.length >= 3) && ok;
+    ok = setValid("fMobile", /^03\d{9}$/.test(digits)) && ok;
+    ok = setValid("fAddress", address.length >= 10) && ok;
+    ok = setValid("fCity", city.length >= 2) && ok;
+    if (!ok){
+      var firstBad = document.querySelector(".field.invalid input, .field.invalid textarea");
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    var sub = current.price * qty, total = sub + DELIVERY_RS;
+    var msg = "Assalam-o-Alaikum! " + STORE_NAME + " se naya order:\n" +
+      "Product: " + current.name + "\n" +
+      "Quantity: " + qty + "\n" +
+      "Price: Rs " + fmt(sub) + "\n" +
+      "Delivery: Rs " + DELIVERY_RS + "\n" +
+      "Total (Cash on Delivery): Rs " + fmt(total) + "\n" +
+      "Naam: " + name + "\n" +
+      "Mobile: " + digits + "\n" +
+      "Address: " + address + "\n" +
+      "City: " + city;
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    formView.style.display = "none";
+    thanksView.style.display = "";
+    document.getElementById("thanksClose").focus();
+  });
+})();
 
 /* subtle 3D tilt (desktop pointer only, respects reduced motion) */
 (function(){
