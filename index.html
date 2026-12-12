@@ -1475,6 +1475,29 @@ footer{padding-bottom:44px}
 }
 </style>
 
+<style id="ckl-store-section">
+/* ===== CKL Store — homepage section (12 Dec 2026) ===== */
+.store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}
+.store-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.store-card:hover{border-color:var(--brand)}
+.store-stage{aspect-ratio:1/1;display:grid;place-items:center;padding:14px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,106,0,.16),transparent 55%),linear-gradient(160deg,#262019,#171310 70%)}
+.store-stage img{width:100%;height:100%;object-fit:contain;border-radius:12px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+.store-body{display:flex;flex-direction:column;gap:6px;padding:14px;flex:1}
+.store-body b{font-family:"Bricolage Grotesque","Manrope",sans-serif;font-size:1rem;line-height:1.3}
+.store-price{color:var(--brand-dark);font-weight:800;font-size:1.12rem}
+.store-price small{color:var(--muted);font-weight:700;font-size:.78rem}
+.store-body .btn{margin-top:auto;padding:10px 14px;font-size:.94rem}
+.store-trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 4px;color:var(--muted);font-weight:700;font-size:.9rem}
+.store-trust span{display:inline-flex;align-items:center;gap:6px}
+.store-cta-row{margin-top:16px}
+@media (max-width:560px){
+  .store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .store-stage{padding:8px}
+  .store-body{padding:11px}
+  .store-body b{font-size:.92rem}
+  .store-body .btn{min-height:44px;padding:9px 10px;font-size:.88rem}
+}
+</style>
 </head>
 <body>
 
@@ -1542,6 +1565,7 @@ footer{padding-bottom:44px}
     <a class="chip" href="#/smm" data-view-link="smm" style="--chip:#ff6a00">📣 Social Media Marketing</a>
     <a class="chip" href="#/software" data-view-link="software" style="--chip:#c62f3b">💻 Software</a>
     <a class="chip" href="#/products" data-view-link="products" style="--chip:#b8860b">📦 Digital Products</a>
+    <a class="chip" href="https://ckltools.com/shop" style="--chip:#ff6a00">🛒 CKL Store</a>
     <a class="chip" href="#/themes" data-view-link="themes" style="--chip:#ff6a00">🎨 <span data-i18n="nav.themes">Themes Shop</span></a>
     <a class="chip" href="#/shopify-themes" data-view-link="shopify-themes" style="--chip:#ff6a00">🛍️ <span data-i18n="nav.shopifythemes">Shopify Themes</span></a>
     <a class="chip" href="#/prompts" data-view-link="prompts" style="--chip:#ff6a00">✍️ Prompts Library</a>
@@ -1630,6 +1654,37 @@ footer{padding-bottom:44px}
       <a class="cat-card" href="/viral-radar/" style="--cat:#ff7a1a"><span class="cat-ico">📡</span><span><b>Viral Radar — NEW</b><small>72 viral hooks · Trending Topic Checker · Competitor Ad Explorer (Meta Ad Library) · Competitor Watchlist — sellers aur creators ke liye, free preview ke saath</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/live" style="--cat:#34d399"><span class="cat-ico">📡</span><span><b>Live Data Tools — NEW</b><small>Crypto prices live · Currency converter live rates ke saath · Weather live — CoinGecko · ExchangeRate-API · Open-Meteo</small></span><span class="cat-arrow">→</span></a>
     </div>
+  </section>
+
+
+  <!-- ============ CKL STORE ============ -->
+  <section id="ckl-store" data-view="home">
+    <div class="sec-head"><h2>🛒 CKL Store</h2></div>
+    <p class="sec-sub">Quality products, Cash on Delivery all over Pakistan — order online, pay only when your parcel arrives. معیاری پروڈکٹس، پورے پاکستان میں کیش آن ڈیلیوری۔</p>
+    <div class="store-grid">
+      <article class="store-card">
+        <div class="store-stage"><img src="https://static.markaz.app/pakistan/products/943-120-MZ94300001475PMGTIM-790492001-product-1.webp" alt="Electric Juicer Blender" loading="lazy" decoding="async" width="400" height="400" /></div>
+        <div class="store-body"><b>Electric Juicer Blender</b><span class="store-price">Rs 2,399 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
+      </article>
+      <article class="store-card">
+        <div class="store-stage"><img src="https://static.markaz.app/pakistan/products/943-404-MZ94300001491PMGTIM-790965001-product-1.webp" alt="909 Hair Straightener Brush" loading="lazy" decoding="async" width="400" height="400" /></div>
+        <div class="store-body"><b>909 Hair Straightener Brush</b><span class="store-price">Rs 2,499 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
+      </article>
+      <article class="store-card">
+        <div class="store-stage"><img src="https://static.markaz.app/pakistan/products/550-287-MZ55000000037EISHAS-790971001-product-1.webp" alt="Luxury Nude Makeup Kit" loading="lazy" decoding="async" width="400" height="400" /></div>
+        <div class="store-body"><b>Luxury Nude Makeup Kit</b><span class="store-price">Rs 2,999 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
+      </article>
+      <article class="store-card">
+        <div class="store-stage"><img src="https://static.markaz.app/pakistan/products/3526-49-MZ3526200256GECS-790393001-product-1.webp" alt="T9 Trimmer" loading="lazy" decoding="async" width="400" height="400" /></div>
+        <div class="store-body"><b>T9 Trimmer</b><span class="store-price">Rs 1,950 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
+      </article>
+      <article class="store-card">
+        <div class="store-stage"><img src="https://static.markaz.app/pakistan/products/700-206-MZ70000000886RSCN-784155001-product-1.webp" alt="J. 5 Pcs Men Perfume Set" loading="lazy" decoding="async" width="400" height="400" /></div>
+        <div class="store-body"><b>J. 5 Pcs Men Perfume Set</b><span class="store-price">Rs 1,990 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
+      </article>
+    </div>
+    <p class="store-trust"><span>💵 Cash on Delivery</span><span>🚚 Delivery Rs 99</span><span>📦 3–5 days</span><span>↩️ 7-day return</span></p>
+    <div class="store-cta-row"><a class="btn btn-brand" href="https://ckltools.com/shop">Visit CKL Store →</a></div>
   </section>
 
   <div class="view-top" data-view="calculators">
