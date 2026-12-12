@@ -1000,9 +1000,18 @@
     .tp-bars i,.tp-line,.tp-dfg,.tp-track i,.tp.swap .tp-stats,.tp.swap .tp-chart,.theme-card.fxgrow,.theme-card.fxdraw,.theme-card.fxsweep,.theme-card.fxslide{animation:none}
     .theme-card:hover,.th-swatch:hover{transform:none}
   }
+  /* Speed 12 Dec 2026: below-fold sections render lazily (hero #dash excluded);
+     mobile paint relief — no orb blur / backdrop-filter / reveal blur under 768px */
+  section:not(#dash){content-visibility:auto;contain-intrinsic-size:auto 900px}
+  @media (max-width:768px){
+    .orb{filter:none;animation:none}
+    .chips,.mobile-bar,.tp-glass .tp-stat,.tp-glass .tp-track{backdrop-filter:none}
+    .rv,.rvx{filter:none}
+  }
 </style>
 
 <script>
+window.__idle=function(fn){if(window.requestIdleCallback)requestIdleCallback(fn,{timeout:2500});else setTimeout(fn,600);};
 /* Category router — landing page par sirf main cheezein, har category ka apna view.
    "#/calculators" jaise links view badalte hain; "#shopify-calc" jaise purane
    anchor links khud sahi view khol kar wahan scroll karte hain. */
@@ -1675,6 +1684,9 @@ footer{padding-bottom:44px}
               <option value="standard" selected data-i18n="shop.model.standard">Standard / Reselling</option>
               <option value="white" data-i18n="shop.model.white">White Label</option>
               <option value="private" data-i18n="shop.model.private">Private Label (your own brand)</option>
+              <option value="oshi" data-i18n="shop.model.oshi">Oshi Dropshipping (Pakistan)</option>
+              <option value="markaz" data-i18n="shop.model.markaz">Markaz Dropshipping (Pakistan)</option>
+              <option value="hhc" data-i18n="shop.model.hhc">HHC Dropshipping (Pakistan)</option>
             </select></div>
           <div class="field" id="shLabelWrap" style="display:none"><label for="shLabel" data-i18n="shop.label">Label / branding cost per unit (PKR)</label><input id="shLabel" type="number" value="50" min="0" /></div>
         </div>
@@ -1682,20 +1694,42 @@ footer{padding-bottom:44px}
           <div class="field"><label for="shSetup" data-i18n="shop.setup">One-time setup / design cost (PKR)</label><input id="shSetup" type="number" value="15000" min="0" /></div>
           <div class="field"><label for="shBatch" data-i18n="shop.batch">First batch — how many units? (setup cost is split per unit)</label><input id="shBatch" type="number" value="500" min="1" /></div>
         </div>
+        <div class="row2">
+          <div class="field"><label for="shQty" data-i18n="shop.qty">How many products / orders?</label><input id="shQty" type="number" value="100" min="1" step="1" /></div>
+          <p class="note" data-i18n="shop.qtyhint">1 to unlimited — total profit below is shown for your count.</p>
+        </div>
+        <div id="shSuppRow" style="display:none">
+          <div class="row2">
+            <div class="field"><label for="shProcFee" data-i18n="shop.procfee">Processing / COD fee per order (PKR)</label><input id="shProcFee" type="number" value="0" min="0" /></div>
+            <div class="field"><label for="shOtherFee" data-i18n="shop.otherfee">Other fees &amp; taxes per order (PKR)</label><input id="shOtherFee" type="number" value="0" min="0" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="shRetShip" data-i18n="shop.retship">Return shipping per returned order (PKR)</label><input id="shRetShip" type="number" value="0" min="0" /></div>
+            <div class="field"><label for="shRetHandle" data-i18n="shop.rethandle">Return handling per returned product (PKR)</label><input id="shRetHandle" type="number" value="0" min="0" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="shPayoutPct" data-i18n="shop.payoutpct">Payout / bank deduction (% of profit)</label><input id="shPayoutPct" type="number" value="0" min="0" step="0.1" /></div>
+          </div>
+          <p class="note" data-i18n="shop.suppnote">Supplier preset: picking a model fills in the fees — change any number to your own rate. Markaz and Oshi rates verified from seller accounts on 12 Dec 2026. Markaz: delivery Rs 99, no COD fee, failed delivery deducts Rs 99, and payout to Easypaisa/JazzCash deducts 6% of profit (bank/transaction fee). Oshi: delivery Rs 180 (standard up to 1 kg; TCS Rs 250), processing 5% of product cost (min Rs 30), COD taxes 4% of the COD amount (2% WHT + 2% SST), return = delivery + processing — processing, taxes and return auto-update with price/cost until you edit them yourself. HHC: delivery by wholesale amount (up to Rs 1,800: 180; Rs 1,800–5,000: 10%; above Rs 5,000: 5%) + packing 30, return from 300 for new users (lower at higher levels) — HHC rates not yet verified, please confirm. In dropshipping the supplier packs, so packaging and label are zero (HHC's Rs 30 packing is its fulfilment charge).</p>
+        </div>
         <div class="result">
           <div class="big" id="shOut">—</div>
           <div class="line"><span data-i18n="res.margin">Profit margin</span><b id="shMargin">—</b></div>
           <div class="line"><span data-i18n="shop.totalcost">Total cost per order (excluding price)</span><b id="shTotalCost">—</b></div>
+          <div class="line"><span data-i18n="shop.unitprofit">Profit per product — if delivered</span><b id="shUnitProfit">—</b></div>
           <div class="line"><span data-i18n="shop.be">Break-even price (with returns)</span><b id="shBE">—</b></div>
-          <div class="line"><span data-i18n="shop.retloss">Loss on each returned order (delivery + packaging + ad)</span><b id="shRetLoss">—</b></div>
-          <div class="line"><span data-i18n="shop.p100">Expected profit — on 100 orders</span><b id="sh100">—</b></div>
+          <div class="line"><span data-i18n="shop.retloss">Loss on each returned order (delivery + packaging + ad + return charges)</span><b id="shRetLoss">—</b></div>
+          <div class="line"><span data-i18n="shop.retperorder">Expected return loss per order</span><b id="shRetPerOrder">—</b></div>
+          <div class="line"><span data-i18n="shop.total">Total expected profit — all orders</span><b id="shTotal">—</b></div>
+          <div class="line"><span data-i18n="shop.totalret">Total return loss — all orders</span><b id="shTotalRet">—</b></div>
+          <div class="line"><span data-i18n="shop.breakdown">Cost breakdown — per order</span><b id="shBreakdown">—</b></div>
         </div>
-        <p class="note" data-i18n="shop.note">How the return ratio works: on a returned order the product comes back (and can be sold again), but the delivery, packaging and ad money is wasted — so expected profit = profit on successful orders − the sunk cost of returns. Delivery defaults to PKR 275 (the usual 250–300 range) and packaging to PKR 100 — change them to your real costs. With white / private label, the label cost and setup cost (split per unit) are added to your costs.</p>
+        <p class="note" data-i18n="shop.note">How the return ratio works: on a returned order the product comes back (and can be sold again), but the delivery, packaging and ad money is wasted — so expected profit = profit on successful orders − the sunk cost of returns. For dropshipping (Oshi / Markaz / HHC) a return also costs return shipping + return handling, and packaging / label cost is zero because the supplier packs and ships. Delivery defaults to PKR 275 (the usual 250–300 range) and packaging to PKR 100 — change them to your real costs. With white / private label, the label cost and setup cost (split per unit) are added to your costs. Put your count in “How many products / orders?” — profit is shown per product and in total for that count.</p>
       </article>
 <div class="tool-seo" id="seo-shopify-calc" hidden>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a> <span aria-hidden="true">›</span> <a href="#/calculators">Profit Calculators</a> <span aria-hidden="true">›</span> <span aria-current="page">Shopify Profit Calculator</span></nav>
   <h2>About This Tool</h2>
-  <p>The Shopify Profit Calculator works out your real profit per order before you spend a single rupee on ads. Unlike a simple price-minus-cost calculation, it includes the costs sellers most often forget: delivery, packaging, ad spend per order, platform and payment fees, and — most importantly — the money lost on returned orders. It also supports white-label and private-label selling, adding your label cost and a one-time setup cost (split across your first batch) to the maths. You get your expected profit per order, profit margin, total cost per order, break-even price and expected profit on 100 orders, so you can price a product with confidence instead of guessing.</p>
+  <p>The Shopify Profit Calculator works out your real profit per order before you spend a single rupee on ads. Unlike a simple price-minus-cost calculation, it includes the costs sellers most often forget: delivery, packaging, ad spend per order, platform and payment fees, and — most importantly — the money lost on returned orders. It also supports white-label and private-label selling, adding your label cost and a one-time setup cost (split across your first batch) to the maths, and Pakistani dropshipping on Oshi, Markaz and HHC — with their delivery, processing / COD and return charges, and no packaging or label cost because the supplier packs. You get your expected profit per order, profit margin, total cost per order, break-even price, and your total expected profit for any number of products — 1, 10, 50, 100 or more — so you can price a product with confidence instead of guessing.</p>
   <h3>How to Use</h3>
   <ol>
     <li>Enter your selling price and your product (wholesale) cost.</li>
@@ -1704,13 +1738,14 @@ footer{padding-bottom:44px}
     <li>Read your expected profit, margin and break-even price; adjust the price until the numbers work.</li>
   </ol>
   <h3>Key Features &amp; Privacy Guarantee</h3>
-  <p>Returns are modelled honestly: on a returned order the product comes back, but delivery, packaging and ad money is lost. White-label and private-label modes add branding and setup costs per unit. Every fee field is editable, because real fees differ by store and payment method. <b>100% Private: all processing happens locally in your browser. Your data is never uploaded or stored.</b></p>
+  <p>Returns are modelled honestly: on a returned order the product comes back, but delivery, packaging and ad money is lost. White-label and private-label modes add branding and setup costs per unit. Dropshipping modes add the supplier's return shipping and handling to the loss on a returned order, and leave packaging and label at zero. Every fee field is editable, because real fees differ by store and payment method. Supplier fees are presets from published rates and real seller experience — check them against your own supplier account before you rely on them. <b>100% Private: all processing happens locally in your browser. Your data is never uploaded or stored.</b></p>
   <h3>Frequently Asked Questions</h3>
   <div class="faq-item"><h4>Is the Shopify Profit Calculator free?</h4><p>Yes. It is completely free, needs no sign-up, and you can use it for as many products as you like.</p></div>
   <div class="faq-item"><h4>Why does the calculator include returns?</h4><p>Because returns quietly eat profit. A returned order refunds the customer but your delivery, packaging and advertising money is gone — the calculator subtracts that expected loss so the profit figure is realistic.</p></div>
   <div class="faq-item"><h4>What fee percentage should I enter for Shopify?</h4><p>Enter your combined payment-gateway and platform charges. Many Pakistani stores pay around 2% in card/payment fees; if you use additional apps or gateways, add their cost too.</p></div>
   <div class="faq-item"><h4>How is the break-even price calculated?</h4><p>It is the lowest selling price at which your expected profit — after all costs and the expected loss from returns — becomes zero. Price above it to stay in profit.</p></div>
   <div class="faq-item"><h4>Can I use it for WooCommerce or my own website?</h4><p>Yes. The maths is the same for any store you run yourself: price, product cost, delivery, packaging, ads, payment fee and returns.</p></div>
+  <div class="faq-item"><h4>Does it work for Oshi, Markaz or HHC dropshipping in Pakistan?</h4><p>Yes. Pick Oshi, Markaz or HHC as the selling model and the calculator fills in that supplier's delivery, processing / COD and return charges — packaging and label stay at zero because the supplier packs. Every fee is editable: rates change, so put in the rates from your own supplier account.</p></div>
   <p class="note">Full page: <a href="#/shopify-profit-calculator/">ckltools.com/#/shopify-profit-calculator/</a></p>
 </div>
 
@@ -1736,19 +1771,26 @@ footer{padding-bottom:44px}
           <div class="field"><label for="amReturn">Return rate (%)</label><input id="amReturn" type="number" value="5" min="0" max="90" step="0.5" /></div>
           <div class="field"><label for="amRetCost">Cost lost per return — return shipping / handling (USD)</label><input id="amRetCost" type="number" value="7" min="0" step="0.01" /></div>
         </div>
+        <div class="row2">
+          <div class="field"><label for="amQty" data-i18n="am.qty">How many units?</label><input id="amQty" type="number" value="100" min="1" step="1" /></div>
+          <p class="note" data-i18n="am.qtyhint">1 to unlimited — total profit below is shown for your count.</p>
+        </div>
         <div class="result">
           <div class="big" id="amOut">—</div>
           <div class="line"><span data-i18n="am.fees">Total Amazon fees (referral + FBA)</span><b id="amFees">—</b></div>
           <div class="line"><span data-i18n="res.net">Amount you receive (after fees)</span><b id="amNet">—</b></div>
           <div class="line"><span data-i18n="res.margin">Profit margin</span><b id="amMargin">—</b></div>
           <div class="line"><span>Expected profit after returns</span><b id="amExp">—</b></div>
+          <div class="line"><span data-i18n="am.retperunit">Expected return loss per unit</span><b id="amRetPerUnit">—</b></div>
+          <div class="line"><span data-i18n="am.total">Total expected profit — all units</span><b id="amTotal">—</b></div>
+          <div class="line"><span data-i18n="am.totalret">Total return loss — all units</span><b id="amTotalRet">—</b></div>
         </div>
         <p class="note" data-i18n="am.note">The referral fee is 8–15% in most categories; the FBA fee depends on size and weight — confirm your category's real fees in Seller Central.</p>
       </article>
 <div class="tool-seo" id="seo-amazon-calc" hidden>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a> <span aria-hidden="true">›</span> <a href="#/calculators">Profit Calculators</a> <span aria-hidden="true">›</span> <span aria-current="page">Amazon FBA Profit Calculator</span></nav>
   <h2>About This Tool</h2>
-  <p>The Amazon FBA Profit Calculator shows your real profit per unit after the two charges that decide whether a product is worth selling: the referral fee and the FBA fulfilment fee. It also includes inbound shipping to Amazon, advertising, storage and other per-unit costs, plus the expected loss from returns. Many sellers launch products that look profitable on a spreadsheet and then discover the FBA fee and referral fee together take a third of the price. This calculator puts those fees in front of you before you order inventory, showing total Amazon fees, the amount you actually receive, your profit margin and your expected profit after returns.</p>
+  <p>The Amazon FBA Profit Calculator shows your real profit per unit after the two charges that decide whether a product is worth selling: the referral fee and the FBA fulfilment fee. It also includes inbound shipping to Amazon, advertising, storage and other per-unit costs, plus the expected loss from returns. Many sellers launch products that look profitable on a spreadsheet and then discover the FBA fee and referral fee together take a third of the price. This calculator puts those fees in front of you before you order inventory, showing total Amazon fees, the amount you actually receive, your profit margin and your expected profit after returns. Enter how many units you plan to sell and it also shows your total expected profit and total return loss for the whole batch.</p>
   <h3>How to Use</h3>
   <ol>
     <li>Enter your selling price and product cost in USD.</li>
@@ -1757,7 +1799,7 @@ footer{padding-bottom:44px}
     <li>Check your profit and margin — if the margin is thin, raise the price or find a cheaper supplier before ordering stock.</li>
   </ol>
   <h3>Key Features &amp; Privacy Guarantee</h3>
-  <p>Referral and FBA fees are shown separately so you can see exactly what Amazon keeps. The returns model subtracts the expected cost of returned units, which most simple calculators ignore. Fee fields are fully editable because Amazon changes fees by category and season. <b>100% Private: all processing happens locally in your browser. Your data is never uploaded or stored.</b></p>
+  <p>Referral and FBA fees are shown separately so you can see exactly what Amazon keeps. The returns model subtracts the expected cost of returned units, which most simple calculators ignore. The per-unit return loss and the totals for your chosen quantity are shown in dollars, not just as a percentage. Fee fields are fully editable because Amazon changes fees by category and season. <b>100% Private: all processing happens locally in your browser. Your data is never uploaded or stored.</b></p>
   <h3>Frequently Asked Questions</h3>
   <div class="faq-item"><h4>What is Amazon's referral fee?</h4><p>It is the percentage of the selling price Amazon keeps for the sale — typically 8–15% depending on category. Check your category's exact rate in Seller Central.</p></div>
   <div class="faq-item"><h4>What is the FBA fulfilment fee?</h4><p>It is the per-unit charge for picking, packing and shipping your order, based on the product's size tier and weight. You can find your product's fee in Amazon's FBA calculator or revenue calculator.</p></div>
@@ -14719,8 +14761,9 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     el("curRateOut").textContent = "= " + to + " " + (PKRper[from] / PKRper[to]).toLocaleString("en-US",{maximumFractionDigits:4});
   }
   bind(["curAmt","curFrom","curTo"], currency);
-  /* Live rates — open.er-api.com se; fail ho to indicative rates hi rehte hain */
-  try {
+  /* Live rates — open.er-api.com se; fail ho to indicative rates hi rehte hain.
+     Speed: first paint ke baad idle time mein load hota hai */
+  __idle(function(){ try {
     fetch("https://open.er-api.com/v6/latest/USD").then(function(r){ return r.json(); }).then(function(d){
       if (!d || !d.rates || !d.rates.PKR) return;
       Object.keys(PKRper).forEach(function(k){ if (d.rates[k]) PKRper[k] = d.rates.PKR / d.rates[k]; });
@@ -14733,7 +14776,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
       var cu2 = el("curUpdated");
       if (cu2) cu2.textContent = "Live rates could not load (no internet?) — showing indicative fallback rates (updated 10 Dec 2026 — SBP interbank: USD 276.27, GBP 359.88). Please verify with your bank or exchange.";
     });
-  } catch (e) {}
+  } catch (e) {} });
 
   /* ---- EMI — reducing balance ya flat rate ---- */
   function emi(){
@@ -14755,46 +14798,113 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
   bind(["emiAmt","emiRate","emiMonths","emiType"], emi);
 
   /* ---- Shopify / full e-commerce ---- */
+  /* Supplier presets — applied when the selling model is picked (every field stays editable).
+     Markaz + Oshi VERIFIED from Usama's seller accounts, 12 Dec 2026:
+     Markaz: delivery Rs 99/order, NO COD fee, failed-delivery/RTO deduction Rs 99,
+     payout to Easypaisa/JazzCash deducts 6% of profit (bank/transaction fee).
+     Oshi: delivery Rs 180 standard 1kg (TCS 250), processing 5% of subtotal (min Rs 30),
+     COD taxes WHT 2% + SST 2% of COD amount, return = shipping + processing.
+     Oshi % fees auto-fill their Rs fields until the user edits a field by hand.
+     HHC: delivery tiers + Rs 30 packing + return from 300 (new-user level) as reported by avada.io;
+     NOT yet verified — confirm. HHC delivery tiers are NOT auto-computed. */
+  var SUPPLIER_PRESETS = {
+    oshi:   { del: 180, pack: 0,  proc: null, other: null, retShip: null, retHandle: 0, payoutPct: 0 },
+    markaz: { del: 99,  pack: 0,  proc: 0,    other: 0,    retShip: 99,   retHandle: 0, payoutPct: 6 },
+    hhc:    { del: 180, pack: 30, proc: 0,    other: 0,    retShip: 300,  retHandle: 0, payoutPct: 0 }
+  };
+  var suppAuto = { proc: true, other: true, retShip: true };
+  function applySupplierPreset(){
+    var model = el("shModel").value, p = SUPPLIER_PRESETS[model];
+    if (!p) return;
+    suppAuto = { proc: true, other: true, retShip: true };
+    el("shDel").value = p.del; el("shPack").value = p.pack;
+    if (p.proc !== null) el("shProcFee").value = p.proc;
+    if (p.other !== null) el("shOtherFee").value = p.other;
+    if (p.retShip !== null) el("shRetShip").value = p.retShip;
+    el("shRetHandle").value = p.retHandle;
+    el("shPayoutPct").value = p.payoutPct;
+    shopify();
+  }
+  el("shModel").addEventListener("change", applySupplierPreset);
+  /* User haath se field badle to Oshi auto-fill us field ke liye ruk jata hai */
+  [["shProcFee","proc"],["shOtherFee","other"],["shRetShip","retShip"]].forEach(function(pair){
+    el(pair[0]).addEventListener("input", function(){ suppAuto[pair[1]] = false; });
+  });
   function shopify(){
     var price = num("shPrice"), cost = num("shCost"), del = num("shDel"), pack = num("shPack"),
         ad = num("shAd"), feePct = num("shFee"), ret = Math.min(90, Math.max(0, num("shReturn"))) / 100,
-        model = el("shModel").value;
-    var showLabel = model !== "standard";
+        model = el("shModel").value,
+        qty = Math.max(1, Math.round(num("shQty") || 1));
+    var isDrop = model === "oshi" || model === "markaz" || model === "hhc";
+    var showLabel = model === "white" || model === "private";
     el("shLabelWrap").style.display = showLabel ? "" : "none";
     el("shSetupRow").style.display = showLabel ? "" : "none";
+    el("shSuppRow").style.display = isDrop ? "" : "none";
     var labelPerUnit = 0;
     if (showLabel) {
       var batch = Math.max(1, num("shBatch"));
       labelPerUnit = num("shLabel") + num("shSetup") / batch;
     }
+    /* Oshi % fees: Rs fields auto-fill (processing 5% of cost min 30, COD taxes 4% of
+       price, return = delivery + processing) until the user edits a field by hand. */
+    if (model === "oshi") {
+      if (suppAuto.proc) el("shProcFee").value = Math.round(Math.max(30, cost * 0.05) * 100) / 100;
+      if (suppAuto.other) el("shOtherFee").value = Math.round(price * 0.04 * 100) / 100;
+      if (suppAuto.retShip) el("shRetShip").value = Math.round((del + num("shProcFee")) * 100) / 100;
+    }
+    /* Supplier fees only apply to dropshipping models; hidden fields must not leak into other models. */
+    var proc = isDrop ? num("shProcFee") : 0,
+        other = isDrop ? num("shOtherFee") : 0,
+        retShip = isDrop ? num("shRetShip") : 0,
+        retHandle = isDrop ? num("shRetHandle") : 0;
     var fee = price * feePct / 100;
-    var sunk = del + pack + ad + labelPerUnit;
+    var sunk = del + pack + ad + proc + other + labelPerUnit;
     var totalCost = cost + sunk + fee;
     var successProfit = price - totalCost;
-    var expected = (1 - ret) * successProfit - ret * sunk;
+    /* Payout deduction (Markaz: 6% of profit) — sirf munafe par, nuqsan par nahi */
+    var payoutPct = isDrop ? Math.min(90, Math.max(0, num("shPayoutPct"))) : 0;
+    var payoutCut = successProfit > 0 ? successProfit * payoutPct / 100 : 0;
+    var netSuccess = successProfit - payoutCut;
+    var retLoss = del + pack + ad + labelPerUnit + (isDrop ? retShip + retHandle : 0);
+    var expRetLoss = ret * retLoss;
+    var expected = (1 - ret) * netSuccess - expRetLoss;
     setOut("shOut", t("js.profit") + ": " + fmtPKR(expected) + t("js.perOrder") + t("js.afterReturns"), expected);
     el("shMargin").textContent = margin(price, expected);
     el("shTotalCost").textContent = fmtPKR(totalCost);
-    var denom = (1 - ret) * (1 - feePct / 100);
-    el("shBE").textContent = denom > 0 ? fmtPKR(((1 - ret) * cost + sunk) / denom) : "—";
-    el("shRetLoss").textContent = fmtPKR(sunk);
-    var h = el("sh100"); h.textContent = fmtPKR(expected * 100); h.style.color = expected >= 0 ? "" : "var(--red)";
+    el("shUnitProfit").textContent = fmtPKR(netSuccess);
+    var denom = (1 - feePct / 100);
+    el("shBE").textContent = denom > 0 ? fmtPKR((ret * retLoss / ((1 - ret) * (1 - payoutPct / 100)) + cost + sunk) / denom) : "—";
+    el("shRetLoss").textContent = fmtPKR(retLoss);
+    el("shRetPerOrder").textContent = fmtPKR(expRetLoss);
+    var tot = el("shTotal"); tot.textContent = fmtPKR(expected * qty); tot.style.color = expected >= 0 ? "" : "var(--red)";
+    var tret = el("shTotalRet"); tret.textContent = fmtPKR(expRetLoss * qty); tret.style.color = expRetLoss > 0 ? "var(--red)" : "";
+    var parts = [[cost, "product"], [del, "delivery"], [proc, "processing"], [other, "other"], [pack, "packaging"], [labelPerUnit, "label"], [ad, "ad"], [fee, "fee"]];
+    var bd = parts.filter(function(p){ return p[0] !== 0; }).map(function(p){ return Math.round(p[0]).toLocaleString("en-US") + " " + p[1]; }).join(" + ");
+    el("shBreakdown").textContent = (bd || "0") + " = " + fmtPKR(totalCost) + (payoutCut > 0 ? " · payout deduction " + fmtPKR(payoutCut) : "");
   }
-  bind(["shPrice","shCost","shDel","shPack","shAd","shFee","shReturn","shModel","shLabel","shSetup","shBatch"], shopify);
+  bind(["shPrice","shCost","shDel","shPack","shAd","shFee","shReturn","shModel","shLabel","shSetup","shBatch","shQty","shProcFee","shOtherFee","shRetShip","shRetHandle","shPayoutPct"], shopify);
 
   /* ---- Amazon FBA ---- */
   function amazon(){
     var price = num("amPrice"), cost = num("amCost"), ref = price * num("amRef") / 100, fba = num("amFba"),
-        shipIn = num("amShipIn"), other = num("amOther");
+        shipIn = num("amShipIn"), other = num("amOther"),
+        qty = Math.max(1, Math.round(num("amQty") || 1));
     var fees = ref + fba, net = price - fees, profit = net - cost - shipIn - other;
     setOut("amOut", t("js.profit") + ": " + fmtUSD(profit) + t("js.perOrder"), profit);
     el("amFees").textContent = fmtUSD(fees);
     el("amNet").textContent = fmtUSD(net);
     el("amMargin").textContent = margin(price, profit);
     var ret = Math.min(90, Math.max(0, num("amReturn"))) / 100, exp = (1 - ret) * profit - ret * num("amRetCost");
+    /* Snap to 10 decimals: binary floats make exact-cent maths print 1 cent low
+       (e.g. $6.4915 × 50 = 324.5749999… instead of 324.575). */
+    exp = Math.round(exp * 1e10) / 1e10;
     var amx = el("amExp"); amx.textContent = fmtUSD(exp); amx.style.color = exp >= 0 ? "" : "var(--red)";
+    var retPerUnit = Math.round(ret * num("amRetCost") * 1e10) / 1e10;
+    el("amRetPerUnit").textContent = fmtUSD(retPerUnit);
+    var amt = el("amTotal"); amt.textContent = fmtUSD(exp * qty); amt.style.color = exp >= 0 ? "" : "var(--red)";
+    var amtr = el("amTotalRet"); amtr.textContent = fmtUSD(retPerUnit * qty); amtr.style.color = retPerUnit > 0 ? "var(--red)" : "";
   }
-  bind(["amPrice","amCost","amRef","amFba","amShipIn","amOther","amReturn","amRetCost"], amazon);
+  bind(["amPrice","amCost","amRef","amFba","amShipIn","amOther","amReturn","amRetCost","amQty"], amazon);
 
   /* ---- eBay ---- */
   function ebay(){
@@ -15044,12 +15154,12 @@ window.__I18N.ur = {
 "wa.num":"WhatsApp نمبر (ملکی کوڈ کے ساتھ)","wa.msg":"پہلا پیغام (گاہک کی طرف سے بھیجا جائے گا)","wa.out":"آپ کا لنک","wa.copy":"لنک کاپی کریں","wa.test":"لنک ٹیسٹ کریں","nav.qr":"QR کوڈ","qr.tag":"مفت ٹول · ڈیجیٹل مصنوعات","qr.h":"QR کوڈ جنریٹر — کسی بھی چیز کے لیے","qr.desc":"کسی بھی چیز کا QR کوڈ بنائیں — ویب سائٹ یا دکان کا لنک، WhatsApp نمبر، YouTube ویڈیو، Facebook / Instagram پیج، دکان کی لوکیشن، ادائیگی کی تفصیل یا کوئی بھی متن۔ نیچے لکھیں، QR فوراً بن جائے گا — PNG ڈاؤن لوڈ کر کے پرنٹ کریں یا کہیں بھی شیئر کریں۔","qr.text":"متن، لنک یا نمبر — QR کھولنے پر کیا آئے؟","qr.size":"ڈاؤن لوڈ سائز","qr.dark":"QR کا رنگ","qr.light":"پس منظر کا رنگ","qr.download":"⬇ PNG ڈاؤن لوڈ کریں","qr.caption":"موبائل کیمرے سے اسکین کر کے ٹیسٹ کریں","qr.note":"QR کوڈ آپ کے براؤزر میں ہی بنتا ہے — آپ جو لکھتے ہیں وہ کہیں اپ لوڈ نہیں ہوتا۔ دکان کے کاؤنٹر، مینیو، فلائر اور پیکجنگ کے لیے 1024 سائز ڈاؤن لوڈ کریں تاکہ پرنٹ صاف آئے۔","qr.empty":"پہلے کچھ لکھیں — لنک، نمبر یا متن۔","qr.nolib":"QR لائبریری لوڈ نہیں ہو سکی — انٹرنیٹ چیک کر کے صفحہ دوبارہ لوڈ کریں۔","qr.toolong":"یہ متن ایک QR کوڈ کے لیے بہت لمبا ہے — مختصر کر کے دوبارہ کوشش کریں۔","p7.thumb":"QR کوڈز — کسی بھی چیز کے لیے","p7.h":"QR کوڈ جنریشن — کسٹم QR کوڈز","p7.desc":"سادہ QR نہیں چاہیے؟ اپنے کاروبار کے لیے کسٹم QR کوڈ بنوائیں — آپ کے رنگ، پرنٹ کے لیے تیار، مینیو، فلائر، پیکجنگ اور دکان کے کاؤنٹر کے لیے۔ یا اوپر والے جنریٹر سے عام QR مفت بنا لیں۔","p7.l1":"لنک، WhatsApp، YouTube، Facebook اور نقشے کے لیے QR","p7.l2":"آپ کی دکان / برانڈ سے ملتا رنگین QR","p7.l3":"ہائی ریزولوشن PNG — پرنٹ کے لیے تیار","p7.l4":"مینیو، فلائر، پیکجنگ اور کاؤنٹر کے لیے","p7.m1":"فارمیٹ: PNG (پرنٹ کے لیے تیار)","p7.try":"مفت جنریٹر آزمائیں",
 "shop.h":"Shopify منافع کیلکولیٹر — مکمل ای کامرس کیلکولیٹر","shop.sub":"صرف Shopify نہیں — یہ مکمل ای کامرس منافع کیلکولیٹر ہے۔ ہول سیل پروڈکٹ لاگت، ڈیلیوری، پیکجنگ، اشتہارات، پلیٹ فارم فیس اور واپسی کا تناسب — ہر خرچ شامل کر کے اصل منافع، منافع مارجن % اور بریک ایون قیمت نکالیں۔ وائٹ لیبل / پرائیویٹ لیبل بیچنے والوں کے لیے برانڈنگ لاگت کا آپشن بھی ہے۔",
 "shop.tag":"Shopify · WooCommerce · آپ کی اپنی ویب سائٹ","shop.h3":"Shopify / ای کامرس منافع کیلکولیٹر","shop.desc":"پروڈکٹ بیچنے سے پہلے اصل منافع نکالیں — واپسی کے نقصان کے ساتھ۔ تمام قیمتیں PKR میں ہیں؛ اپنے ملک کی کرنسی کے حساب سے نمبر بدلیں، حساب ویسا ہی رہے گا۔",
-"shop.price":"فروخت قیمت (PKR)","shop.cost":"پروڈکٹ لاگت — ہول سیل قیمت (PKR)","shop.del":"ڈیلیوری لاگت (PKR)","shop.pack":"پیکجنگ لاگت (PKR)","shop.ad":"فی آرڈر اشتہار خرچ (PKR)","shop.fee":"پلیٹ فارم / ادائیگی فیس (%)","shop.ret":"واپسی کا تناسب (%)","shop.model":"فروخت کا ماڈل","shop.model.standard":"عام / ری سیلنگ","shop.model.white":"وائٹ لیبل","shop.model.private":"پرائیویٹ لیبل (اپنا برانڈ)","shop.label":"لیبل / برانڈنگ لاگت فی یونٹ (PKR)","shop.setup":"ایک بار کی سیٹ اپ / ڈیزائن لاگت (PKR)","shop.batch":"پہلا بیچ — کتنے یونٹ؟ (سیٹ اپ لاگت فی یونٹ تقسیم ہوگی)",
-"shop.totalcost":"فی آرڈر کل لاگت (قیمت کے بغیر)","shop.be":"بریک ایون قیمت (واپسی کے ساتھ)","shop.retloss":"ہر واپس شدہ آرڈر پر نقصان (ڈیلیوری + پیکجنگ + اشتہار)","shop.p100":"متوقع منافع — 100 آرڈرز پر","res.margin":"منافع مارجن","res.net":"آپ کو ملنے والی رقم (فیس کے بعد)",
-"shop.note":"واپسی کا تناسب کیسے کام کرتا ہے: واپس شدہ آرڈر پر پروڈکٹ واپس آ جاتی ہے (اور دوبارہ بک سکتی ہے)، لیکن ڈیلیوری، پیکجنگ اور اشتہار کا پیسہ ضائع ہو جاتا ہے — اس لیے متوقع منافع = کامیاب آرڈرز کا منافع − واپسیوں کی ڈوبی لاگت۔ ڈیلیوری بطور ڈیفالٹ PKR 275 (عام حد 250–300) اور پیکجنگ PKR 100 رکھی ہے — اپنے اصل خرچوں کے حساب سے بدلیں۔ وائٹ / پرائیویٹ لیبل پر لیبل لاگت اور سیٹ اپ لاگت (فی یونٹ تقسیم) آپ کے خرچوں میں شامل ہو جاتی ہے۔",
+"shop.price":"فروخت قیمت (PKR)","shop.cost":"پروڈکٹ لاگت — ہول سیل قیمت (PKR)","shop.del":"ڈیلیوری لاگت (PKR)","shop.pack":"پیکجنگ لاگت (PKR)","shop.ad":"فی آرڈر اشتہار خرچ (PKR)","shop.fee":"پلیٹ فارم / ادائیگی فیس (%)","shop.ret":"واپسی کا تناسب (%)","shop.model":"فروخت کا ماڈل","shop.model.standard":"عام / ری سیلنگ","shop.model.white":"وائٹ لیبل","shop.model.private":"پرائیویٹ لیبل (اپنا برانڈ)","shop.model.oshi":"Oshi ڈراپ شپنگ (پاکستان)","shop.model.markaz":"Markaz ڈراپ شپنگ (پاکستان)","shop.model.hhc":"HHC ڈراپ شپنگ (پاکستان)","shop.label":"لیبل / برانڈنگ لاگت فی یونٹ (PKR)","shop.setup":"ایک بار کی سیٹ اپ / ڈیزائن لاگت (PKR)","shop.batch":"پہلا بیچ — کتنے یونٹ؟ (سیٹ اپ لاگت فی یونٹ تقسیم ہوگی)","shop.qty":"کتنی پروڈکٹس / آرڈرز؟","shop.qtyhint":"1 سے لامحدود تک — کل منافع نیچے آپ کی تعداد کے حساب سے دکھے گا۔","shop.procfee":"پروسیسنگ / COD فیس فی آرڈر (PKR)","shop.otherfee":"دیگر فیسیں اور ٹیکس فی آرڈر (PKR)","shop.retship":"واپسی کی شپنگ فی واپس شدہ آرڈر (PKR)","shop.rethandle":"واپسی کی ہینڈلنگ فی واپس شدہ پروڈکٹ (PKR)","shop.payoutpct":"پے آؤٹ / بینک کٹوتی (منافع کا ٪)","shop.suppnote":"سپلائر پری سیٹ: ماڈل چنتے ہی فیسیں بھر جاتی ہیں — ہر نمبر اپنے اصل ریٹ کے حساب سے بدل سکتے ہیں۔ Markaz اور Oshi کے ریٹس 12 دسمبر 2026 کو سیلر اکاؤنٹس سے کنفرم کیے گئے ہیں۔ Markaz: ڈیلیوری Rs 99، کوئی COD فیس نہیں، ڈیلیوری فیل ہونے پر Rs 99 کٹتا ہے، اور Easypaisa/JazzCash پر پے آؤٹ میں منافع کا 6٪ کٹتا ہے (بینک/ٹرانزیکشن فیس)۔ Oshi: ڈیلیوری Rs 180 (اسٹینڈرڈ 1 کلو تک؛ TCS Rs 250)، پروسیسنگ پروڈکٹ لاگت کا 5٪ (کم از کم Rs 30)، COD ٹیکس COD رقم کا 4٪ (2٪ WHT + 2٪ SST)، واپسی = ڈیلیوری + پروسیسنگ — پروسیسنگ، ٹیکس اور واپسی قیمت/لاگت کے ساتھ خود بدلتے رہتے ہیں جب تک آپ خود نہ بدلیں۔ HHC: ڈیلیوری ہول سیل کے حساب سے (Rs 1,800 تک: 180؛ 1,800–5,000: 10٪؛ 5,000 سے زیادہ: 5٪) + پیکنگ 30، واپسی نئے صارفین کے لیے 300 سے شروع (لیول کے حساب سے کم ہوتی ہے) — HHC کے ریٹس ابھی کنفرم نہیں، براہ کرم کنفرم کریں۔ ڈراپ شپنگ میں پیکجنگ اور لیبل سپلائر کرتا ہے — اس لیے پیکجنگ 0 ہے (HHC کی Rs 30 پیکنگ اس کی فلفلمنٹ چارج ہے)۔",
+"shop.totalcost":"فی آرڈر کل لاگت (قیمت کے بغیر)","shop.unitprofit":"فی پروڈکٹ منافع — اگر ڈیلیور ہو جائے","shop.be":"بریک ایون قیمت (واپسی کے ساتھ)","shop.retloss":"ہر واپس شدہ آرڈر پر نقصان (ڈیلیوری + پیکجنگ + اشتہار + واپسی چارجز)","shop.retperorder":"متوقع واپسی نقصان فی آرڈر","shop.total":"کل متوقع منافع — تمام آرڈرز","shop.totalret":"کل واپسی نقصان — تمام آرڈرز","shop.breakdown":"لاگت کی تفصیل — فی آرڈر","shop.p100":"متوقع منافع — 100 آرڈرز پر","res.margin":"منافع مارجن","res.net":"آپ کو ملنے والی رقم (فیس کے بعد)",
+"shop.note":"واپسی کا تناسب کیسے کام کرتا ہے: واپس شدہ آرڈر پر پروڈکٹ واپس آ جاتی ہے (اور دوبارہ بک سکتی ہے)، لیکن ڈیلیوری، پیکجنگ اور اشتہار کا پیسہ ضائع ہو جاتا ہے — اس لیے متوقع منافع = کامیاب آرڈرز کا منافع − واپسیوں کی ڈوبی لاگت۔ ڈراپ شپنگ (Oshi / Markaz / HHC) میں واپسی پر واپسی شپنگ + ہینڈلنگ بھی لگتی ہے، اور پیکجنگ / لیبل کی لاگت صفر ہے کیونکہ سپلائر پیک کر کے بھیجتا ہے۔ ڈیلیوری بطور ڈیفالٹ PKR 275 (عام حد 250–300) اور پیکجنگ PKR 100 رکھی ہے — اپنے اصل خرچوں کے حساب سے بدلیں۔ وائٹ / پرائیویٹ لیبل پر لیبل لاگت اور سیٹ اپ لاگت (فی یونٹ تقسیم) آپ کے خرچوں میں شامل ہو جاتی ہے۔ 'کتنی پروڈکٹس / آرڈرز؟' میں اپنی تعداد لکھیں — منافع فی پروڈکٹ اور کل دونوں دکھے گا۔",
 "plat.h":"پلیٹ فارم منافع کیلکولیٹر — Amazon، eBay، Walmart، Etsy، AliExpress، Alibaba، Daraz","plat.sub":"ہر پلیٹ فارم کا اپنا فیس ڈھانچہ ہوتا ہے — ریفرل فیس، تکمیل (FBA / WFS)، شپنگ اور پروسیسنگ۔ نیچے ہر کیلکولیٹر میں اس پلیٹ فارم کی عام فیسیں پہلے سے لگی ہیں؛ فیسیں کیٹیگری کے حساب سے بدلتی ہیں، اس لیے % فیلڈز آپ خود بھی بدل سکتے ہیں۔ USD والے کیلکولیٹر امریکہ / برطانیہ / بین الاقوامی فروخت کے لیے ہیں، Daraz PKR میں ہے۔",
 "am.tag":"امریکہ · برطانیہ · دنیا بھر","am.h":"Amazon FBA منافع کیلکولیٹر","am.desc":"ریفرل فیس + FBA تکمیل فیس کے بعد اصل منافع — Amazon پر بیچنے سے پہلے لازمی چیک کریں۔",
-"am.ref":"ریفرل فیس (%)","am.fba":"FBA تکمیل فیس (USD)","am.shipin":"Amazon تک ان باؤنڈ شپنگ (USD / یونٹ)","am.other":"اشتہارات + اسٹوریج + دیگر (USD)","am.fees":"Amazon کی کل فیسیں (ریفرل + FBA)",
+"am.ref":"ریفرل فیس (%)","am.fba":"FBA تکمیل فیس (USD)","am.shipin":"Amazon تک ان باؤنڈ شپنگ (USD / یونٹ)","am.other":"اشتہارات + اسٹوریج + دیگر (USD)","am.fees":"Amazon کی کل فیسیں (ریفرل + FBA)","am.qty":"کتنے یونٹ؟","am.qtyhint":"1 سے لامحدود تک — کل منافع نیچے آپ کی تعداد کے حساب سے دکھے گا۔","am.retperunit":"متوقع واپسی نقصان فی یونٹ","am.total":"کل متوقع منافع — تمام یونٹ","am.totalret":"کل واپسی نقصان — تمام یونٹ",
 "am.note":"ریفرل فیس زیادہ تر کیٹیگریز میں 8–15% ہوتی ہے؛ FBA فیس سائز اور وزن پر منحصر ہے — اپنی کیٹیگری کی اصل فیسیں Seller Central سے تصدیق کریں۔",
 "f.priceUSD":"فروخت قیمت (USD)","f.costUSD":"پروڈکٹ لاگت (USD)",
 "eb.h":"eBay منافع کیلکولیٹر","eb.desc":"eBay کی فائنل ویلیو فیس اور شپنگ کے بعد کتنا بچے گا — پہلے ہی نکال لیں۔",
@@ -18701,7 +18811,7 @@ jpSal();
   }
   var crBtn = document.getElementById("cryptoRefresh");
   if (crBtn) crBtn.addEventListener("click", loadCrypto);
-  if (cryptoGrid){ loadCrypto(); setInterval(loadCrypto, 60000); }
+  if (cryptoGrid){ __idle(loadCrypto); setInterval(loadCrypto, 60000); }
 
   /* ---------- Currency — live rates (open.er-api.com) ---------- */
   var lvRates = null, lvUpdated = "";
@@ -18740,7 +18850,7 @@ jpSal();
     if (sw) sw.addEventListener("click", function(){ var v = lvFrom.value; lvFrom.value = lvTo.value; lvTo.value = v; lvConvert(); });
     var rf = document.getElementById("lvRefresh");
     if (rf) rf.addEventListener("click", loadRates);
-    lvConvert(); loadRates();
+    lvConvert(); __idle(loadRates);
   }
 
   /* ---------- Weather — Open-Meteo live ---------- */
@@ -19525,7 +19635,7 @@ html[data-theme="dark"] .tool-error{background:#3d1712;border-color:#7a352b;colo
 
   /* ---------- Currency selectors on financial calculators ---------- */
   var CURTOOLS = {
-    "shopify-calc": { base: "PKR", money: ["shPrice","shCost","shDel","shPack","shAd","shLabel","shSetup"] },
+    "shopify-calc": { base: "PKR", money: ["shPrice","shCost","shDel","shPack","shAd","shLabel","shSetup","shProcFee","shOtherFee","shRetShip","shRetHandle"] },
     "amazon-calc": { base: "USD", money: ["amPrice","amCost","amFba","amShipIn","amOther","amRetCost"] },
     "ebay-calc": { base: "USD", money: ["ebPrice","ebCost","ebFixed","ebShip","ebOther","ebRetCost"] },
     "walmart-calc": { base: "USD", money: ["wmPrice","wmCost","wmWfs","wmShipIn","wmOther","wmRetCost"] },
@@ -19539,12 +19649,12 @@ html[data-theme="dark"] .tool-error{background:#3d1712;border-color:#7a352b;colo
   var SYM = { USD: "$", EUR: "€", GBP: "£", AED: "AED ", INR: "₹", PKR: "PKR " };
   var perUSD = { USD: 1, EUR: 0.86, GBP: 0.75, AED: 3.6725, INR: 88.4, PKR: 276.27 };
   var ratesLive = false;
-  try {
+  __idle(function(){ try {
     fetch("https://open.er-api.com/v6/latest/USD").then(function(r){ return r.json(); }).then(function(d){
       if (d && d.rates){ CURS.forEach(function(c){ if (d.rates[c[0]]) perUSD[c[0]] = d.rates[c[0]]; }); ratesLive = true; }
       qa(".cur-switch small").forEach(function(s){ s.textContent = "Amounts convert at live rates (open.er-api.com). Percentages stay unchanged."; });
     }).catch(function(){});
-  } catch (e) {}
+  } catch (e) {} });
   Object.keys(CURTOOLS).forEach(function(tid){
     var tool = document.getElementById(tid);
     if (!tool) return;
