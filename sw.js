@@ -2,7 +2,7 @@
    visits and offline calculator / text-tool use. All tools run client-side;
    no user file or input is ever uploaded. Versioned cache: bump CACHE when
    the shell changes. */
-var CACHE = 'ckl-tools-shell-v3';
+var CACHE = 'ckl-tools-shell-v4';
 var SHELL = [
   '/',
  '/index.html',
@@ -15,7 +15,8 @@ var SHELL = [
   '/refund-policy/',
   '/robots.txt',
   '/sitemap.xml',
-  '/manifest.json'
+  '/manifest.json',
+  '/checkout.js'
 ];
 
 self.addEventListener('install', function (event) {
