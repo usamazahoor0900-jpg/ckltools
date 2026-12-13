@@ -81,6 +81,17 @@
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),a.btn,a.chip{min-height:2.75rem}
   .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
   /* Language bar */
+
+  /* ===== CKL logo — header, har screen par wazeh ===== */
+  .ckl-logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex:0 0 auto}
+  .ckl-logo svg{width:48px;height:48px;flex:0 0 auto;filter:drop-shadow(0 6px 16px rgba(225,29,46,.45))}
+  .ckl-logo-text b{display:block;font-family:"Bricolage Grotesque","Manrope",sans-serif;font-size:1.28rem;font-weight:800;line-height:1.05;color:var(--ink);letter-spacing:.2px}
+  .ckl-logo-text b em{font-style:normal;color:#ff6a00}
+  .ckl-logo-text small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.04em}
+  .langbar .ckl-logo{margin-inline-end:auto}
+  .mobile-bar .ckl-logo svg{width:42px;height:42px}
+  @media (max-width:860px){.langbar .ckl-logo{display:none}.langbar{flex-wrap:wrap}}
+  @media (max-width:640px){.langbar .ckl-logo-text small{display:none}.langbar .ckl-logo svg{width:42px;height:42px}.langbar .ckl-logo-text b{font-size:1.08rem}}
   .langbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:14px 0 0}
   .langbar label{font-size:.88rem;font-weight:700;color:var(--ink2)}
   .langbar select{padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;max-width:70vw}
@@ -1516,10 +1527,11 @@ footer{padding-bottom:44px}
 <div class="orb orb-a" aria-hidden="true"></div>
 <div class="orb orb-b" aria-hidden="true"></div>
 
-<div class="mobile-bar"><button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Open or close the menu">☰ Menu</button><span><b>CKL Tools</b><small>CKL E-Com Solution</small></span></div>
+<div class="mobile-bar"><button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Open or close the menu">☰ Menu</button><a class="ckl-logo" href="#/home" aria-label="CKL Tools — home"><svg viewBox="0 0 64 64" role="img" aria-label="CKL logo" focusable="false"><defs><linearGradient id="cklRingM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e11d2e"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="#14100c" stroke="url(#cklRingM)" stroke-width="6.5"/><text x="32" y="39" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="800" fill="#ffffff" letter-spacing="1">CKL</text></svg><span class="ckl-logo-text"><b>CKL <em>Tools</em></b><small>CKL E-Com Solution</small></span></a></div>
 <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 <div class="wrap">
   <div class="langbar">
+    <a class="ckl-logo" href="#/home" aria-label="CKL Tools — home"><svg viewBox="0 0 64 64" role="img" aria-label="CKL logo" focusable="false"><defs><linearGradient id="cklRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e11d2e"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="#14100c" stroke="url(#cklRing)" stroke-width="6.5"/><text x="32" y="39" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="800" fill="#ffffff" letter-spacing="1">CKL</text></svg><span class="ckl-logo-text"><b>CKL <em>Tools</em></b><small>CKL E-Com Solution</small></span></a>
     <label for="langSel">🌐 <span data-i18n="lang.label">Language</span></label>
     <select id="langSel" aria-label="Language">
       <option value="en">English</option>
