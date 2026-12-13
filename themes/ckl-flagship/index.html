@@ -63,7 +63,7 @@ footer{border-top:1px solid #2b2118;padding:36px 0;color:#a99a88;margin-top:20px
 </div>
 <footer><div class="wrap">CKL Flagship — CKL E-Com Solution, Chakwal · Ye live demo hai, asal store aap ke products ke saath aisa dikhega.</div></footer>
 <script>
-const P=[["T9 Trimmer","trimmer",1950],["Electric Juicer Blender","juicer",2399],["Luxury Makeup Kit","makeup",2999],["Perfume Gift Set","perfume",1990],["Hair Straightener Brush","straightener",2499],["T9 Trimmer — Gold","trimmer",1950],["Juicer — Portable","juicer",2399],["Makeup Kit — Party","makeup",2999]];
+const P=[["T9 Trimmer","trimmer",1950],["Electric Juicer Blender","juicer",2399],["Luxury Makeup Kit","makeup",2999],["Perfume Gift Set","perfume",1990],["Hair Straightener Brush","straightener",2499]];
 document.getElementById('grid').innerHTML=P.map(p=>`<article class="card tilt"><img loading="lazy" src="../../shop-img/${p[1]}-benefit1.svg" alt="${p[0]}"><div class="cb"><h3>${p[0]}</h3><div class="price">Rs ${p[2].toLocaleString()} <span class="old">+ Rs 99 delivery</span></div><button class="buy" onclick="location.hash='cod'">Order Now — COD</button></div></article>`).join('');
 document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
 const t=new URLSearchParams(location.search).get('theme');if(t)document.getElementById('themeBadge').textContent='Live Demo — '+t+' (CKL Flagship style)';
