@@ -1492,6 +1492,16 @@ footer{padding-bottom:44px}
 .store-trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 4px;color:var(--muted);font-weight:700;font-size:.9rem}
 .store-trust span{display:inline-flex;align-items:center;gap:6px}
 .store-cta-row{margin-top:16px}
+/* ===== Homepage entry banners (13 Dec 2026 cleanup) ===== */
+.entry-banner{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:radial-gradient(120% 140% at 0% 0%,rgba(255,106,0,.20),transparent 55%),linear-gradient(160deg,#262019,#171310 75%);border:1px solid rgba(255,138,30,.45);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px}
+.entry-banner .eb-ico{font-size:2.6rem;line-height:1;flex:none}
+.entry-banner .eb-text{flex:1;min-width:220px}
+.entry-banner .eb-text b{display:block;font-family:"Bricolage Grotesque","Manrope",sans-serif;font-size:1.35rem;line-height:1.25;color:#fff}
+.entry-banner .eb-text span{display:block;margin-top:5px;color:#cfc4b4;font-weight:600;font-size:.96rem;line-height:1.5}
+.entry-banner .btn{flex:none;padding:13px 24px;font-size:1rem;min-height:48px}
+.entry-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+@media (max-width:560px){.entry-banner{padding:20px}.entry-banner .btn{width:100%;text-align:center}}
+
 @media (max-width:560px){
   .store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .store-stage{padding:8px}
@@ -1651,6 +1661,8 @@ footer{padding-bottom:44px}
       <a class="cat-card" href="#/smm" style="--cat:#ff6a00"><span class="cat-ico">📣</span><span><b>Social Media Marketing</b><small>Monthly packages — posts, reels, ads aur YouTube channel handling, Pakistan + UK / USA</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/software" style="--cat:#c62f3b"><span class="cat-ico">💻</span><span><b>Business Software</b><small>Salon · Restaurant · Gym · School · Hospital — free registration, 14-day free trial, monthly plans</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/products" style="--cat:#b8860b"><span class="cat-ico">📦</span><span><b>Digital Products</b><small>Canva Templates · Shopify Checklist · Daraz Guide · Freelancing Pack · Shopify Themes</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="https://ckltools.com/shop" style="--cat:#ff6a00"><span class="cat-ico">🛒</span><span><b>CKL Store</b><small>Quality products, Cash on Delivery all over Pakistan — Kitchen · Beauty · Grooming · Perfume</small></span><span class="cat-arrow">→</span></a>
+      <a class="cat-card" href="#/themes" style="--cat:#ff6a00"><span class="cat-ico">🎨</span><span><b>Dashboard Themes Shop</b><small>32 original dashboard themes — live interactive previews, one-time prices</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/shopify-themes" style="--cat:#ff6a00"><span class="cat-ico">🛍️</span><span><b>Shopify Themes — NEW</b><small>40 original dark Shopify themes · 17 categories · har theme ka live preview · $39–59 · Complete Dark Bundle $199 · DEMO</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/proposal" style="--cat:#ff6a00"><span class="cat-ico">📄</span><span><b>Client Proposal</b><small>Website building + social media handling — UK / USA &amp; Pakistan packages</small></span><span class="cat-arrow">→</span></a>
       <a class="cat-card" href="#/prompts" style="--cat:#ff6a00"><span class="cat-ico">✍️</span><span><b>Prompts Library — NEW</b><small>560 professional AI prompts — 14 categories × 40: Fighting · Cartoon · Anime · Logo · Product Ads · Cinematic · Product Usage · Content Creation · Desi Comedy · Animal Stories · Islamic Stories · Funny Skits · Emotional Stories · Viral Trends — ek click copy</small></span><span class="cat-arrow">→</span></a>
@@ -1660,34 +1672,17 @@ footer{padding-bottom:44px}
   </section>
 
 
-  <!-- ============ CKL STORE ============ -->
+  <!-- ============ CKL STORE (entry banner — products apne page par) ============ -->
   <section id="ckl-store" data-view="home">
-    <div class="sec-head"><h2>🛒 CKL Store</h2></div>
-    <p class="sec-sub">Quality products, Cash on Delivery all over Pakistan — order online, pay only when your parcel arrives. معیاری پروڈکٹس، پورے پاکستان میں کیش آن ڈیلیوری۔</p>
-    <div class="store-grid">
-      <article class="store-card">
-        <div class="store-stage"><img src="/shop-img/juicer-hero.svg" alt="Electric Juicer Blender" loading="lazy" decoding="async" width="400" height="400" /></div>
-        <div class="store-body"><b>Electric Juicer Blender</b><span class="store-price">Rs 2,399 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
-      </article>
-      <article class="store-card">
-        <div class="store-stage"><img src="/shop-img/straightener-hero.svg" alt="909 Hair Straightener Brush" loading="lazy" decoding="async" width="400" height="400" /></div>
-        <div class="store-body"><b>909 Hair Straightener Brush</b><span class="store-price">Rs 2,499 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
-      </article>
-      <article class="store-card">
-        <div class="store-stage"><img src="/shop-img/makeup-hero.svg" alt="Luxury Nude Makeup Kit" loading="lazy" decoding="async" width="400" height="400" /></div>
-        <div class="store-body"><b>Luxury Nude Makeup Kit</b><span class="store-price">Rs 2,999 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
-      </article>
-      <article class="store-card">
-        <div class="store-stage"><img src="/shop-img/trimmer-hero.svg" alt="T9 Trimmer" loading="lazy" decoding="async" width="400" height="400" /></div>
-        <div class="store-body"><b>T9 Trimmer</b><span class="store-price">Rs 1,950 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
-      </article>
-      <article class="store-card">
-        <div class="store-stage"><img src="/shop-img/perfume-hero.svg" alt="J. 5 Pcs Men Perfume Set" loading="lazy" decoding="async" width="400" height="400" /></div>
-        <div class="store-body"><b>J. 5 Pcs Men Perfume Set</b><span class="store-price">Rs 1,990 <small>+ Rs 99 delivery</small></span><a class="btn btn-brand" href="https://ckltools.com/shop">Order Now</a></div>
-      </article>
+    <div class="entry-banner">
+      <span class="eb-ico" aria-hidden="true">🛒</span>
+      <div class="eb-text">
+        <b>CKL Store</b>
+        <span>Quality products, Cash on Delivery all over Pakistan — Kitchen · Beauty · Grooming · Perfume. معیاری پروڈکٹس، پورے پاکستان میں کیش آن ڈیلیوری۔</span>
+        <span>💵 Cash on Delivery &nbsp;·&nbsp; 🚚 Delivery Rs 99 &nbsp;·&nbsp; 📦 3–5 days &nbsp;·&nbsp; ↩️ 7-day return</span>
+      </div>
+      <a class="btn btn-brand" href="https://ckltools.com/shop">Shop Dekhein →</a>
     </div>
-    <p class="store-trust"><span>💵 Cash on Delivery</span><span>🚚 Delivery Rs 99</span><span>📦 3–5 days</span><span>↩️ 7-day return</span></p>
-    <div class="store-cta-row"><a class="btn btn-brand" href="https://ckltools.com/shop">Visit CKL Store →</a></div>
   </section>
 
   <div class="view-top" data-view="calculators">
@@ -14365,41 +14360,24 @@ Negative Prompt: [CKL standard negative prompt — printed once in the note at t
   <section id="themes-promo" data-view="home">
     <div class="sec-head"><h2 data-i18n="themes.promo.h">New — Dashboard Themes Shop</h2><span class="dash-live">32 Original Themes</span></div>
     <p class="sec-sub" data-i18n="themes.promo.sub">32 original CKL dashboard themes for SaaS, finance, health, shops, travel and more — live interactive previews, one-time prices, free updates for 12 months. Koi theme free nahi — har design premium hai.</p>
-    <div class="th-promo-grid">
-        <a class="th-swatch" href="#/themes" style="background:#171310;color:#ffffff"><span class="th-sw-dots"><i style="background:#ff6a00"></i><i style="background:#ffb25e"></i></span><b>Mercato</b><small>$39</small></a>
-        <a class="th-swatch" href="#/themes" style="background:linear-gradient(135deg,#e9e2ff,#f7f3ff);color:#2b2150"><span class="th-sw-dots"><i style="background:#7c3aed"></i><i style="background:#c084fc"></i></span><b>Glassy</b><small>$35</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#07130d;color:#eafff3"><span class="th-sw-dots"><i style="background:#2fe08c"></i><i style="background:#a7f3c9"></i></span><b>Emerald</b><small>$45</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#04101f;color:#eaf6ff"><span class="th-sw-dots"><i style="background:#22a8ff"></i><i style="background:#67e8f9"></i></span><b>Ocean</b><small>$49</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#fff6ec;color:#402a20"><span class="th-sw-dots"><i style="background:#ff6b4a"></i><i style="background:#ffb25e"></i></span><b>Sunset</b><small>$29</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#f7f7f5;color:#17181c"><span class="th-sw-dots"><i style="background:#23252b"></i><i style="background:#9aa0aa"></i></span><b>Minimal Light</b><small>$29</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#050607;color:#eaffea"><span class="th-sw-dots"><i style="background:#b6ff2e"></i><i style="background:#8b5cff"></i></span><b>VaultX</b><small>$49</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#f2fbf9;color:#10312c"><span class="th-sw-dots"><i style="background:#0d9488"></i><i style="background:#2dd4bf"></i></span><b>MediCore</b><small>$45</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#0a0a0b;color:#ffffff"><span class="th-sw-dots"><i style="background:#c8ff16"></i><i style="background:#ff5e3a"></i></span><b>FitPulse</b><small>$35</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#eef1ff;color:#1d2150"><span class="th-sw-dots"><i style="background:#4f46e5"></i><i style="background:#f5b93f"></i></span><b>EduBoard</b><small>$39</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#170b0b;color:#fff4e0"><span class="th-sw-dots"><i style="background:#ff9d2e"></i><i style="background:#ff5e3a"></i></span><b>RestroFlame</b><small>$39</small></a>
-        <a class="th-swatch" href="#/themes" style="background:linear-gradient(160deg,#dff3ff,#ffffff);color:#0d2c4d"><span class="th-sw-dots"><i style="background:#0e9fd9"></i><i style="background:#ffb25e"></i></span><b>SkyTrip</b><small>$35</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#0a1120;color:#f2ead8"><span class="th-sw-dots"><i style="background:#c9a35c"></i><i style="background:#e8cf8f"></i></span><b>EstatePro</b><small>$45</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#12081f;color:#fdfaff"><span class="th-sw-dots"><i style="background:#ff3d8a"></i><i style="background:#8b5cff"></i></span><b>BeatWave</b><small>$35</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#0b0f14;color:#eafcff"><span class="th-sw-dots"><i style="background:#00e0ff"></i><i style="background:#ff4655"></i></span><b>GameCore</b><small>$39</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#060d1d;color:#eef3ff"><span class="th-sw-dots"><i style="background:#9db8dd"></i><i style="background:#d7b56a"></i></span><b>BankCore</b><small>$49</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#fff5f8;color:#2b1220"><span class="th-sw-dots"><i style="background:#ff2e7e"></i><i style="background:#ff8fb8"></i></span><b>ShopKart</b><small>$29</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#10151c;color:#f2f6ff"><span class="th-sw-dots"><i style="background:#ffb020"></i><i style="background:#ff7847"></i></span><b>LogiFlow</b><small>$39</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#f6f3e4;color:#2c3a1e"><span class="th-sw-dots"><i style="background:#5d9c3f"></i><i style="background:#e3b93f"></i></span><b>AgroField</b><small>$29</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#141216;color:#f3eee6"><span class="th-sw-dots"><i style="background:#a63d50"></i><i style="background:#c9a35c"></i></span><b>LegalDesk</b><small>$45</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#0c0a08;color:#f7efdd"><span class="th-sw-dots"><i style="background:#d4af6a"></i><i style="background:#f0d9a0"></i></span><b>HotelLux</b><small>$45</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#fff7f0;color:#43302a"><span class="th-sw-dots"><i style="background:#ff8a5c"></i><i style="background:#2bb3a3"></i></span><b>PetCare</b><small>$29</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#111214;color:#f2f2f2"><span class="th-sw-dots"><i style="background:#e8323a"></i><i style="background:#ffb020"></i></span><b>AutoGarage</b><small>$35</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#fdf1f4;color:#47222f"><span class="th-sw-dots"><i style="background:#e75480"></i><i style="background:#d4a05a"></i></span><b>SalonGlow</b><small>$29</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#0e0e0e;color:#f5f5f5"><span class="th-sw-dots"><i style="background:#e8323a"></i><i style="background:#f5f5f5"></i></span><b>FolioMono</b><small>$35</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#faf7f0;color:#171512"><span class="th-sw-dots"><i style="background:#d92323"></i><i style="background:#171512"></i></span><b>NewsRoom</b><small>$35</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#fbf8f1;color:#22331f"><span class="th-sw-dots"><i style="background:#2e9e5b"></i><i style="background:#f0a13f"></i></span><b>CharityHeart</b><small>$29</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#15161a;color:#f5f6f8"><span class="th-sw-dots"><i style="background:#ffd21f"></i><i style="background:#ff7847"></i></span><b>ConstructPro</b><small>$39</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#040d12;color:#eafffb"><span class="th-sw-dots"><i style="background:#00e5c7"></i><i style="background:#38bdf8"></i></span><b>EVolt</b><small>$39</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#f1eefc;color:#2c2745"><span class="th-sw-dots"><i style="background:#7c6bd9"></i><i style="background:#ff9d76"></i></span><b>PeopleHR</b><small>$35</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#eef3f8;color:#16324f"><span class="th-sw-dots"><i style="background:#2f7fd0"></i><i style="background:#38c172"></i></span><b>InvoiceFlow</b><small>$29</small></a>
-        <a class="th-swatch" href="#/themes" style="background:#0a0508;color:#ffeef2"><span class="th-sw-dots"><i style="background:#e01e37"></i><i style="background:#ffb25e"></i></span><b>CinemaBook</b><small>$39</small></a>
+    <div class="entry-cards">
+      <div class="entry-banner">
+        <span class="eb-ico" aria-hidden="true">🎨</span>
+        <div class="eb-text">
+          <b>Dashboard Themes Shop</b>
+          <span>32 original themes — live previews aur one-time prices themes page par.</span>
+        </div>
+        <a class="btn btn-brand" href="#/themes">Themes Dekhein →</a>
+      </div>
+      <div class="entry-banner">
+        <span class="eb-ico" aria-hidden="true">🛍️</span>
+        <div class="eb-text">
+          <b>Shopify Themes</b>
+          <span>40 original dark Shopify themes — har theme ka live preview apne page par.</span>
+        </div>
+        <a class="btn btn-brand" href="#/shopify-themes">Shopify Themes →</a>
+      </div>
     </div>
-    <p style="margin-top:16px"><a class="btn btn-brand" href="#/themes">🎨 <span data-i18n="themes.viewall">View All Themes</span></a></p>
   </section>
 
   <section id="earning" data-view="home">
