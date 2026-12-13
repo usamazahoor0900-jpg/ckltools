@@ -611,5 +611,21 @@ initGallery(document);
   });
 })();
 </script>
+<script>
+if ("serviceWorker" in navigator){
+  var hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", function(){
+    if (hadController && !sessionStorage.getItem("ckl-sw-reloaded")){
+      sessionStorage.setItem("ckl-sw-reloaded", "1");
+      location.reload();
+    }
+  });
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
+      .then(function(reg){ return reg.update(); })
+      .catch(function(){});
+  });
+}
+</script>
 </body>
 </html>

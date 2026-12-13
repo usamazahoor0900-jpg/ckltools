@@ -1,11 +1,12 @@
-/* CKL Tools service worker — caches the static UI shell for instant repeat
-   visits and offline calculator / text-tool use. All tools run client-side;
-   no user file or input is ever uploaded. Versioned cache: bump CACHE when
-   the shell changes. */
-var CACHE = 'ckl-tools-shell-v5';
+/* CKL Tools service worker — offline fallback + fast repeat visits.
+   HTML pages are NETWORK-FIRST so visitors always see the latest version
+   (cache is only an offline fallback). Static assets are
+   stale-while-revalidate. Bump CACHE when the shell list changes. */
+var CACHE = 'ckl-tools-shell-v6';
 var SHELL = [
   '/',
- '/index.html',
+  '/index.html',
+  '/shop.html',
   '/blog/',
   '/about/',
   '/contact/',
@@ -36,12 +37,40 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function isHtmlRequest(event, url) {
+  if (event.request.mode === 'navigate') return true;
+  var accept = event.request.headers.get('accept') || '';
+  if (accept.indexOf('text/html') !== -1) return true;
+  return /\.html?$/i.test(url.pathname) || url.pathname.endsWith('/');
+}
+
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   var url = new URL(event.request.url);
   // Only handle same-origin requests; leave API calls (live rates, crypto,
   // weather) to the network so they stay fresh.
   if (url.origin !== self.location.origin) return;
+
+  if (isHtmlRequest(event, url)) {
+    // Network-first: always try the live page, cache only as offline fallback.
+    event.respondWith(
+      fetch(event.request).then(function (res) {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) {
+            cache.put(event.request, copy);
+          });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(event.request, { ignoreSearch: true })
+          .then(function (hit) { return hit || caches.match('/index.html'); });
+      })
+    );
+    return;
+  }
+
+  // Static assets (images, icons, JS, manifest): stale-while-revalidate.
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then(function (hit) {
       var network = fetch(event.request).then(function (res) {
@@ -53,11 +82,6 @@ self.addEventListener('fetch', function (event) {
         }
         return res;
       }).catch(function () { return hit; });
-      // Navigation requests: serve the cached shell instantly, refresh behind.
-      // Other same-origin requests: cache-first, network fallback.
-      if (event.request.mode === 'navigate') {
-        return hit || network;
-      }
       return hit || network;
     })
   );

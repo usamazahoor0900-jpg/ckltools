@@ -20021,8 +20021,17 @@ html[data-theme="dark"] .tool-error{background:#3d1712;border-color:#7a352b;colo
    wo hamesha fresh rehte hain. Load ke baad register taake pehli
    paint se takrao na ho. */
 if ("serviceWorker" in navigator){
+  var hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", function(){
+    if (hadController && !sessionStorage.getItem("ckl-sw-reloaded")){
+      sessionStorage.setItem("ckl-sw-reloaded", "1");
+      location.reload();
+    }
+  });
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("/sw.js").catch(function(){});
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
+      .then(function(reg){ return reg.update(); })
+      .catch(function(){});
   });
 }
 </script>
