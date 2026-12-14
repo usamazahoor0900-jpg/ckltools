@@ -108,6 +108,12 @@ header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(20,18,16
 .g-thumb:hover{opacity:1}
 .g-thumb.active{border-color:var(--amber);opacity:1}
 @media(hover:hover) and (min-width:821px){.card .g-thumbs{display:flex;max-height:0;overflow:hidden;padding-top:0;opacity:0;transition:.35s ease}.card:hover .g-thumbs{max-height:76px;padding-top:10px;opacity:1}}
+.card.own-brand{border-color:rgba(255,154,46,.8);background:linear-gradient(165deg,rgba(255,106,0,.20),rgba(255,255,255,.03) 55%);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,154,46,.35),0 14px 44px -12px rgba(255,106,0,.55)}
+.card-tags{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.own-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--orange),var(--amber));color:#1c1005;border-radius:999px;padding:4px 11px;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 5px 14px rgba(255,106,0,.4)}
+.price-ask{font-size:1.12rem;color:var(--amber)}
+.btn-wa{background:linear-gradient(135deg,#1eb856,#25d366);color:#06280f;box-shadow:0 8px 20px rgba(37,211,102,.32)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,211,102,.42)}
 .card-body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card-cat{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:rgba(255,106,0,.13);border:1px solid rgba(255,154,46,.45);border-radius:999px;padding:4px 11px;font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);cursor:pointer;font-family:inherit;transition:.2s}
 .card-cat:hover{background:rgba(255,106,0,.28);color:#ffc38a}
@@ -338,6 +344,20 @@ const CATEGORIES = [
 ];
 
 const PRODUCTS = [
+  /* ===== Sam & Freen — hamara apna brand, hamesha SAB SE UPAR =====
+     Price Rs 3,499 (sab variants) — Usama approved 2026-12-14.
+     Delivery default Rs 99. */
+  {
+    name: "Sam & Freen Original Unisex Perfume — Forbidden Fruit 50ml",
+    cat: "Perfume",
+    catId: "perfume",
+    price: 3499,
+    badge: "★ Hamara Apna Brand",
+    ownBrand: true,
+    whatsapp: "923065414419",
+    desc: "Hamara apna manufactured brand — Forbidden Fruit: ADAM (red) + EVE (green). Premium Eau De Parfum, 8–12 ghante long lasting, men + women dono ke liye unisex. Box designs: Black, Brown, White. Cash on Delivery all Pakistan, 7-day return (defective / unopened).",
+    images: ["/shop-img/samfreen-benefit1.svg", "/shop-img/samfreen-hero.svg", "/shop-img/samfreen-benefit2.svg"]
+  },
   {
     name: "Electric Juicer Blender",
     cat: "Kitchen",
@@ -471,7 +491,7 @@ const PRODUCTS = [
 ];
 /* ===== end settings ===== */
 
-function fmt(n){ return n.toLocaleString("en-PK"); }
+function fmt(n){ return (n || 0).toLocaleString("en-PK"); }
 
 /* swipeable photo gallery markup (arrows + dots + count + thumbnails) */
 function galleryHTML(p, eager){
@@ -526,17 +546,28 @@ function initGallery(scope){
 }
 
 document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p, idx){
-  return '<article class="card" data-cat="' + p.catId + '">' +
+  var hasPrice = typeof p.price === "number" && p.price > 0;
+  var priceHTML = hasPrice
+    ? '<div class="price-row"><span class="price"><small>Rs</small> ' + fmt(p.price) + '</span></div>' +
+      '<div class="delivery-note">+ Rs ' + (p.delivery || DELIVERY_RS) + ' delivery · Cash on Delivery</div>'
+    : '<div class="price-row"><span class="price price-ask">Price jald aa rahi hai</span></div>' +
+      '<div class="delivery-note">WhatsApp par price poochein · Cash on Delivery all Pakistan</div>';
+  var btnHTML = hasPrice
+    ? '<button type="button" class="btn btn-order" data-order="' + idx + '">Order Now</button>'
+    : '<a class="btn btn-wa" href="https://wa.me/' + (p.whatsapp || "923065414419") +
+      '?text=' + encodeURIComponent('Assalam-o-Alaikum! Mujhe "' + p.name + '" ki price aur order ki maloomat chahiyein.') +
+      '" target="_blank" rel="noopener">WhatsApp Par Price Poochein</a>';
+  return '<article class="card' + (p.ownBrand ? ' own-brand' : '') + '" data-cat="' + p.catId + '">' +
     galleryHTML(p, idx === 0) +
     '<div class="card-body">' +
-      '<button type="button" class="card-cat" data-cat-link="' + p.catId + '" title="' + p.cat + ' catalog dekhein">' + p.cat + '</button>' +
+      '<div class="card-tags">' +
+        '<button type="button" class="card-cat" data-cat-link="' + p.catId + '" title="' + p.cat + ' catalog dekhein">' + p.cat + '</button>' +
+        (p.badge ? '<span class="own-badge">' + p.badge + '</span>' : '') +
+      '</div>' +
       '<h3>' + p.name + '</h3>' +
       '<p class="desc">' + p.desc + '</p>' +
-      '<div class="price-row"><span class="price"><small>Rs</small> ' + fmt(p.price) + '</span></div>' +
-      '<div class="delivery-note">+ Rs ' + (p.delivery || DELIVERY_RS) + ' delivery · Cash on Delivery</div>' +
-      '<div class="btns">' +
-        '<button type="button" class="btn btn-order" data-order="' + idx + '">Order Now</button>' +
-      '</div>' +
+      priceHTML +
+      '<div class="btns">' + btnHTML + '</div>' +
     '</div></article>';
 }).join("");
 initGallery(document);
@@ -633,6 +664,7 @@ initGallery(document);
     document.getElementById("coTotal").textContent = "Rs " + fmt(sub + (current.delivery || DELIVERY_RS));
   }
   function openCheckout(p){
+    if (!(typeof p.price === "number" && p.price > 0)) return; /* price pending: WhatsApp button only */
     current = p; qty = 1;
     document.getElementById("coProduct").innerHTML = galleryHTML(p, true) +
       '<div class="co-info"><b>' + p.name + '</b><span class="co-price">Rs ' + fmt(p.price) + '</span></div>';
