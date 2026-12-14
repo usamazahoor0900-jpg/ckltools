@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodDesk — Home Fast Food Ordering Software | CKL Tools</title>
+<meta name="description" content="Ghar se fast food bechne walon ke liye online menu aur order link. Customer order seedha seller ke WhatsApp par. CKL E-Com Solution, Chakwal.">
+<link rel="icon" href="../favicon.svg?v=3">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,Roboto,Arial,sans-serif}
+:root{--bg:#121216;--card:#1c1c22;--card2:#23232c;--orange:#ff6e00;--orange2:#ff8c1a;--red:#e63b2e;--text:#f5f5f7;--muted:#a7a7b3;--line:#2e2e38;--green:#25d366}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(255,110,0,.18),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(230,59,46,.12),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 120px}
+header{position:sticky;top:0;z-index:50;background:rgba(18,18,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:50px;height:50px;border-radius:50%;background:conic-gradient(from 210deg,var(--red),var(--orange),#ffb347,var(--red));display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;flex:none}
+.logo span{background:#141418;border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
+.sellerLogo{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);display:none}
+.plus{color:var(--orange2);font-weight:900}
+.brand h1{font-size:19px}.brand h1 b{color:var(--orange2)}.brand p{font-size:12px;color:var(--muted)}
+.btn{border:1px solid var(--orange);background:transparent;color:var(--orange2);padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--orange);color:#fff}.btn.solid{background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;border:none}
+.btn.green{background:linear-gradient(90deg,#1eb856,var(--green));color:#fff;border:none}
+.spacer{margin-left:auto}
+.hero{padding:32px 0 6px;text-align:center}.hero h2{font-size:clamp(27px,5.2vw,44px);line-height:1.12;font-weight:900}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,var(--red),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:10px;font-size:15px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.badges span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px}.badges b{color:var(--orange2)}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:22px 2px 6px;scrollbar-width:none}
+.cat{flex:none;background:var(--card);border:1px solid var(--line);color:var(--text);padding:11px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+.cat.active{background:linear-gradient(90deg,var(--red),var(--orange));border-color:transparent;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:18px;perspective:1100px}
+.item{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s}
+.item:hover{border-color:rgba(255,140,26,.65);transform:translateY(-4px);box-shadow:0 24px 44px rgba(0,0,0,.55)}
+.pic{height:168px;display:grid;place-items:center;background:radial-gradient(300px 160px at 50% 110%,rgba(255,110,0,.35),#191920 70%);font-size:74px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.body{padding:15px 16px 17px}.body h3{font-size:17px}.desc{color:var(--muted);font-size:13px;margin:5px 0 12px;min-height:32px}
+.sizes{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.size{flex:1;min-width:70px;background:#15151a;border:1px solid var(--line);color:#ccc;border-radius:10px;padding:8px 4px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center}
+.size small{display:block;color:var(--muted)}.size.sel{border-color:var(--orange);color:#fff;background:rgba(255,110,0,.14)}.size.sel small{color:var(--orange2)}
+.row{display:flex;align-items:center;gap:10px}.price{font-size:19px;font-weight:900;color:var(--orange2)}
+.qty{margin-left:auto;display:flex;align-items:center;gap:9px;background:#15151a;border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.qty button{width:26px;height:26px;border-radius:50%;border:none;background:#2a2a34;color:#fff;cursor:pointer}
+.add{width:100%;margin-top:13px;background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;border:none;padding:13px;border-radius:13px;font-weight:800;cursor:pointer}
+section.panel{margin-top:32px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px 20px}
+section.panel h2{font-size:22px}section.panel h2 b{color:var(--orange2)}.sub{color:var(--muted);font-size:13.5px;margin:4px 0 18px}
+.cartLine{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.cartLine .amt{margin-left:auto;font-weight:800}.rm{background:none;border:none;color:#ff7a6e;cursor:pointer;font-size:16px}
+.tot{display:flex;justify-content:space-between;padding:10px 0 2px}.tot.grand{font-size:20px;font-weight:900;color:var(--orange2)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;background:#15151a;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:var(--orange)}.full{grid-column:1/-1}
+.payOpts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:6px 0 14px}
+.pay{background:#15151a;border:1px solid var(--line);border-radius:15px;padding:15px 13px;cursor:pointer;text-align:center}
+.pay b{display:block}.pay span{font-size:12px;color:var(--muted)}.pay.sel{border-color:var(--orange);background:rgba(255,110,0,.12)}.pay.sel b{color:var(--orange2)}
+.linkBox{background:#15151a;border:1px solid rgba(255,110,0,.45);border-radius:13px;padding:13px 15px;font-size:13.5px;word-break:break-all;margin-bottom:14px}
+.linkBox b{color:var(--orange2)}
+.upload{border:1.5px dashed #4a4a58;border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;display:block}
+.upload img{max-width:170px;border-radius:10px;margin-top:10px}
+.bigBtn{width:100%;border:none;border-radius:15px;padding:16px;font-size:16px;font-weight:900;cursor:pointer;margin-top:14px}
+.note{font-size:12.5px;color:var(--muted);margin-top:11px;text-align:center;line-height:1.55}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#15151a;border:1px solid var(--line);color:#ddd;padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.tab.active{background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;border-color:transparent}
+.hidden{display:none!important}.empty{color:var(--muted);text-align:center;padding:20px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+.toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:#1f2a20;border:1px solid rgba(37,211,102,.55);color:#c9f5d8;padding:12px 20px;border-radius:13px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:32px 16px;line-height:1.7}footer b{color:var(--orange2)}
+</style></head><body>
+<header><div class="hbar">
+ <div class="logo"><span>CKL</span></div><span class="plus" id="plusSign" style="display:none">+</span>
+ <img class="sellerLogo" id="sellerLogoImg" alt="Seller logo">
+ <div class="brand"><h1 id="shopTitle">Food<b>Desk</b></h1><p id="shopSub">Home Fast Food Ordering · by CKL E-Com Solution, Chakwal</p></div>
+ <span class="spacer"></span>
+ <button class="btn" id="sellerBtn" onclick="showSeller()">Seller Login / Signup</button>
+ <button class="btn hidden" id="logoutBtn" onclick="logout()">Logout</button>
+</div></header>
+
+<div class="wrap">
+ <div class="hero"><h2 id="heroTitle">Ghar baithe <em>fresh fast food</em>,<br>seedha aap ke darwaze par</h2>
+ <p id="heroSub">Menu dekhein, size choose karein, order karein — order seedha seller ke WhatsApp par aayega.</p>
+ <div class="badges"><span><b>30–45 min</b> delivery</span><span><b>Cash on Delivery</b></span><span><b>JazzCash / Easypaisa</b> advance</span><span>Powered by <b>CKL Tools</b></span></div></div>
+
+ <div class="cats" id="cats"></div><div class="grid" id="menu"></div>
+
+ <section class="panel" id="checkout"><h2>Aap ka <b>Order</b></h2>
+ <p class="sub">Items check karein, detail likhein, WhatsApp par order bhej dein.</p>
+ <div id="cartBox"></div>
+ <div class="tot"><span>Delivery charges</span><span id="delFee">Rs 99</span></div>
+ <div class="tot grand"><span>Total</span><span id="grand">Rs 0</span></div>
+ <div class="fgrid" style="margin-top:18px">
+  <div><label>Aap ka naam *</label><input id="cName" placeholder="Masalan: Ahmed Raza"></div>
+  <div><label>Mobile / WhatsApp number *</label><input id="cPhone" placeholder="03xx xxxxxxx" inputmode="tel"></div>
+  <div class="full"><label>Poora address *</label><input id="cAddr" placeholder="Ghar / gali / mohallah / sheher"></div>
+  <div class="full"><label>Khaas baat (optional)</label><input id="cNote" placeholder="Masalan: kam mirch, zyada cheese"></div>
+ </div>
+ <label style="margin-top:18px">Payment ka tareeqa</label>
+ <div class="payOpts" id="payOpts">
+  <div class="pay sel" data-pay="Cash on Delivery"><b>Cash on Delivery</b><span>Khana milne par paisay</span></div>
+  <div class="pay" data-pay="JazzCash (Advance)"><b>JazzCash</b><span>Advance payment</span></div>
+  <div class="pay" data-pay="Easypaisa (Advance)"><b>Easypaisa</b><span>Advance payment</span></div>
+  <div class="pay" data-pay="Bank Transfer (Advance)"><b>Bank Transfer</b><span>Advance payment</span></div>
+ </div>
+ <div id="advanceBox" class="hidden">
+  <div class="linkBox" id="payDetail">Advance payment seller ke number par bhejein, phir screenshot lagayein.</div>
+  <label class="upload">Payment screenshot lagane ke liye tap karein
+   <input type="file" id="shot" accept="image/*" hidden><div id="shotPreview"></div></label>
+ </div>
+ <button class="bigBtn btn green" onclick="sendOrder()">WhatsApp par Order Bhejein</button>
+ <button class="bigBtn btn" onclick="shareScreenshot()">Payment Screenshot WhatsApp par Share Karein</button>
+ <p class="note">Order dabate hi WhatsApp khulega, poori detail likhi hui milegi — bas Send dabana hai. Screenshot ho to dusra button use karein ya WhatsApp chat mein attach kar dein.</p>
+ </section>
+
+ <section class="panel hidden" id="sellerPanel"><h2>Seller <b>Panel</b></h2>
+ <p class="sub">Account banayein, business naam + logo lagayein, menu add karein, apna order link TikTok / Facebook / WhatsApp par share karein.</p>
+
+ <div id="authBox">
+  <div class="tabs"><button class="tab active" id="tabSignup" onclick="authTab(true)">Naya Account (Signup)</button>
+  <button class="tab" id="tabLogin" onclick="authTab(false)">Login</button></div>
+  <div class="fgrid">
+   <div id="ownerWrap"><label>Aap ka naam</label><input id="aOwner" placeholder="Seller ka naam"></div>
+   <div><label>Mobile number (yehi login ID hai) *</label><input id="aPhone" placeholder="03xx xxxxxxx" inputmode="tel"></div>
+   <div><label>Password *</label><input id="aPass" type="password" placeholder="Kam az kam 6 harf"></div>
+  </div>
+  <button class="bigBtn btn solid" id="authBtn" onclick="doAuth()">Account Banayein</button>
+  <p class="note">Account is device/browser mein save hota hai. Order link mein aap ka menu encode ho kar jata hai, is liye customer ke phone par bhi menu khulta hai.</p>
+ </div>
+
+ <div id="dashBox" class="hidden">
+  <div class="tabs">
+   <button class="tab active" data-dtab="profile" onclick="dashTab('profile')">Business + Logo</button>
+   <button class="tab" data-dtab="menuEdit" onclick="dashTab('menuEdit')">Menu Add/Edit</button>
+   <button class="tab" data-dtab="link" onclick="dashTab('link')">Mera Order Link</button>
+   <button class="tab" data-dtab="orders" onclick="dashTab('orders')">Orders</button>
+  </div>
+
+  <div id="d-profile">
+   <div class="fgrid">
+    <div><label>Business / restaurant ka naam *</label><input id="pName" placeholder="Masalan: Ghar Ka Fast Food"></div>
+    <div><label>Sheher / area</label><input id="pCity" placeholder="Masalan: Chakwal"></div>
+    <div><label>WhatsApp number (orders yahan aayenge) *</label><input id="pWa" placeholder="03xx xxxxxxx"></div>
+    <div><label>Delivery charges (Rs)</label><input id="pDel" type="number" value="99"></div>
+    <div><label>JazzCash number + naam</label><input id="pJazz" placeholder="03xx xxxxxxx — Naam"></div>
+    <div><label>Easypaisa number + naam</label><input id="pEasy" placeholder="03xx xxxxxxx — Naam"></div>
+    <div class="full"><label>Bank detail (bank naam + account/IBAN title)</label><input id="pBank" placeholder="Masalan: MCB — Account Title"></div>
+    <div class="full"><label class="upload">Apna logo lagayein (upar CKL logo ke saath dikhega)
+     <input type="file" id="pLogo" accept="image/*" hidden><div id="logoPreview"></div></label></div>
+   </div>
+   <button class="bigBtn btn solid" onclick="saveProfile()">Save Karein</button>
+  </div>
+
+  <div id="d-menuEdit" class="hidden">
+   <div class="fgrid">
+    <div><label>Dish ka naam *</label><input id="mName" placeholder="Masalan: Chicken Tikka Pizza"></div>
+    <div><label>Category</label><input id="mCat" placeholder="Pizza / Burger / Shawarma / Fries / Drink" list="catList">
+     <datalist id="catList"><option>Pizza</option><option>Burger</option><option>Shawarma</option><option>Fries</option><option>Drink</option><option>Deal</option></datalist></div>
+    <div class="full"><label>Description</label><input id="mDesc" placeholder="Masalan: Cheese loaded, fresh dough"></div>
+    <div class="full"><label>Sizes aur prices — har line mein: Size = Price</label>
+     <textarea id="mSizes" rows="3" placeholder="Small = 549&#10;Medium = 899&#10;Large = 1299"></textarea></div>
+    <div class="full"><label class="upload">Dish ki picture lagayein
+     <input type="file" id="mPhoto" accept="image/*" hidden><div id="dishPreview"></div></label></div>
+   </div>
+   <button class="bigBtn btn solid" onclick="addDish()">Dish Menu Mein Add Karein</button>
+   <div id="dishList" style="margin-top:18px"></div>
+  </div>
+
+  <div id="d-link" class="hidden">
+   <p class="sub">Ye aap ka personal order link hai. TikTok bio, Facebook post aur WhatsApp status par lagayein. Menu badlein to naya link dobara copy karein.</p>
+   <div class="linkBox" id="myLink">Pehle business profile aur kam az kam ek dish save karein.</div>
+   <button class="bigBtn btn solid" onclick="copyLink()">Link Copy Karein</button>
+   <button class="bigBtn btn green" onclick="shareLink()">WhatsApp par Share Karein</button>
+  </div>
+
+  <div id="d-orders" class="hidden"><div id="orderList"></div></div>
+ </div>
+ </section>
+
+ <footer><b>FoodDesk</b> by CKL E-Com Solution, Chakwal · ckltools.com<br>
+ Software trial ke liye WhatsApp: +92 310 4430089 (normal) · +92 306 5414419 (business)</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DB_KEY='ckl_fooddesk_v1', SES_KEY='ckl_fooddesk_session';
+let db=JSON.parse(localStorage.getItem(DB_KEY)||'{"sellers":{}}');
+let session=localStorage.getItem(SES_KEY)||'';
+let signupMode=true, cart=[], activeCat='All', payMethod='Cash on Delivery', shotFile=null, logoData='', dishPhoto='';
+const EMOJI={Pizza:'🍕',Burger:'🍔',Shawarma:'🌯',Fries:'🍟',Drink:'🥤',Deal:'🎁'};
+const demoShop={name:'Ghar Ka Fast Food',city:'Chakwal',wa:'923065414419',del:99,logo:'',
+ jazz:'0306 5414419 — CKL E-Com Solution',easy:'0306 5414419 — CKL E-Com Solution',bank:'',
+ menu:[
+  {name:'Chicken Tikka Pizza',cat:'Pizza',desc:'Cheese loaded, desi tikka chunks, fresh dough',photo:'',sizes:[['Small',549],['Medium',899],['Large',1299]]},
+  {name:'Zinger Burger',cat:'Burger',desc:'Crispy chicken fillet, special sauce, fries ke saath',photo:'',sizes:[['Regular',399],['Double',599]]},
+  {name:'Chicken Shawarma',cat:'Shawarma',desc:'Garlic sauce, pickles, soft pita wrap',photo:'',sizes:[['Regular',249],['Large',349]]},
+  {name:'Loaded Fries',cat:'Fries',desc:'Cheese sauce, chicken chunks, jalapeños',photo:'',sizes:[['Regular',349],['Family',649]]},
+  {name:'Cold Drink 1.5L',cat:'Drink',desc:'Chilled soft drink bottle',photo:'',sizes:[['1.5 Litre',180]]}]};
+let shop=demoShop;
+
+function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db))}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function normPhone(p){p=(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='92'+p.slice(1);return p}
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ckl-food-'+s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return 'h'+h}}
+function resizeImg(file,max,cb){const img=new Image();img.onload=()=>{const r=Math.min(1,max/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=img.width*r;c.height=img.height*r;
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};
+ img.src=URL.createObjectURL(file)}
+
+/* ---- shop loading: encoded link > slug > logged seller > demo ---- */
+function encodeShop(s){return btoa(unescape(encodeURIComponent(JSON.stringify(s))))}
+function decodeShop(x){return JSON.parse(decodeURIComponent(escape(atob(x))))}
+(function loadShop(){
+ const h=location.hash.match(/shop=([A-Za-z0-9+/=]+)/);
+ if(h){try{shop=decodeShop(h[1]);return}catch(e){}}
+ const slug=new URLSearchParams(location.search).get('s');
+ if(slug){for(const k in db.sellers){const s=db.sellers[k];if(s.slug===slug&&s.profile){shop=shopOf(s);return}}}
+ if(session&&db.sellers[session]&&db.sellers[session].profile)shop=shopOf(db.sellers[session]);
+})();
+function shopOf(s){return{name:s.profile.name,city:s.profile.city,wa:normPhone(s.profile.wa),del:+s.profile.del||0,
+ logo:s.profile.logo||'',jazz:s.profile.jazz,easy:s.profile.easy,bank:s.profile.bank,menu:s.menu||[]}}
+function slugify(n){return (n||'food').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'food'}
+
+/* ---- customer menu ---- */
+function renderShop(){
+ $('shopTitle').innerHTML=escapeHtml(shop.name).replace(/(\S+)$/,'<b>$1</b>');
+ $('shopSub').textContent=(shop.city?shop.city+' · ':'')+'Online Menu & Order · Powered by CKL Tools';
+ if(shop.logo){$('sellerLogoImg').src=shop.logo;$('sellerLogoImg').style.display='block';$('plusSign').style.display='block'}
+ $('delFee').textContent='Rs '+shop.del;
+ const cats=['All',...new Set(shop.menu.map(m=>m.cat||'Menu'))];
+ $('cats').innerHTML=cats.map(c=>`<button class="cat ${c===activeCat?'active':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">${escapeHtml(c)}</button>`).join('');
+ const items=shop.menu.filter(m=>activeCat==='All'||m.cat===activeCat);
+ $('menu').innerHTML=items.length?items.map(m=>{const i=shop.menu.indexOf(m);return `
+  <article class="item"><div class="pic">${m.photo?`<img src="${m.photo}" alt="">`:(EMOJI[m.cat]||'🍽️')}</div>
+  <div class="body"><h3>${escapeHtml(m.name)}</h3><p class="desc">${escapeHtml(m.desc||'')}</p>
+  <div class="sizes" id="sizes-${i}">${m.sizes.map((s,j)=>`<button class="size ${j===0?'sel':''}" data-price="${s[1]}" data-size="${escapeHtml(s[0])}" onclick="selSize(${i},this)">${escapeHtml(s[0])}<small>Rs ${s[1]}</small></button>`).join('')}</div>
+  <div class="row"><span class="price" id="price-${i}">Rs ${m.sizes[0][1]}</span>
+  <span class="qty"><button onclick="qty(${i},-1)">−</button><b id="qty-${i}">1</b><button onclick="qty(${i},1)">+</button></span></div>
+  <button class="add" onclick="addCart(${i})">Order Mein Add Karein</button></div></article>`}).join('')
+  :'<p class="empty">Is category mein abhi koi dish nahi.</p>';
+ renderCart();
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setCat(c){activeCat=c;renderShop()}
+function selSize(i,el){document.querySelectorAll('#sizes-'+i+' .size').forEach(x=>x.classList.remove('sel'));
+ el.classList.add('sel');$('price-'+i).textContent='Rs '+el.dataset.price}
+function qty(i,d){const e=$('qty-'+i);e.textContent=Math.max(1,Math.min(50,+e.textContent+d))}
+function addCart(i){const sel=document.querySelector('#sizes-'+i+' .size.sel');const m=shop.menu[i];
+ const q=+$('qty-'+i).textContent,price=+sel.dataset.price,size=sel.dataset.size;
+ const ex=cart.find(c=>c.name===m.name&&c.size===size);
+ if(ex)ex.qty+=q;else cart.push({name:m.name,size,price,qty:q});
+ renderCart();toast(m.name+' ('+size+') add ho gaya ✅');
+ $('checkout').scrollIntoView({behavior:'smooth'})}
+function renderCart(){
+ $('cartBox').innerHTML=cart.length?cart.map((c,i)=>`<div class="cartLine"><span>${escapeHtml(c.name)} <small>(${escapeHtml(c.size)}) × ${c.qty}</small></span>
+  <span class="amt">Rs ${c.price*c.qty}</span><button class="rm" onclick="cart.splice(${i},1);renderCart()">✕</button></div>`).join('')
+  :'<p class="empty">Abhi kuch add nahi kiya — upar menu se dish choose karein.</p>';
+ const sub=cart.reduce((a,c)=>a+c.price*c.qty,0);
+ $('grand').textContent='Rs '+(sub+(cart.length?shop.del:0));
+}
+document.querySelectorAll('#payOpts .pay').forEach(p=>p.onclick=()=>{
+ document.querySelectorAll('#payOpts .pay').forEach(x=>x.classList.remove('sel'));p.classList.add('sel');
+ payMethod=p.dataset.pay;const adv=payMethod!=='Cash on Delivery';
+ $('advanceBox').classList.toggle('hidden',!adv);
+ if(adv){const d=payMethod.startsWith('JazzCash')?shop.jazz:payMethod.startsWith('Easypaisa')?shop.easy:shop.bank;
+  $('payDetail').innerHTML='Advance payment yahan bhejein: <b>'+escapeHtml(d||shop.wa)+'</b> — phir screenshot lagayein.'}});
+$('shot').onchange=e=>{shotFile=e.target.files[0];if(shotFile){const r=new FileReader();
+ r.onload=()=>$('shotPreview').innerHTML=`<img src="${r.result}">`;r.readAsDataURL(shotFile)}};
+
+function orderText(){
+ const sub=cart.reduce((a,c)=>a+c.price*c.qty,0),total=sub+shop.del;
+ return `Assalam-o-Alaikum ${shop.name}! Mujhe order karna hai:\n\n`+
+ cart.map(c=>`• ${c.name} (${c.size}) × ${c.qty} = Rs ${c.price*c.qty}`).join('\n')+
+ `\nDelivery: Rs ${shop.del}\n*Total: Rs ${total}*\nPayment: ${payMethod}`+
+ (shotFile&&payMethod!=='Cash on Delivery'?'\nPayment screenshot share kar raha hoon.':'')+
+ `\n\nNaam: ${$('cName').value}\nMobile: ${$('cPhone').value}\nAddress: ${$('cAddr').value}`+
+ ($('cNote').value?`\nNote: ${$('cNote').value}`:'')+`\n\n— ckltools.com/food se order`;
+}
+function sendOrder(){
+ if(!cart.length)return toast('Pehle menu se dish add karein');
+ if(!$('cName').value||!$('cPhone').value||!$('cAddr').value)return toast('Naam, mobile aur address lazmi likhein');
+ if(payMethod!=='Cash on Delivery'&&!shotFile)return toast('Advance payment ka screenshot lagayein');
+ /* order seller ke local record mein bhi save (agar yehi device ho) */
+ for(const k in db.sellers){const s=db.sellers[k];
+  if(s.profile&&normPhone(s.profile.wa)===shop.wa){s.orders=s.orders||[];
+   s.orders.unshift({at:new Date().toLocaleString(),text:orderText()});saveDB();break}}
+ window.open('https://wa.me/'+shop.wa+'?text='+encodeURIComponent(orderText()),'_blank');
+ toast('WhatsApp khul gaya — bas Send dabayein ✅');
+}
+async function shareScreenshot(){
+ if(!shotFile)return toast('Pehle payment screenshot lagayein');
+ const f=new File([shotFile],shotFile.name||'payment.jpg',{type:shotFile.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){
+  try{await navigator.share({files:[f],text:orderText()});return}catch(e){if(e.name==='AbortError')return}}
+ window.open('https://wa.me/'+shop.wa+'?text='+encodeURIComponent(orderText()+'\n(Screenshot attach kar raha hoon)'),'_blank');
+ toast('WhatsApp chat mein screenshot attach kar dein');
+}
+
+/* ---- seller auth ---- */
+function showSeller(){$('sellerPanel').classList.remove('hidden');
+ $('sellerPanel').scrollIntoView({behavior:'smooth'});refreshAuth()}
+function authTab(signup){signupMode=signup;$('tabSignup').classList.toggle('active',signup);
+ $('tabLogin').classList.toggle('active',!signup);$('ownerWrap').style.display=signup?'block':'none';
+ $('authBtn').textContent=signup?'Account Banayein':'Login Karein'}
+async function doAuth(){
+ const phone=normPhone($('aPhone').value),pass=$('aPass').value;
+ if(phone.length<11)return toast('Sahi mobile number likhein');
+ if(pass.length<6)return toast('Password kam az kam 6 harf ka rakhein');
+ const h=await hash(phone+':'+pass);
+ if(signupMode){
+  if(db.sellers[phone])return toast('Is number par account pehle se hai — Login karein');
+  db.sellers[phone]={owner:$('aOwner').value,pass:h,profile:null,menu:[],orders:[],slug:''};
+  saveDB();session=phone;localStorage.setItem(SES_KEY,session);
+  toast('Account ban gaya ✅ Ab business profile bharein');
+ }else{
+  const s=db.sellers[phone];
+  if(!s||s.pass!==h)return toast('Number ya password ghalat hai');
+  session=phone;localStorage.setItem(SES_KEY,session);toast('Welcome back ✅');
+ }
+ refreshAuth();
+}
+function logout(){session='';localStorage.removeItem(SES_KEY);location.reload()}
+function me(){return db.sellers[session]}
+function refreshAuth(){
+ const logged=!!(session&&me());
+ $('authBox').classList.toggle('hidden',logged);
+ $('dashBox').classList.toggle('hidden',!logged);
+ $('logoutBtn').classList.toggle('hidden',!logged);
+ $('sellerBtn').textContent=logged?'Seller Panel':'Seller Login / Signup';
+ if(logged){const s=me();
+  if(s.profile){$('pName').value=s.profile.name||'';$('pCity').value=s.profile.city||'';
+   $('pWa').value=s.profile.wa||'';$('pDel').value=s.profile.del??99;
+   $('pJazz').value=s.profile.jazz||'';$('pEasy').value=s.profile.easy||'';$('pBank').value=s.profile.bank||'';
+   logoData=s.profile.logo||'';
+   if(logoData)$('logoPreview').innerHTML=`<img src="${logoData}">`}
+  else $('pWa').value='0'+session.slice(2);
+  renderDishList();renderLink();renderOrders();
+ }
+}
+function dashTab(t){document.querySelectorAll('[data-dtab]').forEach(b=>b.classList.toggle('active',b.dataset.dtab===t));
+ ['profile','menuEdit','link','orders'].forEach(x=>$('d-'+x).classList.toggle('hidden',x!==t));
+ if(t==='link')renderLink();if(t==='orders')renderOrders()}
+
+$('pLogo').onchange=e=>{if(e.target.files[0])resizeImg(e.target.files[0],320,d=>{
+ logoData=d;$('logoPreview').innerHTML=`<img src="${d}">`})};
+function saveProfile(){
+ const s=me();if(!$('pName').value||!$('pWa').value)return toast('Business naam aur WhatsApp number lazmi hai');
+ s.profile={name:$('pName').value.trim(),city:$('pCity').value.trim(),wa:$('pWa').value.trim(),
+  del:+$('pDel').value||0,jazz:$('pJazz').value.trim(),easy:$('pEasy').value.trim(),
+  bank:$('pBank').value.trim(),logo:logoData};
+ s.slug=slugify(s.profile.name);saveDB();
+ shop=shopOf(s);cart=[];activeCat='All';renderShop();renderLink();
+ toast('Profile save ho gaya ✅ Ab menu add karein');dashTab('menuEdit');
+}
+$('mPhoto').onchange=e=>{if(e.target.files[0])resizeImg(e.target.files[0],640,d=>{
+ dishPhoto=d;$('dishPreview').innerHTML=`<img src="${d}">`})};
+function addDish(){
+ const s=me();if(!s.profile)return toast('Pehle business profile save karein');
+ const name=$('mName').value.trim();if(!name)return toast('Dish ka naam likhein');
+ const sizes=$('mSizes').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+  const m=l.match(/^(.+?)\s*=\s*(\d+)/);return m?[m[1].trim(),+m[2]]:null}).filter(Boolean);
+ if(!sizes.length)return toast('Sizes is tarah likhein: Small = 549');
+ s.menu.push({name,cat:$('mCat').value.trim()||'Menu',desc:$('mDesc').value.trim(),photo:dishPhoto,sizes});
+ saveDB();dishPhoto='';$('dishPreview').innerHTML='';$('mName').value='';$('mDesc').value='';$('mSizes').value='';
+ shop=shopOf(s);renderShop();renderDishList();renderLink();
+ toast(name+' menu mein add ho gaya ✅');
+}
+function renderDishList(){const s=me();if(!s)return;
+ $('dishList').innerHTML=s.menu.length?'<table><tr><th>Dish</th><th>Category</th><th>Sizes</th><th></th></tr>'+
+ s.menu.map((m,i)=>`<tr><td>${escapeHtml(m.name)}</td><td>${escapeHtml(m.cat)}</td>
+ <td>${m.sizes.map(x=>escapeHtml(x[0])+' Rs '+x[1]).join(' · ')}</td>
+ <td><button class="rm" onclick="delDish(${i})">✕ Delete</button></td></tr>`).join('')+'</table>'
+ :'<p class="empty">Abhi koi dish nahi — upar se pehli dish add karein.</p>'}
+function delDish(i){const s=me();s.menu.splice(i,1);saveDB();shop=shopOf(s);renderShop();renderDishList();renderLink()}
+function myUrl(){const s=me();if(!s||!s.profile||!s.menu.length)return '';
+ return location.origin+location.pathname+'?s='+s.slug+'#shop='+encodeShop(shopOf(s))}
+function renderLink(){const u=myUrl();
+ $('myLink').innerHTML=u?'<b>'+escapeHtml(u)+'</b>':'Pehle business profile aur kam az kam ek dish save karein.'}
+function copyLink(){const u=myUrl();if(!u)return toast('Pehle profile + dish save karein');
+ navigator.clipboard.writeText(u).then(()=>toast('Order link copy ho gaya ✅'))}
+function shareLink(){const u=myUrl();if(!u)return toast('Pehle profile + dish save karein');
+ window.open('https://wa.me/?text='+encodeURIComponent('Assalam-o-Alaikum! Hamara online menu dekhein aur order karein: '+u),'_blank')}
+function renderOrders(){const s=me();if(!s)return;
+ $('orderList').innerHTML=(s.orders&&s.orders.length)?s.orders.map(o=>
+ `<div class="linkBox"><b>${escapeHtml(o.at)}</b><br>${escapeHtml(o.text).replace(/\n/g,'<br>')}</div>`).join('')
+ :'<p class="empty">Orders customer ke WhatsApp message se aap ke WhatsApp par aayenge. Is device se kiye gaye orders yahan bhi dikhenge.</p>'}
+
+renderShop();refreshAuth();
+</script></body></html>
