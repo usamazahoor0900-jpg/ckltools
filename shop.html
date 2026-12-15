@@ -120,6 +120,7 @@ header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(20,18,16
 .variant-row{margin:10px 0 2px}
 .variant-row label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:5px;font-weight:700;letter-spacing:.04em}
 .variant-select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:.92rem}
+.trusted-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.55);color:#7ee2a8;border-radius:999px;padding:3px 10px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .own-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--orange),var(--amber));color:#1c1005;border-radius:999px;padding:4px 11px;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 5px 14px rgba(255,106,0,.4)}
 .price-ask{font-size:1.12rem;color:var(--amber)}
 .btn-wa{background:linear-gradient(135deg,#1eb856,#25d366);color:#06280f;box-shadow:0 8px 20px rgba(37,211,102,.32)}
@@ -257,10 +258,18 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
     </div>
   </section>
 
+  <section aria-label="Trending products">
+    <div class="section-head">
+      <h2>🔥 Trending</h2>
+      <p>Hamara apna Sam &amp; Freen perfume sab se upar — phir baqi trending products.</p>
+    </div>
+    <div class="grid" id="trendingGrid"></div>
+  </section>
+
   <section>
     <div class="section-head">
       <h2>Our Products</h2>
-      <p>Apni catalog choose karein, product ki asal tasveerein dekhein, “Order Now” dabayein aur form bhar dein — bas.</p>
+      <p>Main page par sirf 10 khaas products — baqi sab apni catalog/category mein. Product ki asal tasveerein dekhein, “Order Now” dabayein aur form bhar dein.</p>
     </div>
     <div class="cat-carousel" aria-label="Catalogs"><div class="cat-track" id="catTrack"></div></div>
     <div class="catalog-tabs" id="catalogTabs" role="tablist" aria-label="Product catalogs"></div>
@@ -361,11 +370,13 @@ function imgs(prefix, picks){
 }
 
 /* catalogs — id is used in ?cat= links, e.g. /shop?cat=beauty
-   RULE (Usama 2026-12-15): har product sirf apne section/catalog ke andar add ho
-   (sahi catId lazmi). Oshi products par supplier:"O" badge, price Rs 1,999-2,200
-   range, trending/top par Oshi. Markaz par supplier:"M". */
+   RULE (Usama 2026-12-15, updated): perfume (Sam & Freen) Trending mein SAB SE
+   UPAR. Hoodies Trending mein NAHI — sirf apni Hoodies category mein. Har product
+   sirf apni category mein (sahi catId lazmi). Main page ("all") par sirf 10
+   products (featured: 1-10), baqi category tabs mein. Har card par Trusted badge.
+   Bina picture wala product render hi nahi hota. Oshi supplier:"O", Markaz "M". */
 const CATEGORIES = [
-  { id: "all",      label: "Sab Products", icon: "🛒" },
+  { id: "all",      label: "⭐ Main Products", icon: "🛒" },
   { id: "hoodies",  label: "Hoodies",      icon: "🧥" },
   { id: "clothes",  label: "Clothes",      icon: "👕" },
   { id: "female",   label: "Female",       icon: "👗" },
@@ -382,6 +393,8 @@ const PRODUCTS = [
      Delivery default Rs 99. */
   {
     name: "Sam & Freen Original Unisex Perfume — Forbidden Fruit 50ml",
+    featured: 1,
+    trending: 1,
     cat: "Perfume",
     catId: "perfume",
     price: 3499,
@@ -393,7 +406,53 @@ const PRODUCTS = [
     images: ["/shop-img/samfreen-real-benefit1.svg", "/shop-img/samfreen-real-hero.svg", "/shop-img/samfreen-real-benefit2.svg"]
   },
   {
+    name: "Classy Stylish Print Kangaroo Hoodie — 12 Designs",
+    cat: "Hoodies",
+    catId: "hoodies",
+    supplier: "O",
+    price: 1999,
+    delivery: 180,
+    desc: "Export quality kangaroo pocket hoodie — drawstring, long sleeves, garam winter wear. 12 designs ek hi product mein, apna design select karein. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
+    images: ["/shop-img/oshi-kangaroo-hoodie-real-hero.svg", "/shop-img/oshi-kangaroo-hoodie-real11.svg", "/shop-img/oshi-kangaroo-hoodie-real01.svg"],
+    variants: [{"label": "Football Print — Pink", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real01.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Football Print — Grey", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real02.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Free Fire Print — Black", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real03.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Coffee Glass Pocket — Grey", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real04.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Coffee Glass Pocket — Black", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real05.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Hand Glass Print — White", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real06.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Hand Glass Print — Grey", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real07.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Hand Glass Print — Black", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real08.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Headphone Print — White", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real09.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Headphone Print — Pink", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real10.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Headphone Print — Black", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real11.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}, {"label": "Headphone Print — Grey", "price": 1999, "images": ["/shop-img/oshi-kangaroo-hoodie-real12.svg", "/shop-img/oshi-kangaroo-hoodie-real-hero.svg"]}]
+  },
+  {
+    name: "Omega Daraz Set — 4 Layers Storage",
+    featured: 7,
+    cat: "Kitchen",
+    catId: "kitchen",
+    supplier: "O",
+    price: 1999,
+    delivery: 180,
+    desc: "4 layer storage set (10x6x8 inch) — kitchen aur ghar ka saman organized, jagah ki bachat. Cash on Delivery all Pakistan.",
+    images: ["/shop-img/oshi-omega-daraz-set-real.svg", "/shop-img/oshi-omega-daraz-set-benefit1.svg"]
+  },
+  {
+    name: "Elite Royal Ziba Multipurpose Container",
+    featured: 8,
+    cat: "Home",
+    catId: "home",
+    supplier: "O",
+    price: 1199,
+    delivery: 180,
+    desc: "Multipurpose storage container — kitchen, ghar aur saman rakhne ke liye mazboot aur bara. Cash on Delivery all Pakistan.",
+    images: ["/shop-img/oshi-ziba-container-real.svg", "/shop-img/oshi-ziba-container-benefit1.svg"]
+  },
+  {
+    name: "RGB Keyboard Keychain Light",
+    featured: 9,
+    cat: "Home",
+    catId: "home",
+    supplier: "O",
+    price: 899,
+    delivery: 180,
+    desc: "RGB light wala keyboard keychain — bag aur chabiyon ke liye stylish fidget toy, gift ke liye bhi best. Cash on Delivery all Pakistan.",
+    images: ["/shop-img/oshi-rgb-keychain-real.svg", "/shop-img/oshi-rgb-keychain-benefit1.svg"]
+  },
+  {
     name: "Electric Juicer Blender",
+    featured: 4,
+    trending: 4,
     cat: "Kitchen",
     catId: "kitchen",
     price: 2399,
@@ -402,6 +461,7 @@ const PRODUCTS = [
   },
   {
     name: "909 Hair Straightener Brush",
+    featured: 5,
     cat: "Beauty",
     catId: "beauty",
     price: 2499,
@@ -410,6 +470,7 @@ const PRODUCTS = [
   },
   {
     name: "Luxury Nude Makeup Kit – Complete Beauty Collection",
+    featured: 6,
     cat: "Beauty",
     catId: "beauty",
     price: 2999,
@@ -418,6 +479,8 @@ const PRODUCTS = [
   },
   {
     name: "T9 Trimmer",
+    featured: 3,
+    trending: 3,
     cat: "Grooming",
     catId: "grooming",
     price: 1950,
@@ -426,6 +489,8 @@ const PRODUCTS = [
   },
   {
     name: "J. 5 Pcs Men Perfume Set",
+    featured: 2,
+    trending: 2,
     cat: "Perfume",
     catId: "perfume",
     price: 1990,
@@ -527,6 +592,7 @@ const PRODUCTS = [
   }
   ,{
     name: "Hair Dryer — Fast Dry",
+    featured: 10,
     cat: "Beauty",
     catId: "beauty",
     price: 2499,
@@ -609,7 +675,10 @@ function initGallery(scope){
   });
 }
 
-document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p, idx){
+/* bina picture wala product kabhi show nahi hoga (Usama rule) */
+var VISIBLE_PRODUCTS = PRODUCTS.map(function(p, idx){ return { p: p, idx: idx }; })
+  .filter(function(x){ return x.p.images && x.p.images.length && x.p.images[0]; });
+function cardHTML(p, idx){
   var hasPrice = typeof p.price === "number" && p.price > 0;
   var priceHTML = hasPrice
     ? '<div class="price-row"><span class="price" data-price><small>Rs</small> ' + fmt(p.price) + '</span></div>' +
@@ -628,13 +697,14 @@ document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p, idx)
       p.variants.map(function(v, vi){ return '<option value="' + vi + '">' + v.label + ' — Rs ' + fmt(v.price) + '</option>'; }).join("") +
       '</select></div>'
     : '';
-  return '<article class="card' + (p.ownBrand ? ' own-brand' : '') + '" data-cat="' + p.catId + '">' +
+  return '<article class="card' + (p.ownBrand ? ' own-brand' : '') + '" data-cat="' + p.catId + '" data-featured="' + (p.featured ? '1' : '') + '">' +
     galleryHTML(p, idx === 0) +
     '<div class="card-body">' +
       '<div class="card-tags">' +
         '<button type="button" class="card-cat" data-cat-link="' + p.catId + '" title="' + p.cat + ' catalog dekhein">' + p.cat + '</button>' +
         (p.badge ? '<span class="own-badge">' + p.badge + '</span>' : '') +
         (p.supplier ? '<span class="supplier-badge" title="Supplier ' + p.supplier + '">' + p.supplier + '</span>' : '') +
+        '<span class="trusted-badge" title="FBR Registered Business — Cash on Delivery">✓ Trusted</span>' +
       '</div>' +
       (p.detailUrl ? '<h3><a href="' + p.detailUrl + '">' + p.name + '</a></h3>' : '<h3>' + p.name + '</h3>') +
       '<p class="desc">' + p.desc + '</p>' +
@@ -642,7 +712,17 @@ document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p, idx)
       priceHTML +
       '<div class="btns">' + btnHTML + '</div>' +
     '</div></article>';
-}).join("");
+}
+var mainOrder = VISIBLE_PRODUCTS.slice().sort(function(a, b){
+  return ((a.p.featured || 99) - (b.p.featured || 99)) || (a.idx - b.idx);
+});
+document.getElementById("productGrid").innerHTML = mainOrder.map(function(x){ return cardHTML(x.p, x.idx); }).join("");
+var trendingBox = document.getElementById("trendingGrid");
+if (trendingBox){
+  trendingBox.innerHTML = VISIBLE_PRODUCTS.filter(function(x){ return x.p.trending; })
+    .sort(function(a, b){ return a.p.trending - b.p.trending; })
+    .map(function(x){ return cardHTML(x.p, x.idx); }).join("");
+}
 initGallery(document);
 
 /* ===== variants: select par price + photo badle, order mein wahi variant jaye ===== */
@@ -670,8 +750,8 @@ document.querySelectorAll("[data-variant]").forEach(function(sel){
   var tabsBox = document.getElementById("catalogTabs");
   var cards = Array.prototype.slice.call(document.querySelectorAll("#productGrid .card"));
   function countFor(id){
-    return id === "all" ? PRODUCTS.length
-      : PRODUCTS.filter(function(p){ return p.catId === id; }).length;
+    return id === "all" ? VISIBLE_PRODUCTS.filter(function(x){ return x.p.featured; }).length
+      : VISIBLE_PRODUCTS.filter(function(x){ return x.p.catId === id; }).length;
   }
   tabsBox.innerHTML = CATEGORIES.map(function(c){
     return '<button type="button" class="cat-tab" role="tab" data-cat-tab="' + c.id + '" aria-selected="false">' +
@@ -709,7 +789,7 @@ document.querySelectorAll("[data-variant]").forEach(function(sel){
     });
     var delay = 0;
     cards.forEach(function(card){
-      var show = id === "all" || card.getAttribute("data-cat") === id;
+      var show = id === "all" ? card.getAttribute("data-featured") === "1" : card.getAttribute("data-cat") === id;
       card.classList.toggle("hide", !show);
       card.classList.remove("pop");
       if (show){
