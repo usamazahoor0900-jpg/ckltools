@@ -350,7 +350,10 @@ function imgs(prefix, picks){
   });
 }
 
-/* catalogs — id is used in ?cat= links, e.g. /shop?cat=beauty */
+/* catalogs — id is used in ?cat= links, e.g. /shop?cat=beauty
+   RULE (Usama 2026-12-15): har product sirf apne section/catalog ke andar add ho
+   (sahi catId lazmi). Oshi products par supplier:"O" badge, price Rs 1,999-2,200
+   range, trending/top par Oshi. Markaz par supplier:"M". */
 const CATEGORIES = [
   { id: "all",      label: "Sab Products", icon: "🛒" },
   { id: "hoodies",  label: "Hoodies",      icon: "🧥" },
@@ -374,6 +377,7 @@ const PRODUCTS = [
     price: 3499,
     badge: "★ Hamara Apna Brand",
     ownBrand: true,
+    detailUrl: "/perfume.html",
     whatsapp: "923065414419",
     desc: "Hamara apna manufactured brand — Forbidden Fruit: ADAM (red) + EVE (green). Premium Eau De Parfum, 8–12 ghante long lasting, men + women dono ke liye unisex. Box designs: Black, Brown, White. Cash on Delivery all Pakistan, 7-day return (defective / unopened).",
     images: ["/shop-img/samfreen-real-benefit1.svg", "/shop-img/samfreen-real-hero.svg", "/shop-img/samfreen-real-benefit2.svg"]
@@ -602,7 +606,9 @@ document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p, idx)
       '<div class="delivery-note">+ Rs ' + (p.delivery || DELIVERY_RS) + ' delivery · Cash on Delivery</div>'
     : '<div class="price-row"><span class="price price-ask">Price jald aa rahi hai</span></div>' +
       '<div class="delivery-note">WhatsApp par price poochein · Cash on Delivery all Pakistan</div>';
-  var btnHTML = hasPrice
+  var btnHTML = p.detailUrl
+    ? '<a class="btn btn-order" href="' + p.detailUrl + '">ADAM / EVE Select Karein →</a>'
+    : hasPrice
     ? '<button type="button" class="btn btn-order" data-order="' + idx + '">Order Now</button>'
     : '<a class="btn btn-wa" href="https://wa.me/' + (p.whatsapp || "923065414419") +
       '?text=' + encodeURIComponent('Assalam-o-Alaikum! Mujhe "' + p.name + '" ki price aur order ki maloomat chahiyein.') +
@@ -620,7 +626,7 @@ document.getElementById("productGrid").innerHTML = PRODUCTS.map(function(p, idx)
         (p.badge ? '<span class="own-badge">' + p.badge + '</span>' : '') +
         (p.supplier ? '<span class="supplier-badge" title="Supplier ' + p.supplier + '">' + p.supplier + '</span>' : '') +
       '</div>' +
-      '<h3>' + p.name + '</h3>' +
+      (p.detailUrl ? '<h3><a href="' + p.detailUrl + '">' + p.name + '</a></h3>' : '<h3>' + p.name + '</h3>') +
       '<p class="desc">' + p.desc + '</p>' +
       variantHTML +
       priceHTML +
