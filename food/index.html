@@ -10,9 +10,9 @@ body{background:radial-gradient(900px 500px at 85% -5%,rgba(255,110,0,.18),trans
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px 120px}
 header{position:sticky;top:0;z-index:50;background:rgba(18,18,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hbar{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:50px;height:50px;border-radius:50%;background:conic-gradient(from 210deg,var(--red),var(--orange),#ffb347,var(--red));display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;flex:none}
-.logo span{background:#141418;border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
-.sellerLogo{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);display:none}
+.logo{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;flex:none;background:#000;box-shadow:0 0 0 2px rgba(255,110,0,.65),0 6px 20px rgba(255,110,0,.35)}
+.sellerLogo{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);display:none;background:#000;box-shadow:0 6px 18px rgba(255,110,0,.3);flex:none}
+@media(max-width:560px){.logo{width:54px;height:54px}.sellerLogo{width:48px;height:48px}.brand h1{font-size:17px}}
 .plus{color:var(--orange2);font-weight:900}
 .brand h1{font-size:19px}.brand h1 b{color:var(--orange2)}.brand p{font-size:12px;color:var(--muted)}
 .btn{border:1px solid var(--orange);background:transparent;color:var(--orange2);padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:13px}
@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:9px 6px
 footer{text-align:center;color:var(--muted);font-size:13px;padding:32px 16px;line-height:1.7}footer b{color:var(--orange2)}
 </style></head><body>
 <header><div class="hbar">
- <div class="logo"><span>CKL</span></div><span class="plus" id="plusSign" style="display:none">+</span>
+ <img class="logo" src="../favicon.svg?v=3" alt="CKL E-Com Solution logo" width="64" height="64"><span class="plus" id="plusSign" style="display:none">+</span>
  <img class="sellerLogo" id="sellerLogoImg" alt="Seller logo">
  <div class="brand"><h1 id="shopTitle">Food<b>Desk</b></h1><p id="shopSub">Home Fast Food Ordering · by CKL E-Com Solution, Chakwal</p></div>
  <span class="spacer"></span>
