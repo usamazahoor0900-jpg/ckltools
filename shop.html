@@ -307,24 +307,34 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
       </div>
       <form id="coForm" novalidate>
         <div class="field" id="fName">
-          <label for="inName">Poora Naam *</label>
+          <label for="inName">Poora Naam (First + Last) *</label>
           <input id="inName" type="text" autocomplete="name" placeholder="Masalan: Ahmed Khan">
-          <div class="err">Apna poora naam likhein.</div>
+          <div class="err">Poora naam likhein — first aur last name dono lazmi hain.</div>
         </div>
         <div class="field" id="fMobile">
           <label for="inMobile">Mobile Number *</label>
-          <input id="inMobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="03xx-xxxxxxx">
-          <div class="err">Sahi mobile number likhein (03xx-xxxxxxx).</div>
+          <input id="inMobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="+92 3xx xxxxxxx ya 03xx-xxxxxxx">
+          <div class="err">Sahi Pakistani mobile likhein: +92 3xx xxxxxxx ya 03xx-xxxxxxx (kul sahi digits).</div>
         </div>
-        <div class="field" id="fAddress">
-          <label for="inAddress">Poora Address *</label>
-          <textarea id="inAddress" autocomplete="street-address" placeholder="Ghar number, gali, mohalla, qareebi mashhoor jagah"></textarea>
-          <div class="err">Poora address likhein taake parcel asani se pohanchay.</div>
+        <div class="field" id="fStreet">
+          <label for="inStreet">Ghar / Street Number *</label>
+          <input id="inStreet" type="text" autocomplete="address-line1" placeholder="Masalan: Ghar 12, Street 4">
+          <div class="err">Ghar aur street number lazmi likhein.</div>
+        </div>
+        <div class="field" id="fMohalla">
+          <label for="inMohalla">Mohalla / Area *</label>
+          <input id="inMohalla" type="text" autocomplete="address-line2" placeholder="Masalan: Mohalla Islamia">
+          <div class="err">Apna mohalla / area lazmi likhein.</div>
         </div>
         <div class="field" id="fCity">
           <label for="inCity">Sheher (City) *</label>
           <input id="inCity" type="text" autocomplete="address-level2" placeholder="Masalan: Chakwal">
           <div class="err">Apna sheher likhein.</div>
+        </div>
+        <div class="field" id="fLandmark">
+          <label for="inLandmark">Qareebi Mashhoor Jagah *</label>
+          <input id="inLandmark" type="text" placeholder="Masalan: Kanaaf Bakers ke qareeb">
+          <div class="err">Qareebi mashhoor jagah lazmi likhein taake rider asani se pohanchay.</div>
         </div>
         <button type="submit" class="btn btn-order btn-confirm" id="coSubmit">Order Confirm Karein — Cash on Delivery</button>
         <p class="co-note" id="coNote">Order ke baad hum call par confirm karenge. Delivery 3–5 din.</p>
@@ -795,16 +805,23 @@ document.querySelectorAll("[data-variant]").forEach(function(sel){
   }
   document.getElementById("coForm").addEventListener("submit", function(e){
     e.preventDefault();
-    var name = document.getElementById("inName").value.trim();
+    var name = document.getElementById("inName").value.trim().replace(/\s+/g, " ");
     var mobileRaw = document.getElementById("inMobile").value.trim();
-    var address = document.getElementById("inAddress").value.trim();
+    var street = document.getElementById("inStreet").value.trim();
+    var mohalla = document.getElementById("inMohalla").value.trim();
     var city = document.getElementById("inCity").value.trim();
-    var digits = mobileRaw.replace(/[\s-]/g, "").replace(/^\+92/, "0");
+    var landmark = document.getElementById("inLandmark").value.trim();
+    var compact = mobileRaw.replace(/[\s()\-]/g, "");
+    var digits = /^\+923\d{9}$/.test(compact) ? "0" + compact.slice(3) : compact;
+    var nameParts = name.split(" ").filter(function(p){ return p.replace(/[^A-Za-z\u0600-\u06FF]/g, "").length >= 2; });
     var ok = true;
-    ok = setValid("fName", name.length >= 3) && ok;
-    ok = setValid("fMobile", /^03\d{9}$/.test(digits)) && ok;
-    ok = setValid("fAddress", address.length >= 10) && ok;
+    ok = setValid("fName", nameParts.length >= 2) && ok;
+    ok = setValid("fMobile", /^03\d{9}$/.test(digits) && !/^03(\d)\1{8}$/.test(digits)) && ok;
+    ok = setValid("fStreet", street.length >= 4 && /\d/.test(street)) && ok;
+    ok = setValid("fMohalla", mohalla.length >= 3) && ok;
     ok = setValid("fCity", city.length >= 2) && ok;
+    ok = setValid("fLandmark", landmark.length >= 4) && ok;
+    var address = street + ", " + mohalla + ", " + city + " — Qareebi mashhoor jagah: " + landmark;
     if (!ok){
       var firstBad = document.querySelector(".field.invalid input, .field.invalid textarea");
       if (firstBad) firstBad.focus();
@@ -826,7 +843,10 @@ document.querySelectorAll("[data-variant]").forEach(function(sel){
       name: name,
       mobile: digits,
       address: address,
-      city: city
+      street: street,
+      mohalla: mohalla,
+      city: city,
+      landmark: landmark
     });
     fetch(ORDER_ENDPOINT, { method: "POST", mode: "no-cors", body: body })
       .then(function(){

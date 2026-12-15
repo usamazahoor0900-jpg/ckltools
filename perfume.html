@@ -28,7 +28,7 @@ form{margin-top:22px;display:grid;gap:12px}label{font-weight:800;font-size:.9rem
 input:focus,textarea:focus{outline:2px solid var(--amber)}.qty{display:flex;align-items:center;gap:14px}.qty button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,154,46,.5);background:rgba(255,106,0,.15);color:var(--text);font-size:1.3rem;cursor:pointer}
 .lines div{display:flex;justify-content:space-between;padding:7px 0;color:var(--muted);font-weight:700}.lines .total{border-top:1px solid var(--line);color:var(--text);font-size:1.15rem}
 .cta{background:linear-gradient(135deg,var(--orange),var(--amber));border:none;border-radius:999px;padding:17px;font-family:inherit;font-weight:900;font-size:1.05rem;color:#1c1005;cursor:pointer}.cta:disabled{opacity:.6}
-.note{color:var(--muted);font-size:.9rem;text-align:center}.note.error{color:#ff8a7a}
+.note{color:var(--muted);font-size:.9rem;text-align:center}.note.error{color:#ff8a7a}input.invalid{border-color:#ff6a55;outline:2px solid rgba(255,106,85,.35)}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-weight:700}
 </style></head><body>
 <header><div class="wrap nav"><a class="logo" href="/shop.html">CKL <em>Store</em></a><a class="back" href="/shop.html?cat=perfume">← Perfume Section</a></div></header>
@@ -60,10 +60,12 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-w
 <div><span>Delivery (3–5 din)</span><span>Rs 99</span></div>
 <div class="total"><span>Total — Cash on Delivery</span><span id="total">Rs 3,598</span></div>
 </div>
-<div><label>Poora Naam *<input id="inName" autocomplete="name" placeholder="Masalan: Ahmed Khan"></label></div>
-<div><label>Mobile Number *<input id="inMobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx-xxxxxxx"></label></div>
-<div><label>Poora Address *<textarea id="inAddress" rows="3" autocomplete="street-address" placeholder="Ghar number, gali, mohalla, qareebi mashhoor jagah"></textarea></label></div>
+<div><label>Poora Naam (First + Last) *<input id="inName" autocomplete="name" placeholder="Masalan: Ahmed Khan"></label></div>
+<div><label>Mobile Number *<input id="inMobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx ya 03xx-xxxxxxx"></label></div>
+<div><label>Ghar / Street Number *<input id="inStreet" autocomplete="address-line1" placeholder="Masalan: Ghar 12, Street 4"></label></div>
+<div><label>Mohalla / Area *<input id="inMohalla" autocomplete="address-line2" placeholder="Masalan: Mohalla Islamia"></label></div>
 <div><label>Sheher (City) *<input id="inCity" autocomplete="address-level2" placeholder="Masalan: Chakwal"></label></div>
+<div><label>Qareebi Mashhoor Jagah *<input id="inLandmark" placeholder="Masalan: Kanaaf Bakers ke qareeb"></label></div>
 <button class="cta" id="submitBtn" type="submit">Order Confirm Karein — Cash on Delivery</button>
 <p class="note" id="note">Order ke baad hum call par confirm karenge. Support: +92 310 4430089</p>
 </form>
@@ -99,17 +101,29 @@ function update(){
 update();
 document.getElementById("orderForm").addEventListener("submit",function(e){
  e.preventDefault();
- var name=document.getElementById("inName").value.trim();
- var mobile=document.getElementById("inMobile").value.trim().replace(/[\s-]/g,"").replace(/^\+92/,"0");
- var address=document.getElementById("inAddress").value.trim();
+ var name=document.getElementById("inName").value.trim().replace(/\s+/g," ");
+ var compact=document.getElementById("inMobile").value.trim().replace(/[\s()\-]/g,"");
+ var mobile=/^\+923\d{9}$/.test(compact)?"0"+compact.slice(3):compact;
+ var street=document.getElementById("inStreet").value.trim();
+ var mohalla=document.getElementById("inMohalla").value.trim();
  var city=document.getElementById("inCity").value.trim();
+ var landmark=document.getElementById("inLandmark").value.trim();
  var note=document.getElementById("note"), btn=document.getElementById("submitBtn");
- if(name.length<3||!/^03\d{9}$/.test(mobile)||address.length<10||city.length<2){
-   note.classList.add("error");note.textContent="Naam, sahi mobile number (03xx-xxxxxxx), poora address aur sheher likhein.";return;}
+ var nameParts=name.split(" ").filter(function(x){return x.replace(/[^A-Za-z\u0600-\u06FF]/g,"").length>=2});
+ var checks=[["inName",nameParts.length>=2,"Poora naam likhein — first aur last name dono lazmi hain."],
+  ["inMobile",/^03\d{9}$/.test(mobile)&&!/^03(\d)\1{8}$/.test(mobile),"Sahi Pakistani mobile likhein: +92 3xx xxxxxxx ya 03xx-xxxxxxx."],
+  ["inStreet",street.length>=4&&/\d/.test(street),"Ghar aur street number lazmi likhein."],
+  ["inMohalla",mohalla.length>=3,"Mohalla / area lazmi likhein."],
+  ["inCity",city.length>=2,"Sheher lazmi likhein."],
+  ["inLandmark",landmark.length>=4,"Qareebi mashhoor jagah lazmi likhein."]];
+ var bad=null;
+ checks.forEach(function(c){var el=document.getElementById(c[0]);el.classList.toggle("invalid",!c[1]);if(!c[1]&&!bad)bad=c;});
+ if(bad){note.classList.add("error");note.textContent=bad[2];document.getElementById(bad[0]).focus();return;}
+ var address=street+", "+mohalla+", "+city+" — Qareebi mashhoor jagah: "+landmark;
  note.classList.remove("error");btn.disabled=true;btn.textContent="Order Bhej Rahe Hain…";
  var body=new URLSearchParams({product:"Sam & Freen Forbidden Fruit 50ml — "+variant+" — Box color: "+color,
    qty:String(qty),price:String(PRICE*qty),delivery:String(DELIVERY),total:String(PRICE*qty+DELIVERY),
-   name:name,mobile:mobile,address:address,city:city});
+   name:name,mobile:mobile,address:address,street:street,mohalla:mohalla,city:city,landmark:landmark});
  fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body}).then(function(){
    btn.textContent="Order Mil Gaya — Shukriya!";
    note.textContent="Aap ka order mil gaya hai. Hum call par confirm karenge. Delivery 3–5 din, Cash on Delivery.";
