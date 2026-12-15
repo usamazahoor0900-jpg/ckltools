@@ -2,7 +2,7 @@
    HTML pages are NETWORK-FIRST so visitors always see the latest version
    (cache is only an offline fallback). Static assets are
    stale-while-revalidate. Bump CACHE when the shell list changes. */
-var CACHE = 'ckl-tools-shell-v7';
+var CACHE = 'ckl-tools-shell-v8';
 var SHELL = [
   '/',
   '/index.html',
@@ -17,7 +17,10 @@ var SHELL = [
   '/robots.txt',
   '/sitemap.xml',
   '/manifest.json',
-  '/checkout.js'
+  '/checkout.js',
+  '/app.js',
+  '/app.css',
+  '/logo-small.svg'
 ];
 
 self.addEventListener('install', function (event) {
