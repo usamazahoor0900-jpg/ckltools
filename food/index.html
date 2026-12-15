@@ -165,7 +165,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:32px 16px;lin
   </div>
 
   <div id="d-link" class="hidden">
-   <p class="sub">Ye aap ka personal order link hai. TikTok bio, Facebook post aur WhatsApp status par lagayein. Menu badlein to naya link dobara copy karein.</p>
+   <p class="sub">Ye aap ka personal order link hai. TikTok bio, Facebook post aur WhatsApp status par lagayein. Menu badlein to naya link dobara copy karein. Link har phone par foran khule, is liye dish photos link mein nahi jati — menu, prices aur order sab jata hai.</p>
    <div class="linkBox" id="myLink">Pehle business profile aur kam az kam ek dish save karein.</div>
    <button class="bigBtn btn solid" onclick="copyLink()">Link Copy Karein</button>
    <button class="bigBtn btn green" onclick="shareLink()">WhatsApp par Share Karein</button>
@@ -197,18 +197,26 @@ const demoShop={name:'Ghar Ka Fast Food',city:'Chakwal',wa:'923065414419',del:99
   {name:'Cold Drink 1.5L',cat:'Drink',desc:'Chilled soft drink bottle',photo:'',sizes:[['1.5 Litre',180]]}]};
 let shop=demoShop;
 
-function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db))}
+function saveDB(quiet){try{localStorage.setItem(DB_KEY,JSON.stringify(db));return true}
+ catch(e){if(!quiet)toast('Phone ki storage full hai — purani dishes/photos delete karke dobara try karein');return false}}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function normPhone(p){p=(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='92'+p.slice(1);return p}
 async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ckl-food-'+s));
  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return 'h'+h}}
-function resizeImg(file,max,cb){const img=new Image();img.onload=()=>{const r=Math.min(1,max/Math.max(img.width,img.height));
- const c=document.createElement('canvas');c.width=img.width*r;c.height=img.height*r;
- c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};
+function resizeImg(file,max,cb,q){const img=new Image();img.onload=()=>{const r=Math.min(1,max/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q||.6))};
+ img.onerror=()=>toast('Ye picture nahi khuli — dusri picture try karein');
  img.src=URL.createObjectURL(file)}
 
 /* ---- shop loading: encoded link > slug > logged seller > demo ---- */
-function encodeShop(s){return btoa(unescape(encodeURIComponent(JSON.stringify(s))))}
+/* Order link mein dish photos NAHI jati: photos link ko lakhon characters ka
+   bana deti thi aur customer ke phone/WhatsApp par link khulta hi nahi tha.
+   Menu, prices, sizes aur order sab link mein jata hai; photos seller ke
+   apne panel mein dikhti hain. Logo sirf tab jata hai jab bahut chota ho. */
+function encodeShop(s){const lite={...s,logo:(s.logo&&s.logo.length<6000)?s.logo:'',
+ menu:(s.menu||[]).map(m=>({...m,photo:''}))};
+ return btoa(unescape(encodeURIComponent(JSON.stringify(lite))))}
 function decodeShop(x){return JSON.parse(decodeURIComponent(escape(atob(x))))}
 (function loadShop(){
  const h=location.hash.match(/shop=([A-Za-z0-9+/=]+)/);
@@ -283,8 +291,8 @@ function sendOrder(){
  /* order seller ke local record mein bhi save (agar yehi device ho) */
  for(const k in db.sellers){const s=db.sellers[k];
   if(s.profile&&normPhone(s.profile.wa)===shop.wa){s.orders=s.orders||[];
-   s.orders.unshift({at:new Date().toLocaleString(),text:orderText()});saveDB();break}}
- window.open('https://wa.me/'+shop.wa+'?text='+encodeURIComponent(orderText()),'_blank');
+   s.orders.unshift({at:new Date().toLocaleString(),text:orderText()});saveDB(true);break}}
+ location.href='https://wa.me/'+shop.wa+'?text='+encodeURIComponent(orderText());
  toast('WhatsApp khul gaya — bas Send dabayein ✅');
 }
 async function shareScreenshot(){
@@ -292,7 +300,7 @@ async function shareScreenshot(){
  const f=new File([shotFile],shotFile.name||'payment.jpg',{type:shotFile.type});
  if(navigator.canShare&&navigator.canShare({files:[f]})){
   try{await navigator.share({files:[f],text:orderText()});return}catch(e){if(e.name==='AbortError')return}}
- window.open('https://wa.me/'+shop.wa+'?text='+encodeURIComponent(orderText()+'\n(Screenshot attach kar raha hoon)'),'_blank');
+ location.href='https://wa.me/'+shop.wa+'?text='+encodeURIComponent(orderText()+'\n(Screenshot attach kar raha hoon)');
  toast('WhatsApp chat mein screenshot attach kar dein');
 }
 
@@ -310,7 +318,8 @@ async function doAuth(){
  if(signupMode){
   if(db.sellers[phone])return toast('Is number par account pehle se hai — Login karein');
   db.sellers[phone]={owner:$('aOwner').value,pass:h,profile:null,menu:[],orders:[],slug:''};
-  saveDB();session=phone;localStorage.setItem(SES_KEY,session);
+  if(!saveDB()){delete db.sellers[phone];return}
+  session=phone;localStorage.setItem(SES_KEY,session);
   toast('Account ban gaya ✅ Ab business profile bharein');
  }else{
   const s=db.sellers[phone];
@@ -341,19 +350,19 @@ function dashTab(t){document.querySelectorAll('[data-dtab]').forEach(b=>b.classL
  ['profile','menuEdit','link','orders'].forEach(x=>$('d-'+x).classList.toggle('hidden',x!==t));
  if(t==='link')renderLink();if(t==='orders')renderOrders()}
 
-$('pLogo').onchange=e=>{if(e.target.files[0])resizeImg(e.target.files[0],320,d=>{
- logoData=d;$('logoPreview').innerHTML=`<img src="${d}">`})};
+$('pLogo').onchange=e=>{const f=e.target.files[0];e.target.value='';
+ if(f)resizeImg(f,240,d=>{logoData=d;$('logoPreview').innerHTML=`<img src="${d}">`},.65)};
 function saveProfile(){
  const s=me();if(!$('pName').value||!$('pWa').value)return toast('Business naam aur WhatsApp number lazmi hai');
  s.profile={name:$('pName').value.trim(),city:$('pCity').value.trim(),wa:$('pWa').value.trim(),
   del:+$('pDel').value||0,jazz:$('pJazz').value.trim(),easy:$('pEasy').value.trim(),
   bank:$('pBank').value.trim(),logo:logoData};
- s.slug=slugify(s.profile.name);saveDB();
+ s.slug=slugify(s.profile.name);if(!saveDB())return;
  shop=shopOf(s);cart=[];activeCat='All';renderShop();renderLink();
  toast('Profile save ho gaya ✅ Ab menu add karein');dashTab('menuEdit');
 }
-$('mPhoto').onchange=e=>{if(e.target.files[0])resizeImg(e.target.files[0],640,d=>{
- dishPhoto=d;$('dishPreview').innerHTML=`<img src="${d}">`})};
+$('mPhoto').onchange=e=>{const f=e.target.files[0];e.target.value='';
+ if(f)resizeImg(f,480,d=>{dishPhoto=d;$('dishPreview').innerHTML=`<img src="${d}">`},.58)};
 function addDish(){
  const s=me();if(!s.profile)return toast('Pehle business profile save karein');
  const name=$('mName').value.trim();if(!name)return toast('Dish ka naam likhein');
@@ -361,7 +370,8 @@ function addDish(){
   const m=l.match(/^(.+?)\s*=\s*(\d+)/);return m?[m[1].trim(),+m[2]]:null}).filter(Boolean);
  if(!sizes.length)return toast('Sizes is tarah likhein: Small = 549');
  s.menu.push({name,cat:$('mCat').value.trim()||'Menu',desc:$('mDesc').value.trim(),photo:dishPhoto,sizes});
- saveDB();dishPhoto='';$('dishPreview').innerHTML='';$('mName').value='';$('mDesc').value='';$('mSizes').value='';
+ if(!saveDB()){s.menu.pop();return}
+ dishPhoto='';$('dishPreview').innerHTML='';$('mName').value='';$('mDesc').value='';$('mSizes').value='';
  shop=shopOf(s);renderShop();renderDishList();renderLink();
  toast(name+' menu mein add ho gaya ✅');
 }
@@ -377,7 +387,14 @@ function myUrl(){const s=me();if(!s||!s.profile||!s.menu.length)return '';
 function renderLink(){const u=myUrl();
  $('myLink').innerHTML=u?'<b>'+escapeHtml(u)+'</b>':'Pehle business profile aur kam az kam ek dish save karein.'}
 function copyLink(){const u=myUrl();if(!u)return toast('Pehle profile + dish save karein');
- navigator.clipboard.writeText(u).then(()=>toast('Order link copy ho gaya ✅'))}
+ const done=()=>toast('Order link copy ho gaya ✅');
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(u).then(done).catch(()=>fallbackCopy(u,done));
+ else fallbackCopy(u,done)}
+function fallbackCopy(u,done){const ta=document.createElement('textarea');ta.value=u;
+ ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+ ta.select();try{document.execCommand('copy');done()}
+ catch(e){toast('Link upar se select karke copy kar lein')}ta.remove()}
 function shareLink(){const u=myUrl();if(!u)return toast('Pehle profile + dish save karein');
  window.open('https://wa.me/?text='+encodeURIComponent('Assalam-o-Alaikum! Hamara online menu dekhein aur order karein: '+u),'_blank')}
 function renderOrders(){const s=me();if(!s)return;
