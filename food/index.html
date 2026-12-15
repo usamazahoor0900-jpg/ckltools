@@ -204,6 +204,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:32px 16px;lin
    <div class="linkBox" id="myLink">Pehle business profile aur kam az kam ek dish save karein.</div>
    <button class="bigBtn btn solid" onclick="copyLink()">Link Copy Karein</button>
    <button class="bigBtn btn green" onclick="shareLink()">WhatsApp par Share Karein</button>
+   <p class="sub" style="margin-top:16px">📦 <b>Backup lazmi rakhein:</b> aap ka menu isi phone mein save hai. Phone badle ya browser data saaf ho to menu ja sakta hai — backup file download karke mehfooz rakhein, naye phone par yahin se wapas la sakte hain.</p>
+   <button class="bigBtn btn" onclick="exportBackup()">⬇️ Backup Download Karein</button>
+   <label class="bigBtn btn" style="display:block;text-align:center;cursor:pointer">⬆️ Backup Wapas Lagayein<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label>
   </div>
 
   <div id="d-orders" class="hidden"><div id="orderList"></div></div>
@@ -255,7 +258,8 @@ function encodeShop(s){const lite={...s,logo:(s.logo&&s.logo.length<6000)?s.logo
 function decodeShop(x){return JSON.parse(decodeURIComponent(escape(atob(x))))}
 (function loadShop(){
  const h=location.hash.match(/shop=([A-Za-z0-9+/=]+)/);
- if(h){try{shop=decodeShop(h[1]);return}catch(e){}}
+ if(h){try{const d=decodeShop(h[1]);if(!d||!d.name||!Array.isArray(d.menu))throw 0;shop=d;return}
+  catch(e){shop={name:'Link Kharab Hai',city:'',wa:'',del:0,logo:'',jazz:'',easy:'',bank:'',menu:[],broken:true};return}}
  const slug=new URLSearchParams(location.search).get('s');
  if(slug){for(const k in db.sellers){const s=db.sellers[k];if(s.slug===slug&&s.profile){shop=shopOf(s);return}}}
  if(session&&db.sellers[session]&&db.sellers[session].profile)shop=shopOf(db.sellers[session]);
@@ -272,6 +276,7 @@ function renderShop(){
  $('delFee').textContent='Rs '+shop.del;
  const cats=['All',...new Set(shop.menu.map(m=>m.cat||'Menu'))];
  $('cats').innerHTML=cats.map(c=>`<button class="cat ${c===activeCat?'active':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">${escapeHtml(c)}</button>`).join('');
+ if(shop.broken){$('menu').innerHTML='<p class="empty">⚠️ Ye order link kharab ya purana hai. Seller se naya link maangein — is link se order nahi jayega.</p>';$('cats').innerHTML='';renderCart();return}
  const items=shop.menu.filter(m=>activeCat==='All'||m.cat===activeCat);
  $('menu').innerHTML=items.length?items.map(m=>{const i=shop.menu.indexOf(m);return `
   <article class="item"><div class="pic">${m.photo?`<img src="${m.photo}" alt="">`:(EMOJI[m.cat]||'🍽️')}</div>
@@ -320,6 +325,7 @@ function orderText(){
  ($('cNote').value?`\nNote: ${$('cNote').value}`:'')+`\n\n— ckltools.com/food se order`;
 }
 function sendOrder(){
+ if(shop.broken||!shop.wa)return toast('Ye link kharab hai — seller se naya order link maangein');
  if(!cart.length)return toast('Pehle menu se dish add karein');
  if(!$('cName').value||!$('cPhone').value||!$('cAddr').value)return toast('Naam, mobile aur address lazmi likhein');
  if(payMethod!=='Cash on Delivery'&&!shotFile)return toast('Advance payment ka screenshot lagayein');
@@ -348,7 +354,8 @@ function authTab(signup){signupMode=signup;$('tabSignup').classList.toggle('acti
 async function doAuth(){
  const phone=normPhone($('aPhone').value),pass=$('aPass').value;
  if(phone.length<11)return toast('Sahi mobile number likhein');
- if(pass.length<6)return toast('Password kam az kam 6 harf ka rakhein');
+ if(signupMode&&pass.length<8)return toast('Password kam az kam 8 harf ka rakhein');
+ if(!signupMode&&pass.length<6)return toast('Password kam az kam 6 harf ka rakhein');
  const h=await hash(phone+':'+pass);
  if(signupMode){
   if(db.sellers[phone])return toast('Is number par account pehle se hai — Login karein');
@@ -389,6 +396,7 @@ $('pLogo').onchange=e=>{const f=e.target.files[0];e.target.value='';
  if(f)resizeImg(f,240,d=>{logoData=d;$('logoPreview').innerHTML=`<img src="${d}">`},.65)};
 function saveProfile(){
  const s=me();if(!$('pName').value||!$('pWa').value)return toast('Business naam aur WhatsApp number lazmi hai');
+ if(normPhone($('pWa').value).length<11)return toast('WhatsApp number sahi likhein — masalan 0306 5414419');
  s.profile={name:$('pName').value.trim(),city:$('pCity').value.trim(),wa:$('pWa').value.trim(),
   del:+$('pDel').value||0,jazz:$('pJazz').value.trim(),easy:$('pEasy').value.trim(),
   bank:$('pBank').value.trim(),logo:logoData};
@@ -402,7 +410,7 @@ function addDish(){
  const s=me();if(!s.profile)return toast('Pehle business profile save karein');
  const name=$('mName').value.trim();if(!name)return toast('Dish ka naam likhein');
  const sizes=$('mSizes').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
-  const m=l.match(/^(.+?)\s*=\s*(\d+)/);return m?[m[1].trim(),+m[2]]:null}).filter(Boolean);
+  const m=l.match(/^(.+?)\s*=\s*(?:rs\.?)?\s*([\d,]+)/i);return m?[m[1].trim(),+m[2].replace(/,/g,'')]:null}).filter(Boolean);
  if(!sizes.length)return toast('Sizes is tarah likhein: Small = 549');
  const dish={name,cat:$('mCat').value.trim()||'Menu',desc:$('mDesc').value.trim(),photo:dishPhoto,sizes};
  const prev=editIndex>=0?s.menu[editIndex]:null;
@@ -556,7 +564,7 @@ function addOcrDishes(){
   const name=($('ocrName-'+i)?.value||d.name).trim();if(!name)return;
   const cat=($('ocrCat-'+i)?.value||d.cat).trim()||'Menu';
   const sizes=($('ocrSizes-'+i)?.value||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{
-   const m=x.match(/^(.+?)\s*=\s*(\d+)/);return m?[m[1].trim(),+m[2]]:null}).filter(Boolean);
+   const m=x.match(/^(.+?)\s*=\s*(?:rs\.?)?\s*([\d,]+)/i);return m?[m[1].trim(),+m[2].replace(/,/g,'')]:null}).filter(Boolean);
   if(!sizes.length)return;
   if(s.menu.some(m=>m.name.toLowerCase()===name.toLowerCase())){skipped++;return}
   s.menu.push({name,cat,desc:'',photo:d.photo||'',sizes});added++;
@@ -581,7 +589,7 @@ function editDish(i){const s=me();const m=s.menu[i];if(!m)return;
  dishPhoto=m.photo||'';$('dishPreview').innerHTML=dishPhoto?`<img src="${dishPhoto}">`:'';
  $('addDishBtn').textContent='💾 Dish Update Karein — '+m.name;
  $('mName').scrollIntoView({behavior:'smooth'});toast('Dish form mein aa gayi hai — tabdeeli karke Update dabayein')}
-function delDish(i){const s=me();s.menu.splice(i,1);saveDB();shop=shopOf(s);renderShop();renderDishList();renderLink()}
+function delDish(i){const s=me();if(!confirm(s.menu[i].name+' delete kar dein?'))return;s.menu.splice(i,1);saveDB();shop=shopOf(s);renderShop();renderDishList();renderLink()}
 function myUrl(){const s=me();if(!s||!s.profile||!s.menu.length)return '';
  return location.origin+location.pathname+'?s='+s.slug+'#shop='+encodeShop(shopOf(s))}
 function renderLink(){const u=myUrl();
@@ -597,6 +605,20 @@ function fallbackCopy(u,done){const ta=document.createElement('textarea');ta.val
  catch(e){toast('Link upar se select karke copy kar lein')}ta.remove()}
 function shareLink(){const u=myUrl();if(!u)return toast('Pehle profile + dish save karein');
  window.open('https://wa.me/?text='+encodeURIComponent('Assalam-o-Alaikum! Hamara online menu dekhein aur order karein: '+u),'_blank')}
+function exportBackup(){const s=me();if(!s)return toast('Pehle login karein');
+ const blob=new Blob([JSON.stringify({ckl:'fooddesk-backup',phone:session,seller:s},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='fooddesk-backup-'+(s.slug||'menu')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ toast('Backup download ho gaya ✅ Mehfooz jagah rakhein')}
+function importBackup(inp){const f=inp.files[0];inp.value='';if(!f)return;
+ const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);
+  if(d.ckl!=='fooddesk-backup'||!d.seller)throw 0;
+  if(!confirm('Backup lagane se is account ka maujooda menu/profile badal jayega. Theek hai?'))return;
+  const pass=me().pass;db.sellers[session]={...d.seller,pass};
+  if(!saveDB())return;shop=shopOf(me());cart=[];renderShop();refreshAuth();
+  toast('Backup lag gaya ✅ Menu wapas aa gaya hai')}
+ catch(e){toast('Ye backup file sahi nahi hai — FoodDesk ki download ki hui file lagayein')}};
+ r.readAsText(f)}
 function renderOrders(){const s=me();if(!s)return;
  $('orderList').innerHTML=(s.orders&&s.orders.length)?s.orders.map(o=>
  `<div class="linkBox"><b>${escapeHtml(o.at)}</b><br>${escapeHtml(o.text).replace(/\n/g,'<br>')}</div>`).join('')

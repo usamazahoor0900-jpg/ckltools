@@ -31,6 +31,7 @@ form{display:grid;gap:12px}input,select{padding:15px;border-radius:14px;border:1
 footer{border-top:1px solid #2b2118;padding:36px 0;color:#a99a88;margin-top:20px}
 .badge{display:inline-block;background:#ff6a00;color:#160c02;font-weight:900;border-radius:999px;padding:6px 14px;margin-bottom:18px}
 @media(max-width:820px){.nav nav{display:none}.float{display:none}.cats,.grid{grid-template-columns:repeat(2,1fr)}.cod{grid-template-columns:1fr;padding:26px}.hero{padding:52px 0}}
+.buybar{position:sticky;bottom:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#1d130b;border-top:2px solid #ff6a00;padding:12px 16px;font-weight:800;text-align:center}.buybar a{background:#ff6a00;color:#160c02;border-radius:999px;padding:11px 22px;font-weight:950}.buybar .back{background:none;color:#ffb25e;border:1px solid #5a4028}@media(max-width:560px){.logo{font-size:17px}.nav{gap:8px}.pill{padding:7px 10px;font-size:13px}.cart{padding:8px 12px;font-size:14px}.ghost{margin:12px 0 0}.cats,.grid{grid-template-columns:1fr 1fr;gap:10px}.cb{padding:12px}.cb h3{font-size:16px}}
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
@@ -38,7 +39,7 @@ footer{border-top:1px solid #2b2118;padding:36px 0;color:#a99a88;margin-top:20px
 <link rel="manifest" href="/manifest.json?v=3" />
 </head><body>
 <div class="bar">Cash on Delivery — All Pakistan · Delivery sirf Rs 99 · 7-Day Return</div>
-<header><div class="wrap nav"><div class="logo">CKL<b>·</b>FLAGSHIP</div><nav><a href="#shop">Shop</a><a href="#cats">Catalogs</a><a href="#cod">COD Order</a></nav><div class="sp"></div><span class="pill">EN · اردو</span><a class="cart" href="#cod">Cart · 2</a></div></header>
+<header><div class="wrap nav"><div class="logo">CKL<b>·</b>FLAGSHIP</div><nav><a href="#shop">Shop</a><a href="#cats">Catalogs</a><a href="#cod">COD Order</a></nav><div class="sp"></div><button class="pill" id="lang" style="cursor:pointer;background:none;color:#faf7f1;font:inherit">EN · اردو</button><a class="cart" href="#cod">Cart · <span id="cartN">0</span></a></div></header>
 <section class="hero"><div class="wrap">
 <span class="badge" id="themeBadge">Live Demo — CKL Flagship Theme</span>
 <h1>Store jo <em>dekhte hi</em> bikta hai.</h1>
@@ -50,10 +51,10 @@ footer{border-top:1px solid #2b2118;padding:36px 0;color:#a99a88;margin-top:20px
 <div class="wrap">
 <h2 id="cats">Catalogs</h2><p class="sub">Har category alag, har product ek click par.</p>
 <div class="cats">
-<a class="cat" href="#shop">Kitchen<small>Juicers · Gadgets →</small></a>
-<a class="cat" href="#shop">Beauty<small>Makeup · Hair →</small></a>
-<a class="cat" href="#shop">Grooming<small>Trimmers · Care →</small></a>
-<a class="cat" href="#shop">Perfume<small>Gift sets →</small></a>
+<button class="cat" data-cat="kitchen" style="text-align:left;color:#faf7f1;cursor:pointer;font:inherit">Kitchen<small>Juicers · Gadgets →</small></button>
+<button class="cat" data-cat="beauty" style="text-align:left;color:#faf7f1;cursor:pointer;font:inherit">Beauty<small>Makeup · Hair →</small></button>
+<button class="cat" data-cat="grooming" style="text-align:left;color:#faf7f1;cursor:pointer;font:inherit">Grooming<small>Trimmers · Care →</small></button>
+<button class="cat" data-cat="perfume" style="text-align:left;color:#faf7f1;cursor:pointer;font:inherit">Perfume<small>Gift sets →</small></button>
 </div>
 <h2 id="shop">Best Sellers</h2><p class="sub">Benefit pehle, price saaf, order ek tap mein.</p>
 <div class="grid" id="grid"></div>
@@ -63,13 +64,17 @@ footer{border-top:1px solid #2b2118;padding:36px 0;color:#a99a88;margin-top:20px
 <p style="margin-top:14px">✔ One-page COD form &nbsp; ✔ WhatsApp order confirm &nbsp; ✔ JazzCash / EasyPaisa ready</p>
 </div>
 <form onsubmit="event.preventDefault();this.innerHTML='<h3>Shukriya! Order mil gaya ✅</h3><p>Hum call par confirm karenge. Delivery 3–5 din, Cash on Delivery.</p>'">
-<input required placeholder="Poora naam"><input required placeholder="Mobile number (03xx-xxxxxxx)"><input required placeholder="Complete address"><input required placeholder="Sheher">
+<div id="selProd" style="background:#120e0b;border:1px dashed #ff6a00;border-radius:14px;padding:13px 15px;font-weight:800">Product chunein — upar kisi product par “Order Now” dabayein</div><input required name="name" autocomplete="name" placeholder="Poora naam"><input required name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\- ]{10,15}" title="Sahi mobile number likhein (03xx-xxxxxxx)" placeholder="Mobile number (03xx-xxxxxxx)"><input required name="address" autocomplete="street-address" placeholder="Complete address"><input required name="city" placeholder="Sheher">
 <button class="buy">Order Confirm Karein — Cash on Delivery</button></form></section>
 </div>
-<footer><div class="wrap">CKL Flagship — CKL E-Com Solution, Chakwal · Ye live demo hai, asal store aap ke products ke saath aisa dikhega.</div></footer>
+<footer><div class="wrap">CKL Flagship — CKL E-Com Solution, Chakwal · Ye live demo hai, asal store aap ke products ke saath aisa dikhega. <a href="../../#/shopify-themes" style="color:#ffb25e">← Saari flagship themes</a></div></footer>
+<div class="buybar"><span>CKL Flagship theme — $149 <small>(Rs 19,999 Pakistan special)</small></span><a href="../../#/shopify-themes">Ye theme khareedein →</a><a class="back" href="../../#/shopify-themes">← Saari themes</a></div>
 <script>
-const P=[["T9 Trimmer","trimmer",1950],["Electric Juicer Blender","juicer",2399],["Luxury Makeup Kit","makeup",2999],["Perfume Gift Set","perfume",1990],["Hair Straightener Brush","straightener",2499]];
-document.getElementById('grid').innerHTML=P.map(p=>`<article class="card tilt"><img loading="lazy" src="../../shop-img/${p[1]}-benefit1.svg" alt="${p[0]}"><div class="cb"><h3>${p[0]}</h3><div class="price">Rs ${p[2].toLocaleString()} <span class="old">+ Rs 99 delivery</span></div><button class="buy" onclick="location.hash='cod'">Order Now — COD</button></div></article>`).join('');
-document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+const P=[["T9 Trimmer","trimmer",1950,"grooming"],["Electric Juicer Blender","juicer",2399,"kitchen"],["Luxury Makeup Kit","makeup",2999,"beauty"],["Perfume Gift Set","perfume",1990,"perfume"],["Hair Straightener Brush","straightener",2499,"beauty"]];let cart=0;
+function render(cat){document.getElementById('grid').innerHTML=P.filter(p=>cat==='all'||p[3]===cat).map(p=>`<article class="card tilt"><img loading="lazy" src="../../shop-img/${p[1]}-benefit1.svg" alt="${p[0]}"><div class="cb"><h3>${p[0]}</h3><div class="price">Rs ${p[2].toLocaleString()} <span class="old">+ Rs 99 delivery</span></div><button class="buy" onclick="cart++;document.getElementById('cartN').textContent=cart;document.getElementById('selProd').textContent='Selected: ${p[0]} — Rs ${p[2].toLocaleString()} + Rs 99 delivery = Rs ${(p[2]+99).toLocaleString()} (COD)';location.hash='cod'">Order Now — COD</button></div></article>`).join('');tilt();}
+function tilt(){document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});}
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{render(b.dataset.cat);document.getElementById('shop').scrollIntoView({behavior:'smooth'});});
+render('all');
+let ur=false;document.getElementById('lang').onclick=function(){ur=!ur;this.textContent=ur?'اردو · EN':'EN · اردو';document.querySelector('.hero p').textContent=ur?'ڈارک سنیماٹک ڈیزائن، تھری ڈی کارڈز، فائدہ پہلے والی تصویریں اور کیش آن ڈیلیوری چیک آؤٹ — پاکستان اور مینا کے خریداروں کے لیے بنایا گیا شاپی فائی تھیم۔':'Dark cinematic design, 3D product cards, benefit-first photos aur COD-first checkout — Pakistan aur MENA ke buyers ke liye banaya gaya Shopify theme. English + Urdu, mobile-first, bijli jaisi speed.';};
 const t=new URLSearchParams(location.search).get('theme');if(t)document.getElementById('themeBadge').textContent='Live Demo — '+t+' (CKL Flagship style)';
 </script></body></html>

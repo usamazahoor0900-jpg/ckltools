@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}td,th{padding:13px 10p
 .calc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}input{padding:14px;border-radius:12px;border:1px solid #4a3421;background:#120e0b;color:#fff;font-size:16px;width:100%}
 .out{font-size:26px;font-weight:950;color:#ffb25e;margin-top:16px}
 footer{color:#a99a88;padding:26px 28px;border-top:1px solid #2b2118}
-@media(max-width:820px){.app{grid-template-columns:1fr}.side{display:none}.kpis,.calc{grid-template-columns:repeat(2,1fr)}main{padding:20px}}
+.tblwrap{overflow-x:auto}.calc label{font-weight:800;color:#cbbfab;font-size:14px;display:grid;gap:6px}.buybar{position:sticky;bottom:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#1d130b;border-top:2px solid #ff6a00;padding:12px 16px;font-weight:800;text-align:center}.buybar a{background:#ff6a00;color:#160c02;border-radius:999px;padding:11px 22px;font-weight:950}.buybar .back{background:none;color:#ffb25e;border:1px solid #5a4028}@media(max-width:820px){.app{grid-template-columns:1fr}.side{padding:14px}.logo{margin-bottom:12px}.nav{display:flex;flex-wrap:wrap;gap:6px}.nav button{width:auto;margin:0;padding:9px 12px;font-size:14px}.side p{display:none}.kpis,.calc{grid-template-columns:repeat(2,1fr)}main{padding:20px}}
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
@@ -35,18 +35,19 @@ footer{color:#a99a88;padding:26px 28px;border-top:1px solid #2b2118}
 <div class="kpi"><small>Orders</small><b>1,248</b><em>▲ 12.1%</em></div>
 <div class="kpi"><small>COD Delivered</small><b>86%</b><em>▲ 3.2%</em></div>
 <div class="kpi"><small>Net Profit</small><b>Rs 96,400</b><em>▲ 21.7%</em></div></div>
-<section class="panel"><h2>Sales — last 7 days</h2><div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:84%"></i></div></section>
-<section class="panel"><h2>Recent Orders</h2><table><tr><th>Order</th><th>Product</th><th>City</th><th>Total</th><th>Status</th></tr>
+<section class="panel" id="sales"><h2>Sales — last 7 days</h2><div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:84%"></i></div></section>
+<section class="panel" id="orders"><h2>Recent Orders</h2><div class="tblwrap"><table><tr><th>Order</th><th>Product</th><th>City</th><th>Total</th><th>Status</th></tr>
 <tr><td>#1048</td><td>T9 Trimmer</td><td>Chakwal</td><td>Rs 2,049</td><td><span class="st">Delivered</span></td></tr>
 <tr><td>#1047</td><td>Juicer Blender</td><td>Lahore</td><td>Rs 2,498</td><td><span class="st">Shipped</span></td></tr>
-<tr><td>#1046</td><td>Perfume Gift Set</td><td>Karachi</td><td>Rs 2,089</td><td><span class="st">Confirmed</span></td></tr></table></section>
-<section class="panel"><h2>💵 COD Profit Calculator — theme ke andar free</h2>
-<div class="calc"><input id="p" type="number" value="1990" placeholder="Selling price"><input id="c" type="number" value="1190" placeholder="Product cost"><input id="d" type="number" value="99" placeholder="Delivery"><input id="r" type="number" value="15" placeholder="Return %"></div>
+<tr><td>#1046</td><td>Perfume Gift Set</td><td>Karachi</td><td>Rs 2,089</td><td><span class="st">Confirmed</span></td></tr></table></div></section>
+<section class="panel" id="calcSec"><h2>💵 COD Profit Calculator — theme ke andar free</h2>
+<div class="calc"><label>Selling price (Rs)<input id="p" type="number" value="1990"></label><label>Product cost (Rs)<input id="c" type="number" value="1190"></label><label>Delivery (Rs)<input id="d" type="number" value="99"></label><label>Return %<input id="r" type="number" value="15"></label></div>
 <div class="out" id="out"></div></section>
 </main></div>
 <footer>CKL Dashboard Pro — CKL E-Com Solution, Chakwal · Demo numbers misal ke tor par hain. <a href="../../#/themes" style="color:#ffb25e">← Saari flagship themes</a></footer>
+<div class="buybar"><span>CKL Dashboard Pro theme — $99 <small>(Rs 13,999 Pakistan special)</small></span><a href="../../#/themes">Ye theme khareedein →</a><a class="back" href="../../#/themes">← Saari themes</a></div>
 <script>
-function go(b,t){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('ttl').innerHTML=t==='Overview'?'Store ka <em>poora hisaab</em>, ek screen par.':t+' — <em>live demo</em>';window.scrollTo({top:0,behavior:'smooth'});}
+function go(b,t){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('ttl').innerHTML=t==='Overview'?'Store ka <em>poora hisaab</em>, ek screen par.':t+' — <em>live demo</em>';const map={'Overview':null,'Orders':'orders','COD Profit':'calcSec','Reports':'sales'};const el=map[t]&&document.getElementById(map[t]);if(el)el.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});}
 function calc(){const p=+document.getElementById('p').value||0,c=+document.getElementById('c').value||0,d=+document.getElementById('d').value||0,r=(+document.getElementById('r').value||0)/100;const per=(p-c)*(1-r)-d*r;document.getElementById('out').textContent='Net profit / order ≈ Rs '+Math.round(per).toLocaleString();}
 document.querySelectorAll('.calc input').forEach(i=>i.oninput=calc);calc();
 </script></body></html>

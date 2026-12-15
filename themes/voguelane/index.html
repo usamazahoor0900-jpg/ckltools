@@ -11,7 +11,7 @@
 <style>
 :root{--ink:#1c1713;--ink2:#171310;--cream:#faf7f1;--cream2:#f1e9dd;--line:#e5ddd0;--muted:#6f655c;--wine:#8f1d2c;--gold:#c9a24b;--white:#fff}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Assistant',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+body{overflow-x:hidden;font-family:'Assistant',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif}
@@ -73,7 +73,7 @@ nav.main a:hover{border-color:var(--gold)}
 .news h2{font-size:clamp(28px,4vw,38px)}
 .news p{color:var(--muted);margin:10px auto 22px;max-width:460px}
 .news form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.news input{padding:13px 16px;border:1px solid var(--line);border-radius:2px;min-width:280px;font-size:15px;font-family:inherit;background:#fff}
+.news input{padding:13px 16px;border:1px solid var(--line);border-radius:2px;min-width:min(280px,90vw);font-size:15px;font-family:inherit;background:#fff}
 .news-msg{margin-top:14px;color:var(--wine);font-weight:600;min-height:20px}
 footer.site{background:var(--ink2);color:#cfc4b2}
 .foot-in{max-width:1200px;margin:0 auto;padding:56px 20px 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
@@ -113,8 +113,8 @@ footer.site{background:var(--ink2);color:#cfc4b2}
       <a href="#about">About</a>
     </nav>
     <div class="header-icons">
-      <span title="Search (demo)">🔍</span>
-      <span title="Bag (demo)">🛍️ <span class="cart-count" id="cartCount">2</span></span>
+      <a href="#collection" title="Search the collection" aria-label="Search">🔍</a>
+      <a href="product.html" title="Your bag" aria-label="Bag">🛍️ <span class="cart-count" id="cartCount">0</span></a>
     </div>
   </div>
 </header>
@@ -141,7 +141,7 @@ footer.site{background:var(--ink2);color:#cfc4b2}
   </div>
   <div class="grid4">
     <article class="card">
-      <a href="product.html"><img src="images/coat.webp" alt="The Sculpted Wool Coat"></a>
+      <a href="product.html"><img loading="lazy" decoding="async" src="images/coat.webp" alt="The Sculpted Wool Coat"></a>
       <div class="card-body">
         <div class="cat">Outerwear</div>
         <h3>The Sculpted Wool Coat</h3>
@@ -150,7 +150,7 @@ footer.site{background:var(--ink2);color:#cfc4b2}
       </div>
     </article>
     <article class="card">
-      <img src="images/dress.webp" alt="The Silk Slip Dress">
+      <img loading="lazy" decoding="async" src="images/dress.webp" alt="The Silk Slip Dress">
       <div class="card-body">
         <div class="cat">Dresses</div>
         <h3>The Silk Slip Dress</h3>
@@ -159,7 +159,7 @@ footer.site{background:var(--ink2);color:#cfc4b2}
       </div>
     </article>
     <article class="card">
-      <img src="images/bag.webp" alt="The Leather Top-Handle Bag">
+      <img loading="lazy" decoding="async" src="images/bag.webp" alt="The Leather Top-Handle Bag">
       <div class="card-body">
         <div class="cat">Accessories</div>
         <h3>Leather Top-Handle Bag</h3>
@@ -177,7 +177,7 @@ footer.site{background:var(--ink2);color:#cfc4b2}
 
 <section class="section edit" id="edit">
   <div class="wrap edit-in">
-    <img src="images/hero.webp" alt="The Vogue Edit — model in the sculpted coat">
+    <img loading="lazy" decoding="async" src="images/hero.webp" alt="The Vogue Edit — model in the sculpted coat">
     <div>
       <small>The Vogue Edit</small>
       <h2>One coat.<br>Endless outfits.</h2>
@@ -220,7 +220,7 @@ footer.site{background:var(--ink2);color:#cfc4b2}
     </div>
     <div>
       <h4>Help</h4>
-      <a href="product.html">Shipping &amp; returns</a><a href="product.html">Size guide</a><a href="product.html">Fabric &amp; care</a><a href="#about">Contact</a>
+      <a href="product.html#shipping">Shipping &amp; returns</a><a href="product.html#details">Size guide</a><a href="product.html#fabric">Fabric &amp; care</a><a href="#about">Contact</a>
     </div>
     <div>
       <h4>This theme</h4>
