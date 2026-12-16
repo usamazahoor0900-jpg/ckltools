@@ -328,6 +328,7 @@ h1,h2{letter-spacing:.5px}
     <button data-r="gift" onclick="go('#/collection/gift')">Gift Sets</button>
     <button data-r="help" onclick="go('#/help/faq')">Help</button>
   </nav>
+  <select id="cklLang" aria-label="Language" style="background:#fffdf7;border:1px solid var(--gold);border-radius:10px;padding:9px 10px;font-size:12px;letter-spacing:1px;max-width:150px"></select>
   <button class="bag" onclick="openDrawer()">Bag · <span id="bagCount">0</span></button>
 </header>
 
@@ -901,5 +902,60 @@ function afterRender(){
 }
 window.addEventListener("hashchange",render);
 syncBag();renderDrawer();render();
+</script>
+<script>
+/* CKL i18n — language option: Shopify markets ki bari languages + Roman Urdu.
+   Liquid version mein ye Shopify Markets / locales se chalega; demo mein UI strings translate hoti hain, product naam waisay hi rehte hain. */
+(function(){
+"use strict";
+var LANGS=[["en","English"],["ur-roman","Roman Urdu (Pakistan)"],["ur","اردو"],["ar","العربية"],["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],["it","Italiano"],["nl","Nederlands"],["tr","Türkçe"],["ja","日本語"],["zh","中文"],["ko","한국어"],["pl","Polski"],["sv","Svenska"],["da","Dansk"],["no","Norsk"],["fi","Suomi"],["cs","Čeština"]];
+var K=["Home","Collection","Gift Sets","Help","Bag","Shop","Checkout","All Perfumes","For Him","For Her","Shipping & Delivery","Returns & Exchange","Contact Us","View Bag","COD Checkout","Delivery Charges","Your Order","Add to Bag","Discover","Shop Perfumes","View All Perfumes","Cash on Delivery","Secure Checkout","Your bag is empty","Continue Shopping","Subtotal","Quantity","Remove","Days","Hours","Minutes","Seconds","Shop the Collection","You May Also Love","Proceed to COD Checkout","Loved Across Pakistan","The Signatures"];
+var T={
+"ur-roman":["Ghar","Collection","Gift Sets","Madad","Bag","Dukaan","Checkout","Saaray Perfume","Mardon Ke Liye","Khawateen Ke Liye","Shipping Aur Delivery","Wapsi Aur Tabdeeli","Rabta Karein","Bag Dekhein","COD Checkout","Delivery Charges","Aap Ka Order","Bag Mein Daalein","Dekhein","Perfume Khareedein","Saaray Perfume Dekhein","Cash on Delivery","Mehfooz Checkout","Aap ka bag khaali hai","Shopping Jaari Rakhein","Subtotal","Miqdaar","Hatayein","Din","Gantay","Minute","Second","Collection Dekhein","Ye Bhi Pasand Aayega","COD Checkout Par Jayein","Pakistan Bhar Mein Pasandeeda","Khaas Perfume"],
+"ur":["ہوم","کلیکشن","گفٹ سیٹ","مدد","بیگ","دکان","چیک آؤٹ","تمام پرفیوم","مردوں کے لیے","خواتین کے لیے","شپنگ اور ڈیلیوری","واپسی اور تبدیلی","رابطہ کریں","بیگ دیکھیں","COD چیک آؤٹ","ڈیلیوری چارجز","آپ کا آرڈر","بیگ میں ڈالیں","دیکھیں","پرفیوم خریدیں","تمام پرفیوم دیکھیں","کیش آن ڈیلیوری","محفوظ چیک آؤٹ","آپ کا بیگ خالی ہے","خریداری جاری رکھیں","ذیلی مجموعہ","مقدار","ہٹائیں","دن","گھنٹے","منٹ","سیکنڈ","کلیکشن دیکھیں","یہ بھی پسند آئے گا","COD چیک آؤٹ پر جائیں","پورے پاکستان میں پسندیدہ","خاص پرفیوم"],
+"ar":["الرئيسية","المجموعة","مجموعات الهدايا","مساعدة","الحقيبة","المتجر","الدفع","كل العطور","للرجال","للنساء","الشحن والتوصيل","الإرجاع والاستبدال","اتصل بنا","عرض الحقيبة","الدفع عند الاستلام","رسوم التوصيل","طلبك","أضف إلى الحقيبة","اكتشف","تسوق العطور","عرض كل العطور","الدفع عند الاستلام","دفع آمن","حقيبتك فارغة","متابعة التسوق","المجموع الفرعي","الكمية","إزالة","أيام","ساعات","دقائق","ثواني","تسوق المجموعة","قد يعجبك أيضا","المتابعة للدفع","محبوب في كل مكان","التوقيعات"],
+"es":["Inicio","Colección","Sets de regalo","Ayuda","Bolsa","Tienda","Pagar","Todos los perfumes","Para él","Para ella","Envío y entrega","Devoluciones","Contáctanos","Ver bolsa","Pago contra entrega","Gastos de envío","Tu pedido","Añadir a la bolsa","Descubrir","Comprar perfumes","Ver todos","Contra reembolso","Pago seguro","Tu bolsa está vacía","Seguir comprando","Subtotal","Cantidad","Quitar","Días","Horas","Minutos","Segundos","Ver colección","También te gustará","Ir a pagar","Amado en Pakistán","Los emblemáticos"],
+"fr":["Accueil","Collection","Coffrets cadeaux","Aide","Panier","Boutique","Commander","Tous les parfums","Pour lui","Pour elle","Livraison","Retours et échanges","Contact","Voir le panier","Paiement à la livraison","Frais de livraison","Votre commande","Ajouter au panier","Découvrir","Acheter","Tout voir","Paiement à la livraison","Paiement sécurisé","Votre panier est vide","Continuer","Sous-total","Quantité","Retirer","Jours","Heures","Minutes","Secondes","Voir la collection","Vous aimerez aussi","Commander","Aimé au Pakistan","Les signatures"],
+"de":["Start","Kollektion","Geschenksets","Hilfe","Tasche","Shop","Kasse","Alle Parfums","Für ihn","Für sie","Versand & Lieferung","Retoure & Umtausch","Kontakt","Tasche ansehen","Nachnahme","Versandkosten","Ihre Bestellung","In die Tasche","Entdecken","Parfums kaufen","Alle ansehen","Nachnahme","Sichere Kasse","Ihre Tasche ist leer","Weiter einkaufen","Zwischensumme","Menge","Entfernen","Tage","Stunden","Minuten","Sekunden","Kollektion ansehen","Das gefällt Ihnen auch","Zur Kasse","Beliebt in Pakistan","Die Signaturen"],
+"pt":["Início","Coleção","Kits de presente","Ajuda","Sacola","Loja","Finalizar","Todos os perfumes","Para ele","Para ela","Envio e entrega","Devoluções","Contato","Ver sacola","Pagamento na entrega","Taxa de entrega","Seu pedido","Adicionar à sacola","Descobrir","Comprar perfumes","Ver todos","Pagamento na entrega","Compra segura","Sua sacola está vazia","Continuar comprando","Subtotal","Quantidade","Remover","Dias","Horas","Minutos","Segundos","Ver coleção","Você também vai amar","Finalizar pedido","Amado no Paquistão","Os clássicos"],
+"it":["Home","Collezione","Set regalo","Aiuto","Borsa","Negozio","Cassa","Tutti i profumi","Per lui","Per lei","Spedizione e consegna","Resi e cambi","Contattaci","Vedi borsa","Contrassegno","Spese di consegna","Il tuo ordine","Aggiungi alla borsa","Scopri","Acquista profumi","Vedi tutti","Contrassegno","Pagamento sicuro","La borsa è vuota","Continua lo shopping","Subtotale","Quantità","Rimuovi","Giorni","Ore","Minuti","Secondi","Vedi collezione","Ti piacerà anche","Vai alla cassa","Amato in Pakistan","Le firme"],
+"nl":["Home","Collectie","Cadeausets","Help","Tas","Winkel","Afrekenen","Alle parfums","Voor hem","Voor haar","Verzending & levering","Retour & ruilen","Contact","Bekijk tas","Betalen bij levering","Bezorgkosten","Uw bestelling","In tas","Ontdek","Parfums kopen","Bekijk alles","Betalen bij levering","Veilig afrekenen","Uw tas is leeg","Verder winkelen","Subtotaal","Aantal","Verwijder","Dagen","Uren","Minuten","Seconden","Bekijk collectie","Ook leuk voor u","Naar afrekenen","Geliefd in Pakistan","De signaturen"],
+"tr":["Ana Sayfa","Koleksiyon","Hediye Setleri","Yardım","Çanta","Mağaza","Ödeme","Tüm Parfümler","Erkekler İçin","Kadınlar İçin","Kargo ve Teslimat","İade ve Değişim","İletişim","Çantayı Gör","Kapıda Ödeme","Teslimat Ücreti","Siparişiniz","Çantaya Ekle","Keşfet","Parfüm Al","Tümünü Gör","Kapıda Ödeme","Güvenli Ödeme","Çantanız boş","Alışverişe Devam","Ara Toplam","Adet","Kaldır","Gün","Saat","Dakika","Saniye","Koleksiyonu Gör","Bunları da Seveceksiniz","Ödemeye Geç","Pakistan'da Sevilen","İmzalar"],
+"ja":["ホーム","コレクション","ギフトセット","ヘルプ","バッグ","ショップ","チェックアウト","すべての香水","メンズ","レディース","配送","返品・交換","お問い合わせ","バッグを見る","代金引換","配送料","ご注文","バッグに追加","見る","香水を買う","すべて見る","代金引換","安全な決済","バッグは空です","買い物を続ける","小計","数量","削除","日","時間","分","秒","コレクションを見る","おすすめ","注文へ進む","パキスタンで人気","シグネチャー"],
+"zh":["首页","系列","礼盒","帮助","购物袋","商店","结账","所有香水","男士","女士","配送","退换货","联系我们","查看购物袋","货到付款","配送费","您的订单","加入购物袋","探索","购买香水","查看全部","货到付款","安全结账","购物袋是空的","继续购物","小计","数量","移除","天","小时","分钟","秒","查看系列","您可能也喜欢","前往结账","深受巴基斯坦喜爱","经典系列"],
+"ko":["홈","컬렉션","선물 세트","도움말","가방","쇼핑","결제","모든 향수","남성용","여성용","배송","반품 및 교환","문의하기","가방 보기","착불 결제","배송비","주문","가방에 담기","보기","향수 구매","모두 보기","착불 결제","안전 결제","가방이 비어 있습니다","쇼핑 계속하기","소계","수량","삭제","일","시간","분","초","컬렉션 보기","함께 좋아하실 상품","결제로 이동","파키스탄에서 사랑받는","시그니처"],
+"pl":["Strona główna","Kolekcja","Zestawy prezentowe","Pomoc","Torba","Sklep","Kasa","Wszystkie perfumy","Dla niego","Dla niej","Wysyłka i dostawa","Zwroty i wymiana","Kontakt","Zobacz torbę","Płatność przy odbiorze","Koszt dostawy","Twoje zamówienie","Dodaj do torby","Odkryj","Kup perfumy","Zobacz wszystkie","Płatność przy odbiorze","Bezpieczna płatność","Torba jest pusta","Kontynuuj zakupy","Suma częściowa","Ilość","Usuń","Dni","Godziny","Minuty","Sekundy","Zobacz kolekcję","Może Ci się spodobać","Przejdź do kasy","Ulubione w Pakistanie","Sygnatury"],
+"sv":["Hem","Kollektion","Presentförpackningar","Hjälp","Väska","Butik","Kassa","Alla parfymer","För honom","För henne","Frakt & leverans","Retur & byte","Kontakta oss","Visa väska","Betala vid leverans","Leveransavgift","Din beställning","Lägg i väskan","Upptäck","Köp parfym","Visa alla","Betala vid leverans","Säker kassa","Väskan är tom","Fortsätt handla","Delsumma","Antal","Ta bort","Dagar","Timmar","Minuter","Sekunder","Se kollektionen","Du gillar också","Gå till kassan","Älskat i Pakistan","Signaturerna"],
+"da":["Hjem","Kollektion","Gavesæt","Hjælp","Taske","Butik","Kassen","Alle parfumer","Til ham","Til hende","Forsendelse & levering","Returnering & ombytning","Kontakt os","Se taske","Betaling ved levering","Leveringsgebyr","Din ordre","Læg i taske","Opdag","Køb parfume","Se alle","Betaling ved levering","Sikker betaling","Tasken er tom","Fortsæt shopping","Subtotal","Antal","Fjern","Dage","Timer","Minutter","Sekunder","Se kollektionen","Du vil også elske","Gå til kassen","Elsket i Pakistan","Signaturerne"],
+"no":["Hjem","Kolleksjon","Gavesett","Hjelp","Veske","Butikk","Kasse","Alle parfymer","For ham","For henne","Frakt & levering","Retur & bytte","Kontakt oss","Se veske","Betaling ved levering","Leveringsgebyr","Din bestilling","Legg i veske","Oppdag","Kjøp parfyme","Se alle","Betaling ved levering","Sikker betaling","Vesken er tom","Fortsett å handle","Delsum","Antall","Fjern","Dager","Timer","Minutter","Sekunder","Se kolleksjonen","Du vil også like","Gå til kassen","Elsket i Pakistan","Signaturene"],
+"fi":["Etusivu","Mallisto","Lahjapakkaukset","Apu","Kassi","Kauppa","Kassa","Kaikki hajuvedet","Miehille","Naisille","Toimitus","Palautus & vaihto","Ota yhteyttä","Näytä kassi","Maksu toimitettaessa","Toimitusmaksu","Tilauksesi","Lisää kassiin","Tutustu","Osta hajuvesi","Näytä kaikki","Maksu toimitettaessa","Turvallinen maksu","Kassi on tyhjä","Jatka ostoksia","Välisumma","Määrä","Poista","Päivät","Tunnit","Minuutit","Sekunnit","Katso mallisto","Saatat myös pitää","Siirry kassalle","Rakastettu Pakistanissa","Allekirjoitukset"],
+"cs":["Domů","Kolekce","Dárkové sady","Pomoc","Taška","Obchod","Pokladna","Všechny parfémy","Pro něj","Pro ni","Doprava a doručení","Vrácení a výměna","Kontakt","Zobrazit tašku","Platba při doručení","Poplatek za doručení","Vaše objednávka","Přidat do tašky","Objevit","Koupit parfém","Zobrazit vše","Platba při doručení","Bezpečná platba","Taška je prázdná","Pokračovat v nákupu","Mezisoučet","Množství","Odebrat","Dny","Hodiny","Minuty","Sekundy","Zobrazit kolekci","Mohlo by se vám líbit","Přejít k pokladně","Oblíbené v Pákistánu","Podpisy"]
+};
+var sel=document.getElementById("cklLang");
+if(!sel)return;
+LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];sel.appendChild(o);});
+var orig=new WeakMap();
+function apply(code){
+  var map={}; if(T[code])K.forEach(function(k,i){map[k]=T[code][i];});
+  document.documentElement.lang=code;
+  document.documentElement.dir=(code==="ur"||code==="ar")?"rtl":"ltr";
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(function(n){
+    if(!orig.has(n))orig.set(n,n.nodeValue);
+    var o=orig.get(n), key=o.trim();
+    if(map[key])n.nodeValue=o.replace(key,map[key]);
+    else if(code==="en")n.nodeValue=o;
+  });
+  try{localStorage.setItem("ckl-theme-lang",code);}catch(e){}
+}
+sel.addEventListener("change",function(){apply(sel.value);});
+var saved="en"; try{saved=localStorage.getItem("ckl-theme-lang")||"en";}catch(e){}
+if(!LANGS.some(function(l){return l[0]===saved;}))saved="en";
+sel.value=saved;
+var mo=new MutationObserver(function(){apply(sel.value);});
+mo.observe(document.getElementById("app"),{childList:true,subtree:true});
+apply(saved);
+})();
 </script>
 </body></html>
