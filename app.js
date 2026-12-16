@@ -75,7 +75,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
   }
   function applyBodyText(lang){
     if (!bodyTextNodes) collectBodyText();
-    var dict = (lang === "ur" && window.__UR_TEXT) ? window.__UR_TEXT : null;
+    var dict = (lang === "ur" && window.__UR_TEXT) ? window.__UR_TEXT : (lang === "ur-roman" && window.__ROMAN_TEXT) ? window.__ROMAN_TEXT : null;
     for (var i = 0; i < bodyTextNodes.length; i++){
       var rec = bodyTextNodes[i];
       if (!rec.node.isConnected) continue;
@@ -88,9 +88,9 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     }
   }
   function applyLang(lang){
-    if (!I18N()[lang] && lang !== "en") lang = "en";
+    if (!I18N()[lang] && lang !== "en" && lang !== "ur-roman") lang = "en";
     curLang = lang;
-    document.documentElement.lang = lang;
+    document.documentElement.lang = (lang === "ur-roman") ? "ur" : lang;
     document.documentElement.dir = RTL[lang] ? "rtl" : "ltr";
     document.title = t("doc.title");
     var d = I18N()[lang] || {};
@@ -100,6 +100,12 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
       if (node.tagName === "OPTION") node.textContent = val; else node.innerHTML = val;
     });
     applyBodyText(lang);
+    /* Placeholders: Roman Urdu mode mein badlein, baaki modes mein asal English */
+    document.querySelectorAll("[placeholder]").forEach(function(inp){
+      if (!inp.dataset.enPh) inp.dataset.enPh = inp.getAttribute("placeholder");
+      var enPh = inp.dataset.enPh;
+      inp.setAttribute("placeholder", (lang === "ur-roman" && window.__ROMAN_TEXT && window.__ROMAN_TEXT[enPh]) ? window.__ROMAN_TEXT[enPh] : enPh);
+    });
     var sel = el("langSel"); if (sel && sel.value !== lang) sel.value = lang;
     updaters.forEach(function(fn){ fn(); });
   }
@@ -610,6 +616,11 @@ if (window.__I18N && window.__I18N.ur) {
   };
   for (var __k in __urMissing) { if (window.__I18N.ur[__k] == null) window.__I18N.ur[__k] = __urMissing[__k]; }
 }
+
+/* Roman Urdu (Pakistan) mode — English body text ko Roman Urdu mein badalta hai.
+   English mode hamesha proper English rehta hai; ye dictionary sirf tab lagti hai
+   jab visitor khud "Roman Urdu (Pakistan)" chune. */
+window.__ROMAN_TEXT = {"↗ Urdu also included": "↗ Urdu bhi shamil hai", "All 48 of 48 tools are completely free — no sign-up, no card. A monthly plan applies only after the business software live demo.": "48 mein se 48 tools bilkul free hain — koi sign-up nahi, koi card nahi. Sirf business software ke live demo ke baad monthly plan lagta hai.", "PDF Tools · Image Tools · Text Tools · Generators — Merge, Compress, Background Remover, Invoice, QR and much more": "PDF Tools · Image Tools · Text Tools · Generators — Merge, Compress, Background Remover, Invoice, QR aur bohat kuchh", "72 viral hooks · Trending Topic Checker · Competitor Ad Explorer (Meta Ad Library) · Competitor Watchlist — for sellers and creators, with free preview": "72 viral hooks · Trending Topic Checker · Competitor Ad Explorer (Meta Ad Library) · Competitor Watchlist — sellers aur creators ke liye, free preview ke saath", "Flat rate — installment plans (interest on the full amount, for the full term)": "Flat rate — installment plans (interest poori rakam par, poori muddat)", "📑 PDF Merge — Combine Multiple PDFs Into One": "📑 PDF Merge — Kai PDF Ek Banayein", "Reduce its size by re-saving the PDF — works best on scanned and heavy PDFs.": "PDF ko dobara save karke us ka size kam karein — scanned aur bhari PDFs par sab se zyada asar hota hai.", "Extract only the pages you need from a PDF — for example": "PDF mein se sirf wohi pages nikalein jo chahiyein — maslan", "Convert photos into a PDF — for documents, assignments and product catalogs.": "Photos ko ek PDF mein badlein — documents, assignments aur product catalogs ke liye.", "Turn every PDF page into a PNG image — for sending on WhatsApp or printing.": "PDF ke har page ko PNG image banayein — WhatsApp par bhejne ya print ke liye.", "Works best on a plain / white / solid background": "Plain / white / solid background par sab se best kaam karta hai", "Remove Background": "Background Hatayein", "Choose Image": "Image chunein", "Change image format — PNG to JPG (smaller size) or JPG to PNG.": "Image ka format badlein — PNG se JPG (chhota size) ya JPG se PNG.", "Type Roman Urdu and it will convert to Urdu script — for captions, posts and messages. Common words convert accurately.": "Roman Urdu likhein, Urdu script mein badal jayega — captions, posts aur messages ke liye. Aam alfaaz bilkul durust badalte hain.", "Copy Urdu Text": "Urdu Text Copy Karein", "Skills (comma separated)": "Skills (comma se alag)", "Calculate exact age from date of birth — with years, months and days. For forms and ID.": "Date of birth se exact umar nikalein — saal, mahine aur din ke saath. Forms aur ID ke liye.", "do it — for freelancers and shopkeepers. Every currency (PKR, USD, GBP, EUR, AED, SAR, INR, BDT, CNY, JPY) and every country's tax / VAT option is included. Write each line like this:": "karein — freelancers aur dukandaron ke liye. Har currency (PKR, USD, GBP, EUR, AED, SAR, INR, BDT, CNY, JPY) aur har mulk ka tax / VAT option shamil hai. Har line is tarah likhein:", "Client name": "Client ka naam", "There is no single EU VAT rate — each country has its own rate (from Luxembourg 17% to Hungary 27%), so select the country. Pakistan's standard GST is 18%. JPY has no decimals — amounts are rounded automatically. All calculations happen in the browser — data goes nowhere.": "EU VAT ka koi aik rate nahi hota — har mulk ka apna rate hai (Luxembourg 17% se Hungary 27% tak), is liye mulk select karein. Pakistan ka standard GST 18% hai. JPY mein decimals nahi hote — rakamain khud round ho jati hain. Sab hisaab browser mein hota hai — data kahin nahi jata.", "Free tools for sellers and creators — all run 100% in your browser. No file is uploaded to any server, no API key, no sign-up. USD is the default; options for every country including Pakistan are available in every tool. (Background Remover is above in Image Tools, and Invoice Generator is in Generators — you'll find both there.)": "Sellers aur creators ke free tools — sab 100% aap ke browser mein chalte hain. Koi file kisi server par upload nahi hoti, koi API key nahi, koi sign-up nahi. USD default hai; Pakistan samet har mulk ke options har tool mein maujood hain. (Background Remover upar Image Tools mein hai, aur Invoice Generator Generators mein — dono wahin se milein ge.)", "Honest truth: this is browser-based enhancement, not AI upscale": "Saaf sach: ye browser-based enhancement hai, AI upscale nahi", "Upscale": "Upscale Karein", "Create Description": "Description Banayein", "Your keyword (optional)": "Apna keyword (optional)", "💡 Best posting time (general guidance): post at 7–9 in the morning or 6–9 in the evening according to your audience's country time — your own Insights will tell you the actual best time.": "💡 Best posting time (aam hidayat): apne audience ke mulk ke waqt ke mutabiq subah 7–9 ya shaam 6–9 baje post karein — asal best time aap ke apne Insights batayenge.", "— video processing happens on your phone / computer itself. (Only in the mic-based \"Live Captions by Speaking\" does voice go to the browser's speech service — details are written below there.)": "— video ki processing aap ke phone / computer par hi hoti hai. (Sirf mic wale \"Bol Kar Live Captions\" mein awaz browser ki speech service ko jati hai — us ki tafseel wahan neeche likhi hai.)", "Write or Speak the Script": "Script Likhein Ya Bolein", "Bold pop captions, karaoke word-highlight, Urdu Nastaliq — the style that works in viral videos. Captions are placed by dividing the script into equal parts across the video length (or estimated length); you can also change each caption's timing and text later.": "Bold pop captions, karaoke word-highlight, Urdu Nastaliq — jo style viral videos mein chalta hai. Captions script ko barabar hisson mein baant kar video ki lambai (ya andaza lambai) par rakhe jate hain; har caption ki timing aur text aap baad mein bhi badal sakte hain.", "1 · Choose your video / audio (MP4, MOV, MP3 — file stays in the browser)": "1 · Apni video / audio chunein (MP4, MOV, MP3 — file browser mein hi rehti hai)", "No video yet — create captions from the demo script below and try the style.": "Abhi koi video nahi — neeche wali demo script se captions bana kar style try kar lein.", "Words in one caption": "Ek caption mein alfaaz", "🎤 Live Captions by Speaking": "🎤 Bol Kar Live Captions", "sends to Google / Microsoft servers": "Google / Microsoft ke servers par bhejti hai", "should be in. The demo script above is in Roman Urdu — first": "mein honi chahiye. Upar wali demo script Roman Urdu mein hai — use pehle", "Captions — you can change timing (seconds) and text, ▶ will play the video from there": "Captions — timing (seconds) aur text badal sakte hain, ▶ se video wahan se chalegi", "The SRT file uploads directly to YouTube, Facebook, TikTok and CapCut / Premiere — captions will appear stuck on the video. If you want captions burned permanently into the video or the whole video edited, contact us on WhatsApp in the Dubbing section below — the CKL team will do it.": "SRT file YouTube, Facebook, TikTok aur CapCut / Premiere mein seedha upload hoti hai — captions video par chipke hue nazar aayenge. Video ke andar captions hamesha ke liye burn karwana ho ya poori video edit karwani ho, to neeche Dubbing wale hisse mein WhatsApp par rabta kar lein — CKL team kar degi.", "To be clear: this is not AI dubbing": "Saaf baat: ye AI dubbing nahi hai", "Voice — available voices for this language": "Awaz (voice) — is zuban ki available awazein", "Dubbing script — paste the translated text here": "Dubbing ki script — tarjuma shuda text yahan paste karein", "▶ Play Dub — With Video": "▶ Dub Play Karein — Video Ke Saath", "Country Tools — Every Country, Its Own Language": "Country Tools — Har Country, Apni Language", "Enter units — an estimated bill will be calculated according to NEPRA's current tariff (S.R.O. 279(I)/2026, effective 1 Jan 2026). FPA (Fuel Price Adjustment) and QTA (Quarterly Tariff Adjustment) change every month — these": "Units likhein — NEPRA ke current tariff (S.R.O. 279(I)/2026, effective 1 Jan 2026) ke mutabiq andaza bill nikal ayega. FPA (Fuel Price Adjustment) aur QTA (Quarterly Tariff Adjustment) har mahine badalte hain — ye", "Tariff (NEPRA S.R.O. 279(I)/2026): Lifeline — up to 50 units Rs 3.95, 51–100 Rs 7.74 · Protected — 1–100 Rs 10.54, 101–200 Rs 13.01 · Non-protected — 1–100 Rs 22.44 · 101–200 Rs 28.91 · 201–300 Rs 33.10 · 301–400 Rs 36.46 · 401–500 Rs 38.95 · 501–600 Rs 40.22 · 601–700 Rs 41.85 · 700+ Rs 47.20 per unit. Fixed charges Rs 200–675/kW/month (depending on category; not on Lifeline). GST 18% applies only to non-protected — protected / lifeline are exempt. (PTV fee ended from July 2025 — not in the bill.)": "Tariff (NEPRA S.R.O. 279(I)/2026): Lifeline — 50 units tak Rs 3.95, 51–100 Rs 7.74 · Protected — 1–100 Rs 10.54, 101–200 Rs 13.01 · Non-protected — 1–100 Rs 22.44 · 101–200 Rs 28.91 · 201–300 Rs 33.10 · 301–400 Rs 36.46 · 401–500 Rs 38.95 · 501–600 Rs 40.22 · 601–700 Rs 41.85 · 700+ Rs 47.20 per unit. Fixed charges Rs 200–675/kW/month (category ke hisaab se; Lifeline par nahi). GST 18% sirf non-protected par lagta hai — protected / lifeline exempt hain. (PTV fee July 2025 se khatam — bill mein nahi.)", "Estimated PTA tax to register a mobile brought from abroad in Pakistan — the phone's": "Bahir se laya gaya mobile Pakistan mein register karne ka andaza PTA tax — phone ki", "estimate": "andaza (estimate)", "Product photo ready in one click: clean background + 800×800 size + compress — perfect for Daraz and Shopify listings. Difference from Background Remover: that only gives a transparent PNG — this prepares the complete listing photo in one click.": "Ek click mein product photo tayyar: background saaf + 800×800 size + compress — Daraz aur Shopify listing ke liye perfect. Background Remover se farq: wo sirf transparent PNG deta hai — ye poori listing photo ek click mein tayyar karta hai.", "Works best on photos with white / light backgrounds.": "Safed / halke background wali photos par sab se behtar kaam karta hai.", "Panjeeri — the traditional Punjabi energy mix of nuts, seeds and dry fruits. Price, packing and delivery details on WhatsApp.": "Panjeeri — the traditional Punjabi energy mix of nuts, seeds and dry fruits. Price, packing aur delivery ki tafseel WhatsApp par.", "A theme just for your business — your colours, logo, pages? We create custom themes for you. Price on quote.": "Apne business ke liye sirf aap ki theme — aap ke colours, logo, pages? Hum custom themes bana kar dete hain. Price quote par.", "Our signature theme — dark cinematic store, 3D product cards, benefit-first photos, catalogs and COD-first checkout. For every niche.": "Hamari signature theme — dark cinematic store, 3D product cards, benefit-first photos, catalogs aur COD-first checkout. Har niche ke liye.", "Kitchen gadgets, heaters and smart home products — demo-first cards that turn video traffic into orders.": "Kitchen gadgets, heaters aur smart home products — demo-first cards jo video traffic ko order mein badlein.", "CKL wrote these prompts itself — in each prompt the subject, action, camera, lighting and style are already set, so you only need to change your name / product. Paste into any AI image or video tool (Google Flow, Runway, Kling, Midjourney, DALL·E) and see the result. Each category has its own page — every card has a one-click button to copy the prompt.": "Ye prompts CKL ne khud likhe hain — har prompt mein subject, action, camera, lighting aur style pehle se set hai, taake aap ko sirf apna naam / product badalna pare. Kisi bhi AI image ya video tool (Google Flow, Runway, Kling, Midjourney, DALL·E) mein paste karein aur result dekhein. Har category ka apna page hai — prompt copy karne ke liye ek click ka button har card par hai.", "DALL·E does not support negative prompts at all": "DALL·E negative prompts support hi nahi karta", "is used": "istemal hota hai", "Office · Home · Teacher-student · Doctor-patient · Shopkeeper-customer": "Office · Ghar · Teacher-student · Doctor-patient · Dukaandar-gahak", "— what is happening (walking, punching, smiling).": "— kya ho raha hai (chal raha hai, punch maar raha hai, muskura raha hai).", "For MMA, boxing and martial-arts brands — gym promos, fighter intros and event posters. Use by changing your gym / brand name and colours.": "MMA, boxing aur martial-arts brands ke liye — gym promos, fighter intros aur event posters. Apne gym / brand ka naam aur colours badal kar use karein.", "Best for: business explainer videos, character standing with the product.": "Best for: business explainer videos, product ke saath khara character.", "Golden rule of logo prompts: always write \"plain background, vector, no mockup\" — otherwise AI makes a photo of a visiting card and signboard, not the actual logo.": "Logo prompts ka golden rule: hamesha \"plain background, vector, no mockup\" likhein — warna AI visiting-card aur signboard ki photo bana deta hai, asal logo nahi.", "For Shopify / Daraz sellers — use these prompts with your product photo as reference, so the ad looks exactly like your own product.": "Shopify / Daraz sellers ke liye — apni product photo ko reference bana kar ye prompts use karein, taake ad bilkul aap ki hi product jaisa lage.", "Best for: watch, jewellery and premium product reels.": "Best for: watch, jewellery aur premium product reels.", "Complete formats for creators — talking-head, tutorial, vlog, behind-the-scenes, day-in-life, challenge, reaction and storytelling. UK, USA, Gulf, Europe and Pakistan — for creators everywhere.": "Creators ke liye mukammal formats — talking-head, tutorial, vlog, behind-the-scenes, day-in-life, challenge, reaction aur storytelling. UK, USA, Gulf, Europe aur Pakistan — har jagah ke creators ke liye.", "Best for: Iftar comedy (respectful, light-hearted)": "Best for: Iftar comedy (respectful, halki phulki)", "Best for: Electricity comedy part 2": "Best for: Bijli comedy part 2", "Lion and Animals — Jungle · Village · Zoo Stories": "Sher Aur Janwar — Jungle · Gaon · Zoo Stories", "Mother Elephant and Baby — Crossing the River": "Hathi Maa Aur Bacha — Nadi Paar", "Deer and Hunting Dog — Help": "Hiran Aur Shikari Kutta — Madad", "Peacock's Dance — Before the Rain": "Mor Ka Naach — Barish Se Pehle", "Cow and Calf — Morning Walk": "Gaaye Aur Bachra — Subah Ki Sair", "Lion and Mouse — Old Friendship": "Sher Aur Chooha — Purani Dosti", "Butterfly and Flower Garden": "Titali Aur Phool Bagh", "Peahen and Babies — Rain Dance": "Morni Aur Bache — Barish Dance", "Mouse and Elephant — Lesson of Size": "Chuha Aur Haathi — Size Ka Sabak", "With respect and reverence — Ramadan, Eid, mosque, charity, good morals and children's prayers. Never a picture or likeness of any Prophet or Companion — only respectful general Islamic topics.": "Izzat aur ehteram ke saath — Ramadan, Eid, masjid, sadqa, achhe akhlaq aur bachon ki duayein. Kisi Nabi ya Sahabi ki tasveer ya shakal kabhi nahi — sirf respectful aam Islami mauzuaat.", "Eid Morning — New Clothes": "Eid Subah — Naye Kapre", "Recitation of the Holy Quran — Morning Light": "Quran Pak Ki Tilawat — Subah Ka Noor", "Value of Time — Fajr Club": "Waqt Ki Qadr — Fajr Club", "Nasheed Evening — Quiet Gathering": "Nasheed Shaam — Khamosh Mehfil", "Funny Skits — Office · Home · Shop · Clinic": "Funny Skits — Office · Ghar · Dukaan · Clinic", "Fruit Seller — It's Sweet, Right?": "Fruit Wala — Meetha Hai Na", "Friend's Shoulder — Difficult Time": "Dost Ka Kandha — Mushkil Waqt", "Small Saving — Big Work": "Chhoti Bachat — Bara Kaam", "One Bread, Two Hungry People": "Aik Roti Do Bhookay", "Sister's Letter — To Brother in Hostel": "Behan Ka Khat — Hostel Mein Bhai Ke Naam", "Best for: Parents' time story": "Best for: Walidain waqt story", "POV — Waking Up at 5 AM": "POV — Subah 5 Baje Uthna", "Book Nook Build — Small World": "Book Nook Build — Chhoti Duniya", "Night Routine — Skincare and Peace": "Night Routine — Skincare Aur Sukoon", "Fresh exchange rates load as soon as the page opens — the rate date also shows in \"Updated\" below. If a live rate is unavailable due to the internet, calculation uses old indicative rates and this is clearly stated.": "Page khulte hi taaza exchange rates load hote hain — neeche \"Updated\" mein rate ki date bhi dikhti hai. Agar internet ki wajah se live rate na mile to purane indicative rates par hisaab hota hai aur wazeh likha aata hai.", "City name (English)": "Sheher ka naam (English)", "Pages &amp; content — change text and photos yourself, no developer needed": "Pages &amp; content — text aur photos khud badlein, developer ki zaroorat nahi", "Settings &amp; staff access — give the team separate access": "Settings &amp; staff access — team ko alag alag access dein", ", first": ", pehle", "— try booking, queue, orders, kitchen display, check-in, attendance, fees and billing yourself. Plans:": "— booking, queue, orders, kitchen display, check-in, attendance, fees aur billing khud try kar ke dekhein. Plans:", "Prices of all demos below will convert to this currency — live rates are loading…": "Neeche saare demos ki prices isi currency mein badal jayengi — live rates load ho rahe hain…", "Solution to salon rush: customers book online in advance — whose turn comes at what time is decided beforehand.": "Salon ke rush ka hal: customers advance mein online booking karein — kis time kis ka number aayega, pehle se tay ho jata hai.", "Clear dashboard of daily bookings and earnings": "Roz ki bookings aur kamai ka saaf dashboard", "Entire restaurant on automation: from table booking to kitchen orders and billing — everything in one place.": "Poora restaurant automation par: table booking se lekar kitchen order aur billing tak — sab ek hi jagah.", "Billing and receipts — daily sales account prepared automatically": "Billing aur receipts — roz ki sale ka hisaab khud tayyar", "Record of members and membership plans": "Members aur membership plans ka record", "Daily attendance sheets (Present / Absent) and monthly attendance report": "Rozana hazri sheets (Present / Absent) aur monthly attendance report", "Live OPD queue and patient records": "Live OPD queue aur patient records", "For those selling fast food from home, your own online menu and order link — customer's order straight to your WhatsApp.": "Ghar se fast food bechne walon ke liye apna online menu aur order link — customer ka order seedha aap ke WhatsApp par.", "Share your personal order link on TikTok, Facebook and WhatsApp": "Apna personal order link TikTok, Facebook aur WhatsApp par share karein", "This is a LIVE DEMO — with sample data.": "Ye LIVE DEMO hai — sample data ke saath.", "Book — Get a Token": "Book Karein — Token Lein", "➕ Add New Order / Menu Item — Click Here": "➕ Naya Order / Menu Item Add Karein — Yahan Click Karein", "➕ Add New Member — Click Here": "➕ Naya Member Add Karein — Yahan Click Karein", "press the button:": "button dabayein:", "➕ Add New Student — Click Here": "➕ Naya Student Add Karein — Yahan Click Karein", "Choose Student": "Student chunein", "➕ Add New Patient / Token — Click Here": "➕ Naya Patient / Token Add Karein — Yahan Click Karein", "Get a Token — Join the Queue": "Token Lein — Queue Mein Shamil Hon", "Save Prescription": "Prescription Save Karein", "How to start?": "Shuru kaise karein?", "32 original themes — live previews and one-time prices on the themes page.": "32 original themes — live previews aur one-time prices themes page par.", "CKL E-Com Solution Facebook Page — daily updates and offers": "CKL E-Com Solution Facebook Page — rozana updates aur offers", "Hashtags will appear here…": "Hashtags yahan aayenge…", "↗ Cash on Delivery — order now": "↗ Cash on Delivery — order karein", "Calculate your profit first, then sell": "Pehle munafa nikaalein, phir bechein", "Viral Subtitle Studio · Dubbing (Device Voices) — viral-style captions on your video, SRT / VTT download and dubbing previews in other languages, all in your browser": "Viral Subtitle Studio · Dubbing (Device Voices) — video par viral style captions, SRT / VTT download aur doosri zubanon mein dubbing preview, sab browser mein", "Live crypto prices · Currency converter with live rates · Live weather — CoinGecko · ExchangeRate-API · Open-Meteo": "Crypto prices live · Currency converter live rates ke saath · Weather live — CoinGecko · ExchangeRate-API · Open-Meteo", "With a flat rate, the total interest is always higher, because interest is charged on the full principal for the entire term — compare both methods before taking an installment plan.": "Flat rate par total interest hamesha zyada banta hai, kyunke interest poori asal rakam par poori muddat ke liye lagta hai — installment plan lene se pehle dono tareeqe mila kar dekhein.", "Merge two or more PDF files into one PDF — completely free, and your files never leave your browser.": "Do ya zyada PDF files ko ek PDF mein jodein — bilkul free, file browser se bahar nahi jati.", "Choose PDFs": "PDF chunein", "write.": "likhein.", "Choose images (you can select several)": "Images chunein (kai ho sakti hain)", "Create Images": "Images Banayein", "— edges may not come out perfect on a busy background. Adjust the cleanup with the Tolerance slider. For transparent PNGs only — if you need background removal + 800×800 resize + compression together, use the Product Photo Kit.": "— busy background par kinare perfect nahi aate. Tolerance slider se safai adjust karein. Sirf transparent PNG ke liye — agar background + 800×800 resize + compress ek saath chahiye to Product Photo Kit use karein.", "Privacy: your photo is processed only in your browser — it is not uploaded anywhere.": "Privacy: photo sirf aap ke browser mein process hoti hai — kahin upload nahi hoti.", "Resize a photo to any size — 800×800 for Daraz / Shopify, 1080×1080 for Instagram.": "Photo ko kisi bhi size mein badlein — Daraz / Shopify ke liye 800×800, Instagram ke liye 1080×1080.", "Count the words in an essay, article or assignment — for students and writers.": "Essay, article ya assignment ke alfaaz ginein — students aur writers ke liye.", "Write Roman Urdu here": "Roman Urdu yahan likhein", "Enter your details — get a clean, polished CV ready, download the PDF and apply for the job.": "Apni maloomat likhein — saaf suthra CV tayyar, PDF download karein aur job ke liye apply karein.", "Enter your details above — your CV will be built here as you type.": "Upar maloomat likhein — CV yahan banta jayega.", "Create a professional invoice and": "Professional invoice banayein aur", "Item name | Quantity | Rate": "Item ka naam | Quantity | Rate", "Tax rate % (custom / for the USA)": "Tax rate % (custom / USA ke liye)", "Create a professional quotation / estimate to send to your client and download the PDF. Each line:": "Client ko bhejne ke liye professional quotation / estimate banayein aur PDF download karein. Har line:", "🔍 Image Upscaler — Enlarge Photos 2x / 4x (Not AI Upscaling)": "🔍 Image Upscaler — Photo 2x / 4x Bari Karein (AI Upscale Nahi)", "— lost detail cannot be restored, but the size and clarity improve for print and listings.": "— gumshuda detail wapas nahi aati, lekin print aur listings ke liye size aur safai behtar ho jati hai.", "Enter the product name and features — get a professional title, complete description, bullet points and hashtags ready. In 9 languages (all the site's languages) and in the style of every major platform. USD is the default currency.": "Product ka naam aur features likhein — professional title, mukammal description, bullet points aur hashtags tayyar. 9 zubanon mein (site ki tamam languages) aur har bare platform ke andaaz mein. USD default currency hai.", "#️⃣ Hashtag Generator — Trends for Every Country": "#️⃣ Hashtag Generator — Har Mulk Ke Trends", "Market / Country": "Market / Mulk", "The same tool the big apps offer for Reels, Shorts and TikTok — now on CKL Tools, completely free. Open your video here, captions will be created automatically in viral style, the SRT / VTT file will download, and you can also dub the video into another language and listen to it.": "Reels, Shorts aur TikTok ke liye wohi tool jo bari apps deti hain — ab CKL Tools par, bilkul free. Apni video yahan kholein, captions khud-ba-khud viral style mein ban jayenge, SRT / VTT file download ho jayegi, aur video ko doosri zuban mein dub kar ke sun bhi sakte hain.", "Open Video": "Video Kholein", "Paste the video script, or speak into the mic to dictate live captions (Chrome / Edge). Then get timed captions ready in one click.": "Video ki script paste karein, ya mic se bol kar live captions likhwayein (Chrome / Edge). Phir ek click mein timed captions tayyar.", "To be clear — the captions will NOT sync with the audio:": "Saaf baat — captions awaz ke saath sync NAHI honge:", "Your video will play here — choose a file or drag and drop it here.": "Video yahan chalegi — file chunein ya yahan drag kar ke chhorein.", "Video / estimated length": "Video / andaaza lambai", "3 · Write or paste the video script / spoken words here": "3 · Video ki script / boli hui baat yahan likhein ya paste karein", "Clear Script": "Script Saaf Karein", ". The \"video is not uploaded anywhere\" claim above applies only to the video file — mic audio is not included in it. The video file still always stays on your device.": ". Upar wala \"video kahin upload nahi hoti\" dawa sirf video file ke liye hai — mic ki awaz is mein shamil nahi. Video file phir bhi hamesha aap ke device par hi rehti hai.", "convert it into Urdu script, then paste it here and choose the Nastaliq style.": "se Urdu script mein badlein, phir yahan paste kar ke Nastaliq style chunein.", "No captions have been created yet — press the button above.": "Abhi captions nahi bane — upar wala button dabayein.", "🗣️ Dubbing (Device Voices) — Hear Your Video in Another Language": "🗣️ Dubbing (Device Voices) — Apni Video Doosri Zuban Mein Sunayein", "— these are your device's own text-to-speech voices, and you translate the script yourself with Google Translate and paste it in. So only the languages available on your phone / computer will appear here — most devices have 30–50+ languages. The script translation opens in Google Translate in one click; paste the translation here and play the dub.": "— ye aap ke device ki apni text-to-speech awazein (voices) hain, aur script ka tarjuma aap khud Google Translate se kar ke paste karte hain. Is liye jo zubanein aap ke phone / computer mein mojood hain, wohi yahan nazar aayengi — zyada tar devices par 30–50+ zubanein mil jati hain. Script ka tarjuma Google Translate se ek click mein khul jata hai; tarjuma yahan paste karein aur dub chala dein.", "Voice speed:": "Awaz ki raftaar:", "⬆ Bring the Caption Text Here": "⬆ Captions Wala Text Yahan Layein", "🔊 Play Voice Only": "🔊 Sirf Awaz Sunayein", "Each country has its own separate section — that country's own popular tools, in that country's language: Pakistan (اردو), United Kingdom (English), United States (English), China (中文), Japan (日本語).": "Har country ka apna alag section — us country ke apne mashhoor tools, usi country ki language mein: Pakistan (اردو), United Kingdom (English), United States (English), China (中文), Japan (日本語).", "so they are not included in the total; check your actual bill.": "hain, is liye total mein shamil nahi; apne asal bill par check karein.", "This is only an estimate — verify your actual bill with your DISCO (LESCO, IESCO, K-Electric, etc.).": "Ye sirf andaza hai — apna asal bill apni DISCO (LESCO, IESCO, K-Electric waghera) se verify karein.", "Is the Electricity Bill Calculator free?": "Is the Bijli Bill Calculator free?", "enter it, and the tax will be calculated from the current DIRBS slabs (S.R.O. 1064(I)/2026). No withholding tax applies on a passport; it does apply on a CNIC (filer / non-filer rates differ).": "likhein, current DIRBS slabs (S.R.O. 1064(I)/2026) se tax nikal ayega. Passport par withholding tax nahi lagta; CNIC par lagta hai (filer / non-filer alag).", "is — slabs: S.R.O. 1064(I)/2026 (Tax Year 2026-27). DIRBS determines the actual amount from the FBR valuation and the dollar rate on the day of payment (a ±5–10% difference is possible).": "hai — slabs: S.R.O. 1064(I)/2026 (Tax Year 2026-27). Asal rakam DIRBS FBR ki valuation aur payment wale din ke dollar rate se tay karta hai (±5–10% farq mumkin hai).", "Choose a product photo": "Product photo chunein", "Homemade items — order on WhatsApp, and you'll get price, packing and delivery details in the chat.": "Ghar ki bani cheezein — order WhatsApp par karein, price, packing aur delivery ki tafseel chat par mil jayegi.", "The old themes have been removed and now there's only the flagship line — fewer themes, higher quality. Every theme is in dark cinematic Mercato style, with a COD-first approach, in Urdu + English. See the Live Demo first, then buy. The PKR price is a Pakistan special; the international price is in USD.": "Purani themes hata kar ab sirf flagship line hai — kam themes, zyada quality. Har theme dark cinematic Mercato style mein, COD-first soch ke saath, Urdu + English. Pehle Live Demo dekhein, phir khareedein. PKR price Pakistan special hai, international price USD hai.", "see — 5 store themes with live demos.": "dekhein — 5 store themes live demos ke saath.", "For hoodies, tracksuits and winter fashion — size-friendly cards, catalog filters, COD checkout, Urdu + English.": "Hoodies, tracksuits aur winter fashion ke liye — size-friendly cards, catalog filters, COD checkout, Urdu + English.", "Golden dark luxury for perfume and attar brands — gift sets, long-lasting badges, COD checkout.": "Perfume aur attar brands ke liye golden dark luxury — gift sets, long-lasting badges, COD checkout.", "⚠️ Note — Negative prompts do NOT work the same way in every tool": "⚠️ Note — Negative prompts har tool mein aik jaise kaam NAHI karte", "— there, use positive wording instead of \"no text\", for example \"clean image with empty space at the top\".": "— wahan \"no text\" ki jagah positive wording likhein, masalan \"clean image with empty space at the top\".", ". In Runway, Kling and Google Flow, paste the Negative line separately as-is — these tools provide a negative prompt field.": ". Runway, Kling aur Google Flow mein Negative line waise hi alag paste kar dein — ye tools negative prompt ka field dete hain.", "CKL Prompt Formula — every good prompt is built from these 6 things": "CKL Prompt Formula — har achha prompt in 6 cheezon se banta hai", "— angle and movement (slow push-in, tracking shot, macro orbit).": "— angle aur movement (slow push-in, tracking shot, macro orbit).", "Best for: fight event poster, match announcement post (space for the title is left blank at the top).": "Best for: fight event poster, match announcement post (upar title ki jagah khaali rakhi gayi hai).", "For anime channels and fan-art pages — action scenes, original characters and loop backgrounds. Create your own original characters; do not copy characters from any famous series.": "Anime channels aur fan-art pages ke liye — action scenes, original characters aur loop backgrounds. Apne original characters banayein, kisi mashhoor series ke characters copy na karein.", "Best for: software, agency and tech startup logos.": "Best for: software, agency aur tech startup logos.", "Best for: restaurant / fast-food reels and menu ads.": "Best for: restaurant / fast-food reels aur menu ads.", "Best for: interior design, furniture and renovation brands (perfect for Dubai Interior-style pages).": "Best for: interior design, furniture aur renovation brands (Dubai Interior style pages ke liye perfect).", "CKL's own original desi comedy characters — two funny friends, the neighbourhood, a chai dhaba, a rickshaw, the bazaar, a wedding and street cricket. Not a copy of any famous cartoon — 100% original, family-friendly desi humour.": "CKL ke apne original desi comedy characters — do funny dost, mohalla, chai dhaba, rikshaw, bazaar, shaadi aur gali cricket. Kisi mashhoor cartoon ki copy nahi — 100% original, family-friendly desi humour.", "The Sweet Shop — Free Sweets": "Halwai Ki Dukaan — Muft Mithaas", "The Last Over — The Home Match": "Aakhri Over — Ghar Ka Match", "Original stories of lions, elephants, monkeys, foxes and many more animals — in a realistic cinematic style, safe and engaging for children and families.": "Sher, hathi, bandar, lomri aur bohat se janwaron ki original kahaniyan — realistic cinematic andaaz mein, bachon aur family ke liye mehfooz aur dilchasp.", "The Fox and the Grapes — A New Lesson": "Lomri Aur Angoor — Nai Seekh", "The Parrot and the Shopkeeper": "Tota Aur Dukaandar", "The Bear and the Honey": "Bhalu Aur Shehad", "The Crow and the Pitcher — Clever Thinking": "Kawwa Aur Ghara — Akalmandi", "Best for: Moral fable — even the small can be useful": "Best for: Moral fable — chhota bhi kaam ka", "The Sheep and the Wolf — False News": "Bhed Aur Bhediya — Jhooti Khabar", "The Cuckoo and the Mango Orchard": "Koyal Aur Aam Bagh", "The Donkey and the Load — A Day of Rest": "Gadha Aur Bojh — Aaram Ka Din", "The Iftar Table — Dates First": "Iftar Dastarkhwan — Pehle Khajoor", "Preparing for Jummah — A Clean, Tidy Day": "Jummah Ki Tayyari — Saf Suthra Din", "The Story of Hajj — Grandfather Tells It": "Hajj Ki Kahani — Dada Ji Sunate Hain", "A Day of Gratitude — Small Blessings": "Shukr Ka Din — Chhoti Naimatein", "Fasting and Studying — Exam Season": "Roza Aur Parhai — Exam Season", "Complete scene prompts for short comedy skits — office, home, teacher-student, doctor-patient, shopkeeper-customer and everyday funny situations. Family-friendly, clean humour.": "Chhoti comedy skits ke mukammal scene prompts — office, ghar, teacher-student, doctor-patient, dukaandar-gahak aur roz-marra ki funny surat-e-haal. Family-friendly, saaf suthra humour.", "The Sweet Maker — A Free Taste": "Halwai — Muft Taste", "The Old Neighbour — The Empty House": "Purana Padosi — Khali Ghar", "The Poor Student — Free Books": "Gareeb Talib Ilm — Muft Kitabein", "The First Eid Without Mother": "Maa Ke Baghair Pehli Eid", "The Lamp of Hope — The House With Electricity": "Umeed Ka Diya — Bijli Wala Ghar", "Best for: A story of courage and hope": "Best for: Himmat aur umeed story", "Desk Setup Evolution — 3 Years": "Desk Setup Evolution — 3 Saal", "Language Challenge — 7 Days of Urdu (or any language)": "Language Challenge — 7 Din Urdu (ya koi zuban)", "Live prices of Bitcoin, Ethereum and top coins in USD and PKR, with 24-hour change. Refreshes automatically every 60 seconds.": "Bitcoin, Ethereum aur top coins ki live qeemat USD aur PKR mein, 24 ghante ki tabdeeli ke saath. Har 60 second mein khud refresh hoti hai.", "Status: live rates are loading…": "Status: live rates load ho rahe hain…", "Weather is loading…": "Weather load ho raha hai…", "Users &amp; customers — manage accounts and roles": "Users &amp; customers — accounts aur roles manage karein", "Ready-made software for everyday businesses —": "Rozana ke businesses ke liye ready-made software —", ", then a small monthly plan. Every software runs on both phone and laptop.": ", phir chhota sa monthly plan. Har software phone aur laptop dono par chalta hai.", "⚠ These are LIVE DEMOs — with sample data": "⚠ Ye LIVE DEMO hain — sample data ke saath", "Register on WhatsApp": "WhatsApp par register karein", "Book by choosing a service, barber, date and time slot — get your token number instantly": "Service, barber, date aur time slot chun kar booking — token number foran milta hai", "🛒 Order Now — Rs 2,000/month": "🛒 Order Karein — Rs 2,000/month", "Table booking and order management on one screen": "Table booking aur order management ek screen par", "Change the menu, items and rates anytime": "Menu, items aur rates kabhi bhi badlein", "Trainers, batches and income reports": "Trainers, batches aur income reports", "Exams, results and downloadable report cards · timetable · notices": "Exams, results aur downloadable report cards · timetable · notices", "Writing prescriptions and billing (consultation + tests, auto total)": "Prescription likhna aur billing (consultation + tests, auto total)", "Create a seller account, add your business name and your own logo (at the top alongside the CKL logo)": "Seller account banayein, business naam aur apna logo lagayein (CKL logo ke saath top par)", "The customer builds a cart and places the order — name, address and total go straight to the seller's WhatsApp": "Customer cart bana kar order kare — naam, address aur total seedha seller ke WhatsApp par", "No account is created here, there is no sign-in, and your data is not saved. Anything you type is only for trying it out — do not enter real data here.": "Yahan koi account nahi banta, koi sign-in nahi hai aur aap ka data save nahi hota. Jo kuch type karein wo sirf try karne ke liye hai — asal data yahan mat likhein.", "Place an order for the table — the order will go straight to the Kitchen Display. Every order": "Table ke liye order lagayein — order seedha Kitchen Display par jayega. Har order", "Save Reservation": "Reservation Save Karein", "Add Member": "Member Add Karein", "Enter PIN": "PIN likhein", "Add Student": "Student Add Karein", "Save Marks": "Marks Save Karein", "Age (years)": "Age (saal)", "💊 Write Prescription": "💊 Prescription Likhein", "Add Stock": "Stock Add Karein", "Try the live demo of each software above, right here on this website. This is only a demo with sample data — no account is created here and no data is saved. If you like it, message us on WhatsApp and we will activate your 14-day free trial. If you don't like it, there are no charges.": "Upar har software ka live demo isi website mein chala kar dekhein. Ye sirf sample data ke saath demo hai — yahan koi account nahi banta aur data save nahi hota. Pasand aaye to WhatsApp par message karein, hum aap ka 14-day free trial activate kar denge. Pasand na aaye to koi charges nahi.", "Start writing here...": "Yahan likhna shuru karein...", "Click any bar — that category's page will open directly.": "Kisi bhi bar par click karein — seedha us category ka page khul jayega.", "Link, WhatsApp, shop — with PNG download": "Link, WhatsApp, shop — PNG download ke saath", "Monthly packages — posts, reels, ads and YouTube channel handling, Pakistan + UK / USA": "Monthly packages — posts, reels, ads aur YouTube channel handling, Pakistan + UK / USA", "The world's most widely used problem-solving tools, organized into their sub-categories: PDF Tools, Image Tools, Text &amp; Everyday Tools and Generators. Every tool runs right in your browser — files are never uploaded anywhere, and heavy libraries load only when you open a PDF or invoice tool, so the page stays fast.": "Duniya bhar mein sab se zyada use hone wale problem-solving tools, apni sub-categories mein tartib se: PDF Tools, Image Tools, Text &amp; Everyday Tools aur Generators. Har tool aap ke browser mein hi chalta hai — file kahin upload nahi hoti, aur bhaari libraries sirf tab load hoti hain jab aap koi PDF ya invoice tool kholte hain, taake page fast rahe.", "Select PDF files (2 or more)": "PDF files chunein (2 ya zyada)", "✂️ PDF Split — Separate Pages": "✂️ PDF Split — Pages Alag Karein", "Extract Pages &amp; Download": "Pages Nikalein &amp; Download", "Create PDF &amp; Download": "PDF Banayein &amp; Download", "Remove a product photo's background right in your browser and download a transparent PNG — for Daraz / Shopify photos.": "Product photo ka background browser mein hi hatayein aur transparent PNG download karein — Daraz / Shopify photos ke liye.", "Upload a product photo (JPG / PNG)": "Product photo upload karein (JPG / PNG)", "Reduce a photo's size without spoiling quality — for websites, Daraz and WhatsApp.": "Photo ka size kam karein baghair quality kharab kiye — website, Daraz aur WhatsApp ke liye.", "No — exact size": "Nahi — exact size", "Write / paste your text here": "Apna text yahan likhein / paste karein", "my name is Usama and I live in Chakwal": "mera naam usama hai aur mein chakwal mein rehta hoon", "Full name": "Poora naam", "direct PDF download": "seedha PDF download", "Your / company name": "Aap ka / company ka naam", "Items — each line: Name | Qty | Rate": "Items — har line: Naam | Qty | Rate", "Create a strong, hard-to-guess password — to protect your accounts. The password is created in your browser and is never saved anywhere.": "Mazboot, mushkil password banayein — accounts ki hifazat ke liye. Password browser mein banta hai, kahin save nahi hota.", "Enlarge a small photo by 2x or 4x — high-quality smoothing with light sharpening is applied so edges come out clean.": "Chhoti photo ko 2x ya 4x bara karein — high-quality smoothing ke saath halki sharpening bhi lagti hai, taake edges saaf aayein.", "Upload a photo (JPG / PNG)": "Photo upload karein (JPG / PNG)", "Currency (with price)": "Currency (price ke saath)", "Choose your niche and country — 30 relevant hashtags ready, Copy All in one click. UK, USA, Gulf, Europe, Pakistan and global trends are separate.": "Apna niche aur mulk chunein — 30 relevant hashtags tayyar, ek click mein Copy All. UK, USA, Gulf, Europe, Pakistan aur global trends alag alag.", "Generate 30 Hashtags": "30 Hashtags Banayein", "The video file is never uploaded anywhere outside your browser": "Video file aap ke browser se bahar kahin upload nahi hoti", "Select your reel / short here — or try creating captions from a script alone, without a video.": "Apni reel / short yahan select karein — ya baghair video ke sirf script se captions bana kar try karein.", "Choose a viral style, see a live preview on the video, download SRT / VTT — and listen to a dub in another language.": "Viral style chunein, video par live preview dekhein, SRT / VTT download karein — aur doosri zuban mein dub sunayein.", "This tool does not create timing by listening to your voice. Timing is based on the script's estimated length, so captions may run ahead of or behind the spoken words. You can fix each caption's timing yourself from the list below.": "ye tool aap ki awaz ko sun kar timing nahi banata. Timing script ki andaza lambai se banti hai, is liye captions boli hui baat se aage-peeche ho sakte hain. Har caption ki timing neeche wali list se khud theek kar sakte hain.", "Captions can be created even without a video.": "Baghair video ke bhi captions ban sakte hain.", "2 · Video language": "2 · Video ki zuban", "Assalam o Alaikum! Today I'll tell you how a Shopify store is built in just three steps. Step one, choose a winning product. Step two, make the store mobile friendly. Step three, run your first ad campaign. If you do these three things, your first sale is not far away!": "Assalam o Alaikum! Aaj main aap ko batata hoon ke Shopify store sirf teen steps mein kaise banta hai. Pehla step, ek winning product choose karein. Doosra step, store ko mobile friendly banayein. Teesra step, apni pehli ad campaign chalayein. Agar aap ye teen kaam kar lein, to aap ki pehli sale door nahi!", "\"Speak for Live Captions\" uses Chrome / Edge speech recognition, which converts your voice into text for": "\"Bol Kar Live Captions\" Chrome / Edge ki speech recognition use karta hai, jo aap ki awaz ko text banane ke liye", "script for": "ke liye script", "✨ Generate Captions — With Timing": "✨ Captions Banayein — Timing Ke Saath", "Copy Captions": "Captions Copy Karein", "One video, many languages — dub an Urdu video into English, Arabic, Hindi or any other language and listen.": "Ek hi video, kai zubanein — Urdu video ko English, Arabic, Hindi ya kisi aur zuban mein dub kar ke sunayein.", "Dubbing language (target language)": "Dubbing ki zuban (target language)", "Voice tone (pitch):": "Awaz ka lehja (pitch):", "🌐 Translate the Script — Open Google Translate ↗": "🌐 Script Ka Tarjuma — Google Translate Kholein ↗", "In Dub Play, the original video's audio is muted and the new language's voice speaks at each caption's time — just like dubbing. This preview uses your device's voice; if you want a studio-quality dubbed video file (natural AI voice, with burned-in captions, ready-to-upload MP4), get it made by CKL:": "Dub Play mein asal video ki awaz band (mute) ho jati hai aur har caption ke waqt par nayi zuban ki awaz bolti hai — bilkul dubbing ki tarah. Ye preview aap ke device ki awaz hai; studio-quality dubbed video file (natural AI awaz, captions burn ke saath, ready-to-upload MP4) chahiye to CKL se banwa lein:", "💡 Electricity Bill Calculator": "💡 Bijli Bill Calculator — بجلی بل کیلکولیٹر", "Sanctioned load (kW) — for fixed charges": "Sanctioned load (kW) — fixed charges ke liye", "Electricity Bill Calculator": "Bijli Bill Calculator", "Passport (no withholding tax)": "Passport (withholding tax nahi)", "— always confirm on dirbs.pta.gov.pk with your IMEI (or SMS your IMEI to 8484).": "— hamesha dirbs.pta.gov.pk par apne IMEI se confirm karein (ya IMEI 8484 par SMS karein).", "Prepare Photo": "Photo Tayyar Karein", "Traditional desi ghee for home cooking — for parathas, lentils and everyday meals. Price, packing sizes and delivery details on WhatsApp.": "Traditional desi ghee for home cooking — parathay, daal aur roz-marra ke khanon ke liye. Price, packing sizes aur delivery ki tafseel WhatsApp par.", "Dark Mercato admin for sellers — orders, a COD profit calculator inside the theme, RTO tracking, Urdu + English.": "Sellers ke liye dark Mercato admin — orders, COD profit calculator theme ke andar, RTO tracking, Urdu + English.", "All themes on the market are white and look the same. The CKL Flagship line is different: dark cinematic 3D design, COD-first checkout (80%+ of orders in Pakistan/MENA are COD), Urdu + English, benefit-first product photos. Premium themes on the market cost $320–500 — flagship launch prices are far lower.": "Market ki saari themes safed aur ek jaisi hain. CKL Flagship line mukhtalif hai: dark cinematic 3D design, COD-first checkout (Pakistan/MENA ke 80%+ orders COD par hote hain), Urdu + English, benefit-first product photos. Premium themes market mein $320–500 ke hain — flagship launch prices us se bohat kam hain.", "A dark luxury store for makeup, skincare and hair care — benefit-first photos, shade-guide style cards, COD checkout.": "Makeup, skincare aur hair care ke liye dark luxury store — benefit-first photos, shade guide style cards, COD checkout.", "The complete flagship line together — 5 store themes + Dashboard Pro. $714 separately, only $399 in the bundle.": "Poori flagship line ek saath — 5 store themes + Dashboard Pro. Alag alag $714, bundle mein sirf $399.", "line is given (the thing that is NOT wanted), but not every AI tool supports it in the same way.": "line di gayi hai (jo cheez NAHI chahiye), lekin har AI tool isay aik jaise support nahi karta.", "In Midjourney, for the negative, at the end of the prompt": "Midjourney mein negative ke liye prompt ke aakhir mein", "Lion · Elephant · Monkey · Fox · Original jungle and village stories": "Sher · Hathi · Bandar · Lomri · Jungle aur gaon ki original kahaniyan", "— who / what it is (fighter, product, character) — clear in the first line.": "— kaun / kya hai (fighter, product, character) — pehli line mein wazeh.", "— what is NOT wanted: no text, no watermark, no logo, no distorted hands, no extra fingers, no blurry faces, no plastic AI look. This same negative prompt is applied in every prompt card — the card only says \"[CKL standard negative prompt]\" so the prompt stays short.": "— jo NAHI chahiye: no text, no watermark, no logo, no distorted hands, no extra fingers, no blurry faces, no plastic AI look. Har prompt card mein yehi negative prompt lagta hai — card par sirf \"[CKL standard negative prompt]\" likha hota hai taake prompt chhota rahe.", "For kids' channels, explainer videos and brand mascots — style, palette and background are preset in every prompt.": "Kids channels, explainer videos aur brand mascots ke liye — har prompt mein style, palette aur background pehle se set hai.", "Best for: designing your own original anime character (the foundation of a series / manga).": "Best for: apna original anime character design karna (series / manga ki bunyad).", "Best for: jewellery, perfume, premium boutique brands. Replace with your initials in the prompt.": "Best for: jewellery, perfume, premium boutique brands. Apne initials prompt mein badal dein.", "Film-grade prompts for brand reels — macro B-roll, transformation videos and founder stories.": "Brands ki reels ke liye film-grade prompts — macro B-roll, transformation videos aur founder stories.", "Prompts showing a product in real use — unboxing, hands-on demo, lifestyle use, how-to, before/after. For sellers in every country: useful for Amazon, Shopify, Daraz, eBay and social shops alike.": "Product ko asal istemal mein dikhane wale prompts — unboxing, hands-on demo, lifestyle use, how-to, before/after. Har mulk ke sellers ke liye: Amazon, Shopify, Daraz, eBay aur social shops sab ke kaam ke.", "The Power Went Out — Neighborhood Panic": "Bijli Gayi — Mohalla Panic", "The Electricity Bill — Everyone Shocked": "Bijli Ka Bill — Sab Hairaan", "🦁 Animal Stories — Lion and Animal Prompts": "🦁 Animal Stories — Sher Aur Janwar Prompts", "The Lion — Morning Patrol of the Jungle": "Sher — Jungle Ka Subah Ka Gasht", "The Dog and the Cat — Umbrella in the Rain": "Kutta Aur Billi — Barish Ki Chhatri", "The Goat and the Kid — Mountain Path": "Bakri Aur Bacha — Pahari Rasta", "The Rabbit and the Tortoise — A New Race": "Khargosh Aur Kachhwa — Nai Race", "The Fish and the Fisherman — Friends": "Machhli Aur Machhera — Dost", "The Cat and the Mirror": "Billi Aur Aaina", "The Nightingale's Song — The Morning Garden": "Bulbul Ka Geet — Subah Wala Bagh", "The White Swan — The Clean Pond": "Safed Hans — Saaf Talab", "Best for: A story of hard work and gratitude": "Best for: Mehnat aur shukr ki story", "The Charity Box — A Small Act of Help": "Sadqa Ka Dabba — Chhoti Madad", "Learning to Make Dua — Young Age, Big Lesson": "Dua Seekhna — Chhoti Umer Bari Baat", "Returning a Trust — The Lost Wallet": "Amanat Wapas — Gumshuda Batawa", "Dining Etiquette — Starting with Bismillah": "Dastarkhwan Adab — Bismillah Se Shuru", "Best for: A story of gratitude and sharing": "Best for: Shukr aur sharing story", "Auto Rickshaw — No Change": "Auto Rickshaw — Change Nahi Hai", "Heart-touching realistic stories — a mother's love, a father's sacrifice, friendship, siblings, dignified help for the poor, homeland, and success through hard work.": "Dil ko chhune wali realistic kahaniyan — maa ki mohabbat, baap ki qurbani, dosti, bhai-behan, gareeb ki izzat-daar madad, watan aur mehnat ki kamyabi.", "The Teacher Mother — A Second Mother": "Teacher Maa — Doosri Maa", "A Grateful Heart — Small Joys": "Shukr Guzar Dil — Chhoti Khushiyan", "Best for: A story of memory and love": "Best for: Yaad aur mohabbat story", "Time and Parents — Don't Be Late": "Waqt Aur Walidain — Der Na Karo", "Formats going viral these days — transformation, before/after, challenges, transitions, glow-up, day-in-life, reaction and loop videos. Every format is realistic and honest — no false claims.": "Aaj kal viral chalne wale formats — transformation, before/after, challenges, transitions, glow-up, day-in-life, reaction aur loop videos. Har format realistic aur honest — koi jhoota dawa nahi.", "Closet Declutter — Before and After": "Closet Declutter — Pehle Aur Baad", "Wedding Decor — Hall Before and After": "Wedding Decor — Hall Se Pehle Baad", "Live prices are loading…": "Live prices load ho rahi hain…", "Live weather for any city in the world — current temperature, feels-like temperature, wind, humidity — and the forecast for the next 7 days.": "Duniya ke kisi bhi sheher ka live weather — abhi ka temperature, mehsoos hone wala darja, hawa, nami — aur agle 7 din ki forecast.", "Free audit &amp; consultation — every job starts with a free audit: first we review your business and pages, then honestly suggest the right package. Monthly SMM contract — no long lock-in.": "Free audit &amp; consultation — har kaam ki shuruaat free audit se hoti hai: pehle hum aap ke business aur pages review karte hain, phir honestly sahi package suggest karte hain. Monthly SMM contract — no long lock-in.", "Analytics dashboard — sales, visitors and revenue at a glance": "Analytics dashboard — sales, visitors aur revenue ek nazar mein", "Free Trial — register on WhatsApp": "Free Trial — WhatsApp par register karein", "Below, a live demo of every software is running inside this website": "Neeche har software ka live demo isi website ke andar chal raha hai", "No account is created here, there is no sign-in, and your data is not saved. Whatever you type is only for trying it out — closing or refreshing the page resets everything. For the real software, register for a free trial on WhatsApp.": "Yahan koi account nahi banta, koi sign-in nahi hai, aur aap ka data save nahi hota. Jo kuch type karein wo sirf try karne ke liye hai — page band ya refresh karne par sab reset ho jata hai. Asal software ke liye WhatsApp par free trial register karein.", "PKR · USD · GBP — change with the button above": "PKR · USD · GBP — upar button se badlein", "A complete record of services, prices, barbers and customers": "Services, prices, barbers aur customers ka poora record", "▶ Run the Live Demo Here": "▶ Live Demo Yahan Chalayein", "Kitchen display — orders go straight to the kitchen, mistakes end": "Kitchen display — order seedha kitchen mein, galti khatam", "A complete system for members, attendance and fees — the gym owner's daily headache ends.": "Members, hazri aur fees ka poora nizam — gym owner ke liye roz ka sir-dard khatam.", "Students, attendance sheets, fees and results — the school's complete record in one software.": "Students, hazri sheets, fees aur results — school ka poora record ek software mein.", "Book an appointment by choosing a doctor, date and time slot — token number (e.g. A-04)": "Doctor, date aur time slot chun kar appointment — token number (maslan A-04)", "Pharmacy stock — low-stock alerts and a daily OPD report": "Pharmacy stock — low-stock alert aur daily OPD report", "Add a dish's picture, category, sizes and prices — the menu becomes professional automatically": "Dish ki picture, category, sizes aur prices add karein — menu khud professional ban jata hai", "Try creating a booking — you'll get a token number instantly and it will appear in the live queue. Change the status in the queue: Waiting → In Chair → Done.": "Booking bana kar dekhein — token number foran milega aur live queue mein nazar aayega. Queue mein status badlein: Waiting → In Chair → Done.", "➕ Add a New Booking / Listing — Click Here": "➕ Nayi Booking / Listing Add Karein — Yahan Click Karein", "starts with the status, then the flow: New → Preparing → Ready → Served (dine-in) / Delivered (takeaway · delivery). The bill automatically adds up Subtotal + Tax + Total — you can change the tax rate from the form below. Below there are also table reservations and today's daily sales report.": "status se shuru hota hai, phir flow: New → Preparing → Ready → Served (dine-in) / Delivered (takeaway · delivery). Bill mein Subtotal + Tax + Total khud ban jata hai — tax rate neeche form se badal sakte hain. Neeche table reservation aur aaj ki daily sales report bhi hai.", "Add a member — each member's own QR code (with their PIN) will be created in the list. Check-in works two ways: by scanning the member's QR code, or by entering their 4-digit PIN — attendance will be marked instantly and will appear in today's list.": "Member add karein — har member ka apna QR code (us ke PIN ke saath) list mein ban jayega. Check-in do tareeqon se hota hai: member ka QR code scan kar ke, ya us ka 4-digit PIN likh kar — hazri (attendance) foran lag jayegi aur aaj ki list mein nazar aayegi.", "The member shows their QR code (next to each member's name in the list below) at the counter — when staff scan the QR, their PIN is read automatically. Type / paste the code read by the scanner here, or the one next to the member's QR in the list": "Member apna QR code (neeche list mein har member ke naam ke saath) counter par dikhata hai — staff QR scan kare to us ka PIN khud parh jata hai. Scanner se parha hua code yahan likhein / paste karein, ya list mein member ke QR ke saath wala", "Add a student, mark attendance in one click (Present / Absent) and change fee status (Paid / Due) — the monthly record will build itself.": "Student add karein, ek click mein hazri lagayein (Present / Absent) aur fee status badlein (Paid / Due) — monthly record khud banta jayega.", "Marking daily attendance (P / A) keeps this monthly report updated automatically.": "Roz ki hazri (P / A) lagane se ye monthly report khud update hoti rehti hai.", "Try creating a patient appointment — you'll get a token number (e.g. A-04) instantly, the OPD queue will run live, and the bill for consultation + tests will be created automatically.": "Patient ki appointment bana kar dekhein — token number (maslan A-04) foran milega, OPD queue live chalegi, aur consultation + tests ka bill khud ban jayega.", "Add a test (optional)": "Test add karein (optional)", "Select a patient (token)": "Patient chunein (token)", "an alert appears — order the medicine before it runs out.": "alert aa jata hai — dawai khatam hone se pehle mangwa lein.", "32 original CKL dashboard themes for SaaS, finance, health, shops, travel and more — live interactive previews, one-time prices, free updates for 12 months. No theme is free — every design is premium.": "32 original CKL dashboard themes for SaaS, finance, health, shops, travel and more — live interactive previews, one-time prices, free updates for 12 months. Koi theme free nahi — har design premium hai.", "e.g.: my name is Ali and I live in Chakwal": "maslan: mera naam ali hai aur mein chakwal mein rehta hoon"};
 window.__UR_TEXT = {
 "← Home": "← ہوم",
 "Open →": "کھولیں →",
@@ -651,11 +662,11 @@ window.__UR_TEXT = {
 "No more endless scrolling — everything sits in its own category. Click a category to open its own page, and come back here with a single click.": "اب لمبا اسکرول نہیں — ہر چیز اپنے زمرے میں ہے۔ جس زمرے پر کلک کریں گے، سیدھا اسی کا صفحہ کھل جائے گا، اور وہاں سے ایک کلک میں واپس بھی آ سکتے ہیں۔",
 "Calculators": "کیلکولیٹر",
 "Shopify · Amazon FBA · eBay · Walmart · Etsy · AliExpress · Alibaba · Daraz · Currency Converter · EMI": "Shopify · Amazon FBA · eBay · Walmart · Etsy · AliExpress · Alibaba · Daraz · کرنسی کنورٹر · EMI",
-"PDF Tools · Image Tools · Text Tools · Generators — Merge, Compress, Background Remover, Invoice, QR aur bohat kuchh": "PDF ٹولز · امیج ٹولز · ٹیکسٹ ٹولز · جنریٹرز — مرج، کمپریس، بیک گراؤنڈ ریموور، انوائس، QR اور بہت کچھ",
-"Viral Subtitle Studio · Dubbing (Device Voices) — video par viral style captions, SRT / VTT download aur doosri zubanon mein dubbing preview, sab browser mein": "وائرل سب ٹائٹل اسٹوڈیو · ڈبنگ (Device Voices) — ویڈیو پر وائرل اسٹائل کیپشنز، SRT / VTT ڈاؤن لوڈ اور دوسری زبانوں میں ڈبنگ پریویو، سب براؤزر میں",
+"PDF Tools · Image Tools · Text Tools · Generators — Merge, Compress, Background Remover, Invoice, QR and much more": "PDF ٹولز · امیج ٹولز · ٹیکسٹ ٹولز · جنریٹرز — مرج، کمپریس، بیک گراؤنڈ ریموور، انوائس، QR اور بہت کچھ",
+"Viral Subtitle Studio · Dubbing (Device Voices) — viral-style captions on your video, SRT / VTT download and dubbing previews in other languages, all in your browser": "وائرل سب ٹائٹل اسٹوڈیو · ڈبنگ (Device Voices) — ویڈیو پر وائرل اسٹائل کیپشنز، SRT / VTT ڈاؤن لوڈ اور دوسری زبانوں میں ڈبنگ پریویو، سب براؤزر میں",
 "Pakistan · United Kingdom · United States · China · Japan — har country ke apne tools, usi ki language mein": "پاکستان · برطانیہ · امریکہ · چین · جاپان — ہر ملک کے اپنے ٹولز، اسی کی زبان میں",
 "Landing page, business website, online store — one-time prices, Pakistan + UK / USA": "لینڈنگ پیج، کاروباری ویب سائٹ، آن لائن اسٹور — یک وقتی قیمتیں، پاکستان + برطانیہ / امریکہ",
-"Monthly packages — posts, reels, ads aur YouTube channel handling, Pakistan + UK / USA": "ماہانہ پیکجز — پوسٹس، ریلز، اشتہارات اور YouTube چینل ہینڈلنگ، پاکستان + برطانیہ / امریکہ",
+"Monthly packages — posts, reels, ads and YouTube channel handling, Pakistan + UK / USA": "ماہانہ پیکجز — پوسٹس، ریلز، اشتہارات اور YouTube چینل ہینڈلنگ، پاکستان + برطانیہ / امریکہ",
 "Business Software": "کاروباری سافٹ ویئر",
 "Salon · Restaurant · Gym · School · Hospital — free registration, 14-day free trial, monthly plans": "سیلون · ریستوراں · جم · سکول · ہسپتال — مفت رجسٹریشن، 14 دن کا مفت ٹرائل، ماہانہ پلانز",
 "Canva Templates · Shopify Checklist · Daraz Guide · Freelancing Pack · Shopify Themes": "Canva ٹیمپلیٹس · Shopify چیک لسٹ · Daraz گائیڈ · فری لانسنگ پیک · Shopify تھیمز",
@@ -679,56 +690,56 @@ window.__UR_TEXT = {
 "File & Image Tools — Rozana Ke Kaam Ke Tools": "فائل و امیج ٹولز — روزانہ کے کام کے ٹولز",
 "Duniya bhar mein sab se zyada use hone wale problem-solving tools, apni sub-categories mein tartib se: PDF Tools, Image Tools, Text & Everyday Tools aur Generators. Har tool aap ke browser mein hi chalta hai — file kahin upload nahi hoti, aur bhaari libraries sirf tab load hoti hain jab aap koi PDF ya invoice tool kholte hain, taake page fast rahe.": "دنیا بھر میں سب سے زیادہ استعمال ہونے والے مسائل حل کرنے والے ٹولز، اپنی ذیلی اقسام میں ترتیب سے: PDF ٹولز، امیج ٹولز، ٹیکسٹ و روزمرہ ٹولز اور جنریٹرز۔ ہر ٹول آپ کے براؤزر میں ہی چلتا ہے — فائل کہیں اپ لوڈ نہیں ہوتی، اور بھاری لائبریریاں صرف تب لوڈ ہوتی ہیں جب آپ کوئی PDF یا انوائس ٹول کھولتے ہیں، تاکہ صفحہ تیز رہے۔",
 "PDF Tools — Merge · Compress · Split · Image to PDF · PDF to Image": "PDF ٹولز — مرج · کمپریس · اسپلٹ · امیج سے PDF · PDF سے امیج",
-"📑 PDF Merge — Kai PDF Ek Banayein": "📑 PDF مرج — کئی PDF ایک بنائیں",
-"Do ya zyada PDF files ko ek PDF mein jodein — bilkul free, file browser se bahar nahi jati.": "دو یا زیادہ PDF فائلوں کو ایک PDF میں جوڑیں — بالکل مفت، فائل براؤزر سے باہر نہیں جاتی۔",
-"PDF files chunein (2 ya zyada)": "PDF فائلیں چنیں (2 یا زیادہ)",
+"📑 PDF Merge — Combine Multiple PDFs Into One": "📑 PDF مرج — کئی PDF ایک بنائیں",
+"Merge two or more PDF files into one PDF — completely free, and your files never leave your browser.": "دو یا زیادہ PDF فائلوں کو ایک PDF میں جوڑیں — بالکل مفت، فائل براؤزر سے باہر نہیں جاتی۔",
+"Select PDF files (2 or more)": "PDF فائلیں چنیں (2 یا زیادہ)",
 "Merge & Download PDF": "مرج کریں و PDF ڈاؤن لوڈ کریں",
 "🗜️ PDF Compressor": "🗜️ PDF کمپریسر",
-"PDF ko dobara save karke us ka size kam karein — scanned aur bhari PDFs par sab se zyada asar hota hai.": "PDF کو دوبارہ محفوظ کر کے اس کا سائز کم کریں — اسکین شدہ اور بھاری PDFs پر سب سے زیادہ اثر ہوتا ہے۔",
-"PDF chunein": "PDF چنیں",
+"Reduce its size by re-saving the PDF — works best on scanned and heavy PDFs.": "PDF کو دوبارہ محفوظ کر کے اس کا سائز کم کریں — اسکین شدہ اور بھاری PDFs پر سب سے زیادہ اثر ہوتا ہے۔",
+"Choose PDFs": "PDF چنیں",
 "Compress & Download": "کمپریس کریں و ڈاؤن لوڈ کریں",
-"✂️ PDF Split — Pages Alag Karein": "✂️ PDF اسپلٹ — صفحات الگ کریں",
-"PDF mein se sirf wohi pages nikalein jo chahiyein — maslan": "PDF میں سے صرف وہی صفحات نکالیں جو چاہئیں — مثلاً",
-"likhein.": "لکھیں۔",
+"✂️ PDF Split — Separate Pages": "✂️ PDF اسپلٹ — صفحات الگ کریں",
+"Extract only the pages you need from a PDF — for example": "PDF میں سے صرف وہی صفحات نکالیں جو چاہئیں — مثلاً",
+"write.": "لکھیں۔",
 "Pages (maslan 1-3,5,8)": "صفحات (مثلاً 1-3,5,8)",
 "Pages Nikalein & Download": "صفحات نکالیں و ڈاؤن لوڈ کریں",
 "🖼️ Image to PDF": "🖼️ امیج سے PDF",
-"Photos ko ek PDF mein badlein — documents, assignments aur product catalogs ke liye.": "تصاویر کو ایک PDF میں بدلیں — دستاویزات، اسائنمنٹس اور پروڈکٹ کیٹلاگز کے لیے۔",
-"Images chunein (kai ho sakti hain)": "امیجز چنیں (کئی ہو سکتی ہیں)",
+"Convert photos into a PDF — for documents, assignments and product catalogs.": "تصاویر کو ایک PDF میں بدلیں — دستاویزات، اسائنمنٹس اور پروڈکٹ کیٹلاگز کے لیے۔",
+"Choose images (you can select several)": "امیجز چنیں (کئی ہو سکتی ہیں)",
 "PDF Banayein & Download": "PDF بنائیں و ڈاؤن لوڈ کریں",
 "🖨️ PDF to Image": "🖨️ PDF سے امیج",
-"PDF ke har page ko PNG image banayein — WhatsApp par bhejne ya print ke liye.": "PDF کے ہر صفحے کو PNG امیج بنائیں — WhatsApp پر بھیجنے یا پرنٹ کے لیے۔",
-"Images Banayein": "امیجز بنائیں",
+"Turn every PDF page into a PNG image — for sending on WhatsApp or printing.": "PDF کے ہر صفحے کو PNG امیج بنائیں — WhatsApp پر بھیجنے یا پرنٹ کے لیے۔",
+"Create Images": "امیجز بنائیں",
 "Image Tools — Background Remover · Compressor · Resizer · JPG–PNG Converter": "امیج ٹولز — بیک گراؤنڈ ریموور · کمپریسر · ری سائزر · JPG–PNG کنورٹر",
 "🪄 Image Background Remover": "🪄 امیج بیک گراؤنڈ ریموور",
 "Product photo ka safed / halka background ek click mein hatayein — transparent PNG download karein. Daraz / Shopify photos ke liye behtareen.": "پروڈکٹ فوٹو کا سفید / ہلکا بیک گراؤنڈ ایک کلک میں ہٹائیں — شفاف PNG ڈاؤن لوڈ کریں۔ Daraz / Shopify تصاویر کے لیے بہترین۔",
 "Image chunein (JPG / PNG)": "امیج چنیں (JPG / PNG)",
 "Background saaf karne ki taqat:": "بیک گراؤنڈ صاف کرنے کی طاقت:",
-"Background Hatayein": "بیک گراؤنڈ ہٹائیں",
+"Remove Background": "بیک گراؤنڈ ہٹائیں",
 "⬇ PNG Download": "⬇ PNG ڈاؤن لوڈ",
 "🗜️ Image Compressor": "🗜️ امیج کمپریسر",
-"Photo ka size kam karein baghair quality kharab kiye — website, Daraz aur WhatsApp ke liye.": "کوالٹی خراب کیے بغیر فوٹو کا سائز کم کریں — ویب سائٹ، Daraz اور WhatsApp کے لیے۔",
-"Image chunein": "امیج چنیں",
+"Reduce a photo's size without spoiling quality — for websites, Daraz and WhatsApp.": "کوالٹی خراب کیے بغیر فوٹو کا سائز کم کریں — ویب سائٹ، Daraz اور WhatsApp کے لیے۔",
+"Choose Image": "امیج چنیں",
 "Quality:": "کوالٹی:",
 "Format": "فارمیٹ",
 "JPEG (sab se chhota)": "JPEG (سب سے چھوٹا)",
 "📐 Image Resizer": "📐 امیج ری سائزر",
-"Photo ko kisi bhi size mein badlein — Daraz / Shopify ke liye 800×800, Instagram ke liye 1080×1080.": "فوٹو کو کسی بھی سائز میں بدلیں — Daraz / Shopify کے لیے 800×800، Instagram کے لیے 1080×1080۔",
+"Resize a photo to any size — 800×800 for Daraz / Shopify, 1080×1080 for Instagram.": "فوٹو کو کسی بھی سائز میں بدلیں — Daraz / Shopify کے لیے 800×800، Instagram کے لیے 1080×1080۔",
 "Width (px)": "چوڑائی (px)",
 "Height (px)": "اونچائی (px)",
 "Side ratio barqarar?": "سائیڈ تناسب برقرار؟",
 "Haan — ratio lock": "ہاں — تناسب لاک",
-"Nahi — exact size": "نہیں — بالکل یہی سائز",
+"No — exact size": "نہیں — بالکل یہی سائز",
 "Resize & Download": "ری سائز کریں و ڈاؤن لوڈ کریں",
 "🔄 JPG ↔ PNG Converter": "🔄 JPG ↔ PNG کنورٹر",
-"Image ka format badlein — PNG se JPG (chhota size) ya JPG se PNG.": "امیج کا فارمیٹ بدلیں — PNG سے JPG (چھوٹا سائز) یا JPG سے PNG۔",
+"Change image format — PNG to JPG (smaller size) or JPG to PNG.": "امیج کا فارمیٹ بدلیں — PNG سے JPG (چھوٹا سائز) یا JPG سے PNG۔",
 "Convert to": "اس میں بدلیں",
 "Convert & Download": "بدلیں و ڈاؤن لوڈ کریں",
 "Text & Everyday Tools — Word Counter · Roman Urdu Converter · CV Builder · Age Calculator": "ٹیکسٹ و روزمرہ ٹولز — ورڈ کاؤنٹر · رومن اردو کنورٹر · CV بلڈر · عمر کیلکولیٹر",
 "Text Tools": "ٹیکسٹ ٹولز",
 "🔢 Word Counter": "🔢 ورڈ کاؤنٹر",
-"Essay, article ya assignment ke alfaaz ginein — students aur writers ke liye.": "مضمون، آرٹیکل یا اسائنمنٹ کے الفاظ گنیں — طلبہ اور لکھاریوں کے لیے۔",
-"Apna text yahan likhein / paste karein": "اپنا متن یہاں لکھیں / پیسٹ کریں",
+"Count the words in an essay, article or assignment — for students and writers.": "مضمون، آرٹیکل یا اسائنمنٹ کے الفاظ گنیں — طلبہ اور لکھاریوں کے لیے۔",
+"Write / paste your text here": "اپنا متن یہاں لکھیں / پیسٹ کریں",
 "Words": "الفاظ",
 "Characters": "حروف",
 "Characters (no spaces)": "حروف (خالی جگہ کے بغیر)",
@@ -736,24 +747,24 @@ window.__UR_TEXT = {
 "Reading time": "پڑھنے کا وقت",
 "Paragraphs": "پیراگراف",
 "🔤 Roman Urdu → اردو Script Converter": "🔤 رومن اردو → اردو اسکرپٹ کنورٹر",
-"Roman Urdu likhein, Urdu script mein badal jayega — captions, posts aur messages ke liye. Aam alfaaz bilkul durust badalte hain.": "رومن اردو لکھیں، اردو اسکرپٹ میں بدل جائے گا — کیپشنز، پوسٹس اور پیغامات کے لیے۔ عام الفاظ بالکل درست بدلتے ہیں۔",
-"Roman Urdu yahan likhein": "رومن اردو یہاں لکھیں",
-"Urdu Text Copy Karein": "اردو متن کاپی کریں",
+"Type Roman Urdu and it will convert to Urdu script — for captions, posts and messages. Common words convert accurately.": "رومن اردو لکھیں، اردو اسکرپٹ میں بدل جائے گا — کیپشنز، پوسٹس اور پیغامات کے لیے۔ عام الفاظ بالکل درست بدلتے ہیں۔",
+"Write Roman Urdu here": "رومن اردو یہاں لکھیں",
+"Copy Urdu Text": "اردو متن کاپی کریں",
 "Everyday · Jobs": "روزمرہ · ملازمتیں",
 "📄 CV / Resume Builder": "📄 CV / ریزیومے بلڈر",
-"Apni maloomat likhein — saaf suthra CV tayyar, PDF download karein aur job ke liye apply karein.": "اپنی معلومات لکھیں — صاف ستھرا CV تیار، PDF ڈاؤن لوڈ کریں اور ملازمت کے لیے اپلائی کریں۔",
-"Poora naam": "پورا نام",
+"Enter your details — get a clean, polished CV ready, download the PDF and apply for the job.": "اپنی معلومات لکھیں — صاف ستھرا CV تیار، PDF ڈاؤن لوڈ کریں اور ملازمت کے لیے اپلائی کریں۔",
+"Full name": "پورا نام",
 "Job title": "عہدہ",
 "Contact (phone · email · city)": "رابطہ (فون · ای میل · شہر)",
 "Short summary": "مختصر تعارف",
-"Skills (comma se alag)": "مہارتیں (کوما سے الگ)",
+"Skills (comma separated)": "مہارتیں (کوما سے الگ)",
 "Experience — har line ek job": "تجربہ — ہر لائن ایک ملازمت",
 "Education — har line ek degree": "تعلیم — ہر لائن ایک ڈگری",
-"Upar maloomat likhein — CV yahan banta jayega.": "اوپر معلومات لکھیں — CV یہاں بنتا جائے گا۔",
+"Enter your details above — your CV will be built here as you type.": "اوپر معلومات لکھیں — CV یہاں بنتا جائے گا۔",
 "⬇ CV PDF Download": "⬇ CV PDF ڈاؤن لوڈ",
 "Everyday · Utility": "روزمرہ · افادیت",
 "🎂 Age Calculator": "🎂 عمر کیلکولیٹر",
-"Date of birth se exact umar nikalein — saal, mahine aur din ke saath. Forms aur ID ke liye.": "تاریخ پیدائش سے درست عمر نکالیں — سال، مہینے اور دن کے ساتھ۔ فارمز اور شناختی کارڈ کے لیے۔",
+"Calculate exact age from date of birth — with years, months and days. For forms and ID.": "تاریخ پیدائش سے درست عمر نکالیں — سال، مہینے اور دن کے ساتھ۔ فارمز اور شناختی کارڈ کے لیے۔",
 "Date of birth": "تاریخ پیدائش",
 "Total days": "کل دن",
 "Next birthday": "اگلی سالگرہ",
@@ -761,22 +772,22 @@ window.__UR_TEXT = {
 "Generators · Business": "جنریٹرز · کاروبار",
 "🧾 Invoice Generator": "🧾 انوائس جنریٹر",
 "Professional invoice banayein aur PDF download karein — freelancers aur dukandaron ke liye. Har line is tarah likhein:": "پروفیشنل انوائس بنائیں اور PDF ڈاؤن لوڈ کریں — فری لانسرز اور دکانداروں کے لیے۔ ہر لائن اس طرح لکھیں:",
-"Item ka naam | Quantity | Rate": "آئٹم کا نام | مقدار | ریٹ",
-"Aap ka / company ka naam": "آپ کا / کمپنی کا نام",
-"Client ka naam": "کلائنٹ کا نام",
+"Item name | Quantity | Rate": "آئٹم کا نام | مقدار | ریٹ",
+"Your / company name": "آپ کا / کمپنی کا نام",
+"Client name": "کلائنٹ کا نام",
 "Invoice number": "انوائس نمبر",
 "Currency": "کرنسی",
 "Tax (%)": "ٹیکس (%)",
 "Discount (amount)": "رعایت (رقم)",
-"Items — har line: Naam | Qty | Rate": "آئٹمز — ہر لائن: نام | مقدار | ریٹ",
+"Items — each line: Name | Qty | Rate": "آئٹمز — ہر لائن: نام | مقدار | ریٹ",
 "⬇ Invoice PDF Download": "⬇ انوائس PDF ڈاؤن لوڈ",
 "📋 Quotation Maker": "📋 کوٹیشن میکر",
-"Client ko bhejne ke liye professional quotation / estimate banayein aur PDF download karein. Har line:": "کلائنٹ کو بھیجنے کے لیے پروفیشنل کوٹیشن / تخمینہ بنائیں اور PDF ڈاؤن لوڈ کریں۔ ہر لائن:",
+"Create a professional quotation / estimate to send to your client and download the PDF. Each line:": "کلائنٹ کو بھیجنے کے لیے پروفیشنل کوٹیشن / تخمینہ بنائیں اور PDF ڈاؤن لوڈ کریں۔ ہر لائن:",
 "Valid until": "اس تاریخ تک درست",
 "⬇ Quotation PDF Download": "⬇ کوٹیشن PDF ڈاؤن لوڈ",
 "Generators · Security": "جنریٹرز · سیکیورٹی",
 "🔐 Password Generator": "🔐 پاس ورڈ جنریٹر",
-"Mazboot, mushkil password banayein — accounts ki hifazat ke liye. Password browser mein banta hai, kahin save nahi hota.": "مضبوط، مشکل پاس ورڈ بنائیں — اکاؤنٹس کی حفاظت کے لیے۔ پاس ورڈ براؤزر میں بنتا ہے، کہیں محفوظ نہیں ہوتا۔",
+"Create a strong, hard-to-guess password — to protect your accounts. The password is created in your browser and is never saved anywhere.": "مضبوط، مشکل پاس ورڈ بنائیں — اکاؤنٹس کی حفاظت کے لیے۔ پاس ورڈ براؤزر میں بنتا ہے، کہیں محفوظ نہیں ہوتا۔",
 "Length:": "لمبائی:",
 "Bare haroof (A-Z)": "بڑے حروف (A-Z)",
 "On": "آن",
@@ -788,27 +799,27 @@ window.__UR_TEXT = {
 "Viral Subtitle Studio": "وائرل سب ٹائٹل اسٹوڈیو",
 "Dubbing (Device Voices)": "ڈبنگ (Device Voices)",
 "Video Tools — Viral Subtitles & Dubbing (Device Voices)": "ویڈیو ٹولز — وائرل سب ٹائٹلز و ڈبنگ (Device Voices)",
-"Reels, Shorts aur TikTok ke liye wohi tool jo bari apps deti hain — ab CKL Tools par, bilkul free. Apni video yahan kholein, captions khud-ba-khud viral style mein ban jayenge, SRT / VTT file download ho jayegi, aur video ko doosri zuban mein dub kar ke sun bhi sakte hain.": "ریلز، شارٹس اور TikTok کے لیے وہی ٹول جو بڑی ایپس دیتی ہیں — اب CKL Tools پر، بالکل مفت۔ اپنی ویڈیو یہاں کھولیں، کیپشنز خود بخود وائرل اسٹائل میں بن جائیں گے، SRT / VTT فائل ڈاؤن لوڈ ہو جائے گی، اور ویڈیو کو دوسری زبان میں ڈب کر کے سن بھی سکتے ہیں۔",
+"The same tool the big apps offer for Reels, Shorts and TikTok — now on CKL Tools, completely free. Open your video here, captions will be created automatically in viral style, the SRT / VTT file will download, and you can also dub the video into another language and listen to it.": "ریلز، شارٹس اور TikTok کے لیے وہی ٹول جو بڑی ایپس دیتی ہیں — اب CKL Tools پر، بالکل مفت۔ اپنی ویڈیو یہاں کھولیں، کیپشنز خود بخود وائرل اسٹائل میں بن جائیں گے، SRT / VTT فائل ڈاؤن لوڈ ہو جائے گی، اور ویڈیو کو دوسری زبان میں ڈب کر کے سن بھی سکتے ہیں۔",
 "Video aap ke browser se bahar kahin upload nahi hoti": "ویڈیو آپ کے براؤزر سے باہر کہیں اپ لوڈ نہیں ہوتی",
 "— sab kuchh aap ke phone / computer par hi hota hai.": "— سب کچھ آپ کے فون / کمپیوٹر پر ہی ہوتا ہے۔",
-"Video Kholein": "ویڈیو کھولیں",
-"Apni reel / short yahan select karein — ya baghair video ke sirf script se captions bana kar try karein.": "اپنی ریل / شارٹ یہاں منتخب کریں — یا بغیر ویڈیو کے صرف اسکرپٹ سے کیپشنز بنا کر آزمائیں۔",
-"Script Likhein Ya Bolein": "اسکرپٹ لکھیں یا بولیں",
-"Video ki script paste karein, ya mic se bol kar live captions likhwayein (Chrome / Edge). Phir ek click mein timed captions tayyar.": "ویڈیو کی اسکرپٹ پیسٹ کریں، یا مائیک سے بول کر لائیو کیپشنز لکھوائیں (Chrome / Edge)۔ پھر ایک کلک میں ٹائم شدہ کیپشنز تیار۔",
+"Open Video": "ویڈیو کھولیں",
+"Select your reel / short here — or try creating captions from a script alone, without a video.": "اپنی ریل / شارٹ یہاں منتخب کریں — یا بغیر ویڈیو کے صرف اسکرپٹ سے کیپشنز بنا کر آزمائیں۔",
+"Write or Speak the Script": "اسکرپٹ لکھیں یا بولیں",
+"Paste the video script, or speak into the mic to dictate live captions (Chrome / Edge). Then get timed captions ready in one click.": "ویڈیو کی اسکرپٹ پیسٹ کریں، یا مائیک سے بول کر لائیو کیپشنز لکھوائیں (Chrome / Edge)۔ پھر ایک کلک میں ٹائم شدہ کیپشنز تیار۔",
 "Style · Download · Dub": "اسٹائل · ڈاؤن لوڈ · ڈب",
-"Viral style chunein, video par live preview dekhein, SRT / VTT download karein — aur doosri zuban mein dub sunayein.": "وائرل اسٹائل چنیں، ویڈیو پر لائیو پریویو دیکھیں، SRT / VTT ڈاؤن لوڈ کریں — اور دوسری زبان میں ڈب سنائیں۔",
+"Choose a viral style, see a live preview on the video, download SRT / VTT — and listen to a dub in another language.": "وائرل اسٹائل چنیں، ویڈیو پر لائیو پریویو دیکھیں، SRT / VTT ڈاؤن لوڈ کریں — اور دوسری زبان میں ڈب سنائیں۔",
 "AI Video · Viral Subtitles": "ویڈیو · وائرل سب ٹائٹلز",
 "🎬 Viral Subtitle Studio — Video Par Stylish Captions": "🎬 وائرل سب ٹائٹل اسٹوڈیو — ویڈیو پر اسٹائلش کیپشنز",
 "Hormozi-style bold captions, karaoke word-highlight, Urdu Nastaliq — jo style viral videos mein chalta hai. Captions video ki lambai ke hisab se khud timing par baith jate hain; har caption ki timing aur text aap baad mein bhi badal sakte hain.": "Hormozi اسٹائل بولڈ کیپشنز، کراوکی ورڈ ہائی لائٹ، اردو نستعلیق — جو اسٹائل وائرل ویڈیوز میں چلتا ہے۔ کیپشنز ویڈیو کی لمبائی کے حساب سے خود ٹائمنگ پر بیٹھ جاتے ہیں؛ ہر کیپشن کی ٹائمنگ اور متن آپ بعد میں بھی بدل سکتے ہیں۔",
-"1 · Apni video / audio chunein (MP4, MOV, MP3 — file browser mein hi rehti hai)": "1 · اپنی ویڈیو / آڈیو چنیں (MP4، MOV، MP3 — فائل براؤزر میں ہی رہتی ہے)",
-"Video yahan chalegi — file chunein ya yahan drag kar ke chhorein.": "ویڈیو یہاں چلے گی — فائل چنیں یا یہاں گھسیٹ کر چھوڑیں۔",
-"Baghair video ke bhi captions ban sakte hain.": "بغیر ویڈیو کے بھی کیپشنز بن سکتے ہیں۔",
-"Abhi koi video nahi — neeche wali demo script se captions bana kar style try kar lein.": "ابھی کوئی ویڈیو نہیں — نیچے والی ڈیمو اسکرپٹ سے کیپشنز بنا کر اسٹائل آزما لیں۔",
+"1 · Choose your video / audio (MP4, MOV, MP3 — file stays in the browser)": "1 · اپنی ویڈیو / آڈیو چنیں (MP4، MOV، MP3 — فائل براؤزر میں ہی رہتی ہے)",
+"Your video will play here — choose a file or drag and drop it here.": "ویڈیو یہاں چلے گی — فائل چنیں یا یہاں گھسیٹ کر چھوڑیں۔",
+"Captions can be created even without a video.": "بغیر ویڈیو کے بھی کیپشنز بن سکتے ہیں۔",
+"No video yet — create captions from the demo script below and try the style.": "ابھی کوئی ویڈیو نہیں — نیچے والی ڈیمو اسکرپٹ سے کیپشنز بنا کر اسٹائل آزما لیں۔",
 "Captions": "کیپشنز",
 "Total words": "کل الفاظ",
-"Video / andaaza lambai": "ویڈیو / اندازاً لمبائی",
+"Video / estimated length": "ویڈیو / اندازاً لمبائی",
 "Style": "اسٹائل",
-"2 · Video ki zuban": "2 · ویڈیو کی زبان",
+"2 · Video language": "2 · ویڈیو کی زبان",
 "Urdu (Pakistan)": "اردو (پاکستان)",
 "English (US)": "انگریزی (امریکہ)",
 "English (UK)": "انگریزی (برطانیہ)",
@@ -827,14 +838,14 @@ window.__UR_TEXT = {
 "Korean": "کوریائی",
 "Indonesian": "انڈونیشیائی",
 "Malay": "مالے",
-"Ek caption mein alfaaz": "ایک کیپشن میں الفاظ",
+"Words in one caption": "ایک کیپشن میں الفاظ",
 "3 — tez viral": "3 — تیز وائرل",
 "4 — viral (best)": "4 — وائرل (بہترین)",
 "6 — aaram se": "6 — آرام سے",
 "8 — lambi lines": "8 — لمبی لائنیں",
-"3 · Video ki script / boli hui baat yahan likhein ya paste karein": "3 · ویڈیو کی اسکرپٹ / بولی ہوئی بات یہاں لکھیں یا پیسٹ کریں",
-"🎤 Bol Kar Live Captions": "🎤 بول کر لائیو کیپشنز",
-"Script Saaf Karein": "اسکرپٹ صاف کریں",
+"3 · Write or paste the video script / spoken words here": "3 · ویڈیو کی اسکرپٹ / بولی ہوئی بات یہاں لکھیں یا پیسٹ کریں",
+"🎤 Live Captions by Speaking": "🎤 بول کر لائیو کیپشنز",
+"Clear Script": "اسکرپٹ صاف کریں",
 "Caption style": "کیپشن اسٹائل",
 "🔥 Hormozi — Bold Yellow": "🔥 Hormozi — بولڈ پیلا",
 "🎤 Karaoke — Green Highlight": "🎤 کراوکی — سبز ہائی لائٹ",
@@ -846,17 +857,17 @@ window.__UR_TEXT = {
 "Beech mein": "درمیان میں",
 "Upar": "اوپر",
 "Font size:": "فونٹ سائز:",
-"✨ Captions Banayein — Timing Ke Saath": "✨ کیپشنز بنائیں — ٹائمنگ کے ساتھ",
-"Captions — timing (seconds) aur text badal sakte hain, ▶ se video wahan se chalegi": "کیپشنز — ٹائمنگ (سیکنڈ) اور متن بدل سکتے ہیں، ▶ سے ویڈیو وہاں سے چلے گی",
-"Abhi captions nahi bane — upar wala button dabayein.": "ابھی کیپشنز نہیں بنے — اوپر والا بٹن دبائیں۔",
+"✨ Generate Captions — With Timing": "✨ کیپشنز بنائیں — ٹائمنگ کے ساتھ",
+"Captions — you can change timing (seconds) and text, ▶ will play the video from there": "کیپشنز — ٹائمنگ (سیکنڈ) اور متن بدل سکتے ہیں، ▶ سے ویڈیو وہاں سے چلے گی",
+"No captions have been created yet — press the button above.": "ابھی کیپشنز نہیں بنے — اوپر والا بٹن دبائیں۔",
 "⬇ SRT Download": "⬇ SRT ڈاؤن لوڈ",
 "⬇ VTT Download": "⬇ VTT ڈاؤن لوڈ",
-"Captions Copy Karein": "کیپشنز کاپی کریں",
-"SRT file YouTube, Facebook, TikTok aur CapCut / Premiere mein seedha upload hoti hai — captions video par chipke hue nazar aayenge. Video ke andar captions hamesha ke liye burn karwana ho ya poori video edit karwani ho, to neeche Dubbing wale hisse mein WhatsApp par rabta kar lein — CKL team kar degi.": "SRT فائل YouTube، Facebook، TikTok اور CapCut / Premiere میں سیدھی اپ لوڈ ہوتی ہے — کیپشنز ویڈیو پر چپکے ہوئے نظر آئیں گے۔ ویڈیو کے اندر کیپشنز ہمیشہ کے لیے برن کروانا ہو یا پوری ویڈیو ایڈٹ کروانی ہو، تو نیچے ڈبنگ والے حصے میں WhatsApp پر رابطہ کر لیں — CKL ٹیم کر دے گی۔",
+"Copy Captions": "کیپشنز کاپی کریں",
+"The SRT file uploads directly to YouTube, Facebook, TikTok and CapCut / Premiere — captions will appear stuck on the video. If you want captions burned permanently into the video or the whole video edited, contact us on WhatsApp in the Dubbing section below — the CKL team will do it.": "SRT فائل YouTube، Facebook، TikTok اور CapCut / Premiere میں سیدھی اپ لوڈ ہوتی ہے — کیپشنز ویڈیو پر چپکے ہوئے نظر آئیں گے۔ ویڈیو کے اندر کیپشنز ہمیشہ کے لیے برن کروانا ہو یا پوری ویڈیو ایڈٹ کروانی ہو، تو نیچے ڈبنگ والے حصے میں WhatsApp پر رابطہ کر لیں — CKL ٹیم کر دے گی۔",
 "AI Video · Dubbing (Device Voices)": "ویڈیو · ڈبنگ (Device Voices)",
-"🗣️ Dubbing (Device Voices) — Apni Video Doosri Zuban Mein Sunayein": "🗣️ ڈبنگ (Device Voices) — اپنی ویڈیو دوسری زبان میں سنائیں",
+"🗣️ Dubbing (Device Voices) — Hear Your Video in Another Language": "🗣️ ڈبنگ (Device Voices) — اپنی ویڈیو دوسری زبان میں سنائیں",
 "Ek hi video, kai zubanein — Urdu video ko English, Arabic, Hindi ya kisi aur zuban mein dub kar ke sunayein. Dubbing aap ke device ki apni awazon (voices) se hoti hai, is liye jo zubanein aap ke phone / computer mein mojood hain, wohi yahan nazar aayengi — zyada tar devices par 30–50+ zubanein mil jati hain. Script ka tarjuma Google Translate se ek click mein khul jata hai; tarjuma yahan paste karein aur dub chala dein.": "ایک ہی ویڈیو، کئی زبانیں — اردو ویڈیو کو انگریزی، عربی، ہندی یا کسی اور زبان میں ڈب کر کے سنائیں۔ ڈبنگ آپ کے آلے کی اپنی آوازوں سے ہوتی ہے، اس لیے جو زبانیں آپ کے فون / کمپیوٹر میں موجود ہیں، وہی یہاں نظر آئیں گی — زیادہ تر آلات پر 30–50+ زبانیں مل جاتی ہیں۔ اسکرپٹ کا ترجمہ Google Translate سے ایک کلک میں کھل جاتا ہے؛ ترجمہ یہاں پیسٹ کریں اور ڈب چلا دیں۔",
-"Dubbing ki zuban (target language)": "ڈبنگ کی زبان (ہدف زبان)",
+"Dubbing language (target language)": "ڈبنگ کی زبان (ہدف زبان)",
 "Telugu": "تیلگو",
 "Tamil": "تامل",
 "Marathi": "مراٹھی",
@@ -887,16 +898,16 @@ window.__UR_TEXT = {
 "Burmese": "برمی",
 "Amharic": "امہاری",
 "Hausa": "ہاؤسا",
-"Awaz (voice) — is zuban ki available awazein": "آواز (voice) — اس زبان کی دستیاب آوازیں",
-"Awaz ki raftaar:": "آواز کی رفتار:",
-"Awaz ka lehja (pitch):": "آواز کا لہجہ (pitch):",
-"Dubbing ki script — tarjuma shuda text yahan paste karein": "ڈبنگ کی اسکرپٹ — ترجمہ شدہ متن یہاں پیسٹ کریں",
-"⬆ Captions Wala Text Yahan Layein": "⬆ کیپشنز والا متن یہاں لائیں",
-"🌐 Script Ka Tarjuma — Google Translate Kholein ↗": "🌐 اسکرپٹ کا ترجمہ — Google Translate کھولیں ↗",
-"▶ Dub Play Karein — Video Ke Saath": "▶ ڈب چلائیں — ویڈیو کے ساتھ",
-"🔊 Sirf Awaz Sunayein": "🔊 صرف آواز سنائیں",
+"Voice — available voices for this language": "آواز (voice) — اس زبان کی دستیاب آوازیں",
+"Voice speed:": "آواز کی رفتار:",
+"Voice tone (pitch):": "آواز کا لہجہ (pitch):",
+"Dubbing script — paste the translated text here": "ڈبنگ کی اسکرپٹ — ترجمہ شدہ متن یہاں پیسٹ کریں",
+"⬆ Bring the Caption Text Here": "⬆ کیپشنز والا متن یہاں لائیں",
+"🌐 Translate the Script — Open Google Translate ↗": "🌐 اسکرپٹ کا ترجمہ — Google Translate کھولیں ↗",
+"▶ Play Dub — With Video": "▶ ڈب چلائیں — ویڈیو کے ساتھ",
+"🔊 Play Voice Only": "🔊 صرف آواز سنائیں",
 "⏹ Stop": "⏹ روکیں",
-"Dub Play mein asal video ki awaz band (mute) ho jati hai aur har caption ke waqt par nayi zuban ki awaz bolti hai — bilkul dubbing ki tarah. Ye preview aap ke device ki awaz hai; studio-quality dubbed video file (natural AI awaz, captions burn ke saath, ready-to-upload MP4) chahiye to CKL se banwa lein:": "ڈب چلانے میں اصل ویڈیو کی آواز بند (mute) ہو جاتی ہے اور ہر کیپشن کے وقت پر نئی زبان کی آواز بولتی ہے — بالکل ڈبنگ کی طرح۔ یہ پریویو آپ کے آلے کی آواز ہے؛ اسٹوڈیو کوالٹی ڈب شدہ ویڈیو فائل (قدرتی AI آواز، کیپشنز برن کے ساتھ، اپ لوڈ کے لیے تیار MP4) چاہیے تو CKL سے بنوا لیں:",
+"In Dub Play, the original video's audio is muted and the new language's voice speaks at each caption's time — just like dubbing. This preview uses your device's voice; if you want a studio-quality dubbed video file (natural AI voice, with burned-in captions, ready-to-upload MP4), get it made by CKL:": "ڈب چلانے میں اصل ویڈیو کی آواز بند (mute) ہو جاتی ہے اور ہر کیپشن کے وقت پر نئی زبان کی آواز بولتی ہے — بالکل ڈبنگ کی طرح۔ یہ پریویو آپ کے آلے کی آواز ہے؛ اسٹوڈیو کوالٹی ڈب شدہ ویڈیو فائل (قدرتی AI آواز، کیپشنز برن کے ساتھ، اپ لوڈ کے لیے تیار MP4) چاہیے تو CKL سے بنوا لیں:",
 "💬 WhatsApp — Dubbing & Subtitles Karwayein": "💬 WhatsApp — ڈبنگ و سب ٹائٹلز کروائیں",
 "📣 Video Editing & SMM Packages Dekhein": "📣 ویڈیو ایڈیٹنگ و SMM پیکجز دیکھیں",
 "🇵🇰 Pakistan": "🇵🇰 پاکستان",
@@ -904,10 +915,10 @@ window.__UR_TEXT = {
 "🇺🇸 United States": "🇺🇸 امریکہ",
 "🇨🇳 China": "🇨🇳 چین",
 "🇯🇵 Japan": "🇯🇵 جاپان",
-"Country Tools — Har Country, Apni Language": "ملکی ٹولز — ہر ملک، اپنی زبان",
-"Har country ka apna alag section — us country ke apne mashhoor tools, usi country ki language mein: Pakistan (اردو), United Kingdom (English), United States (English), China (中文), Japan (日本語).": "ہر ملک کا اپنا الگ سیکشن — اس ملک کے اپنے مشہور ٹولز، اسی ملک کی زبان میں: پاکستان (اردو)، برطانیہ (انگریزی)، امریکہ (انگریزی)، چین (中文)، جاپان (日本語)۔",
+"Country Tools — Every Country, Its Own Language": "ملکی ٹولز — ہر ملک، اپنی زبان",
+"Each country has its own separate section — that country's own popular tools, in that country's language: Pakistan (اردو), United Kingdom (English), United States (English), China (中文), Japan (日本語).": "ہر ملک کا اپنا الگ سیکشن — اس ملک کے اپنے مشہور ٹولز، اسی ملک کی زبان میں: پاکستان (اردو)، برطانیہ (انگریزی)، امریکہ (انگریزی)، چین (中文)، جاپان (日本語)۔",
 "Pakistan — Urdu Tools": "پاکستان — اردو ٹولز",
-"💡 Bijli Bill Calculator — بجلی بل کیلکولیٹر": "💡 بجلی بل کیلکولیٹر",
+"💡 Electricity Bill Calculator": "💡 بجلی بل کیلکولیٹر",
 "Units likhein — NEPRA slabs ke mutabiq andaza bill nikal ayega (base tariff — NEPRA S.R.O. 279(I)/2026, effective 1 Jan 2026). Asal bill mein FPA, company ke charges aur late surcharge se farq ho sakta hai.": "یونٹس لکھیں — NEPRA سلیبز کے مطابق اندازاً بل نکل آئے گا (بنیادی ٹیرف — نیپرا S.R.O. 279(I)/2026، یکم جنوری 2026 سے نافذ)۔ اصل بل میں FPA، کمپنی کے چارجز اور لیٹ سرچارج سے فرق ہو سکتا ہے۔",
 "Units (kWh) استعمال شدہ": "استعمال شدہ یونٹس (kWh)",
 "Consumer type": "صارف کی قسم",
@@ -929,10 +940,10 @@ window.__UR_TEXT = {
 "Ye PTA ke mashhoor published slabs par mabni andaza hai — asal tax hamesha PTA DIRBS (dirbs.pta.gov.pk) par apne IMEI se confirm karein, kyunke slabs waqt ke saath badal sakte hain.": "یہ PTA کے مشہور شائع شدہ سلیبز پر مبنی اندازہ ہے — اصل ٹیکس ہمیشہ PTA DIRBS (dirbs.pta.gov.pk) پر اپنے IMEI سے تصدیق کریں، کیونکہ سلیبز وقت کے ساتھ بدل سکتے ہیں۔",
 "📸 Daraz / Shopify Product Photo Kit": "📸 Daraz / Shopify پروڈکٹ فوٹو کٹ",
 "Ek click mein product photo tayyar: background saaf + 800×800 size + compress — Daraz aur Shopify listing ke liye perfect.": "ایک کلک میں پروڈکٹ فوٹو تیار: بیک گراؤنڈ صاف + 800×800 سائز + کمپریس — Daraz اور Shopify لسٹنگ کے لیے بہترین۔",
-"Product photo chunein": "پروڈکٹ فوٹو چنیں",
-"Photo Tayyar Karein": "فوٹو تیار کریں",
+"Choose a product photo": "پروڈکٹ فوٹو چنیں",
+"Prepare Photo": "فوٹو تیار کریں",
 "⬇ 800×800 Download": "⬇ 800×800 ڈاؤن لوڈ",
-"Safed / halke background wali photos par sab se behtar kaam karta hai.": "سفید / ہلکے بیک گراؤنڈ والی تصاویر پر سب سے بہتر کام کرتا ہے۔",
+"Works best on photos with white / light backgrounds.": "سفید / ہلکے بیک گراؤنڈ والی تصاویر پر سب سے بہتر کام کرتا ہے۔",
 "Electricity duty (1.5%) + TV fee (Rs 35)": "بجلی ڈیوٹی (1.5%) + TV فیس (35 روپے)",
 "$10/month": "$10/مہینہ",
 "0 min": "0 منٹ",
@@ -1020,13 +1031,13 @@ window.__UR_TEXT = {
 "SchoolDesk — Live Demo": "SchoolDesk — لائیو ڈیمو",
 "CareFlow — Live Demo": "CareFlow — لائیو ڈیمو",
 "Business Software — Salon, Restaurant, Gym, School & Hospital": "کاروباری سافٹ ویئر — سیلون، ریستوراں، جم، سکول و ہسپتال",
-"Rozana ke businesses ke liye ready-made software —": "روزانہ کے کاروباروں کے لیے تیار سافٹ ویئر —",
+"Ready-made software for everyday businesses —": "روزانہ کے کاروباروں کے لیے تیار سافٹ ویئر —",
 "registration bilkul free": "رجسٹریشن بالکل مفت",
-", pehle": "، پہلے",
+", first": "، پہلے",
 "14 din ka free trial": "14 دن کا مفت ٹرائل",
-", phir chhota sa monthly plan. Har software phone aur laptop dono par chalta hai.": "، پھر چھوٹا سا ماہانہ پلان۔ ہر سافٹ ویئر فون اور لیپ ٹاپ دونوں پر چلتا ہے۔",
-"Neeche har software ka live demo isi website ke andar chal raha hai": "نیچے ہر سافٹ ویئر کا لائیو ڈیمو اسی ویب سائٹ کے اندر چل رہا ہے",
-"— booking, queue, orders, kitchen display, check-in, attendance, fees aur billing khud try kar ke dekhein. Plans:": "— بکنگ، قطار، آرڈرز، کچن ڈسپلے، چیک ان، حاضری، فیسیں اور بلنگ خود آزما کر دیکھیں۔ پلانز:",
+", then a small monthly plan. Every software runs on both phone and laptop.": "، پھر چھوٹا سا ماہانہ پلان۔ ہر سافٹ ویئر فون اور لیپ ٹاپ دونوں پر چلتا ہے۔",
+"Below, a live demo of every software is running inside this website": "نیچے ہر سافٹ ویئر کا لائیو ڈیمو اسی ویب سائٹ کے اندر چل رہا ہے",
+"— try booking, queue, orders, kitchen display, check-in, attendance, fees and billing yourself. Plans:": "— بکنگ، قطار، آرڈرز، کچن ڈسپلے، چیک ان، حاضری، فیسیں اور بلنگ خود آزما کر دیکھیں۔ پلانز:",
 "Starter Rs 2,000/month": "اسٹارٹر 2,000 روپے/مہینہ",
 "Standard Rs 2,999/month": "اسٹینڈرڈ 2,999 روپے/مہینہ",
 "· UK / USA": "· برطانیہ / امریکہ",
@@ -1035,53 +1046,53 @@ window.__UR_TEXT = {
 "Neeche saare demos ki prices isi currency mein badal jayengi — rates wahi jo Currency Converter ke hain: 1 USD = PKR 276.27 · 1 GBP = PKR 359.88.": "نیچے سارے ڈیموز کی قیمتیں اسی کرنسی میں بدل جائیں گی — ریٹس وہی جو کرنسی کنورٹر کے ہیں: 1 USD = PKR 276.27 · 1 GBP = PKR 359.88۔",
 "SalonBook — Salon Booking": "SalonBook — سیلون بکنگ",
 "Salon Booking Software — SalonBook": "سیلون بکنگ سافٹ ویئر — SalonBook",
-"Salon ke rush ka hal: customers advance mein online booking karein — kis time kis ka number aayega, pehle se tay ho jata hai.": "سیلون کے رش کا حل: گاہک پیشگی آن لائن بکنگ کریں — کس وقت کس کا نمبر آئے گا، پہلے سے طے ہو جاتا ہے۔",
-"Service, barber, date aur time slot chun kar booking — token number foran milta hai": "سروس، حجام، تاریخ اور وقت کا سلاٹ چن کر بکنگ — ٹوکن نمبر فوراً ملتا ہے",
+"Solution to salon rush: customers book online in advance — whose turn comes at what time is decided beforehand.": "سیلون کے رش کا حل: گاہک پیشگی آن لائن بکنگ کریں — کس وقت کس کا نمبر آئے گا، پہلے سے طے ہو جاتا ہے۔",
+"Book by choosing a service, barber, date and time slot — get your token number instantly": "سروس، حجام، تاریخ اور وقت کا سلاٹ چن کر بکنگ — ٹوکن نمبر فوراً ملتا ہے",
 "Live queue: waiting · in chair · done — rush khatam": "لائیو قطار: انتظار · کرسی پر · مکمل — رش ختم",
-"Services, prices, barbers aur customers ka poora record": "سروسز، قیمتوں، حجاموں اور گاہکوں کا پورا ریکارڈ",
-"Roz ki bookings aur kamai ka saaf dashboard": "روز کی بکنگز اور کمائی کا صاف ڈیش بورڈ",
+"A complete record of services, prices, barbers and customers": "سروسز، قیمتوں، حجاموں اور گاہکوں کا پورا ریکارڈ",
+"Clear dashboard of daily bookings and earnings": "روز کی بکنگز اور کمائی کا صاف ڈیش بورڈ",
 "RestoFlow — Restaurant Automation": "RestoFlow — ریستوراں آٹومیشن",
 "Restaurant Automation Software — RestoFlow": "ریستوراں آٹومیشن سافٹ ویئر — RestoFlow",
-"Poora restaurant automation par: table booking se lekar kitchen order aur billing tak — sab ek hi jagah.": "پورا ریستوراں آٹومیشن پر: ٹیبل بکنگ سے لے کر کچن آرڈر اور بلنگ تک — سب ایک ہی جگہ۔",
-"Table booking aur order management ek screen par": "ٹیبل بکنگ اور آرڈر مینجمنٹ ایک اسکرین پر",
-"Kitchen display — order seedha kitchen mein, galti khatam": "کچن ڈسپلے — آرڈر سیدھا کچن میں، غلطی ختم",
-"Billing aur receipts — roz ki sale ka hisaab khud tayyar": "بلنگ اور رسیدیں — روز کی فروخت کا حساب خود تیار",
-"Menu, items aur rates kabhi bhi badlein": "مینیو، آئٹمز اور ریٹس کبھی بھی بدلیں",
+"Entire restaurant on automation: from table booking to kitchen orders and billing — everything in one place.": "پورا ریستوراں آٹومیشن پر: ٹیبل بکنگ سے لے کر کچن آرڈر اور بلنگ تک — سب ایک ہی جگہ۔",
+"Table booking and order management on one screen": "ٹیبل بکنگ اور آرڈر مینجمنٹ ایک اسکرین پر",
+"Kitchen display — orders go straight to the kitchen, mistakes end": "کچن ڈسپلے — آرڈر سیدھا کچن میں، غلطی ختم",
+"Billing and receipts — daily sales account prepared automatically": "بلنگ اور رسیدیں — روز کی فروخت کا حساب خود تیار",
+"Change the menu, items and rates anytime": "مینیو، آئٹمز اور ریٹس کبھی بھی بدلیں",
 "GymDesk — Gym Management": "GymDesk — جم مینجمنٹ",
 "Gym Management Software — GymDesk": "جم مینجمنٹ سافٹ ویئر — GymDesk",
-"Members, hazri aur fees ka poora nizam — gym owner ke liye roz ka sir-dard khatam.": "ممبرز، حاضری اور فیسوں کا پورا نظام — جم مالک کے لیے روز کا دردِ سر ختم۔",
-"Members aur membership plans ka record": "ممبرز اور ممبرشپ پلانز کا ریکارڈ",
+"A complete system for members, attendance and fees — the gym owner's daily headache ends.": "ممبرز، حاضری اور فیسوں کا پورا نظام — جم مالک کے لیے روز کا دردِ سر ختم۔",
+"Record of members and membership plans": "ممبرز اور ممبرشپ پلانز کا ریکارڈ",
 "Rozana hazri (attendance) — QR / PIN check-in": "روزانہ حاضری — QR / PIN چیک ان",
 "Fee due par member ko WhatsApp reminder": "فیس واجب ہونے پر ممبر کو WhatsApp یاد دہانی",
-"Trainers, batches aur income reports": "ٹرینرز، بیچز اور آمدنی رپورٹس",
+"Trainers, batches and income reports": "ٹرینرز، بیچز اور آمدنی رپورٹس",
 "SchoolDesk — School Management": "SchoolDesk — سکول مینجمنٹ",
 "School Management Software — SchoolDesk": "سکول مینجمنٹ سافٹ ویئر — SchoolDesk",
-"Students, hazri sheets, fees aur results — school ka poora record ek software mein.": "طلبہ، حاضری شیٹس، فیسیں اور نتائج — سکول کا پورا ریکارڈ ایک سافٹ ویئر میں۔",
-"Rozana hazri sheets (Present / Absent) aur monthly attendance report": "روزانہ حاضری شیٹس (حاضر / غیر حاضر) اور ماہانہ حاضری رپورٹ",
+"Students, attendance sheets, fees and results — the school's complete record in one software.": "طلبہ، حاضری شیٹس، فیسیں اور نتائج — سکول کا پورا ریکارڈ ایک سافٹ ویئر میں۔",
+"Daily attendance sheets (Present / Absent) and monthly attendance report": "روزانہ حاضری شیٹس (حاضر / غیر حاضر) اور ماہانہ حاضری رپورٹ",
 "Students ka record — class, roll number, parent ka phone": "طلبہ کا ریکارڈ — کلاس، رول نمبر، والدین کا فون",
 "Fee management — Paid / Due / Overdue, parent ko WhatsApp reminder": "فیس مینجمنٹ — ادا / واجب / زائد المیعاد، والدین کو WhatsApp یاد دہانی",
-"Exams, results aur downloadable report cards · timetable · notices": "امتحانات، نتائج اور ڈاؤن لوڈ کے قابل رپورٹ کارڈز · ٹائم ٹیبل · نوٹس",
+"Exams, results and downloadable report cards · timetable · notices": "امتحانات، نتائج اور ڈاؤن لوڈ کے قابل رپورٹ کارڈز · ٹائم ٹیبل · نوٹس",
 "CareFlow — Hospital & Clinic": "CareFlow — ہسپتال و کلینک",
 "Hospital / Clinic Software — CareFlow": "ہسپتال / کلینک سافٹ ویئر — CareFlow",
 "Clinic ki OPD asaan: mareez advance booking kare, token number mile — intezar ki line khatam.": "کلینک کی OPD آسان: مریض پیشگی بکنگ کرے، ٹوکن نمبر ملے — انتظار کی لائن ختم۔",
-"Doctor, date aur time slot chun kar appointment — token number (maslan A-04)": "ڈاکٹر، تاریخ اور وقت کا سلاٹ چن کر اپائنٹمنٹ — ٹوکن نمبر (مثلاً A-04)",
-"Live OPD queue aur patient records": "لائیو OPD قطار اور مریضوں کے ریکارڈ",
-"Prescription likhna aur billing (consultation + tests, auto total)": "نسخہ لکھنا اور بلنگ (مشورہ + ٹیسٹ، خودکار کل)",
-"Pharmacy stock — low-stock alert aur daily OPD report": "فارمیسی اسٹاک — کم اسٹاک الرٹ اور روزانہ OPD رپورٹ",
+"Book an appointment by choosing a doctor, date and time slot — token number (e.g. A-04)": "ڈاکٹر، تاریخ اور وقت کا سلاٹ چن کر اپائنٹمنٹ — ٹوکن نمبر (مثلاً A-04)",
+"Live OPD queue and patient records": "لائیو OPD قطار اور مریضوں کے ریکارڈ",
+"Writing prescriptions and billing (consultation + tests, auto total)": "نسخہ لکھنا اور بلنگ (مشورہ + ٹیسٹ، خودکار کل)",
+"Pharmacy stock — low-stock alerts and a daily OPD report": "فارمیسی اسٹاک — کم اسٹاک الرٹ اور روزانہ OPD رپورٹ",
 "Free Registration": "مفت رجسٹریشن",
-"Free Trial — WhatsApp par register karein": "مفت ٹرائل — WhatsApp پر رجسٹر کریں",
-"⚠ Ye LIVE DEMO hain — sample data ke saath": "⚠ یہ لائیو ڈیمو ہیں — نمونہ ڈیٹا کے ساتھ",
-"Yahan koi account nahi banta, koi sign-in nahi hai, aur aap ka data save nahi hota. Jo kuch type karein wo sirf try karne ke liye hai — page band ya refresh karne par sab reset ho jata hai. Asal software ke liye WhatsApp par free trial register karein.": "یہاں کوئی اکاؤنٹ نہیں بنتا، کوئی سائن ان نہیں ہے، اور آپ کا ڈیٹا محفوظ نہیں ہوتا۔ جو کچھ لکھیں وہ صرف آزمانے کے لیے ہے — صفحہ بند یا ریفریش کرنے پر سب ری سیٹ ہو جاتا ہے۔ اصل سافٹ ویئر کے لیے WhatsApp پر مفت ٹرائل رجسٹر کریں۔",
+"Free Trial — register on WhatsApp": "مفت ٹرائل — WhatsApp پر رجسٹر کریں",
+"⚠ These are LIVE DEMOs — with sample data": "⚠ یہ لائیو ڈیمو ہیں — نمونہ ڈیٹا کے ساتھ",
+"No account is created here, there is no sign-in, and your data is not saved. Whatever you type is only for trying it out — closing or refreshing the page resets everything. For the real software, register for a free trial on WhatsApp.": "یہاں کوئی اکاؤنٹ نہیں بنتا، کوئی سائن ان نہیں ہے، اور آپ کا ڈیٹا محفوظ نہیں ہوتا۔ جو کچھ لکھیں وہ صرف آزمانے کے لیے ہے — صفحہ بند یا ریفریش کرنے پر سب ری سیٹ ہو جاتا ہے۔ اصل سافٹ ویئر کے لیے WhatsApp پر مفت ٹرائل رجسٹر کریں۔",
 "LIVE DEMO — Sample Data": "لائیو ڈیمو — نمونہ ڈیٹا",
-"Ye LIVE DEMO hai — sample data ke saath.": "یہ لائیو ڈیمو ہے — نمونہ ڈیٹا کے ساتھ۔",
-"Yahan koi account nahi banta, koi sign-in nahi hai aur aap ka data save nahi hota. Jo kuch type karein wo sirf try karne ke liye hai — asal data yahan mat likhein.": "یہاں کوئی اکاؤنٹ نہیں بنتا، کوئی سائن ان نہیں ہے اور آپ کا ڈیٹا محفوظ نہیں ہوتا۔ جو کچھ لکھیں وہ صرف آزمانے کے لیے ہے — اصل ڈیٹا یہاں مت لکھیں۔",
+"This is a LIVE DEMO — with sample data.": "یہ لائیو ڈیمو ہے — نمونہ ڈیٹا کے ساتھ۔",
+"No account is created here, there is no sign-in, and your data is not saved. Anything you type is only for trying it out — do not enter real data here.": "یہاں کوئی اکاؤنٹ نہیں بنتا، کوئی سائن ان نہیں ہے اور آپ کا ڈیٹا محفوظ نہیں ہوتا۔ جو کچھ لکھیں وہ صرف آزمانے کے لیے ہے — اصل ڈیٹا یہاں مت لکھیں۔",
 "↺ Reset demo": "↺ ڈیمو ری سیٹ کریں",
-"Upar har software ka live demo isi website mein chala kar dekhein. Ye sirf sample data ke saath demo hai — yahan koi account nahi banta aur data save nahi hota. Pasand aaye to WhatsApp par message karein, hum aap ka 14-day free trial activate kar denge. Pasand na aaye to koi charges nahi.": "اوپر ہر سافٹ ویئر کا لائیو ڈیمو اسی ویب سائٹ میں چلا کر دیکھیں۔ یہ صرف نمونہ ڈیٹا کے ساتھ ڈیمو ہے — یہاں کوئی اکاؤنٹ نہیں بنتا اور ڈیٹا محفوظ نہیں ہوتا۔ پسند آئے تو WhatsApp پر پیغام کریں، ہم آپ کا 14 دن کا مفت ٹرائل فعال کر دیں گے۔ پسند نہ آئے تو کوئی چارجز نہیں۔",
+"Try the live demo of each software above, right here on this website. This is only a demo with sample data — no account is created here and no data is saved. If you like it, message us on WhatsApp and we will activate your 14-day free trial. If you don't like it, there are no charges.": "اوپر ہر سافٹ ویئر کا لائیو ڈیمو اسی ویب سائٹ میں چلا کر دیکھیں۔ یہ صرف نمونہ ڈیٹا کے ساتھ ڈیمو ہے — یہاں کوئی اکاؤنٹ نہیں بنتا اور ڈیٹا محفوظ نہیں ہوتا۔ پسند آئے تو WhatsApp پر پیغام کریں، ہم آپ کا 14 دن کا مفت ٹرائل فعال کر دیں گے۔ پسند نہ آئے تو کوئی چارجز نہیں۔",
 "14-Day Free Trial": "14 دن کا مفت ٹرائل",
 "Free Demo on WhatsApp": "WhatsApp پر مفت ڈیمو",
-"▶ Live Demo Yahan Chalayein": "▶ لائیو ڈیمو یہاں چلائیں",
+"▶ Run the Live Demo Here": "▶ لائیو ڈیمو یہاں چلائیں",
 "Live Demo": "لائیو ڈیمو",
-"Booking bana kar dekhein — token number foran milega aur live queue mein nazar aayega. Queue mein status badlein: Waiting → In Chair → Done.": "بکنگ بنا کر دیکھیں — ٹوکن نمبر فوراً ملے گا اور لائیو قطار میں نظر آئے گا۔ قطار میں حالت بدلیں: انتظار → کرسی پر → مکمل۔",
+"Try creating a booking — you'll get a token number instantly and it will appear in the live queue. Change the status in the queue: Waiting → In Chair → Done.": "بکنگ بنا کر دیکھیں — ٹوکن نمبر فوراً ملے گا اور لائیو قطار میں نظر آئے گا۔ قطار میں حالت بدلیں: انتظار → کرسی پر → مکمل۔",
 "✂️ New Booking": "✂️ نئی بکنگ",
 "Customer name": "گاہک کا نام",
 "Customer phone (WhatsApp number)": "گاہک کا فون (WhatsApp نمبر)",
@@ -1090,7 +1101,7 @@ window.__UR_TEXT = {
 "Any": "کوئی بھی",
 "Date": "تاریخ",
 "Time slot": "وقت کا سلاٹ",
-"Book Karein — Token Lein": "بکنگ کریں — ٹوکن لیں",
+"Book — Get a Token": "بکنگ کریں — ٹوکن لیں",
 "🪑 Aaj ki Live Queue": "🪑 آج کی لائیو قطار",
 "Aaj ki kamai (Done bookings)": "آج کی کمائی (مکمل بکنگز)",
 "Total Bookings": "کل بکنگز",
@@ -1098,9 +1109,9 @@ window.__UR_TEXT = {
 "In Chair": "کرسی پر",
 "Done": "مکمل",
 "SalonBook ka 14-Day Free Trial — WhatsApp": "SalonBook کا 14 دن کا مفت ٹرائل — WhatsApp",
-"Table ke liye order lagayein — order seedha Kitchen Display par jayega. Har order": "ٹیبل کے لیے آرڈر لگائیں — آرڈر سیدھا کچن ڈسپلے پر جائے گا۔ ہر آرڈر",
+"Place an order for the table — the order will go straight to the Kitchen Display. Every order": "ٹیبل کے لیے آرڈر لگائیں — آرڈر سیدھا کچن ڈسپلے پر جائے گا۔ ہر آرڈر",
 "New": "نیا",
-"status se shuru hota hai, phir flow: New → Preparing → Ready → Served (dine-in) / Delivered (takeaway · delivery). Bill mein Subtotal + Tax + Total khud ban jata hai — tax rate neeche form se badal sakte hain. Neeche table reservation aur aaj ki daily sales report bhi hai.": "حالت سے شروع ہوتا ہے، پھر بہاؤ: نیا → تیاری جاری → تیار → پیش (ڈائن ان) / ڈیلیور (ٹیک اوے · ڈیلیوری)۔ بل میں ذیلی کل + ٹیکس + کل خود بن جاتا ہے — ٹیکس شرح نیچے فارم سے بدل سکتے ہیں۔ نیچے ٹیبل ریزرویشن اور آج کی روزانہ فروخت رپورٹ بھی ہے۔",
+"starts with the status, then the flow: New → Preparing → Ready → Served (dine-in) / Delivered (takeaway · delivery). The bill automatically adds up Subtotal + Tax + Total — you can change the tax rate from the form below. Below there are also table reservations and today's daily sales report.": "حالت سے شروع ہوتا ہے، پھر بہاؤ: نیا → تیاری جاری → تیار → پیش (ڈائن ان) / ڈیلیور (ٹیک اوے · ڈیلیوری)۔ بل میں ذیلی کل + ٹیکس + کل خود بن جاتا ہے — ٹیکس شرح نیچے فارم سے بدل سکتے ہیں۔ نیچے ٹیبل ریزرویشن اور آج کی روزانہ فروخت رپورٹ بھی ہے۔",
 "🧾 New Order": "🧾 نیا آرڈر",
 "Table / Order type": "ٹیبل / آرڈر کی قسم",
 "Takeaway": "ٹیک اوے",
@@ -1120,26 +1131,26 @@ window.__UR_TEXT = {
 "📅 Table Reservation": "📅 ٹیبل ریزرویشن",
 "Time": "وقت",
 "Table": "ٹیبل",
-"Reservation Save Karein": "ریزرویشن محفوظ کریں",
+"Save Reservation": "ریزرویشن محفوظ کریں",
 "📋 Reservations": "📋 ریزرویشنز",
 "📊 Daily Sales Report — Aaj": "📊 روزانہ فروخت رپورٹ — آج",
 "RestoFlow ka 14-Day Free Trial — WhatsApp": "RestoFlow کا 14 دن کا مفت ٹرائل — WhatsApp",
-"Member add karein — har member ka apna QR code (us ke PIN ke saath) list mein ban jayega. Check-in do tareeqon se hota hai: member ka QR code scan kar ke, ya us ka 4-digit PIN likh kar — hazri (attendance) foran lag jayegi aur aaj ki list mein nazar aayegi.": "ممبر شامل کریں — ہر ممبر کا اپنا QR کوڈ (اس کے PIN کے ساتھ) فہرست میں بن جائے گا۔ چیک ان دو طریقوں سے ہوتا ہے: ممبر کا QR کوڈ اسکین کر کے، یا اس کا 4 ہندسوں والا PIN لکھ کر — حاضری فوراً لگ جائے گی اور آج کی فہرست میں نظر آئے گی۔",
+"Add a member — each member's own QR code (with their PIN) will be created in the list. Check-in works two ways: by scanning the member's QR code, or by entering their 4-digit PIN — attendance will be marked instantly and will appear in today's list.": "ممبر شامل کریں — ہر ممبر کا اپنا QR کوڈ (اس کے PIN کے ساتھ) فہرست میں بن جائے گا۔ چیک ان دو طریقوں سے ہوتا ہے: ممبر کا QR کوڈ اسکین کر کے، یا اس کا 4 ہندسوں والا PIN لکھ کر — حاضری فوراً لگ جائے گی اور آج کی فہرست میں نظر آئے گی۔",
 "➕ New Member": "➕ نیا ممبر",
 "Member name": "ممبر کا نام",
 "Phone (WhatsApp)": "فون (WhatsApp)",
 "Join date": "شمولیت کی تاریخ",
 "Plan": "پلان",
 "Check-in PIN (4 digit)": "چیک ان PIN (4 ہندسے)",
-"Member Add Karein": "ممبر شامل کریں",
+"Add Member": "ممبر شامل کریں",
 "📷 QR Check-In": "📷 QR چیک ان",
-"Member apna QR code (neeche list mein har member ke naam ke saath) counter par dikhata hai — staff QR scan kare to us ka PIN khud parh jata hai. Scanner se parha hua code yahan likhein / paste karein, ya list mein member ke QR ke saath wala": "ممبر اپنا QR کوڈ (نیچے فہرست میں ہر ممبر کے نام کے ساتھ) کاؤنٹر پر دکھاتا ہے — عملہ QR اسکین کرے تو اس کا PIN خود پڑھ جاتا ہے۔ اسکینر سے پڑھا ہوا کوڈ یہاں لکھیں / پیسٹ کریں، یا فہرست میں ممبر کے QR کے ساتھ والا",
+"The member shows their QR code (next to each member's name in the list below) at the counter — when staff scan the QR, their PIN is read automatically. Type / paste the code read by the scanner here, or the one next to the member's QR in the list": "ممبر اپنا QR کوڈ (نیچے فہرست میں ہر ممبر کے نام کے ساتھ) کاؤنٹر پر دکھاتا ہے — عملہ QR اسکین کرے تو اس کا PIN خود پڑھ جاتا ہے۔ اسکینر سے پڑھا ہوا کوڈ یہاں لکھیں / پیسٹ کریں، یا فہرست میں ممبر کے QR کے ساتھ والا",
 "QR Check-In": "QR چیک ان",
-"button dabayein:": "بٹن دبائیں:",
+"press the button:": "بٹن دبائیں:",
 "Scanned QR code": "اسکین شدہ QR کوڈ",
 "QR Se Check-In": "QR سے چیک ان",
 "✅ PIN Check-In": "✅ PIN چیک ان",
-"PIN likhein": "PIN لکھیں",
+"Enter PIN": "PIN لکھیں",
 "Check-In": "چیک ان",
 "📋 Members & Aaj ki Hazri": "📋 ممبرز و آج کی حاضری",
 "Fees Collected (is demo mein)": "وصول شدہ فیسیں (اس ڈیمو میں)",
@@ -1148,60 +1159,60 @@ window.__UR_TEXT = {
 "Fee Paid": "فیس ادا",
 "Fee Due": "فیس واجب",
 "GymDesk ka 14-Day Free Trial — WhatsApp": "GymDesk کا 14 دن کا مفت ٹرائل — WhatsApp",
-"Student add karein, ek click mein hazri lagayein (Present / Absent) aur fee status badlein (Paid / Due) — monthly record khud banta jayega.": "طالب علم شامل کریں، ایک کلک میں حاضری لگائیں (حاضر / غیر حاضر) اور فیس کی حالت بدلیں (ادا / واجب) — ماہانہ ریکارڈ خود بنتا جائے گا۔",
+"Add a student, mark attendance in one click (Present / Absent) and change fee status (Paid / Due) — the monthly record will build itself.": "طالب علم شامل کریں، ایک کلک میں حاضری لگائیں (حاضر / غیر حاضر) اور فیس کی حالت بدلیں (ادا / واجب) — ماہانہ ریکارڈ خود بنتا جائے گا۔",
 "➕ New Student": "➕ نیا طالب علم",
 "Student name": "طالب علم کا نام",
 "Class": "کلاس",
 "Roll No.": "رول نمبر",
 "Monthly fee (Rs)": "ماہانہ فیس (روپے)",
 "Parent WhatsApp": "والدین کا WhatsApp",
-"Student Add Karein": "طالب علم شامل کریں",
+"Add Student": "طالب علم شامل کریں",
 "📒 Class Register — Hazri & Fees": "📒 کلاس رجسٹر — حاضری و فیسیں",
 "Fees Collected": "وصول شدہ فیسیں",
 "📅 Monthly Attendance Report —": "📅 ماہانہ حاضری رپورٹ —",
 "Is Month": "اس مہینہ",
-"Roz ki hazri (P / A) lagane se ye monthly report khud update hoti rehti hai.": "روز کی حاضری (حاضر / غیر حاضر) لگانے سے یہ ماہانہ رپورٹ خود اپ ڈیٹ ہوتی رہتی ہے۔",
+"Marking daily attendance (P / A) keeps this monthly report updated automatically.": "روز کی حاضری (حاضر / غیر حاضر) لگانے سے یہ ماہانہ رپورٹ خود اپ ڈیٹ ہوتی رہتی ہے۔",
 "📝 Marks Entry — Har Subject": "📝 نمبرات کا اندراج — ہر مضمون",
-"Student chunein": "طالب علم چنیں",
+"Choose Student": "طالب علم چنیں",
 "English (100 mein se)": "انگریزی (100 میں سے)",
 "Urdu (100 mein se)": "اردو (100 میں سے)",
 "Math (100 mein se)": "ریاضی (100 میں سے)",
 "Science (100 mein se)": "سائنس (100 میں سے)",
 "Islamiyat (100 mein se)": "اسلامیات (100 میں سے)",
-"Marks Save Karein": "نمبرات محفوظ کریں",
+"Save Marks": "نمبرات محفوظ کریں",
 "🏆 Report Card": "🏆 رپورٹ کارڈ",
 "Students": "طلبہ",
 "Present Aaj": "آج حاضر",
 "Absent Aaj": "آج غیر حاضر",
 "SchoolDesk ka 14-Day Free Trial — WhatsApp": "SchoolDesk کا 14 دن کا مفت ٹرائل — WhatsApp",
-"Patient ki appointment bana kar dekhein — token number (maslan A-04) foran milega, OPD queue live chalegi, aur consultation + tests ka bill khud ban jayega.": "مریض کی اپائنٹمنٹ بنا کر دیکھیں — ٹوکن نمبر (مثلاً A-04) فوراً ملے گا، OPD قطار لائیو چلے گی، اور مشورے + ٹیسٹوں کا بل خود بن جائے گا۔",
+"Try creating a patient appointment — you'll get a token number (e.g. A-04) instantly, the OPD queue will run live, and the bill for consultation + tests will be created automatically.": "مریض کی اپائنٹمنٹ بنا کر دیکھیں — ٹوکن نمبر (مثلاً A-04) فوراً ملے گا، OPD قطار لائیو چلے گی، اور مشورے + ٹیسٹوں کا بل خود بن جائے گا۔",
 "🩺 New Patient / Appointment": "🩺 نیا مریض / اپائنٹمنٹ",
 "Patient name": "مریض کا نام",
-"Age (saal)": "عمر (سال)",
+"Age (years)": "عمر (سال)",
 "Medical history": "طبی تاریخ",
 "Doctor": "ڈاکٹر",
 "Appointment date": "اپائنٹمنٹ کی تاریخ",
-"Test add karein (optional)": "ٹیسٹ شامل کریں (اختیاری)",
+"Add a test (optional)": "ٹیسٹ شامل کریں (اختیاری)",
 "No test": "کوئی ٹیسٹ نہیں",
-"Token Lein — Queue Mein Shamil Hon": "ٹوکن لیں — قطار میں شامل ہوں",
-"💊 Prescription Likhein": "💊 نسخہ لکھیں",
-"Patient chunein (token)": "مریض چنیں (ٹوکن)",
+"Get a Token — Join the Queue": "ٹوکن لیں — قطار میں شامل ہوں",
+"💊 Write Prescription": "💊 نسخہ لکھیں",
+"Select a patient (token)": "مریض چنیں (ٹوکن)",
 "Prescription": "نسخہ",
-"Prescription Save Karein": "نسخہ محفوظ کریں",
+"Save Prescription": "نسخہ محفوظ کریں",
 "🎟️ Live OPD Queue & Billing": "🎟️ لائیو OPD قطار و بلنگ",
 "Aaj ki OPD Collection (Done)": "آج کی OPD وصولی (مکمل)",
 "💊 Pharmacy Stock — Dawai Add / Restock": "💊 فارمیسی اسٹاک — دوائی شامل / دوبارہ بھریں",
 "Medicine name": "دوائی کا نام",
 "Quantity (tablets / units)": "مقدار (گولیاں / یونٹس)",
-"Stock Add Karein": "اسٹاک شامل کریں",
+"Add Stock": "اسٹاک شامل کریں",
 "Stock 10 ya us se kam ho jaye to": "اسٹاک 10 یا اس سے کم ہو جائے تو",
 "Low Stock": "کم اسٹاک",
-"alert aa jata hai — dawai khatam hone se pehle mangwa lein.": "الرٹ آ جاتا ہے — دوائی ختم ہونے سے پہلے منگوا لیں۔",
+"an alert appears — order the medicine before it runs out.": "الرٹ آ جاتا ہے — دوائی ختم ہونے سے پہلے منگوا لیں۔",
 "🏪 Pharmacy Stock": "🏪 فارمیسی اسٹاک",
 "Total Tokens": "کل ٹوکن",
 "Doctor ke Paas": "ڈاکٹر کے پاس",
 "CareFlow ka 14-Day Free Trial — WhatsApp": "CareFlow کا 14 دن کا مفت ٹرائل — WhatsApp",
-"Shuru kaise karein?": "شروع کیسے کریں؟",
+"How to start?": "شروع کیسے کریں؟",
 "Upar har software ka live demo isi website mein chala kar dekhein. Pasand aaye to registration bilkul free hai — WhatsApp par message karein, hum aap ka 14-day free trial activate kar denge. Pasand na aaye to koi charges nahi.": "اوپر ہر سافٹ ویئر کا لائیو ڈیمو اسی ویب سائٹ میں چلا کر دیکھیں۔ پسند آئے تو رجسٹریشن بالکل مفت ہے — WhatsApp پر پیغام کریں، ہم آپ کا 14 دن کا مفت ٹرائل فعال کر دیں گے۔ پسند نہ آئے تو کوئی چارجز نہیں۔"
 };
 
@@ -1935,10 +1946,10 @@ function removeBgCanvas(img, tol){
 /* ---------- Batch 1: PDF Merge ---------- */
 on("pmBtn", "click", function(){
   var st = el("pmStatus"), files = el("pmFiles").files;
-  if (!files || files.length < 2){ st.textContent = "Pehle 2 ya zyada PDF files chunein."; return; }
-  st.textContent = "PDF library load ho rahi hai…";
+  if (!files || files.length < 2){ st.textContent = "Please select 2 or more PDF files first."; return; }
+  st.textContent = "PDF library is loading…";
   loadPdfLib().then(function(P){
-    st.textContent = "Merge ho raha hai…";
+    st.textContent = "Merging…";
     var out;
     return P.PDFDocument.create().then(function(doc){
       out = doc;
@@ -1953,8 +1964,8 @@ on("pmBtn", "click", function(){
     }).then(function(){ return out.save(); });
   }).then(function(bytes){
     saveBlob(new Blob([bytes], { type: "application/pdf" }), "merged.pdf");
-    st.textContent = "✔ Ho gaya — merged.pdf download ho gayi (" + files.length + " files mili).";
-  }).catch(function(){ st.textContent = "Masla aa gaya — internet check karke dobara koshish karein."; });
+    st.textContent = "✔ Done — merged.pdf has been downloaded (" + files.length + " files mili).";
+  }).catch(function(){ st.textContent = "Something went wrong — check your internet connection and try again."; });
 });
 
 
@@ -2005,7 +2016,7 @@ function renderBill(prefix){
 ["invTaxType", "invTaxRate"].forEach(function(id){ both(id, function(){ renderBill("inv"); }); });
 function billPdf(prefix, title){
   var st = el(prefix + "Status");
-  st.textContent = "PDF library load ho rahi hai…";
+  st.textContent = "PDF library is loading…";
   loadJsPdf().then(function(jspdf){
     var b = billCalc(prefix);
     var doc = new jspdf.jsPDF(), y = 20;
@@ -2031,8 +2042,8 @@ function billPdf(prefix, title){
     if (b.disc){ doc.text("Discount: -" + b.cur + fmtAmt(b.disc, b.dec), 140, y); y += 6; }
     doc.setFontSize(13); doc.text("Total: " + b.cur + fmtAmt(b.total, b.dec), 140, y);
     doc.save(prefix === "inv" ? "invoice.pdf" : "quotation.pdf");
-    st.textContent = "✔ PDF download ho gayi.";
-  }).catch(function(){ st.textContent = "PDF library load nahi ho saki — internet check karein."; });
+    st.textContent = "✔ PDF has been downloaded.";
+  }).catch(function(){ st.textContent = "The PDF library could not load — check your internet connection."; });
 }
 on("invPdf", "click", function(){ billPdf("inv", "INVOICE"); });
 on("qPdf", "click", function(){ billPdf("q", "QUOTATION"); });
@@ -2041,7 +2052,7 @@ on("qPdf", "click", function(){ billPdf("q", "QUOTATION"); });
 on("icQuality", "input", function(){ el("icQualityVal").textContent = this.value; });
 on("icBtn", "click", function(){
   var st = el("icStatus"), f = el("icFile").files[0];
-  if (!f){ st.textContent = "Pehle image chunein."; return; }
+  if (!f){ st.textContent = "Please select an image first."; return; }
   loadImageFile(f).then(function(r){
     var img = r.img, c = document.createElement("canvas");
     c.width = img.naturalWidth; c.height = img.naturalHeight;
@@ -2051,16 +2062,16 @@ on("icBtn", "click", function(){
     c.toBlob(function(b){
       var pv = el("icPreview"); pv.src = URL.createObjectURL(b); pv.style.display = "block";
       saveBlob(b, format === "image/webp" ? "compressed.webp" : "compressed.jpg");
-      st.textContent = "✔ Pehle: " + humanSize(f.size) + " → Ab: " + humanSize(b.size) + " (" + Math.max(0, Math.round((1 - b.size / f.size) * 100)) + "% kam)";
+      st.textContent = "✔ Before: " + humanSize(f.size) + " → Ab: " + humanSize(b.size) + " (" + Math.max(0, Math.round((1 - b.size / f.size) * 100)) + "% kam)";
     }, format, num("icQuality") / 100);
-  }).catch(function(){ st.textContent = "Image load nahi ho saki."; });
+  }).catch(function(){ st.textContent = "The image could not be loaded."; });
 });
 
 /* ---------- Batch 1: PDF Compressor ---------- */
 on("pcBtn", "click", function(){
   var st = el("pcStatus"), f = el("pcFile").files[0];
-  if (!f){ st.textContent = "Pehle PDF chunein."; return; }
-  st.textContent = "PDF library load ho rahi hai…";
+  if (!f){ st.textContent = "Please select a PDF first."; return; }
+  st.textContent = "PDF library is loading…";
   loadPdfLib().then(function(P){
     return f.arrayBuffer()
       .then(function(buf){ return P.PDFDocument.load(buf, { ignoreEncryption: true }); })
@@ -2068,9 +2079,9 @@ on("pcBtn", "click", function(){
       .then(function(bytes){
         saveBlob(new Blob([bytes], { type: "application/pdf" }), "compressed.pdf");
         var diff = Math.round((1 - bytes.length / f.size) * 100);
-        st.textContent = "✔ Pehle: " + humanSize(f.size) + " → Ab: " + humanSize(bytes.length) + (diff > 0 ? " (" + diff + "% kam)" : " — is PDF mein mazeed compression ki gunjaish nahi thi.");
+        st.textContent = "✔ Before: " + humanSize(f.size) + " → Ab: " + humanSize(bytes.length) + (diff > 0 ? " (" + diff + "% kam)" : " — is PDF mein mazeed compression ki gunjaish nahi thi.");
       });
-  }).catch(function(){ st.textContent = "Ye PDF process nahi ho saki (password-protected ho sakti hai)."; });
+  }).catch(function(){ st.textContent = "This PDF could not be processed (it may be password-protected)."; });
 });
 
 /* ---------- Batch 2: Image Resizer ---------- */
@@ -2087,7 +2098,7 @@ on("irWidth", "input", function(){ if (irNat && el("irLock").value === "on") el(
 on("irHeight", "input", function(){ if (irNat && el("irLock").value === "on") el("irWidth").value = Math.max(1, Math.round(num("irHeight") * irNat.w / irNat.h)); });
 on("irBtn", "click", function(){
   var st = el("irStatus"), f = el("irFile").files[0];
-  if (!f){ st.textContent = "Pehle image chunein."; return; }
+  if (!f){ st.textContent = "Please select an image first."; return; }
   loadImageFile(f).then(function(r){
     var w = Math.max(1, Math.round(num("irWidth"))), h = Math.max(1, Math.round(num("irHeight")));
     var c = document.createElement("canvas"); c.width = w; c.height = h;
@@ -2097,9 +2108,9 @@ on("irBtn", "click", function(){
     c.toBlob(function(b){
       var pv = el("irPreview"); pv.src = URL.createObjectURL(b); pv.style.display = "block";
       saveBlob(b, "resized-" + w + "x" + h + "." + (format === "image/png" ? "png" : format === "image/webp" ? "webp" : "jpg"));
-      st.textContent = "✔ Resize ho gaya — " + w + " × " + h + ", size " + humanSize(b.size);
+      st.textContent = "✔ Resized — " + w + " × " + h + ", size " + humanSize(b.size);
     }, format, 0.92);
-  }).catch(function(){ st.textContent = "Image load nahi ho saki."; });
+  }).catch(function(){ st.textContent = "The image could not be loaded."; });
 });
 
 /* ---------- Batch 2: CV Builder ---------- */
@@ -2107,9 +2118,9 @@ function cvRender(){
   var name = el("cvName").value.trim(), title = el("cvTitle").value.trim(), contact = el("cvContact").value.trim(),
       sum = el("cvSummary").value.trim(), skills = el("cvSkills").value.trim(),
       exp = el("cvExp").value.trim(), edu = el("cvEdu").value.trim();
-  if (!name && !title && !sum && !skills && !exp && !edu){ el("cvPreview").innerHTML = "<p>Upar maloomat likhein — CV yahan banta jayega.</p>"; return; }
+  if (!name && !title && !sum && !skills && !exp && !edu){ el("cvPreview").innerHTML = "<p>Enter your details above — your CV will be built here.</p>"; return; }
   function lines(t){ return t.split("\n").map(function(s){ return s.trim(); }).filter(Boolean).map(function(s){ return "<p>" + escapeHtml(s) + "</p>"; }).join(""); }
-  var h = "<h4>" + escapeHtml(name || "Aap ka Naam") + "</h4>";
+  var h = "<h4>" + escapeHtml(name || "Your Name") + "</h4>";
   if (title) h += "<p><b>" + escapeHtml(title) + "</b></p>";
   if (contact) h += "<p>" + escapeHtml(contact) + "</p>";
   if (sum) h += "<h5>Summary</h5><p>" + escapeHtml(sum) + "</p>";
@@ -2120,7 +2131,7 @@ function cvRender(){
 }
 ["cvName","cvTitle","cvContact","cvSummary","cvSkills","cvExp","cvEdu"].forEach(function(id){ on(id, "input", cvRender); });
 on("cvPdf", "click", function(){
-  var st = el("cvStatus"); st.textContent = "PDF library load ho rahi hai…";
+  var st = el("cvStatus"); st.textContent = "PDF library is loading…";
   loadJsPdf().then(function(jspdf){
     var doc = new jspdf.jsPDF(), y = 20;
     function line(txt, size, bold){
@@ -2138,8 +2149,8 @@ on("cvPdf", "click", function(){
       y += 3;
     });
     doc.save("cv.pdf");
-    st.textContent = "✔ CV PDF download ho gayi.";
-  }).catch(function(){ st.textContent = "PDF library load nahi ho saki — internet check karein."; });
+    st.textContent = "✔ CV PDF has been downloaded.";
+  }).catch(function(){ st.textContent = "The PDF library could not load — check your internet connection."; });
 });
 
 /* ---------- Batch 2: Word Counter ---------- */
@@ -2160,14 +2171,14 @@ on("wcText", "input", wc);
 var psBuf = null;
 on("psFile", "change", function(){
   var f = this.files[0]; if (!f) return;
-  el("psInfo").textContent = "PDF load ho rahi hai…";
+  el("psInfo").textContent = "PDF is loading…";
   f.arrayBuffer().then(function(buf){
     psBuf = buf;
     return loadPdfLib().then(function(P){ return P.PDFDocument.load(buf); });
   }).then(function(doc){
     el("psInfo").textContent = "Is PDF mein " + doc.getPageCount() + " pages hain.";
     el("psPages").value = "1-" + doc.getPageCount();
-  }).catch(function(){ el("psInfo").textContent = "PDF load nahi ho saki."; });
+  }).catch(function(){ el("psInfo").textContent = "The PDF could not be loaded."; });
 });
 function parsePages(str, count){
   var set = {};
@@ -2181,12 +2192,12 @@ function parsePages(str, count){
 }
 on("psBtn", "click", function(){
   var st = el("psStatus");
-  if (!psBuf){ st.textContent = "Pehle PDF chunein."; return; }
+  if (!psBuf){ st.textContent = "Please select a PDF first."; return; }
   st.textContent = "Pages nikal rahe hain…";
   loadPdfLib().then(function(P){
     return P.PDFDocument.load(psBuf).then(function(src){
       var pages = parsePages(el("psPages").value, src.getPageCount());
-      if (!pages.length){ st.textContent = "Sahi page numbers likhein (maslan 1-3,5)."; return; }
+      if (!pages.length){ st.textContent = "Enter valid page numbers (e.g. 1-3,5)."; return; }
       return P.PDFDocument.create().then(function(out){
         return out.copyPages(src, pages.map(function(p){ return p - 1; })).then(function(cps){
           cps.forEach(function(pg){ out.addPage(pg); });
@@ -2197,14 +2208,14 @@ on("psBtn", "click", function(){
         st.textContent = "✔ " + pages.length + " pages ki PDF download ho gayi.";
       });
     });
-  }).catch(function(){ st.textContent = "Masla aa gaya — dobara koshish karein."; });
+  }).catch(function(){ st.textContent = "Something went wrong — please try again."; });
 });
 
 /* ---------- Batch 2: Image to PDF ---------- */
 on("i2pBtn", "click", function(){
   var st = el("i2pStatus"), files = el("i2pFiles").files;
-  if (!files || !files.length){ st.textContent = "Pehle images chunein."; return; }
-  st.textContent = "PDF library load ho rahi hai…";
+  if (!files || !files.length){ st.textContent = "Please select images first."; return; }
+  st.textContent = "PDF library is loading…";
   loadPdfLib().then(function(P){
     return P.PDFDocument.create().then(function(doc){
       var chain = Promise.resolve();
@@ -2236,8 +2247,8 @@ on("i2pBtn", "click", function(){
     });
   }).then(function(bytes){
     saveBlob(new Blob([bytes], { type: "application/pdf" }), "images.pdf");
-    st.textContent = "✔ PDF tayyar — " + files.length + " images shamil hain.";
-  }).catch(function(){ st.textContent = "Masla aa gaya — dobara koshish karein."; });
+    st.textContent = "✔ PDF ready — " + files.length + " images shamil hain.";
+  }).catch(function(){ st.textContent = "Something went wrong — please try again."; });
 });
 
 /* ---------- Batch 3: Password Generator ---------- */
@@ -2255,18 +2266,18 @@ function genPw(){
   if (el("pwUpper").value === "on") score++;
   if (el("pwNum").value === "on") score++;
   if (el("pwSym").value === "on") score++;
-  el("pwStrength").textContent = "Mazbooti: " + (score >= 5 ? "Bohat mazboot" : score >= 3 ? "Mazboot" : "Theek hai");
+  el("pwStrength").textContent = "Mazbooti: " + (score >= 5 ? "Bohat mazboot" : score >= 3 ? "Mazboot" : "OK");
 }
 on("pwLen", "input", function(){ el("pwLenVal").textContent = this.value; genPw(); });
 ["pwUpper", "pwNum", "pwSym"].forEach(function(id){ on(id, "change", genPw); });
 on("pwBtn", "click", genPw);
-on("pwCopy", "click", function(){ if (navigator.clipboard) navigator.clipboard.writeText(el("pwOut").textContent); el("pwStrength").textContent = "✔ Copy ho gaya!"; });
+on("pwCopy", "click", function(){ if (navigator.clipboard) navigator.clipboard.writeText(el("pwOut").textContent); el("pwStrength").textContent = "✔ Copied!"; });
 genPw();
 
 /* ---------- Batch 3: JPG/PNG Converter ---------- */
 on("jcBtn", "click", function(){
   var st = el("jcStatus"), f = el("jcFile").files[0];
-  if (!f){ st.textContent = "Pehle image chunein."; return; }
+  if (!f){ st.textContent = "Please select an image first."; return; }
   loadImageFile(f).then(function(r){
     var img = r.img, c = document.createElement("canvas");
     c.width = img.naturalWidth; c.height = img.naturalHeight;
@@ -2276,20 +2287,20 @@ on("jcBtn", "click", function(){
     c.toBlob(function(b){
       var pv = el("jcPreview"); pv.src = URL.createObjectURL(b); pv.style.display = "block";
       saveBlob(b, "converted." + (format === "image/png" ? "png" : format === "image/webp" ? "webp" : "jpg"));
-      st.textContent = "✔ Convert ho gaya — size " + humanSize(b.size);
+      st.textContent = "✔ Converted — size " + humanSize(b.size);
     }, format, 0.95);
-  }).catch(function(){ st.textContent = "Image load nahi ho saki."; });
+  }).catch(function(){ st.textContent = "The image could not be loaded."; });
 });
 
 /* ---------- Batch 3: Age Calculator ---------- */
 function calcAge(){
   var v = el("ageDob").value; if (!v) return;
   var dob = new Date(v + "T00:00:00"), now = new Date();
-  if (dob > now){ el("ageOut").textContent = "Ye date future ki hai"; return; }
+  if (dob > now){ el("ageOut").textContent = "This date is in the future"; return; }
   var y = now.getFullYear() - dob.getFullYear(), m = now.getMonth() - dob.getMonth(), d = now.getDate() - dob.getDate();
   if (d < 0){ m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
   if (m < 0){ y--; m += 12; }
-  el("ageOut").textContent = y + " saal, " + m + " mahine, " + d + " din";
+  el("ageOut").textContent = y + " years, " + m + " months, " + d + " din";
   el("ageDays").textContent = Math.floor((now - dob) / 864e5).toLocaleString() + " din";
   var next = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
   if (next < now) next.setFullYear(now.getFullYear() + 1);
@@ -2301,15 +2312,15 @@ both("ageDob", calcAge);
 on("p2iBtn", "click", function(){
   var st = el("p2iStatus"), f = el("p2iFile").files[0], list = el("p2iList");
   list.innerHTML = "";
-  if (!f){ st.textContent = "Pehle PDF chunein."; return; }
-  st.textContent = "PDF engine load ho raha hai…";
+  if (!f){ st.textContent = "Please select a PDF first."; return; }
+  st.textContent = "PDF engine is loading…";
   loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(function(){
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     return f.arrayBuffer();
   }).then(function(buf){
     return window.pdfjsLib.getDocument({ data: buf }).promise;
   }).then(function(pdf){
-    st.textContent = pdf.numPages + " pages mil gaye — images ban rahi hain…";
+    st.textContent = pdf.numPages + " pages found — images are being created…";
     var chain = Promise.resolve();
     for (var p = 1; p <= pdf.numPages; p++){ (function(p){
       chain = chain.then(function(){ return pdf.getPage(p); }).then(function(page){
@@ -2329,8 +2340,8 @@ on("p2iBtn", "click", function(){
     })(p); }
     return chain;
   }).then(function(){
-    st.textContent = "✔ Ho gaya — upar har page ki image download karein.";
-  }).catch(function(){ st.textContent = "PDF engine load nahi ho saka — internet check karke dobara koshish karein."; });
+    st.textContent = "✔ Done — download each page image above.";
+  }).catch(function(){ st.textContent = "The PDF engine could not be loaded — check your internet connection and try again."; });
 });
 })();
 
@@ -2384,12 +2395,12 @@ function bijli(){
     rate = units <= 50 ? 3.95 : 7.74; catLabel = "Lifeline";
     energy = units * rate;
   } else if ((type === "protected" || type === "lifeline") && units <= 200){
-    if (type === "lifeline") shifted = "100 units se zyada par Lifeline khatam — Protected rate lagaya gaya hai. ";
+    if (type === "lifeline") shifted = "Over 100 units, Lifeline ends — the Protected rate has been applied. ";
     fixedPerKw = units <= 100 ? 200 : 300; catLabel = "Protected";
     if (units <= 100){ rate = 10.54; energy = units * 10.54; }
     else { rate = 13.01; energy = 100 * 10.54 + (units - 100) * 13.01; energySplit = "100 × Rs 10.54 + " + (units - 100) + " × Rs 13.01"; }
   } else {
-    if (type !== "unprotected") shifted = "200 units se zyada par Protected/Lifeline status khatam — Non-protected rate lagaya gaya hai. ";
+    if (type !== "unprotected") shifted = "Above 200 units, Protected/Lifeline status ends — the Non-protected rate has been applied. ";
     var np = bjNonProt(units); rate = np.rate; fixedPerKw = np.fixed; catLabel = "Non-protected"; gstApplies = true;
     energy = units * rate;
   }
@@ -2423,7 +2434,7 @@ var PTA_SLABS = [
   { max: 350,      label: "$200 – $350",    rd: 8800,  levy: 1800,  wht: 970 },
   { max: 500,      label: "$350 – $500",    rd: 12000, levy: 4000,  wht: 5000 },
   { max: 700,      label: "$500 – $700",    rd: 17600, levy: 8000,  wht: 11500 },
-  { max: Infinity, label: "$700 se zyada",  rd: 17600, levy: 16000, wht: 11500 }
+  { max: Infinity, label: "Over $700",  rd: 17600, levy: 16000, wht: 11500 }
 ];
 function pta(){
   var usd = Math.max(1, num("ptaPrice")), rate = num("ptaRate") || 276.27, pkr = usd * rate;
@@ -2440,7 +2451,7 @@ function pta(){
   el("ptaRd").textContent = rs(slab.rd);
   el("ptaSt").textContent = rs(st) + " (" + stPct + "% of value + duty)";
   el("ptaLevy").textContent = rs(slab.levy);
-  el("ptaWht").textContent = mode === "passport" ? "Rs 0 (passport par nahi lagta)" : rs(wht);
+  el("ptaWht").textContent = mode === "passport" ? "Rs 0 (does not apply to a passport)" : rs(wht);
 }
 ["ptaPrice", "ptaRate", "ptaId"].forEach(function(id){ both(id, pta); });
 pta();
@@ -2449,8 +2460,8 @@ pta();
 var pkBlob = null;
 on("pkBtn", "click", function(){
   var st = el("pkStatus"), f = el("pkFile").files[0];
-  if (!f){ st.textContent = "Pehle product photo chunein."; return; }
-  st.textContent = "Photo tayyar ho rahi hai…";
+  if (!f){ st.textContent = "Please select a product photo first."; return; }
+  st.textContent = "Your photo is being prepared…";
   loadImageFile(f).then(function(r){
     var cleaned = removeBgCanvas(r.img, 60);
     var out = document.createElement("canvas"); out.width = 800; out.height = 800;
@@ -2463,14 +2474,14 @@ on("pkBtn", "click", function(){
       pkBlob = b;
       var pv = el("pkPreview"); pv.src = URL.createObjectURL(b); pv.style.display = "block";
       el("pkDownload").style.display = "";
-      st.textContent = "✔ Photo tayyar hai — 800×800, size " + humanSize(b.size) + ".";
+      st.textContent = "✔ Photo is ready — 800×800, size " + humanSize(b.size) + ".";
     }, "image/jpeg", 0.88);
-  }).catch(function(){ st.textContent = "Photo load nahi ho saki."; });
+  }).catch(function(){ st.textContent = "The photo could not be loaded."; });
 });
 on("pkDownload", "click", function(){ if (pkBlob) saveBlob(pkBlob, "product-800x800.jpg"); });
 
 /* ---------- Pakistan: Roman Urdu -> Urdu Script ---------- */
-var RU_DICT = {"mera":"میرا","meri":"میری","mere":"میرے","mein":"میں","mai":"میں","main":"میں","hai":"ہے","hain":"ہیں","tha":"تھا","thi":"تھی","ka":"کا","ki":"کی","ke":"کے","ko":"کو","se":"سے","ne":"نے","par":"پر","pe":"پر","aur":"اور","ya":"یا","aap":"آپ","tum":"تم","hum":"ہم","ye":"یہ","yeh":"یہ","wo":"وہ","woh":"وہ","kya":"کیا","nahi":"نہیں","nahin":"نہیں","bhi":"بھی","hi":"ہی","to":"تو","toh":"تو","kab":"کب","kyun":"کیوں","kahan":"کہاں","kaise":"کیسے","kon":"کون","kaun":"کون","naam":"نام","usama":"اسامہ","chakwal":"چکوال","rehta":"رہتا","rehti":"رہتی","hoon":"ہوں","hun":"ہوں","ho":"ہو","ghar":"گھر","kaam":"کام","kar":"کر","raha":"رہا","rahi":"رہی","rahe":"رہے","karo":"کرو","bahut":"بہت","bohat":"بہت","acha":"اچھا","achha":"اچھا","theek":"ٹھیک","shukriya":"شکریہ","aaj":"آج","kal":"کل","ab":"اب","phir":"پھر","agar":"اگر","lekin":"لیکن","magar":"مگر","is":"اس","us":"اس","in":"ان","un":"ان","ek":"ایک","do":"دو","teen":"تین","log":"لوگ","paise":"پیسے","paisa":"پیسہ","dukan":"دکان","school":"اسکول","mohabbat":"محبت","zindagi":"زندگی","duniya":"دنیا","waqt":"وقت","din":"دن","raat":"رات","subah":"صبح","shaam":"شام","khana":"کھانا","pani":"پانی","sheher":"شہر","shahar":"شہر","mulk":"ملک","pakistan":"پاکستان","allah":"اللہ","namaz":"نماز","kitab":"کتاب","kitaab":"کتاب","dost":"دوست","bhai":"بھائی","behen":"بہن","maa":"ماں","baap":"باپ","beta":"بیٹا","beti":"بیٹی","aadmi":"آدمی","aurat":"عورت","larka":"لڑکا","larki":"لڑکی","mobile":"موبائل","phone":"فون","course":"کورس","video":"ویڈیو","jana":"جانا","aana":"آنا","dekho":"دیکھو","suno":"سنو","bolo":"بولو","likho":"لکھو","samajh":"سمجھ","batao":"بتاؤ","chahiye":"چاہیے","hoga":"ہوگا","hogi":"ہوگی","gaya":"گیا","gayi":"گئی","aya":"آیا","ayi":"آئی","diya":"دیا","liya":"لیا","kiya":"کیا","hua":"ہوا","hui":"ہوئی","karna":"کرنا","karne":"کرنے","hona":"ہونا","wala":"والا","wali":"والی","wale":"والے","bahir":"باہر","andar":"اندر","upar":"اوپر","neeche":"نیچے","saamne":"سامنے","peeche":"پیچھے","aage":"آگے","paas":"پاس","door":"دور","saath":"ساتھ","baad":"بعد","pehle":"پہلے","jab":"جب","tab":"تب","jahan":"جہاں","wahan":"وہاں","yahan":"یہاں","idhar":"ادھر","udhar":"ادھر","aisa":"ایسا","aisi":"ایسی","jaisa":"جیسا","kaisa":"کیسا","kitna":"کتنا","kitne":"کتنے","sab":"سب","kuch":"کچھ","koi":"کوئی","har":"ہر","apna":"اپنا","apni":"اپنی","apne":"اپنے","uska":"اس کا","uski":"اس کی","iska":"اس کا","iski":"اس کی","unka":"ان کا","acha":"اچھا","bura":"برا","naya":"نیا","purana":"پرانا","bara":"بڑا","chota":"چھوٹا","garam":"گرم","thanda":"ٹھنڈا","tez":"تیز","aaram":"آرام","mushkil":"مشکل","aasan":"آسان","zyada":"زیادہ","kam":"کم","the":"تھے","hain":"ہیں","karna":"کرنا","rahe":"رہے","raha":"رہا","tha":"تھا","ghar":"گھر","bazaar":"بازار","gaon":"گاؤں","eid":"عید","ramzan":"رمضان","khel":"کھیل","film":"فلم","seekhna":"سیکھنا","jao":"جاؤ","ao":"آؤ","parho":"پڑھو","milega":"ملے گا","hone":"ہونے","karne":"کرنے"};
+var RU_DICT = {"mera":"میرا","meri":"میری","mere":"میرے","mein":"میں","mai":"میں","main":"میں","is":"ہے","hain":"ہیں","tha":"تھا","thi":"تھی","ka":"کا","ki":"کی","ke":"کے","ko":"کو","se":"سے","ne":"نے","par":"پر","pe":"پر","and":"اور","ya":"یا","you":"آپ","tum":"تم","hum":"ہم","ye":"یہ","yeh":"یہ","wo":"وہ","woh":"وہ","kya":"کیا","not":"نہیں","nahin":"نہیں","also":"بھی","hi":"ہی","to":"تو","toh":"تو","kab":"کب","kyun":"کیوں","kahan":"کہاں","kaise":"کیسے","kon":"کون","kaun":"کون","name":"نام","usama":"اسامہ","chakwal":"چکوال","rehta":"رہتا","rehti":"رہتی","hoon":"ہوں","hun":"ہوں","ho":"ہو","home":"گھر","work":"کام","kar":"کر","was":"رہا","was":"رہی","rahe":"رہے","karo":"کرو","bahut":"بہت","bohat":"بہت","acha":"اچھا","achha":"اچھا","fine":"ٹھیک","shukriya":"شکریہ","aaj":"آج","kal":"کل","ab":"اب","then":"پھر","agar":"اگر","lekin":"لیکن","magar":"مگر","is":"اس","us":"اس","in":"ان","un":"ان","ek":"ایک","do":"دو","teen":"تین","log":"لوگ","paise":"پیسے","paisa":"پیسہ","shop":"دکان","school":"اسکول","mohabbat":"محبت","zindagi":"زندگی","duniya":"دنیا","time":"وقت","din":"دن","raat":"رات","morning":"صبح","evening":"شام","khana":"کھانا","pani":"پانی","sheher":"شہر","shahar":"شہر","country":"ملک","pakistan":"پاکستان","allah":"اللہ","namaz":"نماز","kitab":"کتاب","kitaab":"کتاب","dost":"دوست","bhai":"بھائی","behen":"بہن","maa":"ماں","baap":"باپ","beta":"بیٹا","beti":"بیٹی","aadmi":"آدمی","aurat":"عورت","larka":"لڑکا","larki":"لڑکی","mobile":"موبائل","phone":"فون","course":"کورس","video":"ویڈیو","jana":"جانا","aana":"آنا","dekho":"دیکھو","suno":"سنو","bolo":"بولو","likho":"لکھو","samajh":"سمجھ","batao":"بتاؤ","chahiye":"چاہیے","hoga":"ہوگا","hogi":"ہوگی","gaya":"گیا","went":"گئی","aya":"آیا","ayi":"آئی","diya":"دیا","liya":"لیا","kiya":"کیا","hua":"ہوا","hui":"ہوئی","karna":"کرنا","karne":"کرنے","hona":"ہونا","wala":"والا","wali":"والی","wale":"والے","bahir":"باہر","andar":"اندر","upar":"اوپر","neeche":"نیچے","saamne":"سامنے","peeche":"پیچھے","aage":"آگے","paas":"پاس","door":"دور","with":"ساتھ","baad":"بعد","before":"پہلے","jab":"جب","tab":"تب","jahan":"جہاں","wahan":"وہاں","here":"یہاں","idhar":"ادھر","udhar":"ادھر","aisa":"ایسا","aisi":"ایسی","jaisa":"جیسا","kaisa":"کیسا","kitna":"کتنا","kitne":"کتنے","sab":"سب","kuch":"کچھ","koi":"کوئی","har":"ہر","your":"اپنا","your":"اپنی","apne":"اپنے","uska":"اس کا","uski":"اس کی","iska":"اس کا","iski":"اس کی","unka":"ان کا","acha":"اچھا","bura":"برا","naya":"نیا","purana":"پرانا","bara":"بڑا","chota":"چھوٹا","garam":"گرم","thanda":"ٹھنڈا","tez":"تیز","aaram":"آرام","mushkil":"مشکل","aasan":"آسان","more":"زیادہ","kam":"کم","the":"تھے","hain":"ہیں","karna":"کرنا","rahe":"رہے","was":"رہا","tha":"تھا","home":"گھر","bazaar":"بازار","gaon":"گاؤں","eid":"عید","ramzan":"رمضان","khel":"کھیل","film":"فلم","seekhna":"سیکھنا","jao":"جاؤ","ao":"آؤ","parho":"پڑھو","milega":"ملے گا","hone":"ہونے","karne":"کرنے"};
 function ruWord(w){
   var lw = w.toLowerCase();
   if (RU_DICT[lw]) return RU_DICT[lw];
@@ -2496,7 +2507,7 @@ function ruConvert(){
 }
 on("ruIn", "input", ruConvert);
 ruConvert();
-on("ruCopy", "click", function(){ if (navigator.clipboard) navigator.clipboard.writeText(el("ruOut").textContent); el("ruStatus").textContent = "✔ Copy ho gaya!"; });
+on("ruCopy", "click", function(){ if (navigator.clipboard) navigator.clipboard.writeText(el("ruOut").textContent); el("ruStatus").textContent = "✔ Copied!"; });
 
 /* ---------- UK: VAT ---------- */
 function vat(){
@@ -2613,6 +2624,10 @@ jpSal();
 (function(){
   "use strict";
   var lang = window.__detectLang ? window.__detectLang() : "en";
+  try {
+    var qLang = new URLSearchParams(location.search).get("lang");
+    if (["en","ur","ur-roman","ar","ja","zh","es","fr","de","tr"].indexOf(qLang) > -1) lang = qLang;
+  } catch (e) {}
   if (window.__applyLang) window.__applyLang(lang);
 })();
 
@@ -2653,10 +2668,10 @@ jpSal();
   var sbNext = 4;
   function sbRender(){
     var list = $("sbList"); if (!list) return;
-    if (!sb.length) list.innerHTML = '<p class="demo-empty">Abhi koi booking nahi — left form se pehli booking bana kar dekhein.</p>';
+    if (!sb.length) list.innerHTML = '<p class="demo-empty">No bookings yet — create your first booking using the form on the left to try it out.</p>';
     else list.innerHTML = sb.map(function(b, i){
       var st = b.status === "waiting" ? '<span class="st st-wait">Waiting</span>' : b.status === "chair" ? '<span class="st st-live">In Chair</span>' : '<span class="st st-done">Done</span>';
-      var btn = b.status === "waiting" ? '<button type="button" class="mini" data-sb="' + i + '" data-to="chair">Chair Par Bithayein</button>' : b.status === "chair" ? '<button type="button" class="mini" data-sb="' + i + '" data-to="done">Done Karein</button>' : "";
+      var btn = b.status === "waiting" ? '<button type="button" class="mini" data-sb="' + i + '" data-to="chair">Chair Par Bithayein</button>' : b.status === "chair" ? '<button type="button" class="mini" data-sb="' + i + '" data-to="done">Mark as Done</button>' : "";
       return '<div class="demo-item"><span class="tok">' + esc(b.token) + '</span><div class="grow"><b>' + esc(b.name) + '</b><small>' + esc(b.service) + ' · ' + esc(b.barber) + ' · ' + esc(b.time) + ' · ' + rs(b.price) + (b.phone ? ' · ' + esc(b.phone) : '') + '</small></div>' + st + btn + '</div>';
     }).join("");
     var done = sb.filter(function(b){ return b.status === "done"; });
@@ -2673,7 +2688,7 @@ jpSal();
     var phone = ($("sbPhone").value || "").trim();
     var b = { token:"S-" + String(sbNext++).padStart(2,"0"), name:name, service:sv.name, price:sv.price, barber:$("sbBarber").value, time:$("sbTime").value, phone:phone, status:"waiting" };
     sb.push(b); sbRender();
-    $("sbMsg").textContent = "✓ Booking ho gayi! " + name + " ka token hai " + b.token + " — " + b.time + " par number aayega." + (phone ? " Phone " + phone + " booking ke saath save ho gaya." : "");
+    $("sbMsg").textContent = "✓ Booking confirmed! " + name + " token is " + b.token + " — " + b.time + " par number aayega." + (phone ? " Phone " + phone + " saved with the booking." : "");
   });
   if ($("sbList")) $("sbList").addEventListener("click", function(e){
     var btn = e.target.closest ? e.target.closest("[data-sb]") : null; if (!btn) return;
@@ -2703,11 +2718,11 @@ jpSal();
     var list = $("rfList"); if (!list) return;
     var rate = rfTaxRate();
     if ($("rfTaxLabel")) $("rfTaxLabel").textContent = rate;
-    if (!rf.length) list.innerHTML = '<p class="demo-empty">Abhi koi order nahi — left form se order kitchen mein bhejein.</p>';
+    if (!rf.length) list.innerHTML = '<p class="demo-empty">No orders yet — send an order to the kitchen using the form on the left.</p>';
     else list.innerHTML = rf.map(function(o, i){
       var st = o.status === "new" ? '<span class="st st-wait">New</span>' : o.status === "preparing" ? '<span class="st st-live">Preparing</span>' : o.status === "ready" ? '<span class="st st-live">Ready</span>' : o.status === "delivered" ? '<span class="st st-done">Delivered</span>' : '<span class="st st-done">Served</span>';
       var btn = "";
-      if (o.status === "new") btn = '<button type="button" class="mini" data-rf="' + i + '" data-to="preparing">Preparing Shuru Karein</button>';
+      if (o.status === "new") btn = '<button type="button" class="mini" data-rf="' + i + '" data-to="preparing">Start Preparing</button>';
       else if (o.status === "preparing") btn = '<button type="button" class="mini" data-rf="' + i + '" data-to="ready">Ready</button>';
       else if (o.status === "ready") btn = '<button type="button" class="mini" data-rf="' + i + '" data-to="' + rfFinal(o) + '">' + (rfIsOut(o) ? "Deliver Karein" : "Serve Karein") + '</button>';
       var b = rfBill(o);
@@ -2732,7 +2747,7 @@ jpSal();
       rep.innerHTML =
         '<div class="rep-line"><span>Served orders (dine-in) — aaj</span><b>' + servedN + '</b></div>' +
         '<div class="rep-line"><span>Delivered orders (takeaway / delivery) — aaj</span><b>' + delivN + '</b></div>' +
-        '<div class="rep-line"><span>Kul mukammal orders</span><b>' + closed.length + '</b></div>' +
+        '<div class="rep-line"><span>Total completed orders</span><b>' + closed.length + '</b></div>' +
         '<div class="rep-line"><span>Sales — Subtotal</span><b>' + rs(subT) + '</b></div>' +
         '<div class="rep-line"><span>Sales — Tax (' + rate + '%)</span><b>' + rs(taxT) + '</b></div>' +
         '<div class="rep-line"><span><b>Total Sales — aaj</b></span><b>' + rs(subT + taxT) + '</b></div>' +
@@ -2762,7 +2777,7 @@ jpSal();
   var rfResNext = 2;
   function rfResRender(){
     var list = $("rfResList"); if (!list) return;
-    if (!rfRes.length) list.innerHTML = '<p class="demo-empty">Abhi koi reservation nahi — left form se pehli reservation save karein.</p>';
+    if (!rfRes.length) list.innerHTML = '<p class="demo-empty">No reservations yet — save your first reservation using the form on the left.</p>';
     else list.innerHTML = rfRes.map(function(r){
       return '<div class="demo-item"><span class="tok">' + esc(r.id) + '</span><div class="grow"><b>' + esc(r.name) + '</b><small>' + esc(r.table) + ' · ' + esc(r.date) + ' · ' + esc(r.time) + '</small></div><span class="st st-live">Reserved</span></div>';
     }).join("");
@@ -2772,7 +2787,7 @@ jpSal();
     var name = ($("rfResName").value || "").trim() || "Walk-in Guest";
     var r = { id:"RES-" + String(rfResNext++).padStart(2,"0"), name:name, date:$("rfResDate").value || todayStr(), time:$("rfResTime").value, table:$("rfResTable").value };
     rfRes.push(r); rfResRender();
-    $("rfResMsg").textContent = "✓ Reservation save ho gayi! " + name + " — " + r.table + ", " + r.date + " ko " + r.time + " par.";
+    $("rfResMsg").textContent = "✓ Reservation saved! " + name + " — " + r.table + ", " + r.date + " ko " + r.time + " par.";
   });
   rfResRender();
 
@@ -2785,11 +2800,11 @@ jpSal();
   function gdQrText(m){ return "GYMDESK-PIN:" + m.pin; }
   function gdRender(){
     var list = $("gdList"); if (!list) return;
-    if (!gd.length) list.innerHTML = '<p class="demo-empty">Abhi koi member nahi — left form se member add karein.</p>';
+    if (!gd.length) list.innerHTML = '<p class="demo-empty">No members yet — add a member using the form on the left.</p>';
     else list.innerHTML = gd.map(function(m, i){
       var st = m.checkedIn ? '<span class="st st-done">Checked-In ✓</span>' : '<span class="st st-wait">Not In</span>';
       var fee = m.paid ? '<span class="st st-done">Fee Paid</span>' : '<span class="st st-due">Fee Due</span>';
-      var btn = (m.paid ? "" : '<button type="button" class="mini" data-gd="' + i + '">Fee Paid Karein</button>') + (m.checkedIn ? "" : '<button type="button" class="mini" data-gd-qr="' + i + '">QR Check-In</button>');
+      var btn = (m.paid ? "" : '<button type="button" class="mini" data-gd="' + i + '">Mark Fee as Paid</button>') + (m.checkedIn ? "" : '<button type="button" class="mini" data-gd-qr="' + i + '">QR Check-In</button>');
       return '<div class="demo-item"><span class="tok">PIN ' + esc(m.pin) + '</span><span class="gd-qr" data-gd-qrbox="' + esc(gdQrText(m)) + '" title="Member QR — PIN ' + esc(m.pin) + '"></span><div class="grow"><b>' + esc(m.name) + '</b><small>' + esc(m.plan) + ' · ' + rs(m.fee) + (m.phone ? '<br>📱 ' + esc(m.phone) : '') + (m.joined ? '<br>📅 Joined: ' + esc(m.joined) : '') + '</small></div>' + fee + st + btn + '</div>';
     }).join("");
     /* Har member ka QR code — us ka PIN encode hai (site wala hi QRCode library) */
@@ -2809,16 +2824,16 @@ jpSal();
     $("gdStatDue").textContent = gd.filter(function(m){ return !m.paid; }).length;
   }
   function gdDoCheckIn(m, via){
-    if (m.checkedIn) { $("gdMsg").textContent = m.name + " aaj pehle se check-in hai."; return; }
+    if (m.checkedIn) { $("gdMsg").textContent = m.name + " is already checked in today."; return; }
     m.checkedIn = true; gdRender();
-    $("gdMsg").textContent = "✓ Hazri lag gayi! " + m.name + " — " + via + " check-in ho gaya.";
+    $("gdMsg").textContent = "✓ Attendance marked! " + m.name + " — " + via + " has checked in.";
   }
   if ($("gdJoined")) $("gdJoined").value = todayStr();
   if ($("gdAdd")) $("gdAdd").addEventListener("click", function(){
     var name = ($("gdName").value || "").trim() || "New Member";
     var pl = splitVal($("gdPlan").value);
     var pin = (($("gdPin").value || "").trim() || "0000").slice(0, 4);
-    if (gd.some(function(m){ return m.pin === pin; })) { $("gdMsg").textContent = "⚠ Ye PIN pehle se kisi member ka hai — doosra PIN chunein."; return; }
+    if (gd.some(function(m){ return m.pin === pin; })) { $("gdMsg").textContent = "⚠ This PIN already belongs to another member — please choose a different PIN."; return; }
     var m = { name:name, plan:pl.name, fee:pl.price, pin:pin, phone:($("gdPhone").value || "").trim(), joined:$("gdJoined").value || todayStr(), paid:true, checkedIn:false };
     gd.push(m);
     gdRender();
@@ -2827,15 +2842,15 @@ jpSal();
   if ($("gdCheck")) $("gdCheck").addEventListener("click", function(){
     var pin = ($("gdCheckPin").value || "").trim();
     var m = gd.filter(function(x){ return x.pin === pin; })[0];
-    if (!m) { $("gdMsg").textContent = "⚠ Is PIN ka koi member nahi mila. Members ki list mein PIN nazar aa raha hai — wahi likhein."; return; }
+    if (!m) { $("gdMsg").textContent = "⚠ No member found for this PIN. The PIN is shown in the members list — enter that one."; return; }
     gdDoCheckIn(m, "PIN se");
   });
   if ($("gdQrCheck")) $("gdQrCheck").addEventListener("click", function(){
     var raw = ($("gdQrText").value || "").trim();
     var digits = raw.replace(/[^0-9]/g, "");
     var m = gd.filter(function(x){ return x.pin === digits; })[0];
-    if (!raw) { $("gdMsg").textContent = "⚠ Pehle member ka QR code scan kar ke us ka code yahan likhein / paste karein (maslan GYMDESK-PIN:1234)."; return; }
-    if (!m) { $("gdMsg").textContent = "⚠ Is QR code ka koi member nahi mila — QR ke andar wala PIN kisi member se match nahi hua."; return; }
+    if (!raw) { $("gdMsg").textContent = "⚠ First scan the member's QR code, then enter / paste their code here (for example GYMDESK-PIN:1234)."; return; }
+    if (!m) { $("gdMsg").textContent = "⚠ No member found for this QR code — the PIN inside the QR did not match any member."; return; }
     gdDoCheckIn(m, "QR code se");
   });
   if ($("gdList")) $("gdList").addEventListener("click", function(e){
@@ -2873,7 +2888,7 @@ jpSal();
     var rep = $("sdReport"); if (!rep) return;
     var mon = $("sdMonth");
     if (mon) mon.textContent = new Date().toLocaleDateString("en-GB", { month:"long", year:"numeric" });
-    if (!sd.length) { rep.innerHTML = '<p class="demo-empty">Abhi koi student nahi.</p>'; return; }
+    if (!sd.length) { rep.innerHTML = '<p class="demo-empty">No students yet.</p>'; return; }
     var rows = sd.map(function(s){
       var c = sdCounts(s);
       var tot = c.p + c.a;
@@ -2889,8 +2904,8 @@ jpSal();
     var card = $("sdCard"); if (!card) return;
     var sel = $("sdMarkStudent");
     var s = sd[sel ? (parseInt(sel.value, 10) || 0) : 0];
-    if (!s) { card.innerHTML = '<p class="demo-empty">Pehle student add karein.</p>'; return; }
-    if (!s.marks) { card.innerHTML = '<p class="demo-empty">' + esc(s.name) + ' ke marks abhi enter nahi hue — left form se har subject ke marks likh kar save karein, report card yahin ban jayega.</p>'; return; }
+    if (!s) { card.innerHTML = '<p class="demo-empty">Please add a student first.</p>'; return; }
+    if (!s.marks) { card.innerHTML = '<p class="demo-empty">' + esc(s.name) + ' marks have not been entered yet — enter and save the marks for each subject using the form on the left, and the report card will be generated here.</p>'; return; }
     var total = 0;
     var rows = SD_SUBJECTS.map(function(sub){ var v = Number(s.marks[sub] || 0); total += v; return '<tr><td>' + sub + '</td><td class="n">' + v + ' / 100</td></tr>'; }).join("");
     var pct = Math.round(total / (SD_SUBJECTS.length * 100) * 1000) / 10;
@@ -2911,7 +2926,7 @@ jpSal();
   }
   function sdRender(){
     var list = $("sdList"); if (!list) return;
-    if (!sd.length) list.innerHTML = '<p class="demo-empty">Abhi koi student nahi — left form se student add karein.</p>';
+    if (!sd.length) list.innerHTML = '<p class="demo-empty">No students yet — add a student using the form on the left.</p>';
     else list.innerHTML = sd.map(function(s, i){
       var att = s.att === "present" ? '<span class="st st-done">Present</span>' : s.att === "absent" ? '<span class="st st-due">Absent</span>' : '<span class="st st-wait">Hazri Baqi</span>';
       var fee = s.paid ? '<span class="st st-done">Fee Paid</span>' : '<span class="st st-due">Fee Due</span>';
@@ -2951,14 +2966,14 @@ jpSal();
   if ($("sdMarkSave")) $("sdMarkSave").addEventListener("click", function(){
     var sel = $("sdMarkStudent");
     var s = sd[sel ? (parseInt(sel.value, 10) || 0) : 0];
-    if (!s) { $("sdMarkMsg").textContent = "⚠ Pehle student chunein."; return; }
+    if (!s) { $("sdMarkMsg").textContent = "⚠ Please select a student first."; return; }
     var m = {}, filled = 0;
     SD_SUBJECTS.forEach(function(sub){
       var v = parseFloat($("sdMark" + sub).value);
       m[sub] = isNaN(v) ? 0 : Math.max(0, Math.min(100, v));
       if (!isNaN(v)) filled++;
     });
-    if (!filled) { $("sdMarkMsg").textContent = "⚠ Kam az kam ek subject ke marks likhein."; return; }
+    if (!filled) { $("sdMarkMsg").textContent = "⚠ Enter marks for at least one subject."; return; }
     s.marks = m;
     sdRender();
     $("sdMarkMsg").textContent = "✓ " + s.name + " ke marks save ho gaye — report card saath wali screen par ban gaya hai.";
@@ -2975,13 +2990,13 @@ jpSal();
   var cfNext = 4;
   function cfRender(){
     var list = $("cfList"); if (!list) return;
-    if (!cf.length) list.innerHTML = '<p class="demo-empty">Abhi koi patient nahi — left form se pehla token lein.</p>';
+    if (!cf.length) list.innerHTML = '<p class="demo-empty">No patients yet — issue the first token using the form on the left.</p>';
     else list.innerHTML = cf.map(function(p, i){
       var st = p.status === "waiting" ? '<span class="st st-wait">Waiting</span>' : p.status === "room" ? '<span class="st st-live">Doctor ke Paas</span>' : '<span class="st st-done">Done</span>';
       var btn = p.status === "waiting" ? '<button type="button" class="mini" data-cf="' + i + '" data-to="room">Andar Bhejein</button>' : p.status === "room" ? '<button type="button" class="mini" data-cf="' + i + '" data-to="done">Done + Bill</button>' : "";
       var bill = p.consult + p.testPrice;
       var rec = esc(p.doctor) + ' · 📅 ' + esc(p.date || "") + ' · ' + esc(p.time) +
-        '<br>Age: ' + (p.age !== "" && p.age != null ? esc(p.age) + ' saal' : '—') + ' · Phone: ' + esc(p.phone || "—") + ' · Medical History: ' + esc(p.history || "None") +
+        '<br>Age: ' + (p.age !== "" && p.age != null ? esc(p.age) + ' years' : '—') + ' · Phone: ' + esc(p.phone || "—") + ' · Medical History: ' + esc(p.history || "None") +
         (p.rx ? '<br>💊 Prescription: ' + esc(p.rx) : '') +
         '<br>Bill: Consultation ' + rs(p.consult) + (p.testPrice ? ' + ' + esc(p.test) + ' ' + rs(p.testPrice) : '') + ' = <b>' + rs(bill) + '</b>';
       return '<div class="demo-item"><span class="tok">' + esc(p.token) + '</span><div class="grow"><b>' + esc(p.name) + '</b><small>' + rec + '</small></div>' + st + btn + '</div>';
@@ -3008,14 +3023,14 @@ jpSal();
     var ageRaw = ($("cfAge").value || "").trim();
     var p = { token:"A-" + String(cfNext++).padStart(2,"0"), name:name, age:ageRaw === "" ? "" : parseInt(ageRaw, 10), phone:($("cfPhone").value || "").trim(), history:($("cfHistory").value || "").trim() || "None", date:$("cfDate").value || todayStr(), doctor:doc.name, time:$("cfTime").value, consult:doc.price, test:tst.name, testPrice:tst.price, rx:"", status:"waiting" };
     cf.push(p); cfRender();
-    $("cfMsg").textContent = "✓ " + name + " ka token hai " + p.token + " (" + p.date + ", " + p.time + ") — bill: " + rs(p.consult + p.testPrice) + ". Poora record (age, phone, history) queue mein save ho gaya.";
+    $("cfMsg").textContent = "✓ " + name + " token is " + p.token + " (" + p.date + ", " + p.time + ") — bill: " + rs(p.consult + p.testPrice) + ". Poora record (age, phone, history) queue mein save ho gaya.";
   });
   if ($("cfRxSave")) $("cfRxSave").addEventListener("click", function(){
     var sel = $("cfRxPatient");
     var p = cf[sel ? (parseInt(sel.value, 10) || 0) : 0];
     var txt = ($("cfRxText").value || "").trim();
-    if (!p) { $("cfRxMsg").textContent = "⚠ Pehle patient chunein."; return; }
-    if (!txt) { $("cfRxMsg").textContent = "⚠ Pehle prescription likhein."; return; }
+    if (!p) { $("cfRxMsg").textContent = "⚠ Please select a patient first."; return; }
+    if (!txt) { $("cfRxMsg").textContent = "⚠ Please write the prescription first."; return; }
     p.rx = txt; cfRender();
     $("cfRxMsg").textContent = "✓ " + p.name + " (" + p.token + ") ki prescription record par save ho gayi.";
   });
@@ -3041,23 +3056,23 @@ jpSal();
       var low = m.qty <= CF_LOW;
       var st = low ? '<span class="st st-due">⚠ Low Stock</span>' : '<span class="st st-done">In Stock</span>';
       return '<div class="demo-item"><div class="grow"><b>' + esc(m.name) + '</b><small>Stock: <b>' + m.qty + '</b> units</small></div>' + st +
-        '<button type="button" class="mini" data-med-sub="' + i + '" aria-label="Stock kam karein">−1</button>' +
+        '<button type="button" class="mini" data-med-sub="' + i + '" aria-label="Decrease stock">−1</button>' +
         '<button type="button" class="mini" data-med-add="' + i + '" aria-label="Stock barhayein">+10</button></div>';
     }).join("");
     var alertBox = $("cfStockAlert");
     if (alertBox) {
       var lows = cfStock.filter(function(m){ return m.qty <= CF_LOW; });
-      alertBox.innerHTML = lows.length ? '<div class="stock-alert">⚠ <b>Low-stock alert:</b> ' + lows.map(function(m){ return esc(m.name) + " — sirf " + m.qty + " bache"; }).join(" · ") + '. Dawai khatam hone se pehle mangwa lein.</div>' : "";
+      alertBox.innerHTML = lows.length ? '<div class="stock-alert">⚠ <b>Low-stock alert:</b> ' + lows.map(function(m){ return esc(m.name) + " — sirf " + m.qty + " bache"; }).join(" · ") + '. Order more medicine before it runs out.</div>' : "";
     }
   }
   if ($("cfMedAdd")) $("cfMedAdd").addEventListener("click", function(){
     var name = ($("cfMedName").value || "").trim();
     var qty = Math.max(1, parseInt($("cfMedQty").value, 10) || 0);
-    if (!name) { $("cfMedMsg").textContent = "⚠ Pehle medicine ka naam likhein."; return; }
+    if (!name) { $("cfMedMsg").textContent = "⚠ Please enter the medicine name first."; return; }
     var ex = null;
     cfStock.forEach(function(m){ if (m.name.toLowerCase() === name.toLowerCase()) ex = m; });
     if (ex) { ex.qty += qty; $("cfMedMsg").textContent = "✓ " + ex.name + " restock ho gayi — " + qty + " add hue, ab kul stock " + ex.qty + " hai."; }
-    else { cfStock.push({ name:name, qty:qty }); $("cfMedMsg").textContent = "✓ Nayi medicine stock mein add ho gayi: " + name + " — " + qty + " units."; }
+    else { cfStock.push({ name:name, qty:qty }); $("cfMedMsg").textContent = "✓ New medicine added to stock: " + name + " — " + qty + " units."; }
     cfStockRender();
   });
   if ($("cfStockList")) $("cfStockList").addEventListener("click", function(e){
@@ -3161,7 +3176,7 @@ jpSal();
       if (note) note.textContent = "Neeche saare demos ki prices isi currency mein badal jayengi — live rates: 1 USD = PKR " + SW_RATES.USD.toFixed(2) + " · 1 GBP = PKR " + SW_RATES.GBP.toFixed(2) + " (updated " + dateStr + ", open.er-api.com).";
       swRenderAll();
     }).catch(function(){
-      if (note) note.textContent = "Neeche saare demos ki prices isi currency mein badal jayengi — live rates load nahi hue, indicative rates: 1 USD = PKR 276.27 · 1 GBP = PKR 359.88 (10 Dec 2026).";
+      if (note) note.textContent = "All demo prices below will be converted to this currency — live rates could not be loaded, indicative rates: 1 USD = PKR 276.27 · 1 GBP = PKR 359.88 (10 Dec 2026).";
     });
   })();
 })();
@@ -3223,7 +3238,7 @@ jpSal();
     var text = $("vsScript").value || "";
     var per = parseInt($("vsPerCue").value, 10) || 4;
     var chunks = splitChunks(text, per);
-    if (!chunks.length) { $("vsStatus").textContent = "⚠ Pehle script likhein ya paste karein — phir captions banenge."; return; }
+    if (!chunks.length) { $("vsStatus").textContent = "⚠ First write or paste a script — then captions will be created."; return; }
     var wordsTotal = text.replace(/\s+/g, " ").trim().split(" ").filter(Boolean).length;
     var dur = totalDuration(wordsTotal), t = 0;
     cues = chunks.map(function(c){
@@ -3245,7 +3260,7 @@ jpSal();
 
   function renderCues(){
     var list = $("vsCueList");
-    if (!cues.length) { list.innerHTML = '<p class="demo-empty">Abhi captions nahi bane — upar wala button dabayein.</p>'; return; }
+    if (!cues.length) { list.innerHTML = '<p class="demo-empty">No captions have been created yet — press the button above.</p>'; return; }
     list.innerHTML = cues.map(function(c, i){
       return '<div class="vs-cue" data-cue-row="' + i + '">' +
         '<span class="cue-n">' + (i + 1) + '</span>' +
@@ -3324,7 +3339,7 @@ jpSal();
   var rec = null, recording = false;
   if (!SR) {
     $("vsMicBtn").disabled = true;
-    $("vsRecStatus").textContent = "ℹ Is browser mein bol-kar captions support nahi hai (Chrome ya Edge mein hota hai). Script paste kar ke captions bana lein — baqi sab yahin chalega.";
+    $("vsRecStatus").textContent = "ℹ Voice captions are not supported in this browser (they are available in Chrome or Edge). Paste your script to create captions — everything else will work here.";
   }
   $("vsMicBtn").addEventListener("click", function(){
     if (!SR) return;
@@ -3338,15 +3353,15 @@ jpSal();
       for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) add += ev.results[i][0].transcript + " ";
       if (add) { $("vsScript").value = (($("vsScript").value || "") + " " + add).replace(/\s+/g, " ").trim(); updateStats(); }
     };
-    rec.onend = function(){ recording = false; $("vsMicBtn").classList.remove("recording"); $("vsMicBtn").textContent = "🎤 Bol Kar Live Captions"; $("vsRecStatus").textContent = "🎤 Recording band. Ab ✨ Captions Banayein dabayein — timing ke saath captions tayyar ho jayenge."; };
-    rec.onerror = function(ev){ $("vsRecStatus").textContent = "⚠ Mic se captions nahi ban sake (" + (ev.error || "error") + ") — mic ki ijazat check karein, ya script paste kar dein."; };
+    rec.onend = function(){ recording = false; $("vsMicBtn").classList.remove("recording"); $("vsMicBtn").textContent = "🎤 Bol Kar Live Captions"; $("vsRecStatus").textContent = "🎤 Recording stopped. Now press ✨ Create Captions — captions with timing will be ready."; };
+    rec.onerror = function(ev){ $("vsRecStatus").textContent = "⚠ Could not create captions from the mic (" + (ev.error || "error") + ") — check the microphone permission, or paste the script."; };
     try {
       rec.start();
       recording = true;
       $("vsMicBtn").classList.add("recording");
-      $("vsMicBtn").textContent = "⏹ Recording… Band Karne Ke Liye Dabaye";
-      $("vsRecStatus").textContent = "🎤 Sun raha hun… video ki baat bolein, words script mein likhe jayenge. (Video ki awaz sunani ho to video ko doosre device / speaker par chalain, ya script paste kar dein.)";
-    } catch (e) { $("vsRecStatus").textContent = "⚠ Recording shuru nahi ho saki — Chrome / Edge try karein."; }
+      $("vsMicBtn").textContent = "⏹ Recording… Press to Stop";
+      $("vsRecStatus").textContent = "🎤 Listening… speak the video's dialogue, and the words will be written into the script. (If you want me to hear the video's audio, play the video on another device / speaker, or paste the script.)";
+    } catch (e) { $("vsRecStatus").textContent = "⚠ Recording could not start — try Chrome / Edge."; }
   });
 
   /* ---------- SRT / VTT export ---------- */
@@ -3364,18 +3379,18 @@ jpSal();
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
   }
-  function needCues(){ if (!cues.length) { $("vsDlStatus").textContent = "Pehle captions banayein."; return false; } return true; }
+  function needCues(){ if (!cues.length) { $("vsDlStatus").textContent = "Please create captions first."; return false; } return true; }
   $("vsSrtBtn").addEventListener("click", function(){
     if (!needCues()) return;
     var out = cues.map(function(c, i){ return (i + 1) + "\n" + stamp(c.start, true) + " --> " + stamp(c.end, true) + "\n" + c.text + "\n"; }).join("\n");
     download("ckl-viral-subtitles.srt", out);
-    $("vsDlStatus").textContent = "✔ SRT download ho gayi — YouTube / Facebook / CapCut mein upload kar dein.";
+    $("vsDlStatus").textContent = "✔ SRT downloaded — upload it to YouTube / Facebook / CapCut.";
   });
   $("vsVttBtn").addEventListener("click", function(){
     if (!needCues()) return;
     var out = "WEBVTT\n\n" + cues.map(function(c){ return stamp(c.start, false) + " --> " + stamp(c.end, false) + "\n" + c.text + "\n"; }).join("\n");
     download("ckl-viral-subtitles.vtt", out, "text/vtt;charset=utf-8");
-    $("vsDlStatus").textContent = "✔ VTT download ho gayi.";
+    $("vsDlStatus").textContent = "✔ VTT has been downloaded.";
   });
   $("vsCopyBtn").addEventListener("click", function(){
     if (!needCues()) return;
@@ -3396,23 +3411,23 @@ jpSal();
     var matched = voices.filter(function(v){ return (v.lang || "").toLowerCase().indexOf(prefix) === 0; });
     var list = matched.length ? matched : voices;
     sel.innerHTML = list.map(function(v, i){ return '<option value="' + esc(v.name) + '">' + esc(v.name) + " (" + esc(v.lang) + ")</option>"; }).join("");
-    if (!voices.length) $("dubVoiceNote").textContent = "ℹ Is device mein abhi koi speech voice load nahi hui — page reload kar ke dekhein; zyada tar phones / computers mein voices pehle se hoti hain.";
-    else if (!matched.length) $("dubVoiceNote").textContent = "ℹ Is zuban (" + lang + ") ki khaas awaz is device mein nahi mili — neeche kul " + voices.length + " awazein hain, koi si chun lein, ya device ki Settings se is zuban ki voice add karein. Kul zubanein jin ki awazein is device par hain: " + voices.map(function(v){ return v.lang; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).length + ".";
-    else $("dubVoiceNote").textContent = "✓ Is zuban ki " + matched.length + " awaz(ein) is device par available hain — kul " + voices.length + " voices load hain.";
+    if (!voices.length) $("dubVoiceNote").textContent = "ℹ No speech voice has loaded on this device yet — try reloading the page; most phones / computers already have voices installed.";
+    else if (!matched.length) $("dubVoiceNote").textContent = "ℹ This language (" + lang + ")'s dedicated voice was not found on this device — below is a total of " + voices.length + " voices are available, choose any one, or add a voice for this language from your device Settings. Total languages with voices on this device: " + voices.map(function(v){ return v.lang; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).length + ".";
+    else $("dubVoiceNote").textContent = "✓ This language has " + matched.length + " voice(s) are available on this device — total " + voices.length + " voices load hain.";
   }
   if (synth) { loadVoices(); if (typeof synth.onvoiceschanged !== "undefined") synth.onvoiceschanged = loadVoices; }
-  else $("dubVoiceNote").textContent = "ℹ Is browser mein speech (awaz) support nahi hai — Chrome / Edge / Safari mein dubbing chalegi.";
+  else $("dubVoiceNote").textContent = "ℹ Speech (voice) is not supported in this browser — dubbing will work in Chrome / Edge / Safari.";
 
   function chosenVoice(){
     var name = $("dubVoice").value;
     return voices.filter(function(v){ return v.name === name; })[0] || null;
   }
   function speakText(text, onend){
-    if (!synth) { $("dubStatus").textContent = "⚠ Is browser mein awaz support nahi — Chrome / Edge try karein."; if (onend) onend(); return; }
+    if (!synth) { $("dubStatus").textContent = "⚠ Voice is not supported in this browser — try Chrome / Edge."; if (onend) onend(); return; }
     synth.cancel();
     var parts = String(text || "").replace(/\s+/g, " ").trim().match(/[^.!?।]+[.!?।]*/g) || [];
     parts = parts.map(function(p){ return p.trim(); }).filter(Boolean);
-    if (!parts.length) { $("dubStatus").textContent = "⚠ Pehle dubbing ki script likhein."; if (onend) onend(); return; }
+    if (!parts.length) { $("dubStatus").textContent = "⚠ Please write the dubbing script first."; if (onend) onend(); return; }
     var v = chosenVoice(), rate = parseFloat($("dubRate").value) || 1, pitch = parseFloat($("dubPitch").value) || 1;
     var chunks = [], cur = "";
     parts.forEach(function(p){ if ((cur + " " + p).length > 170) { if (cur) chunks.push(cur); cur = p; } else cur = (cur + " " + p).trim(); });
@@ -3438,10 +3453,10 @@ jpSal();
   $("dubPitch").addEventListener("input", function(){ $("dubPitchVal").textContent = Number(this.value).toFixed(2); });
   $("dubFillBtn").addEventListener("click", function(){
     var t = cues.length ? cues.map(function(c){ return c.text; }).join(" ") : ($("vsScript").value || "");
-    if (!t.trim()) { $("dubStatus").textContent = "⚠ Upar captions / script khaali hai — pehle wahan text layein."; return; }
+    if (!t.trim()) { $("dubStatus").textContent = "⚠ The captions / script above are empty — add text there first."; return; }
     $("dubText").value = t;
     updateTranslateLink();
-    $("dubStatus").textContent = "✓ Script ka text aa gaya. Tarjuma chahiye to 🌐 wala button kholein, tarjuma copy kar ke yahan paste kar dein — phir Dub Play dabayein.";
+    $("dubStatus").textContent = "✓ Script text received. If you need a translation, open the 🌐 button, copy the translation and paste it here — then press Dub Play.";
   });
 
   /* Dub video ke saath — har caption ke waqt par us ki line boli jati hai */
@@ -3469,15 +3484,15 @@ jpSal();
     if (synth) synth.cancel();
   }
   $("dubPlayBtn").addEventListener("click", function(){
-    if (!synth) { $("dubStatus").textContent = "⚠ Is browser mein awaz support nahi — Chrome / Edge try karein."; return; }
+    if (!synth) { $("dubStatus").textContent = "⚠ Voice is not supported in this browser — try Chrome / Edge."; return; }
     var dc = buildDubCues();
-    if (!dc.length) { $("dubStatus").textContent = "⚠ Dubbing ki script khaali hai — pehle tarjuma yahan paste karein."; return; }
+    if (!dc.length) { $("dubStatus").textContent = "⚠ The dubbing script is empty — paste the translation here first."; return; }
     stopDub();
     if (video.src) {
       video.muted = true;
       video.currentTime = 0;
       video.play();
-      $("dubStatus").textContent = "🔊 Dubbing chal rahi hai — video mute hai, nayi zuban ki awaz har caption ke waqt par bolegi. Khatam karne ke liye ⏹ Stop dabayein.";
+      $("dubStatus").textContent = "🔊 Dubbing is playing — the video is muted, and the voice in the new language will speak at each caption's timing. Press ⏹ Stop to finish.";
       dubTimer = setInterval(function(){
         var t = video.currentTime;
         var idx = -1;
@@ -3493,22 +3508,22 @@ jpSal();
           u.pitch = parseFloat($("dubPitch").value) || 1;
           synth.speak(u);
         }
-        if (video.ended) { stopDub(); video.muted = false; $("dubStatus").textContent = "✓ Dubbing mukammal — video khatam ho gayi."; }
+        if (video.ended) { stopDub(); video.muted = false; $("dubStatus").textContent = "✓ Dubbing complete — the video has ended."; }
       }, 150);
     } else {
-      $("dubStatus").textContent = "🔊 Video load nahi hai — sirf dubbed awaz chal rahi hai. Video ke saath dub ke liye pehle upar Subtitle Studio mein video chunein.";
+      $("dubStatus").textContent = "🔊 No video is loaded — only the dubbed voice is playing. To dub with video, first select a video in Subtitle Studio above.";
       speakText($("dubText").value);
     }
   });
   $("dubSpeakBtn").addEventListener("click", function(){
     stopDub();
-    $("dubStatus").textContent = "🔊 Dubbed awaz chal rahi hai…";
-    speakText($("dubText").value, function(){ $("dubStatus").textContent = "✓ Awaz mukammal ho gayi."; });
+    $("dubStatus").textContent = "🔊 Dubbed voice is playing…";
+    speakText($("dubText").value, function(){ $("dubStatus").textContent = "✓ Audio finished."; });
   });
   $("dubStopBtn").addEventListener("click", function(){
     stopDub();
     if (video.src) { video.pause(); video.muted = false; }
-    $("dubStatus").textContent = "⏹ Dubbing rok di gayi.";
+    $("dubStatus").textContent = "⏹ Dubbing stopped.";
   });
 
   /* Shuru ki haalat */
@@ -4174,7 +4189,7 @@ jpSal();
   function fmtPKR(v){ return "Rs " + Math.round(Number(v)).toLocaleString("en-US"); }
   function loadCrypto(){
     if (!cryptoGrid) return;
-    if (cryptoStatus) cryptoStatus.textContent = "Status: live prices load ho rahi hain…";
+    if (cryptoStatus) cryptoStatus.textContent = "Status: live prices are loading…";
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,binancecoin,solana,ripple,dogecoin,cardano&vs_currencies=usd,pkr&include_24hr_change=true&include_last_updated_at=true")
       .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function(d){
@@ -4195,8 +4210,8 @@ jpSal();
         if (cryptoStatus) cryptoStatus.innerHTML = "Status: <b>LIVE</b> · Source: CoinGecko" + (updated ? " · Updated: " + new Date(updated * 1000).toLocaleTimeString() : "") + " · Auto-refresh: 60s";
       })
       .catch(function(){
-        if (cryptoStatus) cryptoStatus.textContent = "Status: live prices load nahi ho sakin (CoinGecko limit ya internet) — Refresh dabayein.";
-        if (!cryptoGrid.children.length || cryptoGrid.querySelector(".note")) cryptoGrid.innerHTML = '<p class="note">Abhi data nahi mila — thodi der mein Refresh karein.</p>';
+        if (cryptoStatus) cryptoStatus.textContent = "Status: live prices could not be loaded (CoinGecko limit or internet) — press Refresh.";
+        if (!cryptoGrid.children.length || cryptoGrid.querySelector(".note")) cryptoGrid.innerHTML = '<p class="note">No data received yet — refresh in a little while.</p>';
       });
   }
   var crBtn = document.getElementById("cryptoRefresh");
@@ -4245,13 +4260,13 @@ jpSal();
 
   /* ---------- Weather — Open-Meteo live ---------- */
   var wxOut = document.getElementById("wxOut");
-  var WXC = {0:["☀️","Saaf aasman"],1:["🌤️","Zyada tar saaf"],2:["⛅","Thode badal"],3:["☁️","Badal chhaye"],45:["🌫️","Dhund"],48:["🌫️","Dhund"],51:["🌦️","Halki boonda-bandi"],53:["🌦️","Boonda-bandi"],55:["🌦️","Boonda-bandi"],61:["🌧️","Halki barish"],63:["🌧️","Barish"],65:["🌧️","Tez barish"],66:["🌧️","Jamti barish"],67:["🌧️","Jamti barish"],71:["🌨️","Halki barf"],73:["🌨️","Barf"],75:["🌨️","Tez barf"],77:["🌨️","Barf ke daane"],80:["🌦️","Barish ke jhakkar"],81:["🌧️","Barish ke jhakkar"],82:["⛈️","Shadeed jhakkar"],85:["🌨️","Barf ke jhakkar"],86:["🌨️","Barf ke jhakkar"],95:["⛈️","Garaj chamak"],96:["⛈️","Olay ke saath toofan"],99:["⛈️","Olay ke saath toofan"]};
+  var WXC = {0:["☀️","Saaf aasman"],1:["🌤️","Mostly clear"],2:["⛅","Thode badal"],3:["☁️","Badal chhaye"],45:["🌫️","Dhund"],48:["🌫️","Dhund"],51:["🌦️","Halki boonda-bandi"],53:["🌦️","Boonda-bandi"],55:["🌦️","Boonda-bandi"],61:["🌧️","Halki barish"],63:["🌧️","Barish"],65:["🌧️","Tez barish"],66:["🌧️","Jamti barish"],67:["🌧️","Jamti barish"],71:["🌨️","Halki barf"],73:["🌨️","Barf"],75:["🌨️","Tez barf"],77:["🌨️","Barf ke daane"],80:["🌦️","Barish ke jhakkar"],81:["🌧️","Barish ke jhakkar"],82:["⛈️","Shadeed jhakkar"],85:["🌨️","Barf ke jhakkar"],86:["🌨️","Barf ke jhakkar"],95:["⛈️","Garaj chamak"],96:["⛈️","Thunderstorm with hail"],99:["⛈️","Thunderstorm with hail"]};
   function wxInfo(code){ return WXC[code] || ["🌡️","—"]; }
   function loadWeather(city){
     if (!wxOut) return;
     city = (city || "").trim();
-    if (!city){ wxOut.innerHTML = '<p class="note">Pehle sheher ka naam likhein.</p>'; return; }
-    wxOut.innerHTML = '<p class="note">"' + city + '" ka live weather load ho raha hai…</p>';
+    if (!city){ wxOut.innerHTML = '<p class="note">Please enter a city name first.</p>'; return; }
+    wxOut.innerHTML = '<p class="note">"' + city + '"\'s live weather is loading…</p>';
     fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json")
       .then(function(r){ return r.json(); })
       .then(function(g){
@@ -4278,7 +4293,7 @@ jpSal();
         wxOut.innerHTML = html;
       })
       .catch(function(){
-        wxOut.innerHTML = '<p class="note">Weather load nahi ho saka — sheher ka naam English spelling mein dobara likhein, ya internet check karein.</p>';
+        wxOut.innerHTML = '<p class="note">The weather could not be loaded — re-enter the city name with English spelling, or check your internet connection.</p>';
       });
   }
   var wxBtn = document.getElementById("wxBtn");
@@ -4316,18 +4331,18 @@ jpSal();
   if (bgpFile) bgpFile.addEventListener("change", function(){
     var f = bgpFile.files && bgpFile.files[0]; if (!f) return;
     loadImg(f, function(img){
-      if (!img){ el("bgpStatus").textContent = "Image load nahi hui — JPG/PNG try karein."; return; }
+      if (!img){ el("bgpStatus").textContent = "Image could not load — try JPG/PNG."; return; }
       bgpImg = img; var b = el("bgpBefore"); b.src = img.src; b.style.display = "block";
-      el("bgpStatus").textContent = "Photo ready hai — ab Background Hatayein dabayein.";
+      el("bgpStatus").textContent = "Your photo is ready — now press Remove Background.";
     });
   });
   function bgpProcess(){
-    if (!bgpImg){ el("bgpStatus").textContent = "Pehle photo upload karein."; return; }
+    if (!bgpImg){ el("bgpStatus").textContent = "Please upload a photo first."; return; }
     var maxSide = 1600, sc = Math.min(1, maxSide / Math.max(bgpImg.naturalWidth, bgpImg.naturalHeight));
     var W = Math.round(bgpImg.naturalWidth * sc), H = Math.round(bgpImg.naturalHeight * sc);
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var cx = cv.getContext("2d"); cx.drawImage(bgpImg, 0, 0, W, H);
-    var data; try { data = cx.getImageData(0, 0, W, H); } catch(e){ el("bgpStatus").textContent = "Ye image process nahi ho saki."; return; }
+    var data; try { data = cx.getImageData(0, 0, W, H); } catch(e){ el("bgpStatus").textContent = "This image could not be processed."; return; }
     var d = data.data, tol = parseInt(bgpTol.value, 10) || 42, thr = tol * 4.2;
     /* Kinaron ke pixels se background rang ka andaza */
     var samples = [];
@@ -4357,7 +4372,7 @@ jpSal();
     cx.putImageData(data, 0, 0); bgpCanvas = cv;
     var out = el("bgpAfter"); out.src = cv.toDataURL("image/png"); out.style.display = "block";
     el("bgpDownload").disabled = false;
-    el("bgpStatus").textContent = "✓ Background hat gaya — PNG download karein. Kinare saaf na hon to tolerance badal kar dobara karein.";
+    el("bgpStatus").textContent = "✓ Background removed — download the PNG. If the edges are not clean, change the tolerance and try again.";
   }
   var bgpRun = el("bgpRun"); if (bgpRun) bgpRun.addEventListener("click", bgpProcess);
   var bgpDl = el("bgpDownload"); if (bgpDl) bgpDl.addEventListener("click", function(){
@@ -4370,10 +4385,10 @@ jpSal();
   if (upFile) upFile.addEventListener("change", function(){
     var f = upFile.files && upFile.files[0]; if (!f) return;
     loadImg(f, function(img){
-      if (!img){ el("upStatus").textContent = "Image load nahi hui."; return; }
+      if (!img){ el("upStatus").textContent = "The image did not load."; return; }
       upImg = img; var b = el("upBefore"); b.src = img.src; b.style.display = "block";
       el("upBeforeInfo").textContent = "(" + img.naturalWidth + " × " + img.naturalHeight + ")";
-      el("upStatus").textContent = "Photo ready hai — Upscale Karein dabayein.";
+      el("upStatus").textContent = "Photo is ready — press Upscale.";
     });
   });
   function sharpen(ctx, W, H){
@@ -4393,10 +4408,10 @@ jpSal();
     } catch(e){}
   }
   var upRun = el("upRun"); if (upRun) upRun.addEventListener("click", function(){
-    if (!upImg){ el("upStatus").textContent = "Pehle photo upload karein."; return; }
+    if (!upImg){ el("upStatus").textContent = "Please upload a photo first."; return; }
     var scale = parseInt(el("upScale").value, 10) || 2;
     var W = upImg.naturalWidth * scale, H = upImg.naturalHeight * scale;
-    if (W > 8000 || H > 8000){ el("upStatus").textContent = "Photo bahut bari hai — 2x try karein."; return; }
+    if (W > 8000 || H > 8000){ el("upStatus").textContent = "The photo is too large — try 2x."; return; }
     var cv = el("upCanvas"); cv.width = W; cv.height = H;
     var cx = cv.getContext("2d");
     cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
@@ -4410,7 +4425,7 @@ jpSal();
     cv.style.display = "block";
     el("upAfterInfo").textContent = "(" + W + " × " + H + ")";
     el("upDownload").disabled = false;
-    el("upStatus").textContent = "✓ Upscale tayyar hai — Download karein.";
+    el("upStatus").textContent = "✓ Upscale is ready — download it.";
   });
   var upDl = el("upDownload"); if (upDl) upDl.addEventListener("click", function(){
     var cv = el("upCanvas"); if (!cv.width) return;
@@ -4420,7 +4435,7 @@ jpSal();
   /* ---------- 3) Product Description Generator ---------- */
   var PD = {
     en:{intro:["Introducing","Meet"], perfect:"designed for people who want quality they can feel from day one", order:"Order today and experience the difference yourself.", why:"Why you will love it", guar:"Quality checked before dispatch. Your satisfaction comes first."},
-    "ur-roman":{intro:["Pesh hai","Miliye"], perfect:"un logon ke liye banaya gaya hai jo roz-marra mein asal quality chahte hain", order:"Aaj hi order karein aur farq khud mehsoos karein.", why:"Aap ko ye kyun pasand aayega", guar:"Dispatch se pehle quality check ki jati hai. Aap ki tasalli hamari pehli zimmedari hai."},
+    "ur-roman":{intro:["Presenting","Miliye"], perfect:"made for people who want real quality in everyday life", order:"Order today and feel the difference yourself.", why:"Why you'll love it", guar:"A quality check is done before dispatch. Your satisfaction is our first responsibility."},
     ur:{intro:["پیش ہے","ملئے"], perfect:"ان لوگوں کے لیے بنایا گیا ہے جو روزمرہ میں اصل کوالٹی چاہتے ہیں", order:"آج ہی آرڈر کریں اور فرق خود محسوس کریں۔", why:"آپ کو یہ کیوں پسند آئے گا", guar:"ڈسپیچ سے پہلے کوالٹی چیک کی جاتی ہے۔"},
     ar:{intro:["نقدم لكم","تعرفوا على"], perfect:"مصمم لمن يبحث عن جودة حقيقية في الاستخدام اليومي", order:"اطلب اليوم وجرّب الفرق بنفسك.", why:"لماذا ستحبه", guar:"يتم فحص الجودة قبل الشحن. رضاكم أولويتنا."},
     es:{intro:["Presentamos","Conoce"], perfect:"diseñado para quienes buscan calidad real en el día a día", order:"Pídelo hoy y nota la diferencia.", why:"Por qué te encantará", guar:"Calidad revisada antes del envío."},
@@ -4434,10 +4449,10 @@ jpSal();
   if (pdGen) pdGen.addEventListener("click", function(){
     var name = (el("pdName").value || "").trim();
     var feats = (el("pdFeatures").value || "").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
-    if (!name || !feats.length){ el("pdStatus").textContent = "Product name aur kam az kam ek feature likhein."; return; }
+    if (!name || !feats.length){ el("pdStatus").textContent = "Enter a product name and at least one feature."; return; }
     var tone = el("pdTone").value, plat = el("pdPlatform").value, lang = el("pdLang").value, L = PD[lang] || PD.en;
     var price = (el("pdPrice").value || "").trim(), cur = el("pdCur").value;
-    var toneWord = tone === "luxury" ? (lang === "ur-roman" ? "premium shandaar" : "premium") : tone === "funny" ? (lang === "ur-roman" ? "dilchasp aur kaam ka" : "fun and genuinely useful") : (lang === "ur-roman" ? "professional aur bharosemand" : "professional and reliable");
+    var toneWord = tone === "luxury" ? (lang === "ur-roman" ? "premium shandaar" : "premium") : tone === "funny" ? (lang === "ur-roman" ? "interesting and useful" : "fun and genuinely useful") : (lang === "ur-roman" ? "professional and trustworthy" : "professional and reliable");
     var title = name + " — " + feats[0].replace(/\.$/, "") + (price ? " | " + cur + price : "") + " | " + plat;
     var desc = L.intro[0] + " " + name + " — " + toneWord + ", " + L.perfect + ". " +
       feats.map(function(f){ return f.replace(/\.$/, ""); }).join(". ") + ". " + L.guar + " " + L.order;
@@ -4451,7 +4466,7 @@ jpSal();
     el("pdBulletsOut").textContent = bullets;
     el("pdTagsOut").textContent = tags;
     el("pdOut").style.display = "block";
-    el("pdStatus").textContent = "✓ Description tayyar hai — har section ka Copy button use karein.";
+    el("pdStatus").textContent = "✓ Description ready — use the Copy button for each section.";
   });
   document.querySelectorAll(".pd-copy").forEach(function(b){
     b.addEventListener("click", function(){ var t = el(b.getAttribute("data-t")); if (t) copyText(t.textContent, el("pdStatus")); });
@@ -4480,13 +4495,13 @@ jpSal();
     india:["#india","#indianshopping","#mumbai","#delhi","#madeinindia","#indianfashion","#bangalorelife","#indianbusiness","#shopindia","#desistyle"]
   };
   var HINTS = {
-    global:"💡 Best posting time (aam hidayat): apne audience ke local time par subah 7–9 ya shaam 6–9 baje — asal best time apne Insights se check karein.",
-    usa:"💡 USA ke liye aam best time: 7–9 AM ya 6–9 PM (EST/PST) — weekend par dopahar bhi achhi chalti hai. Insights se confirm karein.",
-    uk:"💡 UK ke liye aam best time: 7–8 AM commute time ya 7–9 PM — Sunday shaam engagement zyada hoti hai. Insights se confirm karein.",
-    uae:"💡 UAE/Gulf ke liye aam best time: 12–2 PM ya 8–11 PM — Jummah ke baad ka waqt bhi mazboot hota hai. Insights se confirm karein.",
-    europe:"💡 Europe ke liye aam best time: 8–9 AM ya 6–8 PM (CET). Insights se confirm karein.",
-    pakistan:"💡 Pakistan ke liye aam best time: dopahar 12–2 ya raat 8–11 baje — weekend par response zyada aata hai. Insights se confirm karein.",
-    india:"💡 India ke liye aam best time: 11 AM–1 PM ya 7–10 PM (IST). Insights se confirm karein."
+    global:"💡 Best posting time (general guidance): 7–9 AM or 6–9 PM in your audience's local time — check your Insights for the actual best time.",
+    usa:"💡 Common best time for the USA: 7–9 AM or 6–9 PM (EST/PST) — afternoons also work well on weekends. Confirm with Insights.",
+    uk:"💡 General best time for the UK: 7–8 AM commute time or 7–9 PM — engagement is higher on Sunday evenings. Confirm with Insights.",
+    uae:"💡 Common best time for the UAE/Gulf: 12–2 PM or 8–11 PM — the time after Jummah is also strong. Confirm with Insights.",
+    europe:"💡 General best time for Europe: 8–9 AM or 6–8 PM (CET). Confirm with Insights.",
+    pakistan:"💡 Common best time for Pakistan: 12–2 in the afternoon or 8–11 at night — response is higher on weekends. Confirm with Insights.",
+    india:"💡 General best time for India: 11 AM–1 PM or 7–10 PM (IST). Confirm with Insights."
   };
   var htGen = el("htGen");
   if (htGen) htGen.addEventListener("click", function(){
@@ -4501,7 +4516,7 @@ jpSal();
     el("htStatus").textContent = "✓ " + tags.length + " hashtags tayyar hain.";
   });
   var htCopy = el("htCopy"); if (htCopy) htCopy.addEventListener("click", function(){
-    var v = el("htOut").value; if (!v){ el("htStatus").textContent = "Pehle hashtags banayein."; return; } copyText(v, el("htStatus"));
+    var v = el("htOut").value; if (!v){ el("htStatus").textContent = "Please create hashtags first."; return; } copyText(v, el("htStatus"));
   });
 
 })();
@@ -5162,7 +5177,7 @@ jpSal();
     "hashtag-generator": {"id": "tool-hashtag-gen", "name": "Hashtag Generator", "cat": "File & Image Tools", "catUrl": "https://ckltools.com/#/file-tools", "title": "Hashtag Generator — 30 Hashtags by Niche | CKL Tools", "desc": "Pick your niche and country — UK, USA, Gulf, Europe, Pakistan and more — and get 30 relevant hashtags with one-click Copy All. Free and instant."},
     "invoice-generator": {"id": "tool-invoice", "name": "Invoice Generator", "cat": "File & Image Tools", "catUrl": "https://ckltools.com/#/file-tools", "title": "Invoice Generator — Free PDF Invoices Online | CKL", "desc": "Create a professional invoice and download it as a PDF — any currency, line items and totals calculated for you. Free for freelancers and shops."},
     "age-calculator": {"id": "tool-age", "name": "Age Calculator", "cat": "File & Image Tools", "catUrl": "https://ckltools.com/#/file-tools", "title": "Age Calculator — Exact Age in Years & Days | CKL Tools", "desc": "Work out an exact age from a date of birth — years, months and days. For forms, IDs and admissions. Free, instant, and your dates never leave your device."},
-    "bijli-bill-calculator": {"id": "tool-bijli", "name": "Bijli Bill Calculator", "cat": "Country Tools", "catUrl": "https://ckltools.com/#/countries", "title": "Bijli Bill Calculator — Electricity Bill | CKL Tools", "desc": "Estimate your electricity bill from units consumed using the current NEPRA tariff (S.R.O. 279(I)/2026, effective 1 Jan 2026) — slabs, GST and fees."},
+    "electricity-bill-calculator": {"id": "tool-bijli", "name": "Electricity Bill Calculator", "cat": "Country Tools", "catUrl": "https://ckltools.com/#/countries", "title": "Electricity Bill Calculator — Electricity Bill | CKL Tools", "desc": "Estimate your electricity bill from units consumed using the current NEPRA tariff (S.R.O. 279(I)/2026, effective 1 Jan 2026) — slabs, GST and fees."},
     "pta-mobile-tax-calculator": {"id": "tool-pta", "name": "PTA Mobile Tax Calculator", "cat": "Country Tools", "catUrl": "https://ckltools.com/#/countries", "title": "PTA Mobile Tax Calculator — Pakistan Phone Tax | CKL", "desc": "Estimate the PTA tax to register a phone brought from abroad — enter the phone's C&F value in USD and get the approximate tax. Free, instant, private."},
     "uk-take-home-pay-calculator": {"id": "tool-uk-pay", "name": "UK Take-Home Pay Calculator", "cat": "Country Tools", "catUrl": "https://ckltools.com/#/countries", "title": "UK Take-Home Pay Calculator — After Tax & NI | CKL", "desc": "Estimate yearly and monthly take-home pay after UK Income Tax and National Insurance using 2026/27 bands (6 Apr 2026 – 5 Apr 2027). Free and instant."},
     "us-tax-calculator": {"id": "tool-us-tax", "name": "US Sales Tax Calculator", "cat": "Country Tools", "catUrl": "https://ckltools.com/#/countries", "title": "US Sales Tax Calculator — Total Price by State | CKL", "desc": "Work out the total price with US state sales tax added. State base rates are pre-filled — see the price you will actually pay at checkout. Free, instant."},
