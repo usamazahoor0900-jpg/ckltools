@@ -3148,6 +3148,22 @@ jpSal();
       swRenderAll();
     });
   }
+  /* Live demo rates — open.er-api.com se har visit par fresh; fail ho to
+     indicative fallback (10 Dec 2026) rehta hai aur note mein saaf likha jata hai. */
+  (function(){
+    var note = $("swRateNote");
+    fetch("https://open.er-api.com/v6/latest/USD").then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.rates || !d.rates.PKR || !d.rates.GBP) throw new Error("rates");
+      SW_RATES.USD = d.rates.PKR;
+      SW_RATES.GBP = d.rates.PKR / d.rates.GBP;
+      var when = d.time_last_update_utc ? new Date(d.time_last_update_utc) : new Date();
+      var dateStr = when.toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
+      if (note) note.textContent = "Neeche saare demos ki prices isi currency mein badal jayengi — live rates: 1 USD = PKR " + SW_RATES.USD.toFixed(2) + " · 1 GBP = PKR " + SW_RATES.GBP.toFixed(2) + " (updated " + dateStr + ", open.er-api.com).";
+      swRenderAll();
+    }).catch(function(){
+      if (note) note.textContent = "Neeche saare demos ki prices isi currency mein badal jayengi — live rates load nahi hue, indicative rates: 1 USD = PKR 276.27 · 1 GBP = PKR 359.88 (10 Dec 2026).";
+    });
+  })();
 })();
 
 ;
