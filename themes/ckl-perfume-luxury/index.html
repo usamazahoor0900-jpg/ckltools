@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-LR2H1T7EBQ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LR2H1T7EBQ');</script><link rel="canonical" href="https://ckltools.com/themes/ckl-perfume-luxury/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAISON NOIR — Perfume Luxury Theme Demo | CKL Theme 02</title>
+<meta name="description" content="CKL Theme 02 Perfume Luxury: ivory, black and gold multi-page perfume store demo — home, collection, product, cart, COD checkout and help pages.">
+<style>
+:root{--ivory:#f7f1e5;--paper:#fffdf7;--ink:#141210;--gold:#b8912f;--gold2:#d9b45b;--taupe:#8a7d68;--line:#e3d7bf;--err:#b3261e;--ok:#2e7d32}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Georgia,'Times New Roman',serif;padding-bottom:78px}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.sans{font-family:Verdana,Geneva,sans-serif}
+.topbar{background:var(--ink);color:#e9d9ae;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase}
+header{position:sticky;top:0;z-index:60;background:rgba(247,241,229,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:14px 5vw}
+.logo{background:none;border:0;text-align:left;padding:0;color:var(--ink)}
+.logo b{display:block;font-size:24px;letter-spacing:5px;font-weight:400}
+.logo small{letter-spacing:4px;font-size:10px;color:var(--gold);text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:4px}
+nav button{background:none;border:0;padding:9px 12px;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#5c5342;border-bottom:2px solid transparent}
+nav button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.bag{background:var(--ink);color:#f3e5bd;border:1px solid var(--gold);padding:10px 18px;letter-spacing:2px;text-transform:uppercase;font-size:12px;white-space:nowrap}
+.wrap{max-width:1220px;margin:auto;padding:0 5vw}
+.page{display:none;animation:in .45s ease}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* Split editorial hero — Theme 2 signature */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:78vh;border-bottom:1px solid var(--line)}
+.hero-copy{padding:9vh 5vw 8vh 0;display:flex;flex-direction:column;justify-content:center}
+.kicker{color:var(--gold);letter-spacing:5px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(46px,7vw,92px);font-weight:400;line-height:1.02;margin:18px 0}
+h1 i{color:var(--gold)}
+.lede{font-size:19px;line-height:1.75;color:#554b39;max-width:520px}
+.rule{width:74px;height:1px;background:var(--gold);margin:28px 0;position:relative}
+.rule:after{content:"◆";position:absolute;right:-18px;top:-9px;color:var(--gold);font-size:11px}
+.btn{display:inline-block;background:var(--ink);color:#f5e8c4;border:1px solid var(--ink);padding:16px 34px;letter-spacing:3px;text-transform:uppercase;font-size:12px;transition:.25s}
+.btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#f5e8c4}
+.btn.wide{width:100%;text-align:center}
+.hero-art{position:relative;background:linear-gradient(170deg,#1b1712,#0d0b09 70%);overflow:hidden;display:grid;place-items:center;perspective:1100px}
+.hero-art:before{content:"";position:absolute;inset:34px;border:1px solid rgba(217,180,91,.45);border-radius:999px 999px 0 0}
+.hero-art:after{content:"PARFUM";position:absolute;bottom:26px;letter-spacing:14px;color:rgba(217,180,91,.5);font-size:13px}
+.orbit{position:absolute;border:1px solid rgba(217,180,91,.35);border-radius:50%;animation:spin 26s linear infinite}
+.orbit.o1{width:430px;height:430px}.orbit.o2{width:560px;height:560px;animation-direction:reverse}
+.orbit i{position:absolute;width:9px;height:9px;background:var(--gold2);border-radius:50%;top:8%;left:16%;box-shadow:0 0 18px var(--gold2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-bottle{position:relative;z-index:2;transform-style:preserve-3d;transition:transform .3s ease-out;animation:floaty 5s ease-in-out infinite;filter:drop-shadow(0 44px 34px rgba(0,0,0,.6))}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-16px}}
+.motes i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ecd28a;opacity:.7;animation:rise 7s linear infinite}
+@keyframes rise{from{transform:translateY(120px);opacity:0}25%{opacity:.85}to{transform:translateY(-260px);opacity:0}}
+section{padding:76px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 44px}
+h2{font-size:clamp(32px,4.6vw,54px);font-weight:400;margin:12px 0}
+.sec-head p{color:#6a5f4b;line-height:1.7;font-size:17px}
+/* Arch cards — Theme 2 signature */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:999px 999px 14px 14px;padding:34px 20px 26px;text-align:center;position:relative;transform-style:preserve-3d;transition:box-shadow .3s,transform .2s ease-out}
+.card:hover{box-shadow:0 34px 60px rgba(90,70,20,.18)}
+.card .arch{height:250px;border-radius:999px 999px 10px 10px;display:grid;place-items:center;overflow:hidden;position:relative}
+.card h3{font-size:23px;font-weight:400;letter-spacing:2px;margin:20px 0 4px}
+.card .cat{letter-spacing:3px;text-transform:uppercase;font-size:10px;color:var(--gold)}
+.price{font-size:19px;margin:10px 0 16px}.price s{color:var(--taupe);font-size:15px;margin-right:8px}
+.mini{background:none;border:1px solid var(--ink);padding:11px 24px;letter-spacing:2.5px;text-transform:uppercase;font-size:11px;transition:.25s}
+.mini:hover{background:var(--ink);color:#f5e8c4}
+.badge{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#ecd28a;font-size:10px;letter-spacing:2.5px;padding:6px 14px;text-transform:uppercase;z-index:2;white-space:nowrap}
+/* Notes pyramid */
+.pyramid-sec{background:var(--ink);color:#efe3c2}
+.pyramid-sec .sec-head p{color:#c9b98f}
+.pyramid{max-width:760px;margin:auto;display:grid;gap:14px;text-align:center}
+.tier{border:1px solid rgba(217,180,91,.5);padding:26px 20px;margin:auto;transition:.3s;background:rgba(255,255,255,.02)}
+.tier:hover{background:rgba(217,180,91,.12);transform:translateY(-3px)}
+.tier small{letter-spacing:4px;color:var(--gold2);text-transform:uppercase}
+.tier h3{margin:8px 0 4px;font-weight:400;font-size:26px}
+.tier p{margin:0;color:#c9b98f}
+.tier.t1{width:58%}.tier.t2{width:79%}.tier.t3{width:100%}
+/* Editorial split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--paper)}
+.split .art{min-height:460px;display:grid;place-items:center;position:relative;overflow:hidden}
+.split .txt{padding:64px 8%}
+.split .txt p{line-height:1.85;color:#554b39;font-size:17px}
+.notes-list{list-style:none;padding:0;margin:24px 0}
+.notes-list li{padding:13px 0;border-bottom:1px dotted var(--gold);display:flex;justify-content:space-between;letter-spacing:1px}
+.notes-list b{color:var(--gold);font-weight:400}
+/* Gift set */
+.gift{background:linear-gradient(140deg,#241c10,#141210);color:#f0e2ba;padding:70px 7%;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.gift p{color:#cbbd93;line-height:1.8;font-size:17px}
+.gift .btn{background:var(--gold);border-color:var(--gold);color:#171207}
+.gift-bottles{display:flex;justify-content:center;align-items:flex-end;gap:8px;perspective:800px}
+.gift-bottles>*{transition:transform .4s}.gift-bottles>*:hover{transform:rotateY(-16deg) translateY(-8px)}
+/* Filters / collection */
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+.filters button{background:transparent;border:1px solid var(--gold);color:#6a5518;padding:11px 26px;border-radius:999px;letter-spacing:2px;text-transform:uppercase;font-size:11px}
+.filters button.on{background:var(--ink);color:#f5e8c4;border-color:var(--ink)}
+.crumbs{padding:26px 0 0;color:var(--taupe);font-size:14px;letter-spacing:1px}
+.crumbs button{background:none;border:0;color:var(--gold);padding:0;font-size:14px}
+/* Product page */
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:44px 0 70px}
+.pd-art{border-radius:999px 999px 16px 16px;min-height:620px;display:grid;place-items:center;position:relative;overflow:hidden;perspective:1000px}
+.pd-art:before{content:"";position:absolute;inset:26px;border:1px solid rgba(255,255,255,.35);border-radius:999px 999px 10px 10px;pointer-events:none}
+.pd h1{font-size:clamp(38px,5vw,62px)}
+.pd .desc{line-height:1.85;color:#554b39;font-size:17px}
+.opt-label{letter-spacing:3px;text-transform:uppercase;font-size:11px;color:var(--gold);margin:26px 0 10px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts button{background:var(--paper);border:1px solid var(--line);padding:13px 22px;font-size:15px}
+.opts button.on{border-color:var(--ink);background:var(--ink);color:#f5e8c4}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ink)}
+.qty button{background:none;border:0;width:46px;height:48px;font-size:20px}
+.qty b{min-width:36px;text-align:center}
+.pd-price{font-size:34px;margin:8px 0}.pd-price s{color:var(--taupe);font-size:20px;margin-right:10px}
+.buyrow{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.assure{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;text-align:center}
+.assure div{border:1px solid var(--line);padding:18px 8px;background:var(--paper);font-size:13px;letter-spacing:1px}
+.assure b{display:block;font-size:22px;margin-bottom:6px;color:var(--gold)}
+/* Cart / checkout */
+.lines{display:grid;gap:16px}
+.line{display:grid;grid-template-columns:96px 1fr auto;gap:20px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:16px 20px}
+.line .thumb{height:118px;border-radius:999px 999px 8px 8px;display:grid;place-items:center;overflow:hidden}
+.line h3{margin:0 0 4px;font-weight:400;font-size:21px;letter-spacing:1px}
+.line .meta{color:var(--taupe);font-size:14px}
+.remove{background:none;border:0;color:var(--err);text-decoration:underline;padding:6px 0}
+.summary{background:var(--paper);border:1px solid var(--line);padding:30px}
+.summary h3{font-weight:400;font-size:26px;margin:0 0 18px}
+.srow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dotted var(--line)}
+.srow.total{font-size:21px;border-bottom:0}
+.meter{height:8px;background:#eadfc6;border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+.two{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:start;padding-bottom:70px}
+form label{display:block;letter-spacing:2px;text-transform:uppercase;font-size:11px;color:#6a5f4b;margin:20px 0 7px}
+form input,form textarea,form select{width:100%;padding:15px 16px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:16px;border-radius:4px}
+form input.bad{border-color:var(--err);background:#fdf1f0}
+.ferr{color:var(--err);font-size:14px;margin-top:6px;display:none}
+.empty{text-align:center;padding:80px 20px}
+.empty .big{font-size:64px;color:var(--gold)}
+.success{text-align:center;padding:80px 20px;max-width:680px;margin:auto}
+.seal{width:110px;height:110px;margin:0 auto 26px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:46px;color:var(--gold);animation:sealIn .6s ease}
+@keyframes sealIn{from{transform:scale(.4) rotate(-24deg);opacity:0}}
+.orderno{letter-spacing:3px;background:var(--ink);color:#ecd28a;display:inline-block;padding:13px 30px;margin:14px 0;font-size:18px}
+/* Help */
+.help{max-width:820px;margin:auto;padding-bottom:70px}
+.help h1{font-size:clamp(36px,5vw,56px)}
+.help p,.help li{line-height:1.85;color:#554b39;font-size:17px}
+details{border-bottom:1px solid var(--line);padding:18px 4px}
+summary{cursor:pointer;font-size:20px}
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(16,13,8,.55);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,92vw);background:var(--ivory);z-index:90;transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.25)}
+.drawer.on{transform:none}
+.drawer header{position:static;padding:20px 24px}
+.drawer .items{flex:1;overflow:auto;padding:18px 24px;display:grid;gap:14px;align-content:start}
+.drawer .foot{padding:20px 24px;border-top:1px solid var(--line);background:var(--paper)}
+.dline{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:10px 14px}
+.dline .thumb{height:82px;border-radius:999px 999px 6px 6px;display:grid;place-items:center;overflow:hidden}
+.x{background:none;border:0;font-size:26px;line-height:1}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#f5e8c4;padding:14px 28px;letter-spacing:1.5px;opacity:0;pointer-events:none;transition:.3s;z-index:120;text-align:center;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{background:var(--ink);color:#cbbd93;padding:64px 5vw 40px;margin-top:20px}
+.fgrid{max-width:1220px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+footer h4{color:#f0e2ba;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:400}
+footer button{display:block;background:none;border:0;color:#cbbd93;padding:6px 0;font-size:16px;text-align:left}
+footer button:hover{color:#fff}
+.fbot{max-width:1220px;margin:44px auto 0;padding-top:22px;border-top:1px solid rgba(217,180,91,.3);font-size:13px;letter-spacing:1px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(20,18,16,.97);display:none;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav button{background:none;border:0;color:#cbbd93;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 2px}
+.bottomnav button span{display:block;font-size:21px;margin-bottom:3px}
+.bottomnav button.on{color:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s ease}
+.reveal.seen{opacity:1;transform:none}
+@media(max-width:900px){
+ nav{display:none}.bottomnav{display:grid}
+ .hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:52px 0 40px}.hero-art{min-height:480px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:16px}.card{padding:26px 12px 20px}.card .arch{height:200px}
+ .split,.gift,.pd,.two{grid-template-columns:1fr}.pd-art{min-height:460px}
+ .fgrid{grid-template-columns:1fr 1fr}.tier.t1{width:82%}.tier.t2{width:92%}
+ .line{grid-template-columns:72px 1fr}.line .right{grid-column:2}
+ section{padding:54px 0}.assure{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.card h3{font-size:18px}.logo b{font-size:19px;letter-spacing:3px}.bag{padding:9px 12px}}
+
+/* Alignment + soft corners pass (16 Dec 2026) */
+:root{--radius-sm:10px;--radius-md:16px;--radius-lg:18px}
+.btn,.mini,.bag,.opts button,.qty,.orderno,.toast{border-radius:var(--radius-sm)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;min-height:52px}
+.btn.wide{display:flex;width:100%}
+.mini{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+.badge{border-radius:999px}
+.grid{align-items:stretch}
+.card{display:flex;flex-direction:column;align-items:center;height:100%;border-radius:999px 999px var(--radius-lg) var(--radius-lg)}
+.card .arch{width:100%;flex:0 0 250px;border-radius:999px 999px 12px 12px}
+.card .cat{width:100%;min-height:28px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.45}
+.card h3{width:100%;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;margin:6px 0 2px}
+.price{width:100%;min-height:30px;display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center;line-height:1.25;margin:8px 0 18px;font-variant-numeric:tabular-nums}
+.price s{margin-right:0;white-space:nowrap}
+.price .now{white-space:nowrap}
+.card-actions{width:100%;margin-top:auto;display:grid;justify-items:center;gap:10px}
+.card-actions .mini{width:min(100%,212px);min-height:48px;padding:12px 14px;white-space:nowrap}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-actions .btn{flex:1 1 220px;max-width:280px}
+.success-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.success-actions .btn{flex:1 1 220px;max-width:300px}
+.filters button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.opts button{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35}
+.qty{overflow:hidden;vertical-align:middle}
+.qty button,.qty b{display:inline-flex;align-items:center;justify-content:center}
+.buyrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.buyrow .btn{width:100%;min-height:56px}
+.pd-price,.gift-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums;line-height:1.25}
+.pd-price s,.gift-price s{margin-right:0;white-space:nowrap}
+.pd-price .now,.gift-price .now{white-space:nowrap}
+.assure{align-items:stretch}
+.assure div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;border-radius:var(--radius-md);line-height:1.45}
+.tier,.split,.gift,.line,.summary,.dline{border-radius:var(--radius-md)}
+.split,.gift{overflow:hidden}
+.hero-art{border-radius:var(--radius-lg)}
+.pd-art{border-radius:999px 999px var(--radius-lg) var(--radius-lg)}
+.line .thumb,.dline .thumb{border-radius:999px 999px var(--radius-sm) var(--radius-sm)}
+.line .right,.dline .right{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.srow{align-items:baseline;gap:18px}
+.srow span:last-child,.srow b:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+form input,form textarea,form select{border-radius:var(--radius-sm)}
+.drawer{border-radius:var(--radius-lg) 0 0 var(--radius-lg);overflow:hidden}
+.bottomnav button{border-radius:var(--radius-sm)}
+@media(max-width:900px){
+ .card .arch{flex-basis:200px}
+ .card h3{min-height:56px}
+ .card-actions .mini{width:100%}
+ .hero-actions .btn,.success-actions .btn{max-width:none}
+}
+@media(max-width:560px){
+ .opts{grid-template-columns:1fr}
+ .buyrow{grid-template-columns:1fr 1fr}
+ .price{font-size:16px;min-height:48px;align-content:center}
+ .price s{font-size:13px}
+ .card-actions .mini{letter-spacing:1.6px;padding:11px 8px}
+ .assure{gap:8px}.assure div{padding:14px 5px;font-size:12px}
+}
+@media(max-width:430px){
+ .card h3{font-size:17px;letter-spacing:1.2px;min-height:52px}
+ .card .cat{font-size:9px;letter-spacing:2px}
+ .card-actions .mini{font-size:10px;letter-spacing:1.2px}
+}
+
+/* ===== Professional premium upgrade (16 Dec 2026): trusted badges, reviews, live countdown, editable sections ===== */
+body{overflow-x:hidden}
+::selection{background:var(--gold);color:#fff}
+.topbar{background:linear-gradient(90deg,#0d0b09,#241c10 50%,#0d0b09)}
+h1,h2{letter-spacing:.5px}
+.lede{font-size:18px}
+.btn{position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(20,18,16,.16)}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+.btn:hover:after{transform:translateX(120%)}
+.card{box-shadow:0 18px 42px rgba(90,70,20,.08)}
+.card:before{content:"";position:absolute;inset:10px;border:1px solid rgba(184,145,47,.22);border-radius:999px 999px 12px 12px;pointer-events:none}
+.stars{color:var(--gold);letter-spacing:3px;font-size:15px;white-space:nowrap}
+.card .rating{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--taupe);font-size:13px;min-height:22px}
+.hero-rating{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px;color:#554b39}
+.hero-rating b{font-size:18px}
+.avatar-stack{display:flex}
+.avatar-stack i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#f5e8c4;background:linear-gradient(145deg,#3a2d18,#141210);border:2px solid var(--ivory);margin-left:-8px}
+.avatar-stack i:first-child{margin-left:0}
+/* Live countdown — black & gold, theme style */
+.countdown-sec{padding:0}
+.countdown{background:radial-gradient(120% 160% at 50% 0%,#332612 0%,#171207 55%,#0d0b09 100%);color:#f0e2ba;border:1px solid rgba(217,180,91,.45);border-radius:var(--radius-lg);padding:44px 6%;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;box-shadow:0 34px 70px rgba(20,14,4,.28);position:relative;overflow:hidden}
+.countdown:before{content:"";position:absolute;inset:12px;border:1px solid rgba(217,180,91,.28);border-radius:12px;pointer-events:none}
+.countdown h2{color:#f7ecd0;margin:8px 0}
+.countdown p{color:#cbbd93;line-height:1.75;margin:0;max-width:520px}
+.cd-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:1}
+.cd-box{background:rgba(255,253,247,.06);border:1px solid rgba(217,180,91,.5);border-radius:var(--radius-md);padding:18px 6px 14px;text-align:center;backdrop-filter:blur(4px)}
+.cd-box b{display:block;font-size:clamp(30px,4.5vw,46px);font-weight:400;line-height:1;font-variant-numeric:tabular-nums;color:#fff3d6}
+.cd-box span{display:block;margin-top:8px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2)}
+.cd-note{grid-column:1/-1;text-align:center;color:#cbbd93;font-size:14px;letter-spacing:1px}
+.cd-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:8px;animation:pulse 1.2s ease-in-out infinite;vertical-align:1px}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+/* Trusted badges */
+.trust-sec{padding:44px 0 8px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trust{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:26px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;box-shadow:0 14px 34px rgba(90,70,20,.07)}
+.trust .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);background:linear-gradient(160deg,#fffaf0,#f3e8cf)}
+.trust .ic svg{width:26px;height:26px}
+.trust b{letter-spacing:1.5px;text-transform:uppercase;font-size:13px;font-weight:400}
+.trust span{color:#6a5f4b;font-size:14px;line-height:1.55}
+.pay-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pay-badges span{border:1px solid rgba(217,180,91,.55);color:#f0e2ba;border-radius:8px;padding:7px 12px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;background:rgba(255,255,255,.04)}
+.pay-badges.light span{border-color:var(--line);color:#554b39;background:var(--paper)}
+/* Customer reviews */
+.reviews-sec{background:linear-gradient(180deg,transparent,rgba(217,180,91,.12),transparent)}
+.review-summary{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:36px;color:#554b39}
+.review-summary .big-score{font-size:54px;line-height:1}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.review{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 44px rgba(90,70,20,.09);position:relative}
+.review:before{content:"“";position:absolute;top:6px;right:22px;font-size:74px;color:rgba(184,145,47,.22);line-height:1}
+.review p{margin:0;line-height:1.8;color:#554b39;font-size:16px;flex:1}
+.review .who{display:flex;align-items:center;gap:12px;border-top:1px dotted var(--gold);padding-top:16px}
+.review .who i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#f5e8c4;background:linear-gradient(145deg,#3a2d18,#141210);flex:0 0 44px}
+.review .who b{display:block;font-weight:400;letter-spacing:.5px}
+.review .who span{color:var(--taupe);font-size:13px}
+.verified{color:var(--ok);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+/* Editable-sections note (demo / theme-editor mapping) */
+.editor-note{border:1px dashed var(--gold);border-radius:var(--radius-md);background:rgba(255,253,247,.75);padding:22px 24px;color:#554b39;line-height:1.75}
+.editor-note b{color:var(--ink);letter-spacing:1px}
+.editor-note code{background:#f3e8cf;border-radius:6px;padding:2px 7px;font-size:13px}
+@media(max-width:900px){
+ .countdown{grid-template-columns:1fr;padding:36px 24px;text-align:center}
+ .countdown p{margin:auto}
+ .trust-grid{grid-template-columns:1fr 1fr}
+ .review-grid{grid-template-columns:1fr}
+ .hero-copy{padding-top:44px}
+}
+@media(max-width:560px){
+ .cd-boxes{gap:8px}.cd-box{padding:14px 2px 11px}.cd-box span{letter-spacing:1.5px;font-size:9px}
+ .trust-grid{gap:10px}.trust{min-height:138px;padding:20px 10px}
+ .review{padding:26px 20px}
+ .topbar{letter-spacing:1.5px;font-size:11px;line-height:1.6}
+ header{padding:12px 4vw;gap:8px}
+ .hero-art{min-height:420px}
+ .assure{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:380px){.trust-grid{grid-template-columns:1fr 1fr}.bag{font-size:11px;padding:9px 10px}}
+
+</style></head>
+<body>
+<!-- Section: Announcement bar (editable in Theme Editor) -->
+<div class="topbar">Complimentary delivery on orders over Rs 5,000 · Cash on Delivery nationwide</div>
+<header>
+  <button class="logo" onclick="go('#/')"><b>MAISON NOIR</b><small>Parfums · Est. Chakwal</small></button>
+  <nav id="topnav">
+    <button data-r="home" onclick="go('#/')">Home</button>
+    <button data-r="collection" onclick="go('#/collection/all')">Collection</button>
+    <button data-r="gift" onclick="go('#/collection/gift')">Gift Sets</button>
+    <button data-r="help" onclick="go('#/help/faq')">Help</button>
+  </nav>
+  <button class="bag" onclick="openDrawer()">Bag · <span id="bagCount">0</span></button>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="fgrid">
+    <div><h4>Maison Noir</h4><p style="line-height:1.8">Small-batch luxury perfumes, blended for Pakistani evenings — long-lasting, skin-safe, honestly priced.</p></div>
+    <div><h4>Shop</h4>
+      <button onclick="go('#/collection/all')">All Perfumes</button>
+      <button onclick="go('#/collection/men')">For Him</button>
+      <button onclick="go('#/collection/women')">For Her</button>
+      <button onclick="go('#/collection/gift')">Gift Sets</button></div>
+    <div><h4>Help</h4>
+      <button onclick="go('#/help/shipping')">Shipping &amp; Delivery</button>
+      <button onclick="go('#/help/returns')">Returns &amp; Exchange</button>
+      <button onclick="go('#/help/faq')">FAQ</button>
+      <button onclick="go('#/help/contact')">Contact Us</button></div>
+    <div><h4>Your Order</h4>
+      <button onclick="go('#/cart')">View Bag</button>
+      <button onclick="go('#/checkout')">COD Checkout</button>
+      <button onclick="go('#/help/shipping')">Delivery Charges</button></div>
+  </div>
+  <div style="max-width:1220px;margin:36px auto 0"><div class="editor-note" style="background:rgba(255,255,255,.04);color:#cbbd93;border-color:rgba(217,180,91,.55)">
+      <b style="color:#f0e2ba">Theme Editor ready — fully editable:</b> har section (hero, countdown, trusted badges, collection, reviews, gift set, footer) Theme Editor se edit ho sakta hai — picture badlein, text/price badlein, naye sections add karein ya reorder karein, code chhuye baghair.
+      <div class="pay-badges"><span>Cash on Delivery</span><span>JazzCash</span><span>Easypaisa</span><span>Visa</span><span>Mastercard</span></div>
+    </div></div>
+  <div class="fbot">MAISON NOIR — CKL Theme 02 · Perfume Luxury demo. Prices in PKR, Cash on Delivery across Pakistan.</div>
+</footer>
+
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <header><b style="letter-spacing:3px">YOUR BAG</b><button class="x" style="margin-left:auto" onclick="closeDrawer()">×</button></header>
+  <div class="items" id="drawerItems"></div>
+  <div class="foot" id="drawerFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<nav class="bottomnav" id="bottomnav">
+  <button data-r="home" onclick="go('#/')"><span>⌂</span>Home</button>
+  <button data-r="collection" onclick="go('#/collection/all')"><span>❦</span>Shop</button>
+  <button data-r="cart" onclick="go('#/cart')"><span>👜</span>Bag</button>
+  <button data-r="checkout" onclick="go('#/checkout')"><span>✓</span>Checkout</button>
+</nav>
+
+<script>
+"use strict";
+
+/* ============================================================
+   THEME SETTINGS — EDITABLE (Shopify Theme Editor mapping)
+   Jo bhi ye theme purchase karega, wo Theme Editor mein ja kar
+   har section edit kar sakega: picture badalna, text/price
+   badalna, section add/remove/reorder karna — code chhuye baghair.
+   Demo mein wahi settings yahan hain; asal Liquid version mein
+   yehi cheezein section schema settings banengi.
+   Sections: Announcement bar · Hero (image/text/buttons) ·
+   Countdown sale · Trusted badges · Featured collection ·
+   Notes pyramid · Editorial split · Customer reviews ·
+   Gift set · Footer (menus/payment badges)
+   ============================================================ */
+const THEME_SETTINGS={
+  announcement:"Complimentary delivery on orders over Rs 5,000 · Cash on Delivery nationwide",
+  countdown:{enabled:true,hours:48,kicker:"Limited Time",heading:"The Winter Atelier Sale",
+    text:"Up to 28% off signature perfumes and gift coffrets. Order before the timer ends — cash on delivery, complimentary delivery over Rs 5,000.",
+    button:"Shop the Sale",link:"#/collection/all"},
+  sections:{countdown:true,trustedBadges:true,featured:true,pyramid:true,editorial:true,reviews:true,gift:true},
+  trustBadges:[
+    {icon:"shield",title:"100% Original",text:"Sealed, small-batch bottles — never refilled, never copies."},
+    {icon:"cash",title:"Cash on Delivery",text:"Pay only when the parcel is in your hands. No card needed."},
+    {icon:"truck",title:"Free Delivery",text:"Complimentary nationwide delivery on orders over Rs 5,000."},
+    {icon:"return",title:"7-Day Exchange",text:"Unopened bottle exchange and free replacement if damaged."}
+  ],
+  reviews:[
+    {name:"Ayesha Khan",city:"Lahore",product:"EVE",stars:5,text:"EVE ki khushbu subah lagayi, raat tak mehfil mein log poochte rahe konsa perfume hai. Packaging bhi bilkul luxury brand jaisi thi."},
+    {name:"Bilal Ahmed",city:"Islamabad",product:"ADAM",stars:5,text:"ADAM is now my signature for office and evenings. Longevity is genuinely 10 hours plus, and COD delivery reached in two days."},
+    {name:"Fatima Noor",city:"Chakwal",product:"ADAM × EVE Duo",stars:5,text:"Gift set order kiya tha shaadi ke liye — ribbon box, note card, sab premium. Dono perfumes ki khushbu dair tak rehti hai."}
+  ],
+  ratingSummary:{score:"4.9",count:"2,300+ verified reviews"}
+};
+const stars=n=>`<span class="stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}${"☆".repeat(5-n)}</span>`;
+const TRUST_ICONS={
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+ cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>',
+ truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>',
+ return:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 16v-6h6"/></svg>'
+};
+function trustedBadgesHTML(){
+  if(!THEME_SETTINGS.sections.trustedBadges)return "";
+  return `<section class="trust-sec"><div class="wrap">
+    <div class="trust-grid">${THEME_SETTINGS.trustBadges.map(b=>`
+      <div class="trust reveal"><span class="ic">${TRUST_ICONS[b.icon]||TRUST_ICONS.shield}</span><b>${b.title}</b><span>${b.text}</span></div>`).join("")}
+    </div></div></section>`;
+}
+function countdownHTML(){
+  const c=THEME_SETTINGS.countdown;
+  if(!c.enabled||!THEME_SETTINGS.sections.countdown)return "";
+  return `<section class="countdown-sec" style="padding-top:54px"><div class="wrap">
+    <div class="countdown reveal">
+      <div>
+        <div class="kicker" style="color:var(--gold2)"><span class="cd-dot"></span>${c.kicker} · Live</div>
+        <h2>${c.heading}</h2><p>${c.text}</p>
+        <div style="margin-top:24px"><button class="btn" style="background:var(--gold);border-color:var(--gold);color:#171207" onclick="go('${c.link}')">${c.button}</button></div>
+      </div>
+      <div>
+        <div class="cd-boxes" role="timer" aria-label="Sale countdown timer">
+          <div class="cd-box"><b id="cdD">00</b><span>Days</span></div>
+          <div class="cd-box"><b id="cdH">00</b><span>Hours</span></div>
+          <div class="cd-box"><b id="cdM">00</b><span>Minutes</span></div>
+          <div class="cd-box"><b id="cdS">00</b><span>Seconds</span></div>
+          <div class="cd-note" id="cdNote">Hurry — sale ends when the timer reaches zero.</div>
+        </div>
+      </div>
+    </div></div></section>`;
+}
+function reviewsHTML(){
+  if(!THEME_SETTINGS.sections.reviews)return "";
+  const r=THEME_SETTINGS.ratingSummary;
+  return `<section class="reviews-sec"><div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Customer Reviews</div><h2>Loved Across Pakistan</h2>
+    <p>Real orders, real evenings — verified buyers from Lahore to Chakwal.</p></div>
+    <div class="review-summary reveal"><span class="big-score">${r.score}</span><span>${stars(5)}<br>${r.count}</span></div>
+    <div class="review-grid">${THEME_SETTINGS.reviews.map(v=>`
+      <article class="review reveal">${stars(v.stars)}<p>“${v.text}”</p>
+        <div class="who"><i>${v.name.split(" ").map(x=>x[0]).join("")}</i>
+        <div><b>${v.name} · ${v.city}</b><span>${v.product}</span><br><span class="verified">✓ Verified Buyer</span></div></div>
+      </article>`).join("")}
+    </div></div></section>`;
+}
+let cdTimer=null;
+function startCountdown(){
+  clearInterval(cdTimer);
+  const el=id=>document.getElementById(id);
+  if(!el("cdD"))return;
+  let end=0;
+  try{end=+localStorage.getItem("mn_sale_end")||0}catch(e){}
+  const now=Date.now();
+  if(!end||end<now){end=now+THEME_SETTINGS.countdown.hours*3600*1000;
+    try{localStorage.setItem("mn_sale_end",String(end))}catch(e){}}
+  const pad=n=>String(n).padStart(2,"0");
+  const tick=()=>{
+    let diff=Math.max(0,end-Date.now());
+    const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,
+          m=Math.floor(diff/60000)%60,sec=Math.floor(diff/1000)%60;
+    if(el("cdD")){el("cdD").textContent=pad(d);el("cdH").textContent=pad(h);
+      el("cdM").textContent=pad(m);el("cdS").textContent=pad(sec);}
+    if(diff<=0){clearInterval(cdTimer);
+      if(el("cdNote"))el("cdNote").textContent="Sale ended — new offers coming soon.";}
+  };
+  tick();cdTimer=setInterval(tick,1000);
+}
+
+/* ---------- Data ---------- */
+const SIZES=[{ml:30,mult:.68,label:"30 ml"},{ml:50,mult:1,label:"50 ml"},{ml:100,mult:1.72,label:"100 ml"}];
+const PRODUCTS=[
+{id:"adam",name:"ADAM",cat:"men",tag:"Signature",base:3499,was:4499,c1:"#2b2118",c2:"#8a5a24",liquid:"#c98a2e",family:"Woody Amber",desc:"Warm amber wrapped in cedarwood and a whisper of smoked vanilla. ADAM is the evening signature — confident, close to the skin, impossible to ignore.",notes:{top:"Bergamot, Black Pepper",heart:"Cedarwood, Iris",base:"Amber, Vanilla, Musk"}},
+{id:"eve",name:"EVE",cat:"women",tag:"Signature",base:3499,was:4499,c1:"#3a1522",c2:"#a03a5c",liquid:"#e58bb0",family:"Floral Musk",desc:"Rose petals over soft musk with a bright lychee opening. EVE blooms gently and stays graceful from morning mehfil to midnight.",notes:{top:"Lychee, Pink Pepper",heart:"Turkish Rose, Peony",base:"White Musk, Sandalwood"}},
+{id:"forbidden-fruit",name:"Forbidden Fruit",cat:"women",tag:"Bestseller",base:3999,was:4999,c1:"#1d2b16",c2:"#5d7d2e",liquid:"#b7d94e",family:"Fruity Floral",desc:"Crisp green apple and fig leaf melting into jasmine. Playful at first spray, elegant by the dry-down.",notes:{top:"Green Apple, Fig Leaf",heart:"Jasmine, Freesia",base:"Cedar, Soft Amber"}},
+{id:"noir-oud",name:"Noir Oud",cat:"men",tag:"Limited",base:5499,was:6999,c1:"#100d0b",c2:"#4a3418",liquid:"#7a4d16",family:"Oriental Oud",desc:"Deep Cambodian-style oud, leather and saffron. Our richest blend, made for winter nights and formal evenings.",notes:{top:"Saffron, Cardamom",heart:"Oud, Rose",base:"Leather, Patchouli"}},
+{id:"amber-rose",name:"Amber Rose",cat:"women",tag:"New",base:3799,was:4699,c1:"#33190f",c2:"#b45a28",liquid:"#e8935a",family:"Amber Floral",desc:"Golden amber poured over velvet rose. Warm, romantic, and made to be remembered across a room.",notes:{top:"Mandarin, Cinnamon",heart:"Rose, Orange Blossom",base:"Amber, Tonka Bean"}},
+{id:"citrus-vetiver",name:"Citrus Vetiver",cat:"unisex",tag:"Fresh",base:2999,was:3799,c1:"#12262b",c2:"#2e7d8a",liquid:"#8fd8dd",family:"Citrus Green",desc:"Sicilian lemon and vetiver grass — clean, sharp, office-perfect. The one you reach for every single day.",notes:{top:"Lemon, Grapefruit",heart:"Vetiver, Sage",base:"Cedarwood, Musk"}},
+{id:"royal-saffron",name:"Royal Saffron",cat:"unisex",tag:"Premium",base:5999,was:7499,c1:"#2a1408",c2:"#c47b12",liquid:"#f2b63c",family:"Spicy Oriental",desc:"Precious saffron threads with honeyed amber and suede. Regal without shouting — our flagship extrait.",notes:{top:"Saffron, Almond",heart:"Jasmine, Amberwood",base:"Suede, Fir Resin"}},
+{id:"adam-eve-duo",name:"ADAM × EVE Duo",cat:"gift",tag:"Gift Set",base:6499,was:8998,c1:"#241a12",c2:"#8a6a2f",liquid:"#d9b45b",family:"Gift Set · 2 × 50 ml",desc:"Both signatures in one ribbon-tied coffret — ADAM for him, EVE for her. The wedding-season gift that never misses.",notes:{top:"Bergamot & Lychee",heart:"Cedar & Rose",base:"Amber & Musk"}}
+];
+const CATS={all:"The Collection",men:"For Him",women:"For Her",unisex:"Unisex",gift:"Gift Sets"};
+const FREE_AT=5000, SHIP=250;
+const fmt=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
+const priceOf=(p,sizeIdx)=>Math.round(p.base*SIZES[sizeIdx].mult/10)*10-1;
+const wasOf=(p,sizeIdx)=>Math.round(p.was*SIZES[sizeIdx].mult/10)*10-1;
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+
+/* ---------- SVG bottle (drawn, no external images) ---------- */
+function bottle(p,h){
+  const w=Math.round(h*.52),uid=p.id+Math.random().toString(36).slice(2,7);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 120 230" role="img" aria-label="${p.name} perfume bottle">
+  <defs><linearGradient id="g${uid}" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="${p.c2}"/><stop offset=".55" stop-color="${p.c1}"/><stop offset="1" stop-color="#0c0a08"/></linearGradient>
+    <linearGradient id="l${uid}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="${p.liquid}" stop-opacity=".95"/><stop offset="1" stop-color="${p.liquid}" stop-opacity=".55"/></linearGradient></defs>
+  <rect x="46" y="6" width="28" height="34" rx="3" fill="#c9a227"/>
+  <rect x="46" y="6" width="9" height="34" fill="#ecd28a" opacity=".7"/>
+  <rect x="52" y="40" width="16" height="16" fill="#8a6a1c"/>
+  <path d="M28 78 Q28 56 52 56 L68 56 Q92 56 92 78 L92 210 Q92 222 80 222 L40 222 Q28 222 28 210 Z" fill="url(#g${uid})"/>
+  <path d="M34 96 L86 96 L86 208 Q86 216 78 216 L42 216 Q34 216 34 208 Z" fill="url(#l${uid})" opacity=".85"/>
+  <rect x="38" y="66" width="7" height="142" rx="3.5" fill="#ffffff" opacity=".28"/>
+  <rect x="42" y="128" width="36" height="46" fill="#f7f1e5"/>
+  <rect x="42" y="128" width="36" height="46" fill="none" stroke="#b8912f"/>
+  <text x="60" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="${p.name.length>9?7.5:9.5}" letter-spacing="1" fill="#141210">${p.name.split(" ")[0]}</text>
+  <text x="60" y="164" text-anchor="middle" font-family="Georgia,serif" font-size="6" letter-spacing="2.5" fill="#b8912f">PARFUM</text></svg>`;
+}
+const archBg=p=>`background:radial-gradient(120% 90% at 50% 0%, ${p.c2} 0%, ${p.c1} 58%, #0c0a08 100%)`;
+
+/* ---------- Cart state ---------- */
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("mn_cart")||"[]")}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("mn_cart",JSON.stringify(cart))}catch(e){}};
+const cartCount=()=>cart.reduce((s,l)=>s+l.qty,0);
+const cartSubtotal=()=>cart.reduce((s,l)=>s+priceOf(byId(l.id),l.size)*l.qty,0);
+function addToCart(id,size,qty,openIt){
+  const line=cart.find(l=>l.id===id&&l.size===size);
+  if(line)line.qty+=qty;else cart.push({id,size,qty});
+  save();syncBag();renderDrawer();
+  toast(byId(id).name+" ("+SIZES[size].label+") added to your bag");
+  if(openIt)openDrawer();
+}
+function setQty(i,q){if(q<1)cart.splice(i,1);else cart[i].qty=q;save();syncBag();renderDrawer();if(route().name==="cart")render();}
+function syncBag(){document.getElementById("bagCount").textContent=cartCount();}
+let toastT;
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600);}
+
+/* ---------- Drawer ---------- */
+function openDrawer(){renderDrawer();document.getElementById("drawer").classList.add("on");document.getElementById("scrim").classList.add("on");}
+function closeDrawer(){document.getElementById("drawer").classList.remove("on");document.getElementById("scrim").classList.remove("on");}
+function totalsHTML(){
+  const sub=cartSubtotal(),ship=sub===0||sub>=FREE_AT?0:SHIP;
+  const left=Math.max(0,FREE_AT-sub),pct=Math.min(100,sub/FREE_AT*100);
+  return {sub,ship,total:sub+ship,left,pct};
+}
+function renderDrawer(){
+  const box=document.getElementById("drawerItems"),foot=document.getElementById("drawerFoot");
+  if(!cart.length){box.innerHTML=`<div class="empty"><div class="big">❦</div><p>Your bag is empty.</p><button class="btn" onclick="closeDrawer();go('#/collection/all')">Explore Perfumes</button></div>`;foot.innerHTML="";return;}
+  box.innerHTML=cart.map((l,i)=>{const p=byId(l.id);return `<div class="dline">
+    <div class="thumb" style="${archBg(p)}">${bottle(p,68)}</div>
+    <div><b style="letter-spacing:1px">${p.name}</b><div class="meta" style="color:var(--taupe);font-size:13px">${SIZES[l.size].label} · ${fmt(priceOf(p,l.size))}</div>
+    <span class="qty" style="margin-top:6px"><button onclick="setQty(${i},${l.qty-1})">−</button><b>${l.qty}</b><button onclick="setQty(${i},${l.qty+1})">+</button></span></div>
+    <div class="right"><b>${fmt(priceOf(p,l.size)*l.qty)}</b><br><button class="remove" onclick="setQty(${i},0)">Remove</button></div></div>`}).join("");
+  const t=totalsHTML();
+  foot.innerHTML=`<div style="font-size:14px">${t.left>0?`Add <b>${fmt(t.left)}</b> more for complimentary delivery`:`<b style="color:var(--ok)">Complimentary delivery unlocked ✓</b>`}</div>
+  <div class="meter"><i style="width:${t.pct}%"></i></div>
+  <div class="srow total"><span>Subtotal</span><b>${fmt(t.sub)}</b></div>
+  <button class="btn wide" onclick="closeDrawer();go('#/checkout')">Checkout · Cash on Delivery</button>
+  <button class="btn line wide" style="margin-top:10px" onclick="closeDrawer();go('#/cart')">View Full Bag</button>`;
+}
+
+/* ---------- Cards ---------- */
+function card(p){
+  return `<article class="card tilt reveal">
+    <span class="badge">${p.tag}</span>
+    <div class="arch" style="${archBg(p)}" onclick="go('#/product/${p.id}')">${bottle(p,205)}</div>
+    <div class="cat" style="margin-top:18px">${CATS[p.cat]} · ${p.family}</div>
+    <h3>${p.name}</h3>
+    <div class="rating">${stars(5)}<span>4.9</span></div>
+    <div class="price"><s>${fmt(wasOf(p,1))}</s><span class="now">${fmt(priceOf(p,1))}</span></div>
+    <div class="card-actions">
+      <button class="mini" onclick="go('#/product/${p.id}')">Discover</button>
+      <button class="mini" onclick="addToCart('${p.id}',1,1,true)">Add to Bag</button>
+    </div>
+  </article>`;
+}
+
+/* ---------- Pages ---------- */
+function homePage(){
+  const best=PRODUCTS.filter(p=>["adam","eve","forbidden-fruit","royal-saffron"].includes(p.id));
+  const motes=Array.from({length:14},(_,i)=>`<i style="left:${6+i*6.5}%;bottom:${8+(i%5)*9}%;animation-delay:${(i%7)*.9}s"></i>`).join("");
+  return `
+  <div class="wrap"><div class="hero">
+    <div class="hero-copy">
+      <div class="kicker">Maison Noir · Parfums</div>
+      <h1>Wear the<br><i>evening</i> well.</h1>
+      <p class="lede">Small-batch luxury perfumes blended for long Pakistani evenings — saffron, oud, rose and amber, bottled honestly and delivered cash-on-delivery to your door.</p>
+      <div class="rule"></div>
+      <div class="hero-actions">
+        <button class="btn" onclick="go('#/collection/all')">Shop the Collection</button>
+        <button class="btn line" onclick="go('#/collection/gift')">Gift Sets</button>
+      </div>
+      <div class="hero-rating"><span class="avatar-stack"><i>AK</i><i>BA</i><i>FN</i><i>+</i></span><span>${stars(5)} <b>4.9/5</b> from 2,300+ verified buyers</span></div>
+      <p style="color:var(--taupe);margin-top:16px;letter-spacing:1px">8–12 hour longevity · Skin-safe oils · COD nationwide</p>
+    </div>
+    <div class="hero-art" id="heroArt">
+      <div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div>
+      <div class="motes">${motes}</div>
+      <div class="hero-bottle" id="heroBottle">${bottle(byId("royal-saffron"),360)}</div>
+    </div>
+  </div></div>
+
+  <!-- Section: Countdown sale (editable) -->${countdownHTML()}
+  <!-- Section: Trusted badges (editable) -->${trustedBadgesHTML()}
+
+  <section><div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Most Loved</div><h2>The Signatures</h2>
+    <p>Four blends our customers return for — hover or touch a bottle and feel the glass turn in the light.</p></div>
+    <div class="grid">${best.map(card).join("")}</div>
+    <div style="text-align:center;margin-top:42px"><button class="btn line" onclick="go('#/collection/all')">View All Perfumes</button></div>
+  </div></section>
+
+  <section class="pyramid-sec"><div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Anatomy of a Scent</div><h2>The Notes Pyramid</h2>
+    <p>Every Maison Noir perfume is built in three acts. This is how ADAM unfolds on skin through the night.</p></div>
+    <div class="pyramid">
+      <div class="tier t1 reveal"><small>Act I · Top Notes · First 15 Minutes</small><h3>Bergamot &amp; Black Pepper</h3><p>A bright, sparkling opening that announces you.</p></div>
+      <div class="tier t2 reveal"><small>Act II · Heart Notes · Hours 1–4</small><h3>Cedarwood &amp; Iris</h3><p>The character of the perfume — dry, elegant, composed.</p></div>
+      <div class="tier t3 reveal"><small>Act III · Base Notes · Hours 4–12</small><h3>Amber, Vanilla &amp; Musk</h3><p>The warmth that stays on fabric until morning.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:40px"><button class="btn" style="background:var(--gold);border-color:var(--gold);color:#171207" onclick="go('#/product/adam')">Discover ADAM</button></div>
+  </div></section>
+
+  <section><div class="wrap"><div class="split reveal">
+    <div class="art" style="${archBg(byId("eve"))}">${bottle(byId("eve"),340)}</div>
+    <div class="txt">
+      <div class="kicker">For Her</div><h2>EVE, in bloom</h2>
+      <p>Turkish rose picked at dawn, softened with peony and laid over white musk. EVE is not loud — she is the scent people lean in to ask about.</p>
+      <ul class="notes-list">
+        <li><span>Opening</span><b>Lychee · Pink Pepper</b></li>
+        <li><span>Heart</span><b>Turkish Rose · Peony</b></li>
+        <li><span>Dry-down</span><b>White Musk · Sandalwood</b></li>
+      </ul>
+      <button class="btn" onclick="go('#/product/eve')">Shop EVE — ${fmt(priceOf(byId("eve"),1))}</button>
+    </div>
+  </div></div></section>
+
+  <!-- Section: Customer reviews (editable) -->${reviewsHTML()}
+
+  <section style="padding-top:0"><div class="wrap"><div class="gift reveal">
+    <div>
+      <div class="kicker" style="color:var(--gold2)">Wedding Season</div>
+      <h2 style="color:#f7ecd0">The ADAM × EVE Coffret</h2>
+      <p>Both signatures in one ribbon-tied gift box with a hand-written note card. Order today, pay cash when it reaches your door — complimentary delivery included.</p>
+      <p class="gift-price" style="font-size:24px;color:#f7ecd0"><s style="color:#9a8a63;font-size:18px">${fmt(wasOf(byId("adam-eve-duo"),1))}</s><span class="now">${fmt(priceOf(byId("adam-eve-duo"),1))}</span></p>
+      <button class="btn" onclick="go('#/product/adam-eve-duo')">Gift the Duo</button>
+    </div>
+    <div class="gift-bottles">${bottle(byId("adam"),250)}${bottle(byId("eve"),290)}</div>
+  </div></div></section>`;
+}
+
+function collectionPage(cat){
+  const list=cat==="all"?PRODUCTS:PRODUCTS.filter(p=>p.cat===cat);
+  return `<div class="wrap">
+    <div class="crumbs"><button onclick="go('#/')">Home</button> / ${CATS[cat]||"Collection"}</div>
+    <section style="padding-top:34px">
+      <div class="sec-head"><div class="kicker">Maison Noir</div><h2>${CATS[cat]||"The Collection"}</h2>
+      <p>${list.length} perfume${list.length===1?"":"s"} · Cash on Delivery · Complimentary delivery over ${fmt(FREE_AT)}</p></div>
+      <div class="filters">${Object.keys(CATS).map(c=>`<button class="${c===cat?"on":""}" onclick="go('#/collection/${c}')">${CATS[c]}</button>`).join("")}</div>
+      <div class="grid">${list.map(card).join("")}</div>
+    </section></div>`;
+}
+
+let pdSize=1,pdQty=1,pdId=null;
+function productPage(id){
+  const p=byId(id); if(!p)return notFound();
+  if(pdId!==id){pdId=id;pdSize=1;pdQty=1;}
+  const related=PRODUCTS.filter(x=>x.id!==id&&(x.cat===p.cat||x.cat==="unisex")).slice(0,4);
+  return `<div class="wrap">
+    <div class="crumbs"><button onclick="go('#/')">Home</button> / <button onclick="go('#/collection/${p.cat}')">${CATS[p.cat]}</button> / ${p.name}</div>
+    <div class="pd">
+      <div class="pd-art" style="${archBg(p)}"><div class="hero-bottle" id="pdBottle">${bottle(p,430)}</div></div>
+      <div>
+        <div class="kicker">${p.tag} · ${p.family}</div>
+        <h1>${p.name}</h1>
+        <div class="rating" style="display:flex;gap:10px;align-items:center;color:var(--taupe)">${stars(5)}<span><b style="color:var(--ink)">4.9</b> · 2,300+ verified reviews</span></div>
+        <div class="pd-price" id="pdPrice"><s>${fmt(wasOf(p,pdSize))}</s><span class="now">${fmt(priceOf(p,pdSize))}</span></div>
+        <p class="desc">${p.desc}</p>
+        <div class="opt-label">Bottle Size</div>
+        <div class="opts" id="sizeOpts">${SIZES.map((s,i)=>`<button class="${i===pdSize?"on":""}" onclick="pdSetSize(${i})">${s.label} — ${fmt(priceOf(p,i))}</button>`).join("")}</div>
+        <div class="opt-label">Quantity</div>
+        <span class="qty"><button onclick="pdSetQty(${pdQty-1})">−</button><b id="pdQtyEl">${pdQty}</b><button onclick="pdSetQty(${pdQty+1})">+</button></span>
+        <span id="pdTotal" style="margin-left:16px;font-size:18px">Total: <b>${fmt(priceOf(p,pdSize)*pdQty)}</b></span>
+        <div class="buyrow">
+          <button class="btn" onclick="addToCart('${p.id}',pdSize,pdQty,true)">Add to Bag</button>
+          <button class="btn line" onclick="buyNow('${p.id}')">Buy Now · COD</button>
+        </div>
+        <ul class="notes-list">
+          <li><span>Top notes</span><b>${p.notes.top}</b></li>
+          <li><span>Heart notes</span><b>${p.notes.heart}</b></li>
+          <li><span>Base notes</span><b>${p.notes.base}</b></li>
+          <li><span>Longevity</span><b>8–12 hours</b></li>
+        </ul>
+        <div class="assure">
+          <div><b>✦</b>Cash on Delivery</div>
+          <div><b>❦</b>Free delivery over ${fmt(FREE_AT)}</div>
+          <div><b>↩</b>7-day easy exchange</div>
+        </div>
+      </div>
+    </div>
+    <section style="padding-top:10px">
+      <div class="sec-head reveal"><div class="kicker">Pairs Beautifully</div><h2>You May Also Love</h2></div>
+      <div class="grid">${related.map(card).join("")}</div>
+    </section></div>`;
+}
+function pdSetSize(i){pdSize=i;render();}
+function pdSetQty(q){pdQty=Math.max(1,Math.min(10,q));render();}
+function buyNow(id){addToCart(id,pdSize,pdQty,false);go("#/checkout");}
+
+function summaryBox(showBtn){
+  const t=totalsHTML();
+  return `<div class="summary"><h3>Order Summary</h3>
+    <div style="font-size:14px">${t.left>0?`Add <b>${fmt(t.left)}</b> more for complimentary delivery`:`<b style="color:var(--ok)">Complimentary delivery unlocked ✓</b>`}</div>
+    <div class="meter"><i style="width:${t.pct}%"></i></div>
+    <div class="srow"><span>Subtotal (${cartCount()} item${cartCount()===1?"":"s"})</span><span>${fmt(t.sub)}</span></div>
+    <div class="srow"><span>Delivery</span><span>${t.ship===0?"FREE":fmt(t.ship)}</span></div>
+    <div class="srow total"><span>Total (COD)</span><b>${fmt(t.total)}</b></div>
+    ${showBtn?`<button class="btn wide" style="margin-top:18px" onclick="go('#/checkout')">Proceed to COD Checkout</button>
+    <button class="btn line wide" style="margin-top:10px" onclick="go('#/collection/all')">Continue Shopping</button>`:""}
+  </div>`;
+}
+function cartPage(){
+  if(!cart.length)return `<div class="wrap"><div class="empty"><div class="big">❦</div><h2>Your bag is empty</h2><p style="color:var(--taupe)">A signature scent is waiting for you.</p><button class="btn" onclick="go('#/collection/all')">Explore the Collection</button></div></div>`;
+  return `<div class="wrap">
+    <div class="crumbs"><button onclick="go('#/')">Home</button> / Your Bag</div>
+    <section style="padding-top:30px"><div class="sec-head"><div class="kicker">Maison Noir</div><h2>Your Bag</h2></div>
+    <div class="two"><div class="lines">
+      ${cart.map((l,i)=>{const p=byId(l.id);return `<div class="line">
+        <div class="thumb" style="${archBg(p)}" onclick="go('#/product/${p.id}')">${bottle(p,96)}</div>
+        <div><h3>${p.name}</h3><div class="meta">${SIZES[l.size].label} · ${p.family} · ${fmt(priceOf(p,l.size))} each</div>
+        <span class="qty" style="margin-top:10px"><button onclick="setQty(${i},${l.qty-1})">−</button><b>${l.qty}</b><button onclick="setQty(${i},${l.qty+1})">+</button></span>
+        <button class="remove" style="margin-left:14px" onclick="setQty(${i},0)">Remove</button></div>
+        <div class="right" style="font-size:20px"><b>${fmt(priceOf(p,l.size)*l.qty)}</b></div></div>`}).join("")}
+    </div>${summaryBox(true)}</div></section></div>`;
+}
+
+function checkoutPage(){
+  if(!cart.length)return `<div class="wrap"><div class="empty"><div class="big">❦</div><h2>Nothing to check out yet</h2><p style="color:var(--taupe)">Add a perfume first, then pay cash on delivery.</p><button class="btn" onclick="go('#/collection/all')">Shop Perfumes</button></div></div>`;
+  return `<div class="wrap">
+    <div class="crumbs"><button onclick="go('#/')">Home</button> / <button onclick="go('#/cart')">Bag</button> / Checkout</div>
+    <section style="padding-top:30px"><div class="sec-head"><div class="kicker">Cash on Delivery</div><h2>Checkout</h2>
+    <p>No card needed — pay in cash when your perfume arrives.</p></div>
+    <div class="two">
+      <form id="coForm" novalidate onsubmit="return placeOrder(event)">
+        <label for="fName">Full Name *</label>
+        <input id="fName" autocomplete="name" placeholder="e.g. Ahmed Raza">
+        <div class="ferr" id="eName">Please enter your full name.</div>
+        <label for="fPhone">Mobile Number (WhatsApp) *</label>
+        <input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="03XX-XXXXXXX">
+        <div class="ferr" id="ePhone">Enter a valid Pakistani mobile, e.g. 0300-1234567.</div>
+        <label for="fCity">City *</label>
+        <input id="fCity" autocomplete="address-level2" placeholder="e.g. Chakwal">
+        <div class="ferr" id="eCity">Please enter your city.</div>
+        <label for="fAddr">Complete Address *</label>
+        <textarea id="fAddr" rows="3" placeholder="House / street / mohalla / nearest famous place"></textarea>
+        <div class="ferr" id="eAddr">Please enter your complete address so the rider can find you.</div>
+        <label for="fNote">Order Note (optional)</label>
+        <input id="fNote" placeholder="Gift wrap, call before delivery, etc.">
+        <button class="btn wide" style="margin-top:28px" type="submit">Place Order · Pay Cash on Delivery</button>
+        <p style="color:var(--taupe);font-size:14px;text-align:center">We will call/WhatsApp to confirm before dispatch.</p>
+        <div class="pay-badges light" style="justify-content:center"><span>Cash on Delivery</span><span>JazzCash</span><span>Easypaisa</span><span>Secure Checkout</span></div>
+      </form>
+      <div>${summaryBox(false)}
+      <div class="summary" style="margin-top:18px"><h3>In Your Bag</h3>
+      ${cart.map(l=>{const p=byId(l.id);return `<div class="srow"><span>${p.name} · ${SIZES[l.size].label} × ${l.qty}</span><span>${fmt(priceOf(p,l.size)*l.qty)}</span></div>`}).join("")}
+      </div></div>
+    </div></section></div>`;
+}
+function validPKMobile(v){
+  let d=v.replace(/[\s\-()]/g,"");
+  if(d.startsWith("+92"))d="0"+d.slice(3);
+  else if(d.startsWith("92")&&d.length===12)d="0"+d.slice(2);
+  return /^03\d{9}$/.test(d);
+}
+let lastOrder=null;
+function placeOrder(ev){
+  ev.preventDefault();
+  const name=document.getElementById("fName"),phone=document.getElementById("fPhone"),
+        city=document.getElementById("fCity"),addr=document.getElementById("fAddr");
+  let ok=true;
+  const check=(el,errId,valid)=>{el.classList.toggle("bad",!valid);document.getElementById(errId).style.display=valid?"none":"block";if(!valid)ok=false;};
+  check(name,"eName",name.value.trim().length>=3);
+  check(phone,"ePhone",validPKMobile(phone.value));
+  check(city,"eCity",city.value.trim().length>=2);
+  check(addr,"eAddr",addr.value.trim().length>=10);
+  if(!ok){toast("Please fix the highlighted fields");return false;}
+  const t=totalsHTML();
+  lastOrder={no:"MN-"+Math.floor(100000+Math.random()*900000),name:name.value.trim(),city:city.value.trim(),total:t.total,items:cartCount()};
+  cart=[];save();syncBag();renderDrawer();
+  go("#/success");
+  return false;
+}
+function successPage(){
+  if(!lastOrder)return `<div class="wrap"><div class="empty"><div class="big">❦</div><h2>No recent order</h2><button class="btn" onclick="go('#/collection/all')">Shop Perfumes</button></div></div>`;
+  return `<div class="wrap"><div class="success">
+    <div class="seal">✓</div>
+    <div class="kicker">Merci</div><h2>Order placed, ${lastOrder.name.split(" ")[0]}!</h2>
+    <div class="orderno">Order ${lastOrder.no}</div>
+    <p style="line-height:1.85;color:#554b39;font-size:17px">${lastOrder.items} item${lastOrder.items===1?"":"s"} on the way to <b>${lastOrder.city}</b>. Please keep <b>${fmt(lastOrder.total)}</b> ready in cash — you pay only when the parcel is in your hands. We will call/WhatsApp to confirm before dispatch (2–4 working days).</p>
+    <div class="success-actions">
+      <button class="btn" onclick="go('#/collection/all')">Continue Shopping</button>
+      <button class="btn line" onclick="go('#/help/shipping')">Delivery Info</button>
+    </div></div></div>`;
+}
+
+const HELP={
+shipping:{t:"Shipping & Delivery",b:`<p>We dispatch from Chakwal within 24 hours of order confirmation, Monday to Saturday.</p><ul>
+<li><b>Delivery time:</b> 2–4 working days across Pakistan.</li>
+<li><b>Charges:</b> ${fmt(SHIP)} flat — <b>free on orders over ${fmt(FREE_AT)}</b>.</li>
+<li><b>Payment:</b> Cash on Delivery. Please keep the exact amount ready.</li>
+<li>We call or WhatsApp to confirm every order before dispatch, so keep your phone reachable.</li></ul>`},
+returns:{t:"Returns & Exchange",b:`<p>Changed your mind? No drama.</p><ul>
+<li><b>7-day exchange</b> on unopened, sealed bottles.</li>
+<li>Damaged or leaked in transit? Send us a photo within 48 hours and we replace it free.</li>
+<li>Opened bottles cannot be returned for hygiene reasons — but if the scent is not for you, talk to us and we will find a fair solution.</li></ul>`},
+faq:{t:"Frequently Asked Questions",b:`
+<details open><summary>How long does the fragrance last?</summary><p>Our extrait concentration gives 8–12 hours on skin and longer on fabric, depending on weather and skin type.</p></details>
+<details><summary>Is it safe for sensitive skin?</summary><p>Yes — IFRA-compliant oils, no harsh fixatives. Still, patch-test on the wrist first if your skin is very reactive.</p></details>
+<details><summary>How do I pay?</summary><p>Cash on Delivery only for now. You pay the rider when your parcel arrives.</p></details>
+<details><summary>Can I gift-wrap my order?</summary><p>Yes — write "gift wrap" in the order note at checkout and we add ribbon and a note card, free.</p></details>
+<details><summary>Which size should I choose?</summary><p>30 ml for trying a new scent, 50 ml for daily wear, 100 ml is the best value per ml.</p></details>`},
+contact:{t:"Contact Us",b:`<p>We reply on WhatsApp within office hours (1:00–3:00 PM, Monday–Saturday) and usually much faster.</p><ul>
+<li><b>WhatsApp (personal):</b> +92 310 4430089</li>
+<li><b>WhatsApp (business):</b> +92 306 5414419</li>
+<li><b>Studio:</b> Talagang Road, near Kanaaf Bakers, Chakwal</li></ul>
+<p>For order questions, please share your order number (e.g. MN-123456).</p>`}
+};
+function helpPage(key){
+  const h=HELP[key]||HELP.faq;
+  return `<div class="wrap"><div class="crumbs"><button onclick="go('#/')">Home</button> / Help / ${h.t}</div>
+  <section style="padding-top:30px"><div class="help">
+    <div class="kicker">Maison Noir · Help</div><h1>${h.t}</h1>${h.b}
+    <div class="filters" style="justify-content:flex-start;margin-top:40px">
+      ${Object.keys(HELP).map(k=>`<button class="${k===key?"on":""}" onclick="go('#/help/${k}')">${HELP[k].t}</button>`).join("")}
+    </div></div></section></div>`;
+}
+function notFound(){
+  return `<div class="wrap"><div class="empty"><div class="big">❦</div><h2>This page has evaporated</h2><p style="color:var(--taupe)">The scent you are looking for is not here.</p><button class="btn" onclick="go('#/')">Back Home</button></div></div>`;
+}
+
+/* ---------- Router (hash = real multi-page feel, Back works) ---------- */
+function route(){
+  const h=(location.hash||"#/").replace(/^#\/?/,"");
+  const parts=h.split("/").filter(Boolean);
+  if(parts.length===0)return{name:"home"};
+  if(parts[0]==="collection")return{name:"collection",arg:CATS[parts[1]]?parts[1]:"all"};
+  if(parts[0]==="product")return{name:"product",arg:parts[1]};
+  if(parts[0]==="cart")return{name:"cart"};
+  if(parts[0]==="checkout")return{name:"checkout"};
+  if(parts[0]==="success")return{name:"success"};
+  if(parts[0]==="help")return{name:"help",arg:parts[1]||"faq"};
+  return{name:"404"};
+}
+function go(hash){if(location.hash===hash)render();else location.hash=hash;}
+function render(){
+  const r=route(),app=document.getElementById("app");
+  closeDrawer();
+  if(r.name==="home")app.innerHTML=homePage();
+  else if(r.name==="collection")app.innerHTML=collectionPage(r.arg);
+  else if(r.name==="product")app.innerHTML=productPage(r.arg);
+  else if(r.name==="cart")app.innerHTML=cartPage();
+  else if(r.name==="checkout")app.innerHTML=checkoutPage();
+  else if(r.name==="success")app.innerHTML=successPage();
+  else if(r.name==="help")app.innerHTML=helpPage(r.arg);
+  else app.innerHTML=notFound();
+  document.querySelectorAll("#topnav button,#bottomnav button").forEach(b=>{
+    const k=b.dataset.r;
+    b.classList.toggle("on",k===r.name||(k==="gift"&&r.name==="collection"&&r.arg==="gift"));
+  });
+  window.scrollTo({top:0});
+  afterRender();
+}
+function afterRender(){
+  startCountdown();
+  /* scroll reveals */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  /* 3D tilt on arch cards (mouse + touch) */
+  document.querySelectorAll(".tilt").forEach(el=>{
+    const move=e=>{
+      const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*12}deg) translateY(-4px)`;
+    };
+    el.addEventListener("pointermove",move);
+    el.addEventListener("pointerleave",()=>el.style.transform="");
+  });
+  /* hero / product bottle follows pointer in 3D */
+  [["heroArt","heroBottle"],["pdBottle",null]].forEach(([a,b])=>{
+    const art=document.getElementById(a);if(!art)return;
+    const target=b?document.getElementById(b):art;
+    const host=b?art:art.parentElement;
+    if(!host||!target)return;
+    host.addEventListener("pointermove",e=>{
+      const r=host.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      target.style.transform=`rotateY(${x*26}deg) rotateX(${-y*14}deg)`;
+    });
+    host.addEventListener("pointerleave",()=>target.style.transform="");
+  });
+}
+window.addEventListener("hashchange",render);
+syncBag();renderDrawer();render();
+</script>
+</body></html>
