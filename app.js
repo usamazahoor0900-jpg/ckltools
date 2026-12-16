@@ -3798,6 +3798,9 @@ jpSal();
 
 ;
 
+/* Alag pages par gaye tools ka search index — homepage search se seedha sahi page khulta hai. */
+window.CKL_TOOL_INDEX = [["shopify-calc", "🛍️ Shopify / E-Commerce Profit Calculator", "/calculators/"], ["amazon-calc", "📦 Amazon FBA Profit Calculator", "/calculators/"], ["ebay-calc", "🏷️ eBay Profit Calculator", "/calculators/"], ["walmart-calc", "🛒 Walmart Profit Calculator", "/calculators/"], ["etsy-calc", "🧶 Etsy Fee & Profit Calculator", "/calculators/"], ["aliexpress-calc", "🚀 AliExpress Profit Calculator", "/calculators/"], ["alibaba-calc", "🏭 Alibaba Profit Calculator (Per Unit)", "/calculators/"], ["daraz-calc", "🧾 Daraz Fee & Profit Calculator", "/calculators/"], ["currency", "💱 Currency Converter — Worldwide", "/calculators/"], ["emi", "🏦 Loan / EMI Calculator", "/calculators/"], ["unit-converter", "📏 Unit Converter — Metric ⇄ Imperial (US)", "/calculators/"], ["tool-bijli", "💡 Electricity Bill Calculator", "/calculators/"], ["tool-pta", "📱 PTA Mobile Tax Calculator", "/calculators/"], ["tool-photo-kit", "📸 Daraz / Shopify Product Photo Kit", "/calculators/"], ["tool-vat", "🧾 UK VAT Calculator", "/calculators/"], ["tool-uk-pay", "💷 UK Take-Home Pay Calculator", "/calculators/"], ["tool-us-tax", "🧾 US Sales Tax Calculator", "/calculators/"], ["tool-tip", "🍽️ Tip Calculator", "/calculators/"], ["tool-cn-tax", "🧾 个人所得税计算器", "/calculators/"], ["tool-cn-mortgage", "🏠 房贷计算器", "/calculators/"], ["tool-jp-tax", "🧾 消費税計算", "/calculators/"], ["tool-jp-salary", "💴 手取り給与計算（概算）", "/calculators/"], ["tool-pdf-merge", "📑 PDF Merge — Combine Multiple PDFs Into One", "/file-tools/"], ["tool-pdf-compress", "🗜️ PDF Compressor", "/file-tools/"], ["tool-pdf-split", "✂️ PDF Split — Separate Pages", "/file-tools/"], ["tool-img2pdf", "🖼️ Image to PDF", "/file-tools/"], ["tool-pdf2img", "🖨️ PDF to Image", "/file-tools/"], ["tool-bg-remove", "🪄 Background Remover — Product Photos", "/file-tools/"], ["tool-img-compress", "🗜️ Image Compressor", "/file-tools/"], ["tool-img-resize", "📐 Image Resizer", "/file-tools/"], ["tool-img-convert", "🔄 JPG ↔ PNG Converter", "/file-tools/"], ["tool-word-counter", "🔢 Word Counter", "/file-tools/"], ["tool-roman-urdu", "🔤 Roman Urdu → اردو Script Converter", "/file-tools/"], ["tool-cv", "📄 CV / Resume Builder", "/file-tools/"], ["tool-age", "🎂 Age Calculator", "/file-tools/"], ["tool-invoice", "🧾 Invoice Generator", "/file-tools/"], ["tool-quotation", "📋 Quotation Maker", "/file-tools/"], ["tool-password", "🔐 Password Generator", "/file-tools/"], ["walink", "💬 WhatsApp Link Generator", "/file-tools/"], ["qrgen", "🔳 QR Code Generator — For Anything", "/file-tools/"], ["tool-upscaler", "🔍 Image Upscaler — Enlarge Photos 2x / 4x (Not AI Upscaling)", "/file-tools/"], ["tool-desc-gen", "✍️ Product Description Generator", "/file-tools/"], ["tool-hashtag-gen", "#️⃣ Hashtag Generator — Trends for Every Country", "/file-tools/"], ["tool-viral-sub", "🎬 Viral Subtitle Studio — Video Par Stylish Captions", "/file-tools/"], ["tool-ai-dub", "🗣️ Dubbing (Device Voices) — Hear Your Video in Another Language", "/file-tools/"], ["live-crypto", "🪙 Crypto Prices — Live", "/live-tools/"], ["live-currency", "💱 Currency Converter — Live Rates", "/live-tools/"], ["live-weather", "🌦️ Weather — Live", "/live-tools/"], ["demo-salon", "SalonBook — Live Demo", "/software/"], ["demo-resto", "RestoFlow — Live Demo", "/software/"], ["demo-gym", "GymDesk — Live Demo", "/software/"], ["demo-school", "SchoolDesk — Live Demo", "/software/"], ["demo-hospital", "CareFlow — Live Demo", "/software/"]];
+
 /* Top bar search — saare tools aur demos ki list se live results;
    result par click = router usi tool par le jata hai. */
 (function(){
@@ -3806,11 +3809,12 @@ jpSal();
   var box = document.getElementById("searchResults");
   if (!input || !box) return;
   var seen = {}, items = [];
-  function add(id, title){
+  function add(id, title, url){
     if (!id || !title || seen[id]) return;
     seen[id] = 1;
-    items.push({ id: id, title: title.replace(/\s+/g, " ").trim() });
+    items.push({ id: id, title: title.replace(/\s+/g, " ").trim(), url: url || "" });
   }
+  (window.CKL_TOOL_INDEX || []).forEach(function(e){ add(e[0], e[1], e[2]); });
   var nodes = document.querySelectorAll(".tool[id], .demo-panel[id]");
   for (var i = 0; i < nodes.length; i++){
     var h = nodes[i].querySelector("h3");
@@ -3822,9 +3826,10 @@ jpSal();
     if (gh) add(groups[j].id, gh.textContent);
   }
   function close(){ box.hidden = true; box.innerHTML = ""; }
-  function go(id){
+  function go(id, url){
     close();
     input.blur();
+    if (url && !document.getElementById(id)){ location.href = url + "#" + id; return; }
     if (location.hash === "#" + id){
       var elm = document.getElementById(id);
       if (elm) elm.scrollIntoView();
@@ -3850,7 +3855,7 @@ jpSal();
         var b = document.createElement("button");
         b.type = "button";
         b.textContent = "🔧 " + hit.title;
-        b.addEventListener("click", function(){ go(hit.id); });
+        b.addEventListener("click", function(){ go(hit.id, hit.url); });
         box.appendChild(b);
       });
     }
@@ -4773,10 +4778,14 @@ jpSal();
   var heroInput = document.getElementById("heroSearch");
   var heroBox = document.getElementById("heroResults");
   if (heroInput && heroBox){
-    var index = toolNodes.map(function(t){ return { id: t.id, title: titleOf(t), cat: categoryOf(t) }; });
+    var index = toolNodes.map(function(t){ return { id: t.id, title: titleOf(t), cat: categoryOf(t), url: "" }; });
+    (window.CKL_TOOL_INDEX || []).forEach(function(e){
+      if (!index.some(function(x){ return x.id === e[0]; })) index.push({ id: e[0], title: e[1], cat: "Free Tool", url: e[2] });
+    });
     function closeHero(){ heroBox.hidden = true; heroBox.innerHTML = ""; }
-    function goTool(id){
+    function goTool(id, url){
       closeHero(); heroInput.blur();
+      if (url && !document.getElementById(id)){ location.href = url + "#" + id; return; }
       if (location.hash === "#" + id){ var e = document.getElementById(id); if (e) e.scrollIntoView(); }
       else location.hash = "#" + id;
     }
@@ -4803,7 +4812,7 @@ jpSal();
           b.innerHTML = "🔧 <span></span><small></small>";
           b.querySelector("span").textContent = hit.title;
           b.querySelector("small").textContent = hit.cat;
-          b.addEventListener("click", function(){ goTool(hit.id); });
+          b.addEventListener("click", function(){ goTool(hit.id, hit.url); });
           heroBox.appendChild(b);
         });
       }
