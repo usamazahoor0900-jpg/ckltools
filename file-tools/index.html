@@ -64,7 +64,7 @@
 ]
 }
 </script>
-<link rel="stylesheet" href="/app.css?v=2" />
+<link rel="stylesheet" href="/app.css?v=3" />
 
 <script>
 window.__idle=function(fn){if(window.requestIdleCallback)requestIdleCallback(fn,{timeout:2500});else setTimeout(fn,600);};
@@ -438,7 +438,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="desc">Extract only the pages you need from a PDF — for example <b>1-3,5</b> write.</p>
 <div class="field"><label for="psFile">Choose PDFs</label><input id="psFile" type="file" accept="application/pdf" /></div>
 <p class="note" id="psInfo" role="status"></p>
-<div class="field"><label for="psPages">Pages (maslan 1-3,5,8)</label><input id="psPages" type="text" value="1" /></div>
+<div class="field"><label for="psPages">Pages (e.g. 1-3,5,8)</label><input id="psPages" type="text" value="1" /></div>
 <div class="actions"><button class="btn btn-brand" id="psBtn" type="button">Extract Pages &amp; Download</button></div>
 <p class="note" id="psStatus" role="status"></p>
 </article>
@@ -528,7 +528,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="desc">Remove a product photo's background right in your browser and download a transparent PNG — for Daraz / Shopify photos. <b>Works best on a plain / white / solid background</b> — edges may not come out perfect on a busy background. Adjust the cleanup with the Tolerance slider. For transparent PNGs only — if you need background removal + 800×800 resize + compression together, use the Product Photo Kit.</p>
 <div class="row2">
 <div class="field"><label for="bgpFile">Upload a product photo (JPG / PNG)</label><input id="bgpFile" type="file" accept="image/*" /></div>
-<div class="field"><label for="bgpTol">Background tolerance: <b id="bgpTolVal">42</b> (zyada = zyada background katega)</label><input id="bgpTol" type="range" min="8" max="95" value="42" /></div>
+<div class="field"><label for="bgpTol">Background tolerance: <b id="bgpTolVal">42</b> (higher = more background removed)</label><input id="bgpTol" type="range" min="8" max="95" value="42" /></div>
 </div>
 <div class="row2">
 <div><p class="note" style="margin:0 0 6px"><b>Before</b></p><img id="bgpBefore" class="preview-img" loading="lazy" decoding="async" alt="Original product photo before background removal" /></div>
@@ -562,7 +562,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="desc">Reduce a photo's size without spoiling quality — for websites, Daraz and WhatsApp.</p>
 <div class="field"><label for="icFile">Choose Image</label><input id="icFile" type="file" accept="image/*" /></div>
 <div class="field"><label for="icQuality">Quality: <b id="icQualityVal">80</b>%</label><input id="icQuality" type="range" min="10" max="95" value="80" /></div>
-<div class="field"><label for="icFormat">Format</label><select id="icFormat"><option value="image/jpeg">JPEG (sab se chhota)</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+<div class="field"><label for="icFormat">Format</label><select id="icFormat"><option value="image/jpeg">JPEG (smallest size)</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
 <div class="actions"><button class="btn btn-brand" id="icBtn" type="button">Compress &amp; Download</button></div>
 <img class="preview-img" loading="lazy" decoding="async" id="icPreview" alt="Compressed image preview" />
 <p class="note" id="icStatus" role="status"></p>
@@ -689,7 +689,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <div class="row3">
 <div class="field"><label for="irWidth">Width (px)</label><input id="irWidth" type="number" value="800" min="1" /></div>
 <div class="field"><label for="irHeight">Height (px)</label><input id="irHeight" type="number" value="800" min="1" /></div>
-<div class="field"><label for="irLock">Side ratio barqarar?</label><select id="irLock"><option value="on" selected>Haan — ratio lock</option><option value="off">No — exact size</option></select></div>
+<div class="field"><label for="irLock">Keep the side ratio?</label><select id="irLock"><option value="on" selected>Yes — ratio lock</option><option value="off">No — exact size</option></select></div>
 </div>
 <div class="field"><label for="irFormat">Format</label><select id="irFormat"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
 <div class="actions"><button class="btn btn-brand" id="irBtn" type="button">Resize &amp; Download</button></div>
@@ -882,12 +882,12 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <div class="field"><label for="cvTitle">Job title</label><input id="cvTitle" type="text" placeholder="e.g. Digital Marketer" /></div>
 </div>
 <div class="field"><label for="cvContact">Contact (phone · email · city)</label><input id="cvContact" type="text" placeholder="0300 1234567 · ali@email.com · Chakwal" /></div>
-<div class="field"><label for="cvSummary">Short summary</label><textarea id="cvSummary" placeholder="Apne bare mein 2–3 lines..."></textarea></div>
+<div class="field"><label for="cvSummary">Short summary</label><textarea id="cvSummary" placeholder="Write 2–3 lines about yourself..."></textarea></div>
 <div class="row2">
 <div class="field"><label for="cvSkills">Skills (comma separated)</label><textarea id="cvSkills" placeholder="Shopify, Canva, MS Excel"></textarea></div>
-<div class="field"><label for="cvExp">Experience — har line ek job</label><textarea id="cvExp" placeholder="Sales Officer — ABC Store (2023–2025)"></textarea></div>
+<div class="field"><label for="cvExp">Experience — one job per line</label><textarea id="cvExp" placeholder="Sales Officer — ABC Store (2023–2025)"></textarea></div>
 </div>
-<div class="field"><label for="cvEdu">Education — har line ek degree</label><textarea id="cvEdu" placeholder="B.Com — University (2022)"></textarea></div>
+<div class="field"><label for="cvEdu">Education — one degree per line</label><textarea id="cvEdu" placeholder="B.Com — University (2022)"></textarea></div>
 <div class="cv-preview" id="cvPreview"><p>Enter your details above — your CV will be built here as you type.</p></div>
 <div class="actions" style="margin-top:12px"><button class="btn btn-brand" id="cvPdf" type="button">⬇ CV PDF Download</button></div>
 <p class="note" id="cvStatus" role="status"></p>
@@ -959,7 +959,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <div class="field"><label for="invDiscount">Discount (amount)</label><input id="invDiscount" type="number" value="0" min="0" /></div>
 </div>
 <div class="row2">
-<div class="field"><label for="invTaxType">Tax / VAT type</label><select id="invTaxType"><option value="none" selected>No tax</option><option value="VAT (UK) 20%">VAT — UK 20%</option><option value="VAT — Germany 19%">VAT — Germany (EU) 19%</option><option value="VAT — France 20%">VAT — France (EU) 20%</option><option value="VAT — Ireland 23%">VAT — Ireland (EU) 23%</option><option value="VAT — Luxembourg 17%">VAT — Luxembourg (EU) 17%</option><option value="VAT — Hungary 27%">VAT — Hungary (EU) 27%</option><option value="VAT (UAE) 5%">VAT — UAE 5%</option><option value="VAT (KSA) 15%">VAT — Saudi Arabia 15%</option><option value="Sales Tax (USA)">Sales Tax — USA (rate neeche)</option><option value="GST (PK) 18%">GST / Sales Tax — Pakistan 18%</option><option value="custom">Custom (rate neeche)</option></select></div>
+<div class="field"><label for="invTaxType">Tax / VAT type</label><select id="invTaxType"><option value="none" selected>No tax</option><option value="VAT (UK) 20%">VAT — UK 20%</option><option value="VAT — Germany 19%">VAT — Germany (EU) 19%</option><option value="VAT — France 20%">VAT — France (EU) 20%</option><option value="VAT — Ireland 23%">VAT — Ireland (EU) 23%</option><option value="VAT — Luxembourg 17%">VAT — Luxembourg (EU) 17%</option><option value="VAT — Hungary 27%">VAT — Hungary (EU) 27%</option><option value="VAT (UAE) 5%">VAT — UAE 5%</option><option value="VAT (KSA) 15%">VAT — Saudi Arabia 15%</option><option value="Sales Tax (USA)">Sales Tax — USA (rate below)</option><option value="GST (PK) 18%">GST / Sales Tax — Pakistan 18%</option><option value="custom">Custom (rate below)</option></select></div>
 <div class="field"><label for="invTaxRate">Tax rate % (custom / for the USA)</label><input id="invTaxRate" type="number" value="0" min="0" step="0.1" /></div>
 </div>
 <div class="field"><label for="invItems">Items — each line: Name | Qty | Rate</label><textarea id="invItems">Shopify Store Setup | 1 | 25000
@@ -1033,12 +1033,12 @@ SEO Setup | 1 | 15000</textarea></div>
 <p class="desc">Create a strong, hard-to-guess password — to protect your accounts. The password is created in your browser and is never saved anywhere.</p>
 <div class="field"><label for="pwLen">Length: <b id="pwLenVal">16</b></label><input id="pwLen" type="range" min="8" max="40" value="16" /></div>
 <div class="row3">
-<div class="field"><label for="pwUpper">Bare haroof (A-Z)</label><select id="pwUpper"><option value="on" selected>On</option><option value="off">Off</option></select></div>
+<div class="field"><label for="pwUpper">Uppercase letters (A-Z)</label><select id="pwUpper"><option value="on" selected>On</option><option value="off">Off</option></select></div>
 <div class="field"><label for="pwNum">Numbers (0-9)</label><select id="pwNum"><option value="on" selected>On</option><option value="off">Off</option></select></div>
 <div class="field"><label for="pwSym">Symbols (!@#)</label><select id="pwSym"><option value="on" selected>On</option><option value="off">Off</option></select></div>
 </div>
 <div class="pw-out" id="pwOut">—</div>
-<div class="actions" style="margin-top:12px"><button class="btn btn-brand" id="pwBtn" type="button">Naya Password</button><button class="btn btn-ghost" id="pwCopy" type="button">Copy</button><span class="copied" id="pwStrength" role="status"></span></div>
+<div class="actions" style="margin-top:12px"><button class="btn btn-brand" id="pwBtn" type="button">New Password</button><button class="btn btn-ghost" id="pwCopy" type="button">Copy</button><span class="copied" id="pwStrength" role="status"></span></div>
 </article>
 <div class="tool-seo" id="seo-tool-password" hidden>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a> <span aria-hidden="true">›</span> <a href="/file-tools/#/file-tools">File &amp; Image Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Password Generator</span></nav>
@@ -1064,7 +1064,7 @@ SEO Setup | 1 | 15000</textarea></div>
 <h3>💬 <span data-i18n="wa.h">WhatsApp Link Generator</span></h3>
 <p class="desc" data-i18n="wa.desc">Create your WhatsApp chat link — customers start a chat in one click, without saving your number. Put the link in your Facebook, Instagram and TikTok bio.</p>
 <div class="field"><label for="waNum" data-i18n="wa.num">WhatsApp number (with country code)</label><input id="waNum" type="tel" value="923104430089" /></div>
-<div class="field"><label for="waMsg" data-i18n="wa.msg">First message (sent by the customer)</label><input id="waMsg" type="text" value="Assalam-o-Alaikum! Mujhe aap ke product ki maloomat chahiye." /></div>
+<div class="field"><label for="waMsg" data-i18n="wa.msg">First message (sent by the customer)</label><input id="waMsg" type="text" value="Assalam-o-Alaikum! I would like information about your product." /></div>
 <div class="field"><label for="waOut" data-i18n="wa.out">Your link</label><input id="waOut" type="text" readonly /></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
 <a class="btn btn-wa" id="waOpen" href="#" target="_blank" rel="noopener"><span data-i18n="wa.test">Test the link</span></a>
@@ -1146,7 +1146,7 @@ SEO Setup | 1 | 15000</textarea></div>
 <p class="desc">Enlarge a small photo by 2x or 4x — high-quality smoothing with light sharpening is applied so edges come out clean. <b>Honest truth: this is browser-based enhancement, not AI upscale</b> — lost detail cannot be restored, but the size and clarity improve for print and listings.</p>
 <div class="row2">
 <div class="field"><label for="upFile">Upload a photo (JPG / PNG)</label><input id="upFile" type="file" accept="image/*" /></div>
-<div class="field"><label for="upScale">Upscale size</label><select id="upScale"><option value="2" selected>2x — double size</option><option value="4">4x — chaar guna size</option></select></div>
+<div class="field"><label for="upScale">Upscale size</label><select id="upScale"><option value="2" selected>2x — double size</option><option value="4">4x — four times the size</option></select></div>
 </div>
 <div class="row2">
 <div><p class="note" style="margin:0 0 6px"><b>Before</b> <span id="upBeforeInfo"></span></p><img id="upBefore" class="preview-img" loading="lazy" decoding="async" alt="Original photo before upscaling" /></div>
@@ -1181,7 +1181,7 @@ SEO Setup | 1 | 15000</textarea></div>
 <div class="field"><label for="pdName">Product name</label><input id="pdName" type="text" placeholder="e.g. Wireless Noise-Cancelling Headphones" /></div>
 <div class="field"><label for="pdPrice">Price (optional)</label><input id="pdPrice" type="text" placeholder="e.g. 49.99" /></div>
 </div>
-<div class="field"><label for="pdFeatures">Features — har line mein ek feature</label><textarea id="pdFeatures" placeholder="40-hour battery life&#10;Bluetooth 5.3 with fast pairing&#10;Soft memory-foam ear cushions&#10;1-year warranty">40-hour battery life
+<div class="field"><label for="pdFeatures">Features — one feature per line</label><textarea id="pdFeatures" placeholder="40-hour battery life&#10;Bluetooth 5.3 with fast pairing&#10;Soft memory-foam ear cushions&#10;1-year warranty">40-hour battery life
 Bluetooth 5.3 with fast pairing
 Soft memory-foam ear cushions
 1-year warranty</textarea></div>
@@ -1284,7 +1284,7 @@ Soft memory-foam ear cushions
 <div class="tools-grid">
 <article class="tool wide" id="tool-viral-sub">
 <span class="tool-tag tag-pink">AI Video · Viral Subtitles</span>
-<h3>🎬 Viral Subtitle Studio — Video Par Stylish Captions</h3>
+<h3>🎬 Viral Subtitle Studio — Stylish Captions on Video</h3>
 <p class="desc">Bold pop captions, karaoke word-highlight, Urdu Nastaliq — the style that works in viral videos. Captions are placed by dividing the script into equal parts across the video length (or estimated length); you can also change each caption's timing and text later.</p>
 <p class="note">⚠ <b>To be clear — the captions will NOT sync with the audio:</b> This tool does not create timing by listening to your voice. Timing is based on the script's estimated length, so captions may run ahead of or behind the spoken words. You can fix each caption's timing yourself from the list below.</p>
 <div class="vs-grid">
@@ -1330,11 +1330,11 @@ Soft memory-foam ear cushions
 </select></div>
 <div class="field"><label for="vsPerCue">Words in one caption</label>
 <select id="vsPerCue">
-<option value="3">3 — tez viral</option>
+<option value="3">3 — fast viral</option>
 <option value="4" selected>4 — viral (best)</option>
 <option value="5">5</option>
-<option value="6">6 — aaram se</option>
-<option value="8">8 — lambi lines</option>
+<option value="6">6 — relaxed</option>
+<option value="8">8 — long lines</option>
 </select></div>
 </div>
 <div class="field"><label for="vsScript">3 · Write or paste the video script / spoken words here</label><textarea id="vsScript" style="min-height:110px">Assalam o Alaikum! Today I'll tell you how a Shopify store is built in just three steps. Step one, choose a winning product. Step two, make the store mobile friendly. Step three, run your first ad campaign. If you do these three things, your first sale is not far away!</textarea></div>
@@ -1343,7 +1343,7 @@ Soft memory-foam ear cushions
 <button class="btn btn-ghost" id="vsClearBtn" type="button">Clear Script</button>
 </div>
 <p class="note" id="vsRecStatus" role="status"></p>
-<p class="note">🔒 <b>Privacy — mic wale captions:</b> "Speak for Live Captions" uses Chrome / Edge speech recognition, which converts your voice into text for <b>sends to Google / Microsoft servers</b>. The "video is not uploaded anywhere" claim above applies only to the video file — mic audio is not included in it. The video file still always stays on your device.</p>
+<p class="note">🔒 <b>Privacy — mic captions:</b> "Speak for Live Captions" uses Chrome / Edge speech recognition, which converts your voice into text for <b>sends to Google / Microsoft servers</b>. The "video is not uploaded anywhere" claim above applies only to the video file — mic audio is not included in it. The video file still always stays on your device.</p>
 <div class="row3" style="margin-top:10px">
 <div class="field"><label for="vsStyle">Caption style</label>
 <select id="vsStyle">
@@ -1353,11 +1353,11 @@ Soft memory-foam ear cushions
 <option value="minimal">⬛ Minimal — Black Pill</option>
 <option value="urdu">🌙 Urdu Nastaliq</option>
 </select></div>
-<div class="field"><label for="vsPos">Caption ki jagah</label>
+<div class="field"><label for="vsPos">Caption position</label>
 <select id="vsPos">
-<option value="pos-bottom" selected>Neeche</option>
-<option value="pos-middle">Beech mein</option>
-<option value="pos-top">Upar</option>
+<option value="pos-bottom" selected>Bottom</option>
+<option value="pos-middle">Middle</option>
+<option value="pos-top">Top</option>
 </select></div>
 <div class="field"><label for="vsSize">Font size: <b id="vsSizeVal">30</b></label><input id="vsSize" type="range" min="18" max="46" value="30" /></div>
 </div>
@@ -1471,8 +1471,8 @@ Soft memory-foam ear cushions
 <p class="note" id="dubStatus" role="status"></p>
 <p class="note">In Dub Play, the original video's audio is muted and the new language's voice speaks at each caption's time — just like dubbing. This preview uses your device's voice; if you want a studio-quality dubbed video file (natural AI voice, with burned-in captions, ready-to-upload MP4), get it made by CKL:</p>
 <div class="vs-btnrow">
-<a class="btn btn-wa" href="https://wa.me/923104430089?text=Assalam-o-Alaikum!%20Mujhe%20apni%20video%20ki%20dubbing%20aur%20viral%20subtitles%20karwane%20hain.%20Details%20bata%20dein." target="_blank" rel="noopener">💬 WhatsApp — Dubbing &amp; Subtitles Karwayein</a>
-<a class="btn btn-ghost" href="/smm/#/smm">📣 Video Editing &amp; SMM Packages Dekhein</a>
+<a class="btn btn-wa" href="https://wa.me/923104430089?text=Assalam-o-Alaikum!%20Mujhe%20apni%20video%20ki%20dubbing%20aur%20viral%20subtitles%20karwane%20hain.%20Details%20bata%20dein." target="_blank" rel="noopener">💬 WhatsApp — Get Dubbing &amp; Subtitles Done</a>
+<a class="btn btn-ghost" href="/smm/#/smm">📣 View Video Editing &amp; SMM Packages</a>
 </div>
 </article>
 <div class="tool-seo" id="seo-tool-ai-dub" hidden>
@@ -1575,7 +1575,7 @@ Music button se band bhi ho sakta hai) + button sound toggle
 <button type="button" class="btn btn-brand" id="cookieAccept">Accept</button>
 </div>
 
-<script src="/app.js?v=4" defer></script>
+<script src="/app.js?v=5" defer></script>
 <script src="checkout.js" defer></script>
 </body>
 </html>

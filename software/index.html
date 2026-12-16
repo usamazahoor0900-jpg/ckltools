@@ -64,7 +64,7 @@
 ]
 }
 </script>
-<link rel="stylesheet" href="/app.css?v=2" />
+<link rel="stylesheet" href="/app.css?v=3" />
 
 <script>
 window.__idle=function(fn){if(window.requestIdleCallback)requestIdleCallback(fn,{timeout:2500});else setTimeout(fn,600);};
@@ -367,7 +367,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 
 <section id="software" data-view="software">
 <div class="sec-head"><h2>Business Software — Salon, Restaurant, Gym, School, Hospital &amp; Home Fast Food</h2></div>
-<p class="sec-sub">Ready-made software for everyday businesses — <b>Free Trial — register on WhatsApp</b>, first <b>14 din ka free trial</b>, then a small monthly plan. Every software runs on both phone and laptop. <b>Below, a live demo of every software is running inside this website</b> — try booking, queue, orders, kitchen display, check-in, attendance, fees and billing yourself. Plans: <b>Starter Rs 2,000/month</b> · <b>Standard Rs 3,000/month</b> · UK / USA <b>$19–$39/month</b> · Multi-branch <b>$99/month</b> — PKR · USD · GBP.</p>
+<p class="sec-sub">Ready-made software for everyday businesses — <b>Free Trial — register on WhatsApp</b>, first <b>14-day free trial</b>, then a small monthly plan. Every software runs on both phone and laptop. <b>Below, a live demo of every software is running inside this website</b> — try booking, queue, orders, kitchen display, check-in, attendance, fees and billing yourself. Plans: <b>Starter Rs 2,000/month</b> · <b>Standard Rs 3,000/month</b> · UK / USA <b>$19–$39/month</b> · Multi-branch <b>$99/month</b> — PKR · USD · GBP.</p>
 <div class="demo-notice-banner" role="note"><strong>⚠ These are LIVE DEMOs — with sample data</strong><span>No account is created here, there is no sign-in, and your data is not saved. Whatever you type is only for trying it out — closing or refreshing the page resets everything. For the real software, register for a free trial on WhatsApp.</span></div>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 20px" role="group" aria-label="Demo prices currency">
 <b style="font-size:.92rem">Demo prices currency:</b>
@@ -378,7 +378,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 </div>
 <div class="sw-stats">
 <div class="sw-stat"><b>6</b><span>Business Software</span><small>Salon · Restaurant · Gym · School · Hospital · Home Fast Food</small></div>
-<div class="sw-stat"><b>14 Din</b><span>Free Trial</span><small>Register on WhatsApp</small></div>
+<div class="sw-stat"><b>14 Days</b><span>Free Trial</span><small>Register on WhatsApp</small></div>
 <div class="sw-stat"><b>Rs 2,000</b><span>Starter Plan / Month</span><small>Standard Rs 3,000/month</small></div>
 <div class="sw-stat"><b>3</b><span>Currencies</span><small>PKR · USD · GBP — change with the button above</small></div>
 </div>
@@ -389,7 +389,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="pdesc">Solution to salon rush: customers book online in advance — whose turn comes at what time is decided beforehand.</p>
 <ul>
 <li>Book by choosing a service, barber, date and time slot — get your token number instantly</li>
-<li>Live queue: waiting · in chair · done — rush khatam</li>
+<li>Live queue: waiting · in chair · done — no more rush</li>
 <li>A complete record of services, prices, barbers and customers</li>
 <li>Clear dashboard of daily bookings and earnings</li>
 </ul>
@@ -425,8 +425,8 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="pdesc">A complete system for members, attendance and fees — the gym owner's daily headache ends.</p>
 <ul>
 <li>Record of members and membership plans</li>
-<li>Rozana hazri (attendance) — QR / PIN check-in</li>
-<li>Fee due par member ko WhatsApp reminder</li>
+<li>Daily attendance — QR / PIN check-in</li>
+<li>WhatsApp reminder to the member when a fee is due</li>
 <li>Trainers, batches and income reports</li>
 </ul>
 <div class="meta"><span class="pill">Free Trial — register on WhatsApp</span><span class="pill">14-Day Free Trial</span><span class="pill" data-pkr="2000" data-after="/month se">Rs 2,000/month se</span></div>
@@ -458,7 +458,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <article class="prod">
 <div class="thumb t-hospital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.8v8.4M7.8 12h8.4" stroke-width="2.1"/></svg><span>CareFlow — Hospital &amp; Clinic</span></div>
 <h3>Hospital / Clinic Software — CareFlow</h3>
-<p class="pdesc">Clinic ki OPD asaan: mareez advance booking kare, token number mile — intezar ki line khatam.</p>
+<p class="pdesc">Easy clinic OPD: patients book in advance, get a token number — no more waiting in line.</p>
 <ul>
 <li>Book an appointment by choosing a doctor, date and time slot — token number (e.g. A-04)</li>
 <li>Live OPD queue and patient records</li>
@@ -519,9 +519,9 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="demo-note" id="sbMsg" role="status"></p>
 </div>
 <div class="demo-board">
-<h4>🪑 Aaj ki Live Queue</h4>
+<h4>🪑 Today’s Live Queue</h4>
 <div class="demo-list" id="sbList"></div>
-<div class="demo-total"><span>Aaj ki kamai (Done bookings)</span><span id="sbTotal">Rs 0</span></div>
+<div class="demo-total"><span>Today’s earnings (done bookings)</span><span id="sbTotal">Rs 0</span></div>
 </div>
 </div>
 <div class="demo-stats">
@@ -551,9 +551,9 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 </div>
 <div class="row2">
 <div class="field"><label for="rfQty">Quantity</label><input id="rfQty" type="number" value="1" min="1" max="50" /></div>
-<div class="field"><label for="rfTax">Tax rate (%) — har bill par</label><input id="rfTax" type="number" value="5" min="0" max="100" step="0.5" /></div>
+<div class="field"><label for="rfTax">Tax rate (%) — on every bill</label><input id="rfTax" type="number" value="5" min="0" max="100" step="0.5" /></div>
 </div>
-<button class="btn btn-brand" type="button" id="rfAdd" style="width:100%">Order Kitchen Mein Bhejein</button>
+<button class="btn btn-brand" type="button" id="rfAdd" style="width:100%">Send Order to Kitchen</button>
 <p class="demo-note" id="rfMsg" role="status"></p>
 </div>
 <div class="demo-board">
@@ -589,7 +589,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 </div>
 </div>
 <div class="demo-board" style="margin-top:18px">
-<h4>📊 Daily Sales Report — Aaj</h4>
+<h4>📊 Daily Sales Report — Today</h4>
 <div id="rfReport"></div>
 </div>
 <div class="order"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum!%20Maine%20RestoFlow%20ka%20live%20demo%20dekha%20hai.%20Mujhe%20iska%2014-day%20free%20trial%20chahiye.">RestoFlow ka 14-Day Free Trial — WhatsApp</a> <button type="button" class="btn btn-ghost" onclick="window.CKLBuy&&CKLBuy('RestoFlow Software — Monthly',19,2000,'restoflow',false)">🛒 Order Now — Rs 2,000/month</button><button type="button" class="btn btn-ghost demo-reset" data-reset="resto">↺ Reset demo</button><span class="price-note" data-pkr="2000" data-before="Starter " data-after="/month se">Starter Rs 2,000/month se</span></div>
@@ -621,7 +621,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="demo-note" style="margin:0 0 10px">The member shows their QR code (next to each member's name in the list below) at the counter — when staff scan the QR, their PIN is read automatically. Type / paste the code read by the scanner here, or the one next to the member's QR in the list <b>QR Check-In</b> press the button:</p>
 <div class="row2">
 <div class="field"><label for="gdQrText">Scanned QR code</label><input id="gdQrText" type="text" placeholder="e.g. GYMDESK-PIN:1234" /></div>
-<div class="field"><label aria-hidden="true">&nbsp;</label><button class="btn btn-ghost" type="button" id="gdQrCheck" style="width:100%">QR Se Check-In</button></div>
+<div class="field"><label aria-hidden="true">&nbsp;</label><button class="btn btn-ghost" type="button" id="gdQrCheck" style="width:100%">Check-In with QR</button></div>
 </div>
 <h4 style="margin-top:18px">✅ PIN Check-In</h4>
 <div class="row2">
@@ -631,14 +631,14 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="demo-note" id="gdMsg" role="status"></p>
 </div>
 <div class="demo-board">
-<h4>📋 Members &amp; Aaj ki Hazri</h4>
+<h4>📋 Members &amp; Today’s Attendance</h4>
 <div class="demo-list" id="gdList"></div>
-<div class="demo-total"><span>Fees Collected (is demo mein)</span><span id="gdTotal">Rs 0</span></div>
+<div class="demo-total"><span>Fees Collected (in this demo)</span><span id="gdTotal">Rs 0</span></div>
 </div>
 </div>
 <div class="demo-stats">
 <div class="demo-stat"><b id="gdStatMembers">0</b><span>Total Members</span></div>
-<div class="demo-stat"><b id="gdStatIn">0</b><span>Aaj Check-In</span></div>
+<div class="demo-stat"><b id="gdStatIn">0</b><span>Check-ins Today</span></div>
 <div class="demo-stat"><b id="gdStatPaid">0</b><span>Fee Paid</span></div>
 <div class="demo-stat"><b id="gdStatDue">0</b><span>Fee Due</span></div>
 </div>
@@ -668,29 +668,29 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="demo-note" id="sdMsg" role="status"></p>
 </div>
 <div class="demo-board">
-<h4>📒 Class Register — Hazri &amp; Fees</h4>
+<h4>📒 Class Register — Attendance &amp; Fees</h4>
 <div class="demo-list" id="sdList"></div>
 <div class="demo-total"><span>Fees Collected</span><span id="sdTotal">Rs 0</span></div>
 </div>
 </div>
 <div class="demo-board" style="margin-top:18px">
-<h4>📅 Monthly Attendance Report — <span id="sdMonth">Is Month</span></h4>
+<h4>📅 Monthly Attendance Report — <span id="sdMonth">This Month</span></h4>
 <div id="sdReport"></div>
 <p class="demo-note">Marking daily attendance (P / A) keeps this monthly report updated automatically.</p>
 </div>
 <div class="demo-grid" style="margin-top:18px">
 <div class="demo-form">
-<h4>📝 Marks Entry — Har Subject</h4>
+<h4>📝 Marks Entry — Every Subject</h4>
 <div class="field"><label for="sdMarkStudent">Choose Student</label><select id="sdMarkStudent"></select></div>
 <div class="row2">
-<div class="field"><label for="sdMarkEnglish">English (100 mein se)</label><input id="sdMarkEnglish" type="number" min="0" max="100" placeholder="e.g. 85" /></div>
-<div class="field"><label for="sdMarkUrdu">Urdu (100 mein se)</label><input id="sdMarkUrdu" type="number" min="0" max="100" placeholder="e.g. 78" /></div>
+<div class="field"><label for="sdMarkEnglish">English (out of 100)</label><input id="sdMarkEnglish" type="number" min="0" max="100" placeholder="e.g. 85" /></div>
+<div class="field"><label for="sdMarkUrdu">Urdu (out of 100)</label><input id="sdMarkUrdu" type="number" min="0" max="100" placeholder="e.g. 78" /></div>
 </div>
 <div class="row2">
-<div class="field"><label for="sdMarkMath">Math (100 mein se)</label><input id="sdMarkMath" type="number" min="0" max="100" placeholder="e.g. 92" /></div>
-<div class="field"><label for="sdMarkScience">Science (100 mein se)</label><input id="sdMarkScience" type="number" min="0" max="100" placeholder="e.g. 88" /></div>
+<div class="field"><label for="sdMarkMath">Math (out of 100)</label><input id="sdMarkMath" type="number" min="0" max="100" placeholder="e.g. 92" /></div>
+<div class="field"><label for="sdMarkScience">Science (out of 100)</label><input id="sdMarkScience" type="number" min="0" max="100" placeholder="e.g. 88" /></div>
 </div>
-<div class="field"><label for="sdMarkIslamiyat">Islamiyat (100 mein se)</label><input id="sdMarkIslamiyat" type="number" min="0" max="100" placeholder="e.g. 95" /></div>
+<div class="field"><label for="sdMarkIslamiyat">Islamiyat (out of 100)</label><input id="sdMarkIslamiyat" type="number" min="0" max="100" placeholder="e.g. 95" /></div>
 <button class="btn btn-brand" type="button" id="sdMarkSave" style="width:100%">Save Marks</button>
 <p class="demo-note" id="sdMarkMsg" role="status"></p>
 </div>
@@ -701,8 +701,8 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 </div>
 <div class="demo-stats">
 <div class="demo-stat"><b id="sdStatStudents">0</b><span>Students</span></div>
-<div class="demo-stat"><b id="sdStatPresent">0</b><span>Present Aaj</span></div>
-<div class="demo-stat"><b id="sdStatAbsent">0</b><span>Absent Aaj</span></div>
+<div class="demo-stat"><b id="sdStatPresent">0</b><span>Present Today</span></div>
+<div class="demo-stat"><b id="sdStatAbsent">0</b><span>Absent Today</span></div>
 <div class="demo-stat"><b id="sdStatDue">0</b><span>Fee Due</span></div>
 </div>
 <div class="order"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=Assalam-o-Alaikum!%20Maine%20SchoolDesk%20ka%20live%20demo%20dekha%20hai.%20Mujhe%20iska%2014-day%20free%20trial%20chahiye.">SchoolDesk ka 14-Day Free Trial — WhatsApp</a> <button type="button" class="btn btn-ghost" onclick="window.CKLBuy&&CKLBuy('SchoolDesk Software — Monthly',19,2000,'schooldesk',false)">🛒 Order Now — Rs 2,000/month</button><button type="button" class="btn btn-ghost demo-reset" data-reset="school">↺ Reset demo</button><span class="price-note" data-pkr="2000" data-before="Starter " data-after="/month se">Starter Rs 2,000/month se</span></div>
@@ -725,7 +725,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <div class="field"><label for="cfAge">Age (years)</label><input id="cfAge" type="number" min="0" max="120" placeholder="e.g. 45" /></div>
 <div class="field"><label for="cfPhone">Phone (WhatsApp)</label><input id="cfPhone" type="tel" placeholder="0300 1234567" /></div>
 </div>
-<div class="field"><label for="cfHistory">Medical history</label><input id="cfHistory" type="text" placeholder="e.g. Sugar, BP — ya None" /></div>
+<div class="field"><label for="cfHistory">Medical history</label><input id="cfHistory" type="text" placeholder="e.g. Sugar, BP — or None" /></div>
 <div class="row2">
 <div class="field"><label for="cfDoctor">Doctor</label><select id="cfDoctor"><option value="Dr. Ahmad — General|1000" data-pkr="1000" data-before="Dr. Ahmad — General (" data-after=")">Dr. Ahmad — General (Rs 1,000)</option><option value="Dr. Fatima — Child Specialist|1500" data-pkr="1500" data-before="Dr. Fatima — Child Specialist (" data-after=")">Dr. Fatima — Child Specialist (Rs 1,500)</option><option value="Dr. Hassan — Skin|1200" data-pkr="1200" data-before="Dr. Hassan — Skin (" data-after=")">Dr. Hassan — Skin (Rs 1,200)</option></select></div>
 <div class="field"><label for="cfDate">Appointment date</label><input id="cfDate" type="date" /></div>
@@ -736,24 +736,24 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <p class="demo-note" id="cfMsg" role="status"></p>
 <h4 style="margin-top:18px">💊 Write Prescription</h4>
 <div class="field"><label for="cfRxPatient">Select a patient (token)</label><select id="cfRxPatient"></select></div>
-<div class="field"><label for="cfRxText">Prescription</label><textarea id="cfRxText" placeholder="e.g. Paracetamol 500mg — din mein 2 dafa, 3 din. Paani zyada piyen."></textarea></div>
+<div class="field"><label for="cfRxText">Prescription</label><textarea id="cfRxText" placeholder="e.g. Paracetamol 500mg — twice a day for 3 days. Drink plenty of water."></textarea></div>
 <button class="btn btn-ghost" type="button" id="cfRxSave" style="width:100%">Save Prescription</button>
 <p class="demo-note" id="cfRxMsg" role="status"></p>
 </div>
 <div class="demo-board">
 <h4>🎟️ Live OPD Queue &amp; Billing</h4>
 <div class="demo-list" id="cfList"></div>
-<div class="demo-total"><span>Aaj ki OPD Collection (Done)</span><span id="cfTotal">Rs 0</span></div>
+<div class="demo-total"><span>Today’s OPD Collection (Done)</span><span id="cfTotal">Rs 0</span></div>
 </div>
 </div>
 <div class="demo-grid" style="margin-top:18px">
 <div class="demo-form">
-<h4>💊 Pharmacy Stock — Dawai Add / Restock</h4>
+<h4>💊 Pharmacy Stock — Add / Restock Medicine</h4>
 <div class="field"><label for="cfMedName">Medicine name</label><input id="cfMedName" type="text" placeholder="e.g. Paracetamol 500mg" /></div>
 <div class="field"><label for="cfMedQty">Quantity (tablets / units)</label><input id="cfMedQty" type="number" min="1" value="20" /></div>
 <button class="btn btn-brand" type="button" id="cfMedAdd" style="width:100%">Add Stock</button>
 <p class="demo-note" id="cfMedMsg" role="status"></p>
-<p class="demo-note">Stock 10 ya us se kam ho jaye to <b>Low Stock</b> an alert appears — order the medicine before it runs out.</p>
+<p class="demo-note">When stock falls to 10 or below, a <b>Low Stock</b> alert appears — order the medicine before it runs out.</p>
 </div>
 <div class="demo-board">
 <h4>🏪 Pharmacy Stock</h4>
@@ -856,7 +856,7 @@ Music button se band bhi ho sakta hai) + button sound toggle
 <button type="button" class="btn btn-brand" id="cookieAccept">Accept</button>
 </div>
 
-<script src="/app.js?v=4" defer></script>
+<script src="/app.js?v=5" defer></script>
 <script src="checkout.js" defer></script>
 </body>
 </html>

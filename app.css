@@ -641,6 +641,7 @@ html[lang="ur"] .kpi b{font-family:"Noto Nastaliq Urdu",sans-serif;line-height:1
 .vchart{display:flex;align-items:stretch;gap:4px;height:252px;padding-top:4px}
 .vcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--ink);padding:8px 2px 4px;border-radius:12px;transition:background .25s ease}
 .vcol:hover{background:var(--brand-soft)}
+.vcol{cursor:pointer}.vcol:focus-visible{outline:2px solid #ff8a1e;outline-offset:2px}.vcol:hover .vbar{filter:brightness(1.15)}
 .vcol b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;line-height:1}
 .vbar-track{flex:1 1 auto;width:100%;display:flex;align-items:flex-end;justify-content:center}
 .vbar{display:block;width:min(46px,74%);height:var(--h);background:linear-gradient(180deg,#ffa02e,#ff6a00);border-radius:9px 9px 4px 4px;box-shadow:0 6px 18px rgba(255,106,0,.35);transform-origin:bottom;animation:vGrow .9s cubic-bezier(.22,.68,.32,1) backwards}
@@ -817,10 +818,10 @@ html[lang="ur"] .sw-stat b{font-family:"Noto Nastaliq Urdu",sans-serif;line-heig
 /* Charts — sirf .play par animate hote hain, taake dashboard har dafa
 view mein aane par bars grow aur donut sweep dobara chale */
 #dash .vbar{animation-name:none}
-#dash:not(.play) .vbar{transform:scaleY(0)}
+#dash:not(.play) .vbar{transform:scaleY(1)} /* bars hamesha nazar aayein — animation sirf .play par, JS/observer fail ho to bhi chart khaali nahi */
 #dash.play .vbar{animation-name:vGrow;animation-duration:.9s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
 #dash .donut-fg{animation-name:none}
-#dash:not(.play) .donut-fg{stroke-dashoffset:326.7}
+#dash:not(.play) .donut-fg{stroke-dashoffset:0} /* donut bhi default bhara hua */
 #dash.play .donut-fg{animation-name:donutSweep;animation-duration:4.5s;animation-delay:.3s;animation-timing-function:cubic-bezier(.22,.68,.32,1);animation-fill-mode:backwards}
 /* View switch — naya page halka sa fade + slide se aata hai */
 @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
@@ -851,7 +852,6 @@ view mein aane par bars grow aur donut sweep dobara chale */
 .btn:active,.chip:active,.back-btn:active,.music-btn:active,.sound-btn:active,.tb-bell:active,.demo-item .mini:active,.subnav a:active{transform:none}
 .sound-btn:hover{transform:none}
 }
-<style>
 /* ===== Themes Shop — har theme ka apna rang, apni animation ===== */
 .th-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .th-filter button{padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;min-height:2.75rem}

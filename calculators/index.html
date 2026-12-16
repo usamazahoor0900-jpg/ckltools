@@ -64,7 +64,7 @@
 ]
 }
 </script>
-<link rel="stylesheet" href="/app.css?v=2" />
+<link rel="stylesheet" href="/app.css?v=3" />
 
 <script>
 window.__idle=function(fn){if(window.requestIdleCallback)requestIdleCallback(fn,{timeout:2500});else setTimeout(fn,600);};
@@ -917,7 +917,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 </div>
 <div class="row2">
 <div class="field"><label for="emiMonths" data-i18n="emi.months">Duration (months)</label><input id="emiMonths" type="number" value="36" min="1" /></div>
-<div class="field"><label for="emiType">Rate type</label><select id="emiType"><option value="reducing" selected>Reducing balance — bank loan / EMI (interest ghat-te balance par)</option><option value="flat">Flat rate — installment plans (interest on the full amount, for the full term)</option></select></div>
+<div class="field"><label for="emiType">Rate type</label><select id="emiType"><option value="reducing" selected>Reducing balance — bank loan / EMI (interest on the decreasing balance)</option><option value="flat">Flat rate — installment plans (interest on the full amount, for the full term)</option></select></div>
 </div>
 <p class="note">With a flat rate, the total interest is always higher, because interest is charged on the full principal for the entire term — compare both methods before taking an installment plan.</p>
 <div class="result">
@@ -1062,20 +1062,20 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <h3>📱 PTA Mobile Tax Calculator</h3>
 <p class="desc">Estimated PTA tax to register a mobile brought from abroad in Pakistan — the phone's <b>C&amp;F value (USD)</b> enter it, and the tax will be calculated from the current DIRBS slabs (S.R.O. 1064(I)/2026). No withholding tax applies on a passport; it does apply on a CNIC (filer / non-filer rates differ).</p>
 <div class="row2">
-<div class="field"><label for="ptaPrice">Phone ki C&amp;F value (USD)</label><input id="ptaPrice" type="number" value="799" min="1" step="1" /></div>
+<div class="field"><label for="ptaPrice">Phone C&amp;F value (USD)</label><input id="ptaPrice" type="number" value="799" min="1" step="1" /></div>
 <div class="field"><label for="ptaRate">Dollar rate (PKR)</label><input id="ptaRate" type="number" value="276.27" min="1" step="0.1" /></div>
 </div>
-<div class="field"><label for="ptaId">Registration kis par?</label><select id="ptaId"><option value="passport" selected>Passport (no withholding tax)</option><option value="cnic-filer">CNIC — Filer</option><option value="cnic-nonfiler">CNIC — Non-filer (withholding 2×)</option></select></div>
+<div class="field"><label for="ptaId">Registering on which document?</label><select id="ptaId"><option value="passport" selected>Passport (no withholding tax)</option><option value="cnic-filer">CNIC — Filer</option><option value="cnic-nonfiler">CNIC — Non-filer (withholding 2×)</option></select></div>
 <div class="result">
 <div class="big" id="ptaOut">—</div>
-<div class="line"><span>Phone ki qeemat (PKR)</span><b id="ptaPkr">—</b></div>
+<div class="line"><span>Phone price (PKR)</span><b id="ptaPkr">—</b></div>
 <div class="line"><span>Tax slab</span><b id="ptaSlab">—</b></div>
 <div class="line"><span>Regulatory Duty</span><b id="ptaRd">—</b></div>
 <div class="line"><span>Sales Tax</span><b id="ptaSt">—</b></div>
 <div class="line"><span>Mobile Handset Levy</span><b id="ptaLevy">—</b></div>
-<div class="line"><span>Withholding Tax (sirf CNIC)</span><b id="ptaWht">—</b></div>
+<div class="line"><span>Withholding Tax (CNIC only)</span><b id="ptaWht">—</b></div>
 </div>
-<p class="note">⚠ Ye sirf <b>estimate</b> is — slabs: S.R.O. 1064(I)/2026 (Tax Year 2026-27). DIRBS determines the actual amount from the FBR valuation and the dollar rate on the day of payment (a ±5–10% difference is possible). <b>DIRBS PSID is final</b> — always confirm on dirbs.pta.gov.pk with your IMEI (or SMS your IMEI to 8484). <b>Current models (late 2026):</b> iPhone 17 / 17 Pro / 17 Pro Max, Samsung Galaxy S26 / S26 Ultra, Google Pixel 10 / 10 Pro — PTA publishes no official per-model tax; use your phone’s C&F value above for the estimate.</p>
+<p class="note">⚠ This is only an <b>estimate</b> — slabs: S.R.O. 1064(I)/2026 (Tax Year 2026-27). DIRBS determines the actual amount from the FBR valuation and the dollar rate on the day of payment (a ±5–10% difference is possible). <b>DIRBS PSID is final</b> — always confirm on dirbs.pta.gov.pk with your IMEI (or SMS your IMEI to 8484). <b>Current models (late 2026):</b> iPhone 17 / 17 Pro / 17 Pro Max, Samsung Galaxy S26 / S26 Ultra, Google Pixel 10 / 10 Pro — PTA publishes no official per-model tax; use your phone’s C&F value above for the estimate.</p>
 </article>
 <div class="tool-seo" id="seo-tool-pta" hidden>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a> <span aria-hidden="true">›</span> <a href="/calculators/#/countries">Country Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">PTA Mobile Tax Calculator</span></nav>
@@ -1515,7 +1515,7 @@ Music button se band bhi ho sakta hai) + button sound toggle
 <button type="button" class="btn btn-brand" id="cookieAccept">Accept</button>
 </div>
 
-<script src="/app.js?v=4" defer></script>
+<script src="/app.js?v=5" defer></script>
 <script src="checkout.js" defer></script>
 </body>
 </html>
