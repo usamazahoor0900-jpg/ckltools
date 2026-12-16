@@ -40,6 +40,7 @@ input:focus,textarea:focus{outline:2px solid var(--amber)}.qty{display:flex;alig
 .note{color:var(--muted);font-size:.9rem;text-align:center}.note.error{color:#ff8a7a}input.invalid{border-color:#ff6a55;outline:2px solid rgba(255,106,85,.35)}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-weight:700}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CKL E-Com Solution", "url": "https://ckltools.com/", "logo": "https://ckltools.com/favicon-512x512.png", "address": {"@type": "PostalAddress", "streetAddress": "Talagang Road, near Kanaaf Bakers", "addressLocality": "Chakwal", "addressCountry": "PK"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+92-310-4430089", "contactType": "customer support"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Sam & Freen Forbidden Fruit Perfume 50ml","brand":{"@type":"Brand","name":"Sam & Freen"},"sku":"SF-FF50-ADAM","mpn":"SF-FF50","description":"Premium unisex Eau De Parfum 50ml, ADAM (Red) or EVE (Green), 8-12 hours long lasting. Cash on Delivery all Pakistan.","image":"https://ckltools.com/shop-img/samfreen-real-hero.svg","offers":{"@type":"Offer","url":"https://ckltools.com/perfume.html","priceCurrency":"PKR","price":"3499","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"99","currency":"PKR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"PK"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"PK","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}}</script>
 </head><body>
 <header><div class="wrap nav"><a class="logo" href="/shop.html">CKL <em>Store</em></a><a class="back" href="/shop.html?cat=perfume">← Perfume Section</a></div></header>
 <main class="wrap"><section class="hero">
@@ -51,12 +52,14 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-w
 <span class="badge">★ Hamara Apna Brand · Perfume Section</span>
 <h1>Sam &amp; Freen<br>Forbidden Fruit 50ml</h1>
 <p class="sub">Premium Eau De Parfum, 8–12 ghante long lasting, men + women dono ke liye unisex. Cash on Delivery all Pakistan, 7-day return (defective / unopened).</p>
-<div class="price"><small>Rs</small> 3,499</div><div class="del">+ Rs 99 delivery · Cash on Delivery</div>
+<div class="price"><small>Rs</small> 3,499</div><div class="del">+ Rs 99 delivery · Cash on Delivery · Delivery 3–5 din</div>
+<div class="del" style="color:#4ade80">● In Stock — order aaj karein, parcel 3–5 din mein</div>
+<div class="del" id="skuLine">Brand: Sam &amp; Freen · Size: 50ml Eau De Parfum · SKU: SF-FF50-ADAM</div>
 
 <h2>1. ADAM ya EVE select karein</h2>
 <div class="opts">
-<button type="button" class="opt adam active" data-variant="ADAM (Red)"><b>ADAM</b><span>Forbidden Fruit · Red</span></button>
-<button type="button" class="opt eve" data-variant="EVE (Green)"><b>EVE</b><span>Essential EVE · Green</span></button>
+<button type="button" class="opt adam active" data-variant="ADAM (Red)"><b>ADAM</b><span>Forbidden Fruit · Red · 50ml · Rs 3,499 · In Stock</span></button>
+<button type="button" class="opt eve" data-variant="EVE (Green)"><b>EVE</b><span>Essential EVE · Green · 50ml · Rs 3,499 · In Stock</span></button>
 </div>
 
 <h2>2. Box color select karein</h2>
@@ -80,7 +83,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-w
 <p class="note" id="note">Order ke baad hum call par confirm karenge. Support: +92 310 4430089</p>
 </form>
 </div></section></main>
-<footer><div class="wrap">Sam &amp; Freen — by CKL Ecom Solution, Chakwal · <a href="/shop.html" style="color:var(--amber)">CKL Store</a></div></footer>
+<footer><div class="wrap">Sam &amp; Freen — by CKL Ecom Solution, Chakwal · <a href="/shop.html" style="color:var(--amber)">CKL Store</a> · <a href="/shipping-policy/" style="color:var(--amber)">Shipping Policy</a> · <a href="/refund-policy/" style="color:var(--amber)">Refund Policy</a> · <a href="/contact/" style="color:var(--amber)">Contact</a></div></footer>
 <script>
 var PRICE=3499, DELIVERY=99, qty=1, variant="ADAM (Red)", color="Black";
 var ENDPOINT="https://script.google.com/macros/s/AKfycbwQ_s230B51b_OTn1EL-kAKj63kYF7W5AsXbomfzMwrkEJpabvLzq5eilUSfB_XH2Smug/exec";
@@ -103,7 +106,8 @@ document.getElementById("qMinus").onclick=function(){if(qty>1){qty--;update()}};
 document.getElementById("qPlus").onclick=function(){if(qty<5){qty++;update()}};
 function update(){
  document.getElementById("qVal").textContent=qty;
- document.getElementById("selText").textContent="Aap ka selection: "+variant+" · Box color: "+color+" · Rs 3,499";
+ document.getElementById("selText").textContent="Aap ka selection: "+variant+" · Box color: "+color+" · Rs 3,499 · In Stock";
+ document.getElementById("skuLine").textContent="Brand: Sam & Freen · Size: 50ml Eau De Parfum · SKU: "+(variant.indexOf("ADAM")===0?"SF-FF50-ADAM":"SF-FF50-EVE");
  document.getElementById("lineLabel").textContent="Sam & Freen "+variant+" ("+color+" box) × "+qty;
  document.getElementById("linePrice").textContent="Rs "+fmt(PRICE*qty);
  document.getElementById("total").textContent="Rs "+fmt(PRICE*qty+DELIVERY);
