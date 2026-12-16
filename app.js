@@ -5417,3 +5417,71 @@ if ("serviceWorker" in navigator){
       .catch(function(){});
   });
 }
+
+/* ===== Exit feedback popup (Usama, 16 Dec 2026) =====
+   Jaane lage to poochho: website kaisi lagi, review + suggestion.
+   Ek baar dikha kar 7 din chup (localStorage), session mein ek baar,
+   pehle 20 second nahi. Submit usi Google Sheet endpoint par. */
+(function(){
+  try{
+    var KEY="ckl-exit-feedback-at", now=Date.now();
+    if(localStorage.getItem(KEY)&&now-+localStorage.getItem(KEY)<7*24*3600*1000)return;
+    if(sessionStorage.getItem(KEY))return;
+    var shown=false,start=now;
+    function show(){
+      if(shown||Date.now()-start<20000)return; shown=true;
+      sessionStorage.setItem(KEY,"1"); localStorage.setItem(KEY,String(Date.now()));
+      var wrap=document.createElement("div");
+      wrap.setAttribute("role","dialog");wrap.setAttribute("aria-label","Website feedback");
+      wrap.style.cssText="position:fixed;inset:0;background:rgba(8,8,10,.72);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px";
+      wrap.innerHTML='<div style="background:#17181c;border:1px solid #2a2b31;border-radius:20px;max-width:440px;width:100%;padding:24px;color:#f5f2ec;font-family:inherit;box-sizing:border-box">'
+        +'<button type="button" aria-label="Close" style="float:right;background:none;border:0;color:#b9b4a8;font-size:1.4rem;cursor:pointer">×</button>'
+        +'<h2 style="margin:0 0 6px;font-size:1.3rem">Website kaisi lagi?</h2>'
+        +'<p style="color:#b9b4a8;margin:0 0 14px">Review dein, aur batayein is mein aur kya add karein jis se aap ko faida ho.</p>'
+        +'<div class="ckl-x-stars" style="display:flex;gap:6px;margin-bottom:12px">'
+        +[1,2,3,4,5].map(function(n){return'<button type="button" data-n="'+n+'" aria-label="'+n+' stars" style="background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:#4a4b53;padding:2px">★</button>';}).join("")
+        +'</div>'
+        +'<input class="ckl-x-name" placeholder="Aap ka naam *" maxlength="60" style="width:100%;box-sizing:border-box;background:#101116;border:1.5px solid #33343c;border-radius:12px;color:#f5f2ec;padding:12px;font:inherit;margin-bottom:10px">'
+        +'<input class="ckl-x-mobile" placeholder="Mobile number (03xx-xxxxxxx) *" inputmode="tel" maxlength="15" style="width:100%;box-sizing:border-box;background:#101116;border:1.5px solid #33343c;border-radius:12px;color:#f5f2ec;padding:12px;font:inherit;margin-bottom:10px">'
+        +'<textarea class="ckl-x-text" rows="3" maxlength="600" placeholder="Kya add karein jis se aap ko faida ho? *" style="width:100%;box-sizing:border-box;background:#101116;border:1.5px solid #33343c;border-radius:12px;color:#f5f2ec;padding:12px;font:inherit;margin-bottom:12px"></textarea>'
+        +'<button type="button" class="ckl-x-send" style="width:100%;background:linear-gradient(135deg,#ff7a1a,#ff9a3d);color:#161006;border:0;border-radius:999px;padding:13px;font:inherit;font-weight:900;cursor:pointer">Raaye Bhejein</button>'
+        +'<div class="ckl-x-msg" role="status" style="font-weight:700;margin-top:10px;min-height:1.2em"></div>'
+        +'<div style="color:#8f8a7d;font-size:.82rem;margin-top:6px">CKL E-Com Solution, Chakwal · WhatsApp +92 310 4430089</div></div>';
+      document.body.appendChild(wrap);
+      var rating=0,btns=wrap.querySelectorAll(".ckl-x-stars button");
+      btns.forEach(function(b){b.addEventListener("click",function(){rating=+b.getAttribute("data-n");
+        btns.forEach(function(x){x.style.color=+x.getAttribute("data-n")<=rating?"#ffb03d":"#4a4b53";});});});
+      function close(){wrap.remove();}
+      wrap.querySelector("[aria-label=Close]").addEventListener("click",close);
+      wrap.addEventListener("click",function(e){if(e.target===wrap)close();});
+      wrap.querySelector(".ckl-x-send").addEventListener("click",function(){
+        var msg=wrap.querySelector(".ckl-x-msg");
+        var name=wrap.querySelector(".ckl-x-name").value.trim();
+        var mobile=wrap.querySelector(".ckl-x-mobile").value.replace(/[\s-]/g,"");
+        var text=wrap.querySelector(".ckl-x-text").value.trim();
+        function err(m){msg.style.color="#ff7a6b";msg.textContent=m;}
+        if(!rating)return err("Pehle stars select karein.");
+        if(name.length<2)return err("Naam likhein.");
+        if(!/^(\+92|0)3\d{9}$/.test(mobile))return err("Sahi Pakistani mobile number likhein.");
+        if(text.length<4)return err("Apni raaye likhein.");
+        msg.style.color="#b9b4a8";msg.textContent="Bhej rahe hain…";
+        fetch("https://script.google.com/macros/s/AKfycbwQ_s230B51b_OTn1EL-kAKj63kYF7W5AsXbomfzMwrkEJpabvLzq5eilUSfB_XH2Smug/exec",
+          {method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+           body:JSON.stringify({type:"exit-feedback",rating:rating,name:name,mobile:mobile,text:text,
+             page:location.href,at:new Date().toISOString(),status:"pending-approval"})})
+          .then(function(){msg.style.color="#7ee2a0";msg.textContent="Shukriya "+name+"! Aap ki raaye mil gayi.";
+            setTimeout(close,1600);})
+          .catch(function(){err("Nahi gaya. WhatsApp +92 310 4430089 par bhej dein.");});
+      });
+    }
+    document.addEventListener("mouseleave",function(e){if(e.clientY<=0)show();});
+    document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<=0)show();});
+    /* Mobile: back dabane par ek baar poochho, phir jaane do */
+    if("ontouchstart" in window){
+      history.pushState({cklExit:1},"",location.href);
+      window.addEventListener("popstate",function(){
+        if(!shown&&Date.now()-start>=20000){show();}
+      });
+    }
+  }catch(e){}
+})();
