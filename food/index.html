@@ -615,7 +615,7 @@ function fallbackCopy(u,done){const ta=document.createElement('textarea');ta.val
  ta.select();try{document.execCommand('copy');done()}
  catch(e){toast('Link upar se select karke copy kar lein')}ta.remove()}
 function shareLink(){const u=myUrl();if(!u)return toast('Pehle profile + dish save karein');
- window.open('https://wa.me/?text='+encodeURIComponent('Assalam-o-Alaikum! Hamara online menu dekhein aur order karein: '+u),'_blank')}
+ location.href='https://wa.me/?text='+encodeURIComponent('Assalam-o-Alaikum! Hamara online menu dekhein aur order karein: '+u)}
 function exportBackup(){const s=me();if(!s)return toast('Pehle login karein');
  const blob=new Blob([JSON.stringify({ckl:'fooddesk-backup',phone:session,seller:s},null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
