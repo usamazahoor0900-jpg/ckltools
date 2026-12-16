@@ -4373,7 +4373,7 @@ window.CKL_TOOL_INDEX = [["shopify-calc", "🛍️ Shopify / E-Commerce Profit C
     var KNOWN = { chakwal:[32.93286,72.85394,"Chakwal","Pakistan"], lahore:[31.54972,74.34361,"Lahore","Pakistan"], karachi:[24.8608,67.0104,"Karachi","Pakistan"], islamabad:[33.72148,73.04329,"Islamabad","Pakistan"], dubai:[25.276987,55.296249,"Dubai","United Arab Emirates"], london:[51.50853,-0.12574,"London","United Kingdom"] };
     function wxFetch(url){
       var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 12000) : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 20000) : null;
       return fetch(url, ctl ? { signal: ctl.signal } : undefined)
         .then(function(r){ if (timer) clearTimeout(timer); if (!r.ok) throw new Error("http " + r.status); return r.json(); })
         .catch(function(e){ if (timer) clearTimeout(timer); throw e; });
@@ -4382,15 +4382,21 @@ window.CKL_TOOL_INDEX = [["shopify-calc", "🛍️ Shopify / E-Commerce Profit C
       return wxFetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto")
         .then(function(w){ if (!w || !w.current || !w.daily) throw new Error("bad weather data"); return { place: p, wx: w }; });
     }
-    wxFetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json")
-      .then(function(g){
-        if (!g || !g.results || !g.results.length) throw new Error("city not found");
-        return wxForecast(g.results[0]);
-      })
+    var knownFirst = KNOWN[city.toLowerCase()];
+    var wxStart = knownFirst
+      ? wxForecast({ latitude:knownFirst[0], longitude:knownFirst[1], name:knownFirst[2], country:knownFirst[3] })
+      : wxFetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json")
+        .then(function(g){
+          if (!g || !g.results || !g.results.length) throw new Error("city not found");
+          return wxForecast(g.results[0]);
+        });
+    wxStart
       .catch(function(err){
-        var k = KNOWN[city.toLowerCase()];
-        if (k) return wxForecast({ latitude:k[0], longitude:k[1], name:k[2], country:k[3] });
-        throw err;
+        return new Promise(function(res){ setTimeout(res, 1500); }).then(function(){
+          var k = KNOWN[city.toLowerCase()];
+          if (k) return wxForecast({ latitude:k[0], longitude:k[1], name:k[2], country:k[3] });
+          throw err;
+        });
       })
       .then(function(res){
         var p = res.place, w = res.wx, cur = w.current;
@@ -5492,3 +5498,18 @@ if ("serviceWorker" in navigator){
     }
   }catch(e){}
 })();
+
+/* Amazon FBM calculator (16 Dec 2026) */
+(function(){function g(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function calc(){var out=document.getElementById("fbmOut");if(!out)return;
+var price=g("fbmPrice"),cost=g("fbmCost"),ref=price*g("fbmRef")/100,ship=g("fbmShip"),pack=g("fbmPack"),ads=price*g("fbmAcos")/100,ret=g("fbmReturn")/100,retCost=g("fbmRetCost"),qty=Math.max(1,g("fbmQty"));
+var fees=ref;var profit=price-cost-ref-ship-pack-ads;var exp=profit-ret*retCost;
+function f(n){return "$"+n.toFixed(2);}
+out.textContent="Profit: "+f(profit)+" per order";
+document.getElementById("fbmFees").textContent=f(fees);
+document.getElementById("fbmNet").textContent=f(price-fees);
+document.getElementById("fbmMargin").textContent=price?(profit/price*100).toFixed(1)+"%":"—";
+document.getElementById("fbmExp").textContent=f(exp);
+document.getElementById("fbmTotal").textContent=f(exp*qty);}
+["fbmPrice","fbmCost","fbmRef","fbmShip","fbmPack","fbmAcos","fbmReturn","fbmRetCost","fbmQty"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",calc);});
+calc();})();

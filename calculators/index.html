@@ -365,6 +365,7 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <nav class="subnav subnav-even" aria-label="Sub-categories">
 <a href="#shopify-calc"><i class="dot" style="background:#0e7a4a"></i>Shopify</a>
 <a href="#amazon-calc"><i class="dot" style="background:#ff9900"></i>Amazon FBA</a>
+<a href="#amazon-fbm-calc"><i class="dot" style="background:#ff9900"></i>Amazon FBM</a>
 <a href="#ebay-calc"><i class="dot" style="background:#0064d2"></i>eBay</a>
 <a href="#walmart-calc"><i class="dot" style="background:#0071ce"></i>Walmart</a>
 <a href="#etsy-calc"><i class="dot" style="background:#f1641e"></i>Etsy</a>
@@ -538,6 +539,42 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <div class="faq-item"><h4>Is my product data saved anywhere?</h4><p>No. The calculation runs entirely in your browser. Nothing is uploaded, stored or shared.</p></div>
 <p class="note">Full page: <a href="#/amazon-profit-calculator/">ckltools.com/#/amazon-profit-calculator/</a></p>
 </div>
+
+<!-- Amazon FBM -->
+<article class="tool brand-amazon" id="amazon-fbm-calc">
+<span class="tool-tag tag-gold">USA · UK · Worldwide</span>
+<h3>🚚 Amazon FBM Profit Calculator</h3>
+<p class="desc">Merchant-fulfilled profit: referral fee + your own shipping and packing — no FBA fulfilment fee. Compare FBM vs FBA before you choose.</p>
+<div class="row2">
+<div class="field"><label for="fbmPrice">Selling price (USD)</label><input id="fbmPrice" type="number" value="29.99" min="0" step="0.01" /></div>
+<div class="field"><label for="fbmCost">Product cost (USD)</label><input id="fbmCost" type="number" value="9" min="0" step="0.01" /></div>
+</div>
+<div class="row2">
+<div class="field"><label for="fbmRef">Referral fee (%)</label><input id="fbmRef" type="number" value="15" min="0" step="0.5" /></div>
+<div class="field"><label for="fbmShip">Your shipping to buyer (USD / order)</label><input id="fbmShip" type="number" value="4.50" min="0" step="0.01" /></div>
+</div>
+<div class="row2">
+<div class="field"><label for="fbmPack">Packing + label (USD / order)</label><input id="fbmPack" type="number" value="0.80" min="0" step="0.01" /></div>
+<div class="field"><label for="fbmAcos">PPC advertising — ACoS (% of price)</label><input id="fbmAcos" type="number" value="10" min="0" step="0.5" /></div>
+</div>
+<div class="row2">
+<div class="field"><label for="fbmReturn">Return rate (%)</label><input id="fbmReturn" type="number" value="5" min="0" max="90" step="0.5" /></div>
+<div class="field"><label for="fbmRetCost">Cost lost per return (USD)</label><input id="fbmRetCost" type="number" value="6" min="0" step="0.01" /></div>
+</div>
+<div class="row2">
+<div class="field"><label for="fbmQty">How many units?</label><input id="fbmQty" type="number" value="100" min="1" step="1" /></div>
+<p class="note">FBM = you store, pack and ship yourself. Amazon still takes the referral fee.</p>
+</div>
+<div class="result">
+<div class="big" id="fbmOut">—</div>
+<div class="line"><span>Total Amazon fees (referral)</span><b id="fbmFees">—</b></div>
+<div class="line"><span>Amount you receive (after fees)</span><b id="fbmNet">—</b></div>
+<div class="line"><span>Profit margin</span><b id="fbmMargin">—</b></div>
+<div class="line"><span>Expected profit after returns</span><b id="fbmExp">—</b></div>
+<div class="line"><span>Total expected profit — all units</span><b id="fbmTotal">—</b></div>
+</div>
+<p class="note">Referral fee is 8–15% in most categories — confirm your category in Seller Central. Policies and fees change; this page is checked daily.</p>
+</article>
 
 <!-- eBay -->
 <article class="tool brand-ebay" id="ebay-calc">
@@ -1528,7 +1565,7 @@ Music button se band bhi ho sakta hai) + button sound toggle
 <button type="button" class="btn btn-brand" id="cookieAccept">Accept</button>
 </div>
 
-<script src="/app.js?v=8" defer></script>
+<script src="/app.js?v=9" defer></script>
 <script src="checkout.js" defer></script>
 <div class="ckl-reviews" data-item="calculators"></div>
 <script src="/reviews.js?v=1" defer></script>
