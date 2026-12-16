@@ -9,6 +9,14 @@
   gtag('js', new Date());
   gtag('config', 'G-LR2H1T7EBQ');
 </script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ztzecrbrln");
+</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -377,8 +385,8 @@
           <li>Competitor Watchlist</li>
           <li>Pay once, use forever</li>
         </ul>
-        <button type="button" class="ckl-buy-main" onclick="CKLBuy('Viral Radar Pro','12','2,999','viral-radar',1)">🛒 Buy Now — JazzCash / EasyPaisa / Bank</button><a class="ckl-buy-sec" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/vapol">Card se khareedein — Gumroad (International)</a><a class="ckl-buy-sec" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=I%20want%20Viral%20Radar%20Pro">WhatsApp par sawal / order</a>
-        <p style="color:var(--muted);font-size:13px;margin-top:12px">Pakistan: upar wale Buy button se JazzCash / EasyPaisa / Bank payment karein, screenshot lagayein aur file wahin download kar lein. International buyers: Gumroad par card se khareedein.</p>
+        <button type="button" class="ckl-buy-main" onclick="CKLBuy('Viral Radar Pro','12','2,999','viral-radar',1)">🛒 Buy Now — JazzCash / EasyPaisa / Bank</button><a class="ckl-buy-sec" target="_blank" rel="noopener" href="https://usamazahoor0900.gumroad.com/l/vapol">Buy by card — Gumroad (International)</a><a class="ckl-buy-sec" target="_blank" rel="noopener" href="https://wa.me/923104430089?text=I%20want%20Viral%20Radar%20Pro">Question / order on WhatsApp</a>
+        <p style="color:var(--muted);font-size:13px;margin-top:12px">Pakistan: pay by JazzCash / EasyPaisa / Bank with the Buy button above, attach the screenshot and download the file right there. International buyers: buy by card on Gumroad.</p>
       </div>
     </div>
   </div>
@@ -576,7 +584,7 @@ function topicLinks(){
   var topic = document.getElementById('topicInput').value.trim();
   var country = document.getElementById('topicCountry').value;
   var box = document.getElementById('topicLinks');
-  if (!topic) { toast('Pehle topic likhein'); return; }
+  if (!topic) { toast('Please write a topic first'); return; }
   var q = encodeURIComponent(topic);
   var trends = 'https://trends.google.com/trends/explore?q=' + q + (country ? '&geo=' + country : '');
   var yt = 'https://www.youtube.com/results?search_query=' + q + '&sp=CAMSAhAB';
@@ -653,7 +661,7 @@ NICHES.forEach(function(n){
 });
 document.getElementById('adCustomBtn').addEventListener('click', function(){
   var kw = document.getElementById('adCustom').value.trim();
-  if (!kw) { toast('Pehle keyword likhein'); return; }
+  if (!kw) { toast('Please write a keyword first'); return; }
   window.open(adLibraryUrl(kw, document.getElementById('adCountry').value), '_blank');
 });
 
@@ -714,7 +722,7 @@ document.getElementById('watchAdd').addEventListener('click', function(){
   var name = document.getElementById('watchName').value.trim();
   var platform = document.getElementById('watchPlatform').value;
   var link = document.getElementById('watchLink').value.trim();
-  if (!name) { toast('Competitor ka naam likhein'); return; }
+  if (!name) { toast('Please write the competitor name'); return; }
   if (link && link.indexOf('http') !== 0) link = 'https://' + link;
   var list = loadWatch();
   list.push({ name: name, platform: platform, link: link, checkedDate: '' });
@@ -722,7 +730,7 @@ document.getElementById('watchAdd').addEventListener('click', function(){
   document.getElementById('watchName').value = '';
   document.getElementById('watchLink').value = '';
   renderWatch();
-  toast('Watchlist mein add ho gaya');
+  toast('Added to watchlist');
 });
 renderWatch();
 
