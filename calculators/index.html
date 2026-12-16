@@ -492,6 +492,10 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <div class="field"><label for="amOther" data-i18n="am.other">Ads + storage + other (USD)</label><input id="amOther" type="number" value="3" min="0" step="0.01" /></div>
 </div>
 <div class="row2">
+<div class="field"><label for="amStorage">Monthly storage per unit (USD)</label><input id="amStorage" type="number" value="0.50" min="0" step="0.01" /></div>
+<div class="field"><label for="amAcos">PPC advertising — ACoS (% of price)</label><input id="amAcos" type="number" value="10" min="0" step="0.5" /></div>
+</div>
+<div class="row2">
 <div class="field"><label for="amReturn">Return rate (%)</label><input id="amReturn" type="number" value="5" min="0" max="90" step="0.5" /></div>
 <div class="field"><label for="amRetCost">Cost lost per return — return shipping / handling (USD)</label><input id="amRetCost" type="number" value="7" min="0" step="0.01" /></div>
 </div>
@@ -508,6 +512,8 @@ if (!promptsRedirect(v0)) document.documentElement.setAttribute("data-active-vie
 <div class="line"><span data-i18n="am.retperunit">Expected return loss per unit</span><b id="amRetPerUnit">—</b></div>
 <div class="line"><span data-i18n="am.total">Total expected profit — all units</span><b id="amTotal">—</b></div>
 <div class="line"><span data-i18n="am.totalret">Total return loss — all units</span><b id="amTotalRet">—</b></div>
+<div class="line"><span>Break-even selling price</span><b id="amBreakEven">—</b></div>
+<div class="line"><span>ROI on landed cost</span><b id="amRoi">—</b></div>
 </div>
 <p class="note" data-i18n="am.note">The referral fee is 8–15% in most categories; the FBA fee depends on size and weight — confirm your category's real fees in Seller Central.</p>
 </article>

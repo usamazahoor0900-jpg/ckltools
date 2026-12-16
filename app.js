@@ -263,9 +263,10 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
   /* ---- Amazon FBA ---- */
   function amazon(){
     var price = num("amPrice"), cost = num("amCost"), ref = price * num("amRef") / 100, fba = num("amFba"),
-        shipIn = num("amShipIn"), other = num("amOther"),
+        shipIn = num("amShipIn"), other = num("amOther"), storage = num("amStorage"),
+        acos = price * num("amAcos") / 100,
         qty = Math.max(1, Math.round(num("amQty") || 1));
-    var fees = ref + fba, net = price - fees, profit = net - cost - shipIn - other;
+    var fees = ref + fba, net = price - fees, profit = net - cost - shipIn - other - storage - acos;
     setOut("amOut", t("js.profit") + ": " + fmtUSD(profit) + t("js.perOrder"), profit);
     el("amFees").textContent = fmtUSD(fees);
     el("amNet").textContent = fmtUSD(net);
@@ -279,8 +280,14 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     el("amRetPerUnit").textContent = fmtUSD(retPerUnit);
     var amt = el("amTotal"); amt.textContent = fmtUSD(exp * qty); amt.style.color = exp >= 0 ? "" : "var(--red)";
     var amtr = el("amTotalRet"); amtr.textContent = fmtUSD(retPerUnit * qty); amtr.style.color = retPerUnit > 0 ? "var(--red)" : "";
+    var denom = 1 - num("amRef") / 100 - num("amAcos") / 100;
+    var fixed = cost + fba + shipIn + other + storage;
+    var be = denom > 0 ? (fixed + (ret < 1 ? ret / (1 - ret) * num("amRetCost") : 0)) / denom : 0;
+    var ambe = el("amBreakEven"); if (ambe) ambe.textContent = be > 0 ? fmtUSD(be) : "—";
+    var landed = cost + shipIn;
+    var amroi = el("amRoi"); if (amroi) { amroi.textContent = landed > 0 ? (exp / landed * 100).toFixed(1) + "%" : "—"; amroi.style.color = exp >= 0 ? "" : "var(--red)"; }
   }
-  bind(["amPrice","amCost","amRef","amFba","amShipIn","amOther","amReturn","amRetCost","amQty"], amazon);
+  bind(["amPrice","amCost","amRef","amFba","amShipIn","amOther","amStorage","amAcos","amReturn","amRetCost","amQty"], amazon);
 
   /* ---- eBay ---- */
   function ebay(){
