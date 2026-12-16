@@ -37,10 +37,10 @@ footer{color:#a99a88;padding:26px 28px;border-top:1px solid #2b2118}
 </head><body><div class="app">
 <aside class="side"><div class="logo">CKL<b>·</b>DASHBOARD PRO</div><nav class="nav">
 <button class="on" onclick="go(this,'Overview')">📊 Overview</button><button onclick="go(this,'Orders')">🧾 Orders</button><button onclick="go(this,'Products')">📦 Products</button><button onclick="go(this,'COD Profit')">💵 COD Profit Calculator</button><button onclick="go(this,'Customers')">👥 Customers</button><button onclick="go(this,'Reports')">📈 Reports</button>
-</nav><p style="color:#a99a88;margin-top:26px;line-height:1.6">EN · اردو<br>Dark Mercato admin<br>COD sellers ke liye</p></aside>
+</nav><p style="color:#a99a88;margin-top:26px;line-height:1.6">EN · اردو<br>Dark Mercato admin<br>For COD sellers</p></aside>
 <main><span class="badge">Live Demo — CKL Dashboard Pro</span>
-<h1 id="ttl">Store ka <em>poora hisaab</em>, ek screen par.</h1>
-<p class="sub">Orders, COD profit, RTO aur products — Pakistani sellers ke liye banaya gaya dark admin theme. Sidebar par click kar ke dekhein.</p>
+<h1 id="ttl">Your store — <em>complete accounts</em>, on one screen.</h1>
+<p class="sub">Orders, COD profit, RTO and products — a dark admin theme built for Pakistani sellers. Click through the sidebar to explore.</p>
 <div class="kpis">
 <div class="kpi"><small>Revenue (demo)</small><b>Rs 485,200</b><em>▲ 18.4%</em></div>
 <div class="kpi"><small>Orders</small><b>1,248</b><em>▲ 12.1%</em></div>
@@ -51,14 +51,14 @@ footer{color:#a99a88;padding:26px 28px;border-top:1px solid #2b2118}
 <tr><td>#1048</td><td>T9 Trimmer</td><td>Chakwal</td><td>Rs 2,049</td><td><span class="st">Delivered</span></td></tr>
 <tr><td>#1047</td><td>Juicer Blender</td><td>Lahore</td><td>Rs 2,498</td><td><span class="st">Shipped</span></td></tr>
 <tr><td>#1046</td><td>Perfume Gift Set</td><td>Karachi</td><td>Rs 2,089</td><td><span class="st">Confirmed</span></td></tr></table></div></section>
-<section class="panel" id="calcSec"><h2>💵 COD Profit Calculator — theme ke andar free</h2>
+<section class="panel" id="calcSec"><h2>💵 COD Profit Calculator — free inside the theme</h2>
 <div class="calc"><label>Selling price (Rs)<input id="p" type="number" value="1990"></label><label>Product cost (Rs)<input id="c" type="number" value="1190"></label><label>Delivery (Rs)<input id="d" type="number" value="99"></label><label>Return %<input id="r" type="number" value="15"></label></div>
 <div class="out" id="out"></div></section>
 </main></div>
-<footer>CKL Dashboard Pro — CKL E-Com Solution, Chakwal · Demo numbers misal ke tor par hain. <a href="../../#/themes" style="color:#ffb25e">← Saari flagship themes</a></footer>
-<div class="buybar"><span>CKL Dashboard Pro theme — $99 <small>(Rs 13,999 Pakistan special)</small></span><a href="../../#/themes">Ye theme khareedein →</a><a class="back" href="../../#/themes">← Saari themes</a></div>
+<footer>CKL Dashboard Pro — CKL E-Com Solution, Chakwal · Demo numbers are examples only. <a href="../../#/themes" style="color:#ffb25e">← All flagship themes</a></footer>
+<div class="buybar"><span>CKL Dashboard Pro theme — $99 <small>(Rs 13,999 Pakistan special)</small></span><a href="../../#/themes">Buy this theme →</a><a class="back" href="../../#/themes">← All themes</a></div>
 <script>
-function go(b,t){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('ttl').innerHTML=t==='Overview'?'Store ka <em>poora hisaab</em>, ek screen par.':t+' — <em>live demo</em>';const map={'Overview':null,'Orders':'orders','COD Profit':'calcSec','Reports':'sales'};const el=map[t]&&document.getElementById(map[t]);if(el)el.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});}
+function go(b,t){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('ttl').innerHTML=t==='Overview'?'Your store — <em>complete accounts</em>, on one screen.':t+' — <em>live demo</em>';const map={'Overview':null,'Orders':'orders','COD Profit':'calcSec','Reports':'sales'};const el=map[t]&&document.getElementById(map[t]);if(el)el.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});}
 function calc(){const p=+document.getElementById('p').value||0,c=+document.getElementById('c').value||0,d=+document.getElementById('d').value||0,r=(+document.getElementById('r').value||0)/100;const per=(p-c)*(1-r)-d*r;document.getElementById('out').textContent='Net profit / order ≈ Rs '+Math.round(per).toLocaleString();}
 document.querySelectorAll('.calc input').forEach(i=>i.oninput=calc);calc();
 </script></body></html>

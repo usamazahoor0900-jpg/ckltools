@@ -33,19 +33,19 @@ table{width:100%;border-collapse:collapse;margin-top:14px}td,th{padding:13px 8px
 </head><body><div class="app">
 <aside><b>CKL<i>·</i>DASH</b><button class="on" onclick="go(this,'top')">Dashboard</button><button onclick="go(this,'orders')">Orders</button><button onclick="go(this,'sales')">Reports</button><button onclick="go(this,'orders')">Products</button><button onclick="go(this,'orders')">Customers</button></aside>
 <main><span class="badge" id="b">Live Demo — CKL Dashboard Theme</span>
-<h1>Assalam-o-Alaikum, Usama 👋</h1><p class="sub">Aaj ke orders, sales aur stock — sab ek nazar mein.</p>
+<h1>Assalam-o-Alaikum, Usama 👋</h1><p class="sub">Today's orders, sales and stock — all at a glance.</p>
 <div class="kpis">
-<div class="kpi"><small>AAJ KI SALES</small><div>Rs 48,250</div><span class="up">↗ 18% kal se zyada</span></div>
-<div class="kpi"><small>ORDERS</small><div>37</div><span class="up">↗ 9 naye aaj</span></div>
-<div class="kpi"><small>COD PENDING</small><div>Rs 21,900</div><span class="up">12 parcels raste mein</span></div>
-<div class="kpi"><small>VISITORS</small><div>1,284</div><span class="up">↗ 24% is haftay</span></div>
+<div class="kpi"><small>TODAY'S SALES</small><div>Rs 48,250</div><span class="up">↗ 18% more than yesterday</span></div>
+<div class="kpi"><small>ORDERS</small><div>37</div><span class="up">↗ 9 new today</span></div>
+<div class="kpi"><small>COD PENDING</small><div>Rs 21,900</div><span class="up">12 parcels on the way</span></div>
+<div class="kpi"><small>VISITORS</small><div>1,284</div><span class="up">↗ 24% this week</span></div>
 </div>
-<div class="panel" id="sales"><h3>Haftay ki sales</h3><div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:100%"></i></div></div>
-<div class="panel" id="orders"><h3>Taza orders</h3><div class="tblwrap"><table><tr><th>Order</th><th>Product</th><th>Sheher</th><th>Total</th><th>Status</th></tr>
+<div class="panel" id="sales"><h3>This week's sales</h3><div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:100%"></i></div></div>
+<div class="panel" id="orders"><h3>Latest orders</h3><div class="tblwrap"><table><tr><th>Order</th><th>Product</th><th>City</th><th>Total</th><th>Status</th></tr>
 <tr><td>#1042</td><td>T9 Trimmer</td><td>Chakwal</td><td>Rs 2,049</td><td><span class="tag">New</span></td></tr>
 <tr><td>#1041</td><td>Juicer Blender</td><td>Lahore</td><td>Rs 2,498</td><td><span class="tag">Shipped</span></td></tr>
 <tr><td>#1040</td><td>Perfume Set</td><td>Karachi</td><td>Rs 2,089</td><td><span class="tag">Delivered</span></td></tr></table></div></div>
-<p style="color:#a99a88;margin-top:22px">CKL E-Com Solution, Chakwal — ye live demo hai (sample data). <a href="../../#/themes" style="color:#ffb25e">← Flagship Dashboard Pro dekhein</a></p>
+<p style="color:#a99a88;margin-top:22px">CKL E-Com Solution, Chakwal — this is a live demo (sample data). <a href="../../#/themes" style="color:#ffb25e">← View Flagship Dashboard Pro</a></p>
 </main></div>
 <script>function go(b,id){document.querySelectorAll('aside button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(id==='top')window.scrollTo({top:0,behavior:'smooth'});else document.getElementById(id).scrollIntoView({behavior:'smooth'});}const t=new URLSearchParams(location.search).get('theme');if(t)document.getElementById('b').textContent='Live Demo — '+t+' Dashboard';</script>
 </body></html>
