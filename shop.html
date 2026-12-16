@@ -122,6 +122,7 @@ header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(20,18,16
 .g-thumbs{display:none;gap:8px;padding:10px 14px 0}
 .g-thumb{flex:1;aspect-ratio:1/1;border-radius:10px;overflow:hidden;border:2px solid transparent;cursor:pointer;padding:4px;background:radial-gradient(120% 120% at 50% 0%,#322a22,#1c1713);opacity:.7;transition:.2s;display:grid;place-items:center}
 .g-thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.g-thumb img[data-src],.g-slide img[data-src]{opacity:0}
 .g-thumb:hover{opacity:1}
 .g-thumb.active{border-color:var(--amber);opacity:1}
 @media(hover:hover) and (min-width:821px){.card .g-thumbs{display:flex;max-height:0;overflow:hidden;padding-top:0;opacity:0;transition:.35s ease}.card:hover .g-thumbs{max-height:76px;padding-top:10px;opacity:1}}
@@ -418,7 +419,7 @@ const PRODUCTS = [
     detailUrl: "/perfume.html",
     whatsapp: "923065414419",
     desc: "Hamara apna manufactured brand — Forbidden Fruit: ADAM (red) + EVE (green). Premium Eau De Parfum, 8–12 ghante long lasting, men + women dono ke liye unisex. Box designs: Black, Brown, White. Cash on Delivery all Pakistan, 7-day return (defective / unopened).",
-    images: ["/shop-img/samfreen-real-benefit1.svg", "/shop-img/samfreen-real-hero.svg", "/shop-img/samfreen-real-benefit2.svg"]
+    images: ["/shop-img/samfreen-real-benefit1.svg?v=2", "/shop-img/samfreen-real-hero.svg?v=2", "/shop-img/samfreen-real-benefit2.svg?v=2"]
   },
   {
     name: "Hand Glass Print Kangaroo Hoodie — White",
@@ -428,7 +429,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Hand Glass print, drawstring, long sleeves, garam winter wear. Rang: White. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real06.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real06.svg?v=2"]
   },
   {
     name: "Hand Glass Print Kangaroo Hoodie — Grey",
@@ -438,7 +439,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Hand Glass print, drawstring, long sleeves, garam winter wear. Rang: Grey. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real07.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real07.svg?v=2"]
   },
   {
     name: "Hand Glass Print Kangaroo Hoodie — Black",
@@ -448,7 +449,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Hand Glass print, drawstring, long sleeves, garam winter wear. Rang: Black. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real08.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real08.svg?v=2"]
   },
   {
     name: "Coffee Glass Pocket Kangaroo Hoodie — Grey",
@@ -458,7 +459,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Coffee Glass pocket print, drawstring, long sleeves, garam winter wear. Rang: Grey. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real04.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real04.svg?v=2"]
   },
   {
     name: "Coffee Glass Pocket Kangaroo Hoodie — Black",
@@ -468,7 +469,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Coffee Glass pocket print, drawstring, long sleeves, garam winter wear. Rang: Black. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real05.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real05.svg?v=2"]
   },
   {
     name: "Headphone Print Kangaroo Hoodie — White",
@@ -478,7 +479,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Headphone print, drawstring, long sleeves, garam winter wear. Rang: White. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real09.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real09.svg?v=2"]
   },
   {
     name: "Headphone Print Kangaroo Hoodie — Pink",
@@ -488,7 +489,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Headphone print, drawstring, long sleeves, garam winter wear. Rang: Pink. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real10.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real10.svg?v=2"]
   },
   {
     name: "Headphone Print Kangaroo Hoodie — Black",
@@ -498,7 +499,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Headphone print, drawstring, long sleeves, garam winter wear. Rang: Black. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real11.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real11.svg?v=2"]
   },
   {
     name: "Headphone Print Kangaroo Hoodie — Grey",
@@ -508,7 +509,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Headphone print, drawstring, long sleeves, garam winter wear. Rang: Grey. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real12.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real12.svg?v=2"]
   },
   {
     name: "Football Print Kangaroo Hoodie — Pink",
@@ -518,7 +519,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Football print, drawstring, long sleeves, garam winter wear. Rang: Pink. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real01.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real01.svg?v=2"]
   },
   {
     name: "Football Print Kangaroo Hoodie — Grey",
@@ -528,7 +529,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Football print, drawstring, long sleeves, garam winter wear. Rang: Grey. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real02.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real02.svg?v=2"]
   },
   {
     name: "Free Fire Print Kangaroo Hoodie — Black",
@@ -538,7 +539,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "Export quality kangaroo pocket hoodie — Free Fire print, drawstring, long sleeves, garam winter wear. Rang: Black. Men + boys ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-kangaroo-hoodie-real03.svg"]
+    images: ["/shop-img/oshi-kangaroo-hoodie-real03.svg?v=2"]
   },
   {
     name: "Omega Daraz Set — 4 Layers Storage",
@@ -549,7 +550,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "4 layer storage set (10x6x8 inch) — kitchen aur ghar ka saman organized, jagah ki bachat. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-omega-daraz-set-real.svg", "/shop-img/oshi-omega-daraz-set-benefit1.svg"]
+    images: ["/shop-img/oshi-omega-daraz-set-real.svg?v=2", "/shop-img/oshi-omega-daraz-set-benefit1.svg?v=2"]
   },
   {
     name: "Elite Royal Ziba Multipurpose Container",
@@ -560,7 +561,7 @@ const PRODUCTS = [
     price: 1199,
     delivery: 180,
     desc: "Multipurpose storage container — kitchen, ghar aur saman rakhne ke liye mazboot aur bara. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-ziba-container-real.svg", "/shop-img/oshi-ziba-container-benefit1.svg"]
+    images: ["/shop-img/oshi-ziba-container-real.svg?v=2", "/shop-img/oshi-ziba-container-benefit1.svg?v=2"]
   },
   {
     name: "RGB Keyboard Keychain Light",
@@ -571,7 +572,7 @@ const PRODUCTS = [
     price: 899,
     delivery: 180,
     desc: "RGB light wala keyboard keychain — bag aur chabiyon ke liye stylish fidget toy, gift ke liye bhi best. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/oshi-rgb-keychain-real.svg", "/shop-img/oshi-rgb-keychain-benefit1.svg"]
+    images: ["/shop-img/oshi-rgb-keychain-real.svg?v=2", "/shop-img/oshi-rgb-keychain-benefit1.svg?v=2"]
   },
   {
     name: "Electric Juicer Blender",
@@ -581,7 +582,7 @@ const PRODUCTS = [
     catId: "kitchen",
     price: 2399,
     desc: "Portable electric blender — fresh juice aur shakes kahin bhi, kabhi bhi. Ghar aur travel dono ke liye best.",
-    images: ["/shop-img/juicer-benefit1.svg", "/shop-img/juicer-benefit2.svg", "/shop-img/juicer-hero.svg", "https://static.markaz.app/pakistan/products/943-120-MZ94300001475PMGTIM-790492001-product-2.webp", "https://static.markaz.app/pakistan/products/943-120-MZ94300001475PMGTIM-790492001-product-4.webp"]
+    images: ["/shop-img/juicer-benefit1.svg?v=2", "/shop-img/juicer-benefit2.svg?v=2", "/shop-img/juicer-hero.svg?v=2", "https://static.markaz.app/pakistan/products/943-120-MZ94300001475PMGTIM-790492001-product-2.webp", "https://static.markaz.app/pakistan/products/943-120-MZ94300001475PMGTIM-790492001-product-4.webp"]
   },
   {
     name: "909 Hair Straightener Brush",
@@ -590,7 +591,7 @@ const PRODUCTS = [
     catId: "beauty",
     price: 2499,
     desc: "Salon jaisay smooth, straight baal ghar par — brush karte karte styling. Rozana use ke liye asaan aur tez.",
-    images: ["/shop-img/straightener-benefit1.svg", "/shop-img/straightener-benefit2.svg", "/shop-img/straightener-hero.svg", "https://static.markaz.app/pakistan/products/943-404-MZ94300001491PMGTIM-790965001-product-5.webp", "https://static.markaz.app/pakistan/products/943-404-MZ94300001491PMGTIM-790965001-product-6.webp"]
+    images: ["/shop-img/straightener-benefit1.svg?v=2", "/shop-img/straightener-benefit2.svg?v=2", "/shop-img/straightener-hero.svg?v=2", "https://static.markaz.app/pakistan/products/943-404-MZ94300001491PMGTIM-790965001-product-5.webp", "https://static.markaz.app/pakistan/products/943-404-MZ94300001491PMGTIM-790965001-product-6.webp"]
   },
   {
     name: "Luxury Nude Makeup Kit – Complete Beauty Collection",
@@ -599,7 +600,7 @@ const PRODUCTS = [
     catId: "beauty",
     price: 2999,
     desc: "Complete beauty collection ek hi kit mein — rozana aur party makeup ke liye mukammal set.",
-    images: ["/shop-img/makeup-benefit1.svg", "/shop-img/makeup-benefit2.svg", "/shop-img/makeup-hero.svg", "https://static.markaz.app/pakistan/products/550-287-MZ55000000037EISHAS-790971001-product-1.webp", "https://static.markaz.app/pakistan/products/550-287-MZ55000000037EISHAS-790971001-product-2.webp"]
+    images: ["/shop-img/makeup-benefit1.svg?v=2", "/shop-img/makeup-benefit2.svg?v=2", "/shop-img/makeup-hero.svg?v=2", "https://static.markaz.app/pakistan/products/550-287-MZ55000000037EISHAS-790971001-product-1.webp", "https://static.markaz.app/pakistan/products/550-287-MZ55000000037EISHAS-790971001-product-2.webp"]
   },
   {
     name: "T9 Trimmer",
@@ -609,7 +610,7 @@ const PRODUCTS = [
     catId: "grooming",
     price: 1950,
     desc: "Rechargeable metal trimmer — saaf, tez aur precise cutting. Beard aur hair styling ke liye perfect.",
-    images: ["/shop-img/trimmer-benefit1.svg", "/shop-img/trimmer-benefit2.svg", "/shop-img/trimmer-hero.svg", "https://static.markaz.app/pakistan/products/3526-49-MZ3526200256GECS-790393001-product-2.webp", "https://static.markaz.app/pakistan/products/3526-49-MZ3526200256GECS-790393001-product-4.webp"]
+    images: ["/shop-img/trimmer-benefit1.svg?v=2", "/shop-img/trimmer-benefit2.svg?v=2", "/shop-img/trimmer-hero.svg?v=2", "https://static.markaz.app/pakistan/products/3526-49-MZ3526200256GECS-790393001-product-2.webp", "https://static.markaz.app/pakistan/products/3526-49-MZ3526200256GECS-790393001-product-4.webp"]
   },
   {
     name: "J. 5 Pcs Men Perfume Set",
@@ -619,7 +620,7 @@ const PRODUCTS = [
     catId: "perfume",
     price: 1990,
     desc: "5 mukhtalif khushbuon ka gift set — apne liye bhi, gift ke liye bhi. Har mood ke liye ek fragrance.",
-    images: ["/shop-img/perfume-benefit1.svg", "/shop-img/perfume-benefit2.svg", "/shop-img/perfume-hero.svg", "https://static.markaz.app/pakistan/products/700-206-MZ70000000886RSCN-784155001-product-3.webp", "https://static.markaz.app/pakistan/products/700-206-MZ70000000886RSCN-784155001-product-4.webp"]
+    images: ["/shop-img/perfume-benefit1.svg?v=2", "/shop-img/perfume-benefit2.svg?v=2", "/shop-img/perfume-hero.svg?v=2", "https://static.markaz.app/pakistan/products/700-206-MZ70000000886RSCN-784155001-product-3.webp", "https://static.markaz.app/pakistan/products/700-206-MZ70000000886RSCN-784155001-product-4.webp"]
   }
   ,{
     name: "Unisex Printed Oversized Hoodie",
@@ -628,7 +629,7 @@ const PRODUCTS = [
     price: 1899,
     delivery: 180,
     desc: "Relaxed oversized fit, premium fleece feel — college, travel aur daily street style ke liye.",
-    images: ["/shop-img/oversized-hoodie-benefit1.svg", "/shop-img/oversized-hoodie-hero.svg", "/shop-img/oversized-hoodie-benefit2.svg"]
+    images: ["/shop-img/oversized-hoodie-benefit1.svg?v=2", "/shop-img/oversized-hoodie-hero.svg?v=2", "/shop-img/oversized-hoodie-benefit2.svg?v=2"]
   }
   ,{
     name: "Imported Scuba Hoodie — Premium",
@@ -637,7 +638,7 @@ const PRODUCTS = [
     price: 3999,
     delivery: 180,
     desc: "Thick imported scuba fabric, rich premium look. Limited premium piece, har season style.",
-    images: ["/shop-img/scuba-hoodie-benefit1.svg", "/shop-img/scuba-hoodie-hero.svg", "/shop-img/scuba-hoodie-benefit2.svg"]
+    images: ["/shop-img/scuba-hoodie-benefit1.svg?v=2", "/shop-img/scuba-hoodie-hero.svg?v=2", "/shop-img/scuba-hoodie-benefit2.svg?v=2"]
   }
   ,
   {
@@ -647,7 +648,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2949,
     desc: "Soft garam fleece, oversized fit, college aur street style ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-viking-warrior-norse-mythology-oversized-graphic-benefit1.svg", "/shop-img/hoodie-viking-warrior-norse-mythology-oversized-graphic-hero.svg"]
+    images: ["/shop-img/hoodie-viking-warrior-norse-mythology-oversized-graphic-benefit1.svg?v=2", "/shop-img/hoodie-viking-warrior-norse-mythology-oversized-graphic-hero.svg?v=2"]
   },
   {
     name: "Abstract Music Face Art Oversized Graphic Sweatshirt",
@@ -656,7 +657,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2949,
     desc: "Soft garam fleece, oversized fit, college aur street style ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-abstract-music-face-art-oversized-graphic-sweats-benefit1.svg", "/shop-img/hoodie-abstract-music-face-art-oversized-graphic-sweats-hero.svg"]
+    images: ["/shop-img/hoodie-abstract-music-face-art-oversized-graphic-sweats-benefit1.svg?v=2", "/shop-img/hoodie-abstract-music-face-art-oversized-graphic-sweats-hero.svg?v=2"]
   },
   {
     name: "Yellow Monkey Yellow Oversized Graphic Sweatshirt",
@@ -665,7 +666,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2949,
     desc: "Soft garam fleece, oversized fit, college aur street style ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-smoking-monkey-yellow-oversized-graphic-sweatshi-benefit1.svg", "/shop-img/hoodie-smoking-monkey-yellow-oversized-graphic-sweatshi-hero.svg"]
+    images: ["/shop-img/hoodie-smoking-monkey-yellow-oversized-graphic-sweatshi-benefit1.svg?v=2", "/shop-img/hoodie-smoking-monkey-yellow-oversized-graphic-sweatshi-hero.svg?v=2"]
   },
   {
     name: "Zoro One Piece Japanese Anime Oversized Graphic Sweatshirt",
@@ -674,7 +675,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2949,
     desc: "Soft garam fleece, oversized fit, college aur street style ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-zoro-one-piece-japanese-anime-oversized-sweatshi-benefit1.svg", "/shop-img/hoodie-zoro-one-piece-japanese-anime-oversized-sweatshi-hero.svg"]
+    images: ["/shop-img/hoodie-zoro-one-piece-japanese-anime-oversized-sweatshi-benefit1.svg?v=2", "/shop-img/hoodie-zoro-one-piece-japanese-anime-oversized-sweatshi-hero.svg?v=2"]
   },
   {
     name: "Sheru Bhai Lion Oversized Graphic Sweatshirt",
@@ -683,7 +684,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2949,
     desc: "Soft garam fleece, oversized fit, college aur street style ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-sheru-bhai-lion-graphic-oversized-sweatshirt-benefit1.svg", "/shop-img/hoodie-sheru-bhai-lion-graphic-oversized-sweatshirt-hero.svg"]
+    images: ["/shop-img/hoodie-sheru-bhai-lion-graphic-oversized-sweatshirt-benefit1.svg?v=2", "/shop-img/hoodie-sheru-bhai-lion-graphic-oversized-sweatshirt-hero.svg?v=2"]
   },
   {
     name: "Mystery Eyes – Minimalist Oversized Graphic Sweatshirt",
@@ -692,7 +693,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2949,
     desc: "Soft garam fleece, oversized fit, college aur street style ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-mystery-eyes-minimalist-graphic-oversized-sweats-benefit1.svg", "/shop-img/hoodie-mystery-eyes-minimalist-graphic-oversized-sweats-hero.svg"]
+    images: ["/shop-img/hoodie-mystery-eyes-minimalist-graphic-oversized-sweats-benefit1.svg?v=2", "/shop-img/hoodie-mystery-eyes-minimalist-graphic-oversized-sweats-hero.svg?v=2"]
   },
   {
     name: "Fear This – Retro Muscle Car Urban Streetwear Sweatshirt Oversized Graphic Sweatshirt",
@@ -701,7 +702,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2949,
     desc: "Soft garam fleece, oversized fit, college aur street style ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-fear-this-retro-muscle-car-urban-streetwear-swea-benefit1.svg", "/shop-img/hoodie-fear-this-retro-muscle-car-urban-streetwear-swea-hero.svg"]
+    images: ["/shop-img/hoodie-fear-this-retro-muscle-car-urban-streetwear-swea-benefit1.svg?v=2", "/shop-img/hoodie-fear-this-retro-muscle-car-urban-streetwear-swea-hero.svg?v=2"]
   },
   {
     name: "One Piece – Monkey D. Luffy Epic Adventure Oversized Graphic Sweatshirt",
@@ -710,7 +711,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2949,
     desc: "Soft garam fleece, oversized fit, college aur street style ke liye perfect. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-one-piece-monkey-d-luffy-epic-adventure-oversize-benefit1.svg", "/shop-img/hoodie-one-piece-monkey-d-luffy-epic-adventure-oversize-hero.svg"]
+    images: ["/shop-img/hoodie-one-piece-monkey-d-luffy-epic-adventure-oversize-benefit1.svg?v=2", "/shop-img/hoodie-one-piece-monkey-d-luffy-epic-adventure-oversize-hero.svg?v=2"]
   }
   ,
   {
@@ -720,7 +721,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 3449,
     desc: "Premium garam fleece, oversized comfortable fit. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-the-timeless-rose-biker-edition-oversized-hoodie-benefit1.svg", "/shop-img/hoodie-the-timeless-rose-biker-edition-oversized-hoodie-hero.svg"]
+    images: ["/shop-img/hoodie-the-timeless-rose-biker-edition-oversized-hoodie-benefit1.svg?v=2", "/shop-img/hoodie-the-timeless-rose-biker-edition-oversized-hoodie-hero.svg?v=2"]
   },
   {
     name: "GTA VI – Vice City Neon Legends Premium Oversized Hoodie",
@@ -729,7 +730,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 3449,
     desc: "Premium garam fleece, oversized comfortable fit. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-gta-vi-vice-city-neon-legends-oversized-hoodie-benefit1.svg", "/shop-img/hoodie-gta-vi-vice-city-neon-legends-oversized-hoodie-hero.svg"]
+    images: ["/shop-img/hoodie-gta-vi-vice-city-neon-legends-oversized-hoodie-benefit1.svg?v=2", "/shop-img/hoodie-gta-vi-vice-city-neon-legends-oversized-hoodie-hero.svg?v=2"]
   },
   {
     name: "Doomsday – The Dark Knight Warrior Premium Oversized Hoodie",
@@ -738,7 +739,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 3449,
     desc: "Premium garam fleece, oversized comfortable fit. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-doomsday-the-dark-knight-warrior-oversized-hoodi-benefit1.svg", "/shop-img/hoodie-doomsday-the-dark-knight-warrior-oversized-hoodi-hero.svg"]
+    images: ["/shop-img/hoodie-doomsday-the-dark-knight-warrior-oversized-hoodi-benefit1.svg?v=2", "/shop-img/hoodie-doomsday-the-dark-knight-warrior-oversized-hoodi-hero.svg?v=2"]
   },
   {
     name: "Dream – Timeless Love Hoodie | Artistic Streetwear Premium Oversized Hoodie",
@@ -747,7 +748,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 3449,
     desc: "Premium garam fleece, oversized comfortable fit. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-dream-timeless-love-hoodie-artistic-graphic-stre-benefit1.svg", "/shop-img/hoodie-dream-timeless-love-hoodie-artistic-graphic-stre-hero.svg"]
+    images: ["/shop-img/hoodie-dream-timeless-love-hoodie-artistic-graphic-stre-benefit1.svg?v=2", "/shop-img/hoodie-dream-timeless-love-hoodie-artistic-graphic-stre-hero.svg?v=2"]
   }
   ,
   {
@@ -757,7 +758,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2399,
     desc: "Garam fleece hoodie, sardi mein warmth aur style dono. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-men-s-fleece-hoodie-white-fit-winter-benefit1.svg", "/shop-img/hoodie-men-s-fleece-hoodie-white-fit-winter-hero.svg"]
+    images: ["/shop-img/hoodie-men-s-fleece-hoodie-white-fit-winter-benefit1.svg?v=2", "/shop-img/hoodie-men-s-fleece-hoodie-white-fit-winter-hero.svg?v=2"]
   },
   {
     name: "Men's cotton Fleece Printed Hoodie White Fit Winter",
@@ -766,7 +767,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2499,
     desc: "Garam fleece hoodie, sardi mein warmth aur style dono. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-man-s-cotton-fleece-printed-hoodie-white-fit-win-benefit1.svg", "/shop-img/hoodie-man-s-cotton-fleece-printed-hoodie-white-fit-win-hero.svg"]
+    images: ["/shop-img/hoodie-man-s-cotton-fleece-printed-hoodie-white-fit-win-benefit1.svg?v=2", "/shop-img/hoodie-man-s-cotton-fleece-printed-hoodie-white-fit-win-hero.svg?v=2"]
   },
   {
     name: "1 Pc Fleece Printed Hoodie",
@@ -775,7 +776,7 @@ const PRODUCTS = [
     supplier: "M",
     price: 2399,
     desc: "Garam fleece hoodie, sardi mein warmth aur style dono. Cash on Delivery all Pakistan.",
-    images: ["/shop-img/hoodie-1-pc-fleece-printed-hoodie-benefit1.svg", "/shop-img/hoodie-1-pc-fleece-printed-hoodie-hero.svg"]
+    images: ["/shop-img/hoodie-1-pc-fleece-printed-hoodie-benefit1.svg?v=2", "/shop-img/hoodie-1-pc-fleece-printed-hoodie-hero.svg?v=2"]
   }
   ,{
     name: "Winter Fleece Tracksuit — Hoodie + Trouser",
@@ -784,7 +785,7 @@ const PRODUCTS = [
     price: 2499,
     delivery: 180,
     desc: "Poora set: kangaroo hoodie aur trouser. Gym, walk aur rozana comfort ke liye.",
-    images: ["/shop-img/fleece-tracksuit-benefit1.svg", "/shop-img/fleece-tracksuit-hero.svg", "/shop-img/fleece-tracksuit-benefit2.svg"]
+    images: ["/shop-img/fleece-tracksuit-benefit1.svg?v=2", "/shop-img/fleece-tracksuit-hero.svg?v=2", "/shop-img/fleece-tracksuit-benefit2.svg?v=2"]
   }
   ,{
     name: "Imported Winter Mock Neck",
@@ -793,7 +794,7 @@ const PRODUCTS = [
     price: 3499,
     delivery: 180,
     desc: "Smart mock neck, premium knit aur perfect fit — layer ya solo, har outfit ke saath.",
-    images: ["/shop-img/mock-neck-benefit1.svg", "/shop-img/mock-neck-hero.svg", "/shop-img/mock-neck-benefit2.svg"]
+    images: ["/shop-img/mock-neck-benefit1.svg?v=2", "/shop-img/mock-neck-hero.svg?v=2", "/shop-img/mock-neck-benefit2.svg?v=2"]
   }
   ,{
     name: "Ladies Shalwar Kameez",
@@ -802,7 +803,7 @@ const PRODUCTS = [
     price: 2999,
     delivery: 180,
     desc: "Elegant look, soft fabric aur graceful fall — ghar ho ya dawat, har mehfil ke liye.",
-    images: ["/shop-img/shalwar-kameez-benefit1.svg", "/shop-img/shalwar-kameez-hero.svg", "/shop-img/shalwar-kameez-benefit2.svg"]
+    images: ["/shop-img/shalwar-kameez-benefit1.svg?v=2", "/shop-img/shalwar-kameez-hero.svg?v=2", "/shop-img/shalwar-kameez-benefit2.svg?v=2"]
   }
   ,{
     name: "Hijab — 2 Pack",
@@ -811,7 +812,7 @@ const PRODUCTS = [
     price: 1999,
     delivery: 180,
     desc: "2 hijabs ek hi pack mein. Soft, breathable aur easy drape — college aur office ke liye perfect.",
-    images: ["/shop-img/hijab-2pack-benefit1.svg", "/shop-img/hijab-2pack-hero.svg", "/shop-img/hijab-2pack-benefit2.svg"]
+    images: ["/shop-img/hijab-2pack-benefit1.svg?v=2", "/shop-img/hijab-2pack-hero.svg?v=2", "/shop-img/hijab-2pack-benefit2.svg?v=2"]
   }
   ,{
     name: "Flawless Hair Remover — Painless",
@@ -820,7 +821,7 @@ const PRODUCTS = [
     price: 1799,
     delivery: 180,
     desc: "Painless hair removal, no cuts no irritation. 2 minute mein smooth skin, ghar baithe.",
-    images: ["/shop-img/flawless-remover-benefit1.svg", "/shop-img/flawless-remover-hero.svg", "/shop-img/flawless-remover-benefit2.svg"]
+    images: ["/shop-img/flawless-remover-benefit1.svg?v=2", "/shop-img/flawless-remover-hero.svg?v=2", "/shop-img/flawless-remover-benefit2.svg?v=2"]
   }
   ,{
     name: "Hair Dryer — Fast Dry",
@@ -830,7 +831,7 @@ const PRODUCTS = [
     price: 2499,
     delivery: 180,
     desc: "Powerful airflow, fast dry aur salon finish. Rozana styling ab minutes mein.",
-    images: ["/shop-img/hair-dryer-benefit1.svg", "/shop-img/hair-dryer-hero.svg", "/shop-img/hair-dryer-benefit2.svg"]
+    images: ["/shop-img/hair-dryer-benefit1.svg?v=2", "/shop-img/hair-dryer-hero.svg?v=2", "/shop-img/hair-dryer-benefit2.svg?v=2"]
   }
   ,{
     name: "Makeup Bag — Travel Organizer",
@@ -839,7 +840,7 @@ const PRODUCTS = [
     price: 1799,
     delivery: 180,
     desc: "Sab makeup ek hi bag mein — spacious, organized aur travel-friendly stylish bag.",
-    images: ["/shop-img/makeup-bag-benefit1.svg", "/shop-img/makeup-bag-hero.svg", "/shop-img/makeup-bag-benefit2.svg"]
+    images: ["/shop-img/makeup-bag-benefit1.svg?v=2", "/shop-img/makeup-bag-hero.svg?v=2", "/shop-img/makeup-bag-benefit2.svg?v=2"]
   }
   ,{
     name: "Silicone Moisturizing Socks — 4 Pack",
@@ -848,7 +849,7 @@ const PRODUCTS = [
     price: 1499,
     delivery: 180,
     desc: "4 pairs ek pack mein. Moisturizing silicone lining — dry aur cracked heels ka asaan hal.",
-    images: ["/shop-img/silicone-socks-benefit1.svg", "/shop-img/silicone-socks-hero.svg", "/shop-img/silicone-socks-benefit2.svg"]
+    images: ["/shop-img/silicone-socks-benefit1.svg?v=2", "/shop-img/silicone-socks-hero.svg?v=2", "/shop-img/silicone-socks-benefit2.svg?v=2"]
   }
 ];
 /* ===== end settings ===== */
@@ -858,14 +859,17 @@ function fmt(n){ return (n || 0).toLocaleString("en-PK"); }
 /* swipeable photo gallery markup (arrows + dots + count + thumbnails) */
 function galleryHTML(p, eager){
   var slides = p.images.map(function(src, i){
-    return '<div class="g-slide"><img src="' + src + '" alt="' + p.name + ' — photo ' + (i+1) + '"' +
-      (eager && i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + '></div>';
+    /* pehli photo foran, baqi sirf swipe/click par load hongi (data-src) */
+    if (i === 0) return '<div class="g-slide"><img src="' + src + '" alt="' + p.name + ' — photo 1"' +
+      (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '></div>';
+    return '<div class="g-slide"><img data-src="' + src + '" alt="' + p.name + ' — photo ' + (i+1) + '"></div>';
   }).join("");
   var dots = p.images.map(function(_, i){
     return '<button type="button" class="g-dot' + (i===0?' active':'') + '" data-go="' + i + '" aria-label="Photo ' + (i+1) + '"></button>';
   }).join("");
   var thumbs = p.images.map(function(src, i){
-    return '<button type="button" class="g-thumb' + (i===0?' active':'') + '" data-go="' + i + '" aria-label="Photo ' + (i+1) + '"><img src="' + src + '" alt="" loading="lazy"></button>';
+    if (i === 0) return '<button type="button" class="g-thumb active" data-go="0" aria-label="Photo 1"><img src="' + src + '" alt="" loading="lazy"></button>';
+    return '<button type="button" class="g-thumb" data-go="' + i + '" aria-label="Photo ' + (i+1) + '"><img data-src="' + src + '" alt=""></button>';
   }).join("");
   return '<div class="gallery" data-gallery>' +
       '<div class="g-track">' + slides + '</div>' +
@@ -884,8 +888,15 @@ function initGallery(scope){
     var dots = g.querySelectorAll(".g-dot");
     var count = g.querySelector(".g-count");
     var thumbs = g.parentElement.querySelectorAll(".g-thumb");
+    function loadPhoto(i){
+      var slideImg = track.children[i] && track.children[i].querySelector("img[data-src]");
+      if (slideImg) { slideImg.src = slideImg.dataset.src; slideImg.removeAttribute("data-src"); }
+      var thumbImg = thumbs[i] && thumbs[i].querySelector("img[data-src]");
+      if (thumbImg) { thumbImg.src = thumbImg.dataset.src; thumbImg.removeAttribute("data-src"); }
+    }
     function go(n){
       idx = (n + total) % total;
+      loadPhoto(idx);
       track.style.transform = "translateX(-" + (idx * 100) + "%)";
       dots.forEach(function(d, i){ d.classList.toggle("active", i === idx); });
       thumbs.forEach(function(t, i){ t.classList.toggle("active", i === idx); });
