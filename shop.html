@@ -49,12 +49,12 @@ main,header,footer{position:relative;z-index:1}
 
 /* header */
 header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(20,18,16,.78);border-bottom:1px solid var(--line);z-index:50}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
 .logo{display:flex;align-items:center;gap:11px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:.2px}
 .logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--orange),var(--amber));display:grid;place-items:center;font-size:1.05rem;color:#1c1005;box-shadow:0 6px 18px rgba(255,106,0,.4)}
 .logo span em{font-style:normal;color:var(--amber)}
 .nav-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,106,0,.13);border:1px solid rgba(255,154,46,.45);color:var(--amber);font-weight:700;font-size:.85rem;padding:9px 16px;border-radius:999px;white-space:nowrap}
-.site-nav{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.site-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .site-nav::-webkit-scrollbar{display:none}
 .site-nav a{flex:none;color:var(--muted);text-decoration:none;font-weight:800;font-size:.9rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.25s;white-space:nowrap}
 .site-nav a:hover{color:#1c1005;background:linear-gradient(135deg,var(--orange),var(--amber));border-color:transparent}
@@ -165,7 +165,7 @@ select option:checked{background:#ff6a00;color:#1c1005;font-weight:700}
 
 /* footer */
 footer{margin-top:70px;border-top:1px solid var(--line);background:rgba(0,0,0,.25)}
-.foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding:30px 0;color:var(--muted);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding-top:30px;padding-bottom:30px;color:var(--muted);font-size:.92rem}
 .foot a{color:var(--amber);font-weight:700}
 .foot a:hover{text-decoration:underline}
 

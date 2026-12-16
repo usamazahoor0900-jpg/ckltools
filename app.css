@@ -24,12 +24,12 @@ a{color:var(--brand-dark)}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),a.btn,a.chip{min-height:2.75rem}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 /* Language bar */
-.langbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:14px 0 0}
+.langbar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding:14px 0 0}
 .langbar label{font-size:.88rem;font-weight:700;color:var(--ink2)}
 .langbar select{padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;max-width:70vw}
 .langbar select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
 /* Hero */
-.hero{padding:24px 0 0}
+.hero{padding-top:24px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,920px);gap:28px;align-items:start}
 .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;letter-spacing:-.01em;line-height:1.22;margin-top:16px}
 .hero h1 .hl{color:var(--brand)}
