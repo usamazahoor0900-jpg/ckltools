@@ -7,13 +7,13 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
 (function(){
   "use strict";
   function el(id){ return document.getElementById(id); }
-  function num(id){ var v = parseFloat(el(id).value); return isNaN(v) ? 0 : v; }
+  function num(id){ var e = el(id); var v = e ? parseFloat(e.value) : NaN; return isNaN(v) ? 0 : v; }
   function fmtPKR(n){ return "PKR " + Math.round(n).toLocaleString("en-US"); }
   function fmtUSD(n){ return "$" + n.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function setOut(id, text, val){ var o = el(id); o.textContent = text; o.className = "big " + (val >= 0 ? "pos" : "neg"); }
+  function setOut(id, text, val){ var o = el(id); if (!o) return; o.textContent = text; o.className = "big " + (val >= 0 ? "pos" : "neg"); }
   function margin(price, profit){ return price > 0 ? (profit / price * 100).toFixed(1) + "%" : "—"; }
   var updaters = [];
-  function bind(ids, fn){ ids.forEach(function(id){ el(id).addEventListener("input", fn); el(id).addEventListener("change", fn); }); updaters.push(fn); fn(); }
+  function bind(ids, fn){ var els = ids.map(el); if (els.some(function(e){ return !e; })) return; els.forEach(function(e){ e.addEventListener("input", fn); e.addEventListener("change", fn); }); updaters.push(fn); fn(); }
 
   /* ================= i18n ================= */
   function I18N(){ return window.__I18N || {}; }
@@ -201,10 +201,10 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     el("shPayoutPct").value = p.payoutPct;
     shopify();
   }
-  el("shModel").addEventListener("change", applySupplierPreset);
+  if (el("shModel")) el("shModel").addEventListener("change", applySupplierPreset);
   /* User haath se field badle to Oshi auto-fill us field ke liye ruk jata hai */
   [["shProcFee","proc"],["shOtherFee","other"],["shRetShip","retShip"]].forEach(function(pair){
-    el(pair[0]).addEventListener("input", function(){ suppAuto[pair[1]] = false; });
+    if (el(pair[0])) el(pair[0]).addEventListener("input", function(){ suppAuto[pair[1]] = false; });
   });
   function shopify(){
     var price = num("shPrice"), cost = num("shCost"), del = num("shDel"), pack = num("shPack"),
@@ -417,7 +417,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     }
   }
   bind(["qrText","qrSize","qrDark","qrLight"], qrgen);
-  el("qrDownload").addEventListener("click", function(){
+  if (el("qrDownload")) el("qrDownload").addEventListener("click", function(){
     var status = el("qrStatus");
     var text = el("qrText").value.trim();
     if (!text) { status.textContent = t("qr.empty"); return; }
@@ -484,7 +484,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
   });
 
   /* ---- Language switcher ---- */
-  el("langSel").addEventListener("change", function(){ applyLang(this.value); });
+  if (el("langSel")) el("langSel").addEventListener("change", function(){ applyLang(this.value); });
   window.__applyLang = applyLang;
   window.__detectLang = detectLang;
 })();
@@ -2082,6 +2082,7 @@ function renderBill(prefix){
   el(prefix + "Preview").innerHTML = h;
 }
 ["inv", "q"].forEach(function(p){
+  if (!el(p + "Items")) return;
   ["Items", "Tax", "Currency"].concat(p === "inv" ? ["Discount"] : []).forEach(function(f){ both(p + f, function(){ renderBill(p); }); });
   renderBill(p);
 });
@@ -2344,7 +2345,7 @@ on("pwLen", "input", function(){ el("pwLenVal").textContent = this.value; genPw(
 ["pwUpper", "pwNum", "pwSym"].forEach(function(id){ on(id, "change", genPw); });
 on("pwBtn", "click", genPw);
 on("pwCopy", "click", function(){ if (navigator.clipboard) navigator.clipboard.writeText(el("pwOut").textContent); el("pwStrength").textContent = "✔ Copied!"; });
-genPw();
+if (el("pwOut")) genPw();
 
 /* ---------- Batch 3: JPG/PNG Converter ---------- */
 on("jcBtn", "click", function(){
@@ -2491,7 +2492,7 @@ function bijli(){
   el("bjOut").textContent = "Andaza Bill: Rs " + Math.round(total).toLocaleString() + " (FPA / QTA ke baghair — variable)";
 }
 ["bjUnits", "bjType", "bjLoad"].forEach(function(id){ both(id, bijli); });
-bijli();
+try { bijli(); } catch (e) {}
 
 /* ---------- Pakistan: PTA Mobile Tax — value-based DIRBS slabs, S.R.O. 1064(I)/2026 ----------
    Tax = Regulatory Duty (fixed, C&F slab) + Sales Tax (18% up to $500, 25% above)
@@ -2526,7 +2527,7 @@ function pta(){
   el("ptaWht").textContent = mode === "passport" ? "Rs 0 (does not apply to a passport)" : rs(wht);
 }
 ["ptaPrice", "ptaRate", "ptaId"].forEach(function(id){ both(id, pta); });
-pta();
+try { pta(); } catch (e) {}
 
 /* ---------- Pakistan: Product Photo Kit ---------- */
 var pkBlob = null;
@@ -2578,7 +2579,7 @@ function ruConvert(){
   el("ruOut").textContent = out;
 }
 on("ruIn", "input", ruConvert);
-ruConvert();
+try { ruConvert(); } catch (e) {}
 on("ruCopy", "click", function(){ if (navigator.clipboard) navigator.clipboard.writeText(el("ruOut").textContent); el("ruStatus").textContent = "✔ Copied!"; });
 
 /* ---------- UK: VAT ---------- */
@@ -2592,7 +2593,7 @@ function vat(){
   el("vatGross").textContent = "Total (inc VAT): £" + gross.toFixed(2);
 }
 ["vatAmt", "vatRate", "vatMode"].forEach(function(id){ both(id, vat); });
-vat();
+try { vat(); } catch (e) {}
 
 /* ---------- UK: Take-home pay (2026/27 bands — PA £12,570; 20% to £50,270; 40% to £125,140; 45% above; gov.uk) ---------- */
 function ukPay(){
@@ -2611,7 +2612,7 @@ function ukPay(){
   el("ukMonthly").textContent = "£" + Math.round(net / 12).toLocaleString() + " / month";
 }
 both("ukSalary", ukPay);
-ukPay();
+try { ukPay(); } catch (e) {}
 
 /* ---------- USA: Sales tax ---------- */
 function usTax(){
@@ -2621,7 +2622,7 @@ function usTax(){
 }
 on("usState", "change", function(){ if (this.value !== "custom") el("usRate").value = this.value; usTax(); });
 ["usPrice", "usRate"].forEach(function(id){ both(id, usTax); });
-usTax();
+try { usTax(); } catch (e) {}
 
 /* ---------- USA: Tip ---------- */
 function tip(){
@@ -2632,7 +2633,7 @@ function tip(){
   el("tipPer").textContent = "$" + ((b + t) / ppl).toFixed(2) + " per person";
 }
 ["tipBill", "tipPct", "tipPeople"].forEach(function(id){ both(id, tip); });
-tip();
+try { tip(); } catch (e) {}
 
 /* ---------- China: 个人所得税 ---------- */
 function cnTaxCalc(){
@@ -2646,7 +2647,7 @@ function cnTaxCalc(){
   el("cnNet").textContent = "税后月收入：¥" + (sal - ins - monthlyTax).toFixed(2);
 }
 ["cnSalary", "cnIns"].forEach(function(id){ both(id, cnTaxCalc); });
-cnTaxCalc();
+try { cnTaxCalc(); } catch (e) {}
 
 /* ---------- China: 房贷 ---------- */
 function cnMort(){
@@ -2658,7 +2659,7 @@ function cnMort(){
   el("cnTotal").textContent = "¥" + Math.round(m * n).toLocaleString() + " 元";
 }
 ["cnLoan", "cnYears", "cnRate"].forEach(function(id){ both(id, cnMort); });
-cnMort();
+try { cnMort(); } catch (e) {}
 
 /* ---------- Japan: 消費税 ---------- */
 function jpTax(){
@@ -2671,7 +2672,7 @@ function jpTax(){
   el("jpInc").textContent = "税込価格：¥" + inc.toLocaleString();
 }
 ["jpAmt", "jpRate", "jpMode"].forEach(function(id){ both(id, jpTax); });
-jpTax();
+try { jpTax(); } catch (e) {}
 
 /* ---------- Japan: 手取り給与 (estimate) ---------- */
 function jpSal(){
@@ -2688,7 +2689,7 @@ function jpSal(){
   el("jpNet").textContent = "手取り：¥" + Math.round(g - ded).toLocaleString() + " /月";
 }
 both("jpSalary", jpSal);
-jpSal();
+try { jpSal(); } catch (e) {}
 })();
 
 ;
@@ -4001,14 +4002,24 @@ window.CKL_TOOL_INDEX = [["shopify-calc", "🛍️ Shopify / E-Commerce Profit C
        pehle sweep 2s mein SAB ko reveal kar deta tha, is liye scroll
        karne par kisi cheez ki animation bachti hi nahi thi.
        Display:none views ke elements ko bhi skip karo. */
-    setTimeout(function(){
+    var sweep = function(){
       els.forEach(function(elm){
         if (!elm.classList.contains("rv") || elm.classList.contains("rv-in")) return;
         if (!elm.getClientRects().length) return;
         var r = elm.getBoundingClientRect();
         if (r.top < window.innerHeight && r.bottom > 0) elm.classList.add("rv-in");
       });
-    }, 2000);
+    };
+    setTimeout(sweep, 2000);
+    /* View badalne ya browser Back se wapas aane par screen par mojood
+       elements ko dobara reveal karo — warna animation/content ghaib
+       reh jata tha. */
+    var sweepSoon = function(){ setTimeout(sweep, 60); setTimeout(sweep, 500); };
+    window.addEventListener("pageshow", sweepSoon);
+    window.addEventListener("hashchange", sweepSoon);
+    if (window.MutationObserver){
+      new MutationObserver(sweepSoon).observe(html, { attributes: true, attributeFilter: ["data-active-view"] });
+    }
   }
 
   /* ---------- Sidebar / top nav — orange pill active item tak slide ---------- */
@@ -4352,14 +4363,27 @@ window.CKL_TOOL_INDEX = [["shopify-calc", "🛍️ Shopify / E-Commerce Profit C
     city = (city || "").trim();
     if (!city){ wxOut.innerHTML = '<p class="note">Please enter a city name first.</p>'; return; }
     wxOut.innerHTML = '<p class="note">"' + city + '"\'s live weather is loading…</p>';
-    fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json")
-      .then(function(r){ return r.json(); })
+    var KNOWN = { chakwal:[32.93286,72.85394,"Chakwal","Pakistan"], lahore:[31.54972,74.34361,"Lahore","Pakistan"], karachi:[24.8608,67.0104,"Karachi","Pakistan"], islamabad:[33.72148,73.04329,"Islamabad","Pakistan"], dubai:[25.276987,55.296249,"Dubai","United Arab Emirates"], london:[51.50853,-0.12574,"London","United Kingdom"] };
+    function wxFetch(url){
+      var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 12000) : null;
+      return fetch(url, ctl ? { signal: ctl.signal } : undefined)
+        .then(function(r){ if (timer) clearTimeout(timer); if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .catch(function(e){ if (timer) clearTimeout(timer); throw e; });
+    }
+    function wxForecast(p){
+      return wxFetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto")
+        .then(function(w){ if (!w || !w.current || !w.daily) throw new Error("bad weather data"); return { place: p, wx: w }; });
+    }
+    wxFetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json")
       .then(function(g){
         if (!g || !g.results || !g.results.length) throw new Error("city not found");
-        var p = g.results[0];
-        return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto")
-          .then(function(r){ return r.json(); })
-          .then(function(w){ return { place: p, wx: w }; });
+        return wxForecast(g.results[0]);
+      })
+      .catch(function(err){
+        var k = KNOWN[city.toLowerCase()];
+        if (k) return wxForecast({ latitude:k[0], longitude:k[1], name:k[2], country:k[3] });
+        throw err;
       })
       .then(function(res){
         var p = res.place, w = res.wx, cur = w.current;

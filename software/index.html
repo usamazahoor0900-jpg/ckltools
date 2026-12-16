@@ -150,7 +150,7 @@ for (var i = 1; i < g.length; i++) IDVIEW[g[i]] = g[0];
 });
 function valid(v){ return VIEWS.indexOf(v) >= 0 ? v : "home"; }
 /* Prompts Library alag page par hai — purane hash links wahan redirect */
-var PAGEOF = {"calculators":"/calculators/","countries":"/calculators/","file-tools":"/file-tools/","video-tools":"/file-tools/","software":"/software/","products":"/products/","smm":"/smm/","themes":"/themes/","shopify-themes":"/themes/","live":"/live-tools/","website":"/website-building/","proposal":"/proposal/","prompts":"/prompts/"};
+var PAGEOF = {"home":"/","calculators":"/calculators/","countries":"/calculators/","file-tools":"/file-tools/","video-tools":"/file-tools/","software":"/software/","products":"/products/","smm":"/smm/","themes":"/themes/","shopify-themes":"/themes/","live":"/live-tools/","website":"/website-building/","proposal":"/proposal/","prompts":"/prompts/"};
 function pageRedirect(v, hash){ var p = PAGEOF[v]; if (!p && v.indexOf("prompts-") === 0) p = "/prompts/"; if (!p) return false; var here = location.pathname.replace(/index\.html$/, ""); if (here === p) return false; location.replace(p + (hash || ("#/" + v))); return true; }
 function promptsRedirect(v){ return pageRedirect(v); }
 function defaultView(){ return document.documentElement.getAttribute("data-default-view") || "home"; }
@@ -166,6 +166,12 @@ return "home";
 var lastView = null;
 function setView(v){
 v = valid(v);
+if (!document.querySelector('[data-view="' + v + '"]')){
+var pg = PAGEOF[v] || (v.indexOf("prompts") === 0 ? "/prompts/" : "");
+var hereNow = location.pathname.replace(/index\.html$/, "");
+if (pg && hereNow !== pg){ location.replace(pg + "#/" + v); return; }
+v = defaultView();
+}
 if (window.CKL_SEO_RESET) window.CKL_SEO_RESET();
 var changed = lastView !== null && lastView !== v;
 lastView = v;
@@ -190,6 +196,7 @@ els[j].classList.add("view-in");
 /* "#/about" aur "#/courses" home view ke sections hain — baqi "#/..."
 links ki tarah view format mein, lekin scroll section tak jata hai. */
 function goSection(id){
+if (!document.querySelector('[data-view="home"]')){ location.href = "/#/" + id; return; }
 setView("home");
 var t = document.getElementById(id);
 if (t) t.scrollIntoView();
@@ -856,7 +863,7 @@ Music button se band bhi ho sakta hai) + button sound toggle
 <button type="button" class="btn btn-brand" id="cookieAccept">Accept</button>
 </div>
 
-<script src="/app.js?v=5" defer></script>
+<script src="/app.js?v=7" defer></script>
 <script src="checkout.js" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
    HTML pages are NETWORK-FIRST so visitors always see the latest version
    (cache is only an offline fallback). Static assets are
    stale-while-revalidate. Bump CACHE when the shell list changes. */
-var CACHE = 'ckl-tools-shell-v15';
+var CACHE = 'ckl-tools-shell-v17';
 var SHELL = [
   '/',
   '/index.html',
