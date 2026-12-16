@@ -1328,3 +1328,11 @@ input,select,textarea{font-size:16px!important}
 button,.btn,a.chip{min-height:44px}
 img{max-width:100%}
 }
+
+/* Dropdown list dark — safed list par halka text nazar nahi aata tha */
+select{color-scheme:dark}
+select option{background:#211d17;color:#f5f1ec}
+select option:checked{background:#ff6a00;color:#1c1005;font-weight:700}
+html[data-theme="light"] select{color-scheme:light}
+html[data-theme="light"] select option{background:#ffffff;color:#1d1710}
+html[data-theme="light"] select option:checked{background:#e85d04;color:#ffffff}

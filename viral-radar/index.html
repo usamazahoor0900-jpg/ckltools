@@ -66,11 +66,15 @@
 </script>
 <style>
   :root{
+    color-scheme:dark;
     --bg:#121418; --bg2:#171a20; --card:#1c2027; --card2:#22272f;
     --line:#2b313c; --text:#f3f5f8; --muted:#a7b0bf; --orange:#ff7a1a;
     --orange2:#ffa04d; --green:#25d366; --red:#e3121b; --radius:16px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  select{color-scheme:dark}
+  select option{background:#1c2027;color:#f3f5f8}
+  select option:checked{background:#ff7a1a;color:#16181d;font-weight:700}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
   a{color:var(--orange2);text-decoration:none}

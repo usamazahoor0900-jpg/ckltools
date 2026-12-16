@@ -12,6 +12,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
 <title>CKL Store — Quality Products, Cash on Delivery in Pakistan</title>
 <meta name="description" content="CKL Store: quality everyday products delivered all over Pakistan. Cash on Delivery, delivery in 3-5 days, 7-day return for damaged or wrong items. Order online in one tap.">
 <link rel="canonical" href="https://ckltools.com/shop.html">
@@ -26,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:dark;
   --bg:#141210; --bg2:#1c1917; --card:rgba(255,255,255,.045);
   --line:rgba(255,255,255,.09); --text:#f5f1ec; --muted:#b8aea2;
   --orange:#ff6a00; --amber:#ff9a2e; --gold:#ffb020;
@@ -128,7 +130,10 @@ header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(20,18,16
 .supplier-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--amber));color:#1c1005;font-size:.78rem;font-weight:900;box-shadow:0 4px 12px rgba(255,106,0,.45)}
 .variant-row{margin:10px 0 2px}
 .variant-row label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:5px;font-weight:700;letter-spacing:.04em}
-.variant-select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:.92rem}
+.variant-select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,154,46,.45);background:#211d17;color:#f5f1ec;font:inherit;font-size:.92rem;color-scheme:dark}
+select{color-scheme:dark}
+select option{background:#211d17;color:#f5f1ec}
+select option:checked{background:#ff6a00;color:#1c1005;font-weight:700}
 .trusted-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.55);color:#7ee2a8;border-radius:999px;padding:3px 10px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .own-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--orange),var(--amber));color:#1c1005;border-radius:999px;padding:4px 11px;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 5px 14px rgba(255,106,0,.4)}
 .price-ask{font-size:1.12rem;color:var(--amber)}
