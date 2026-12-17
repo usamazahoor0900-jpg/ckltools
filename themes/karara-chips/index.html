@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KARARA — Crunch You Can Hear | Shopify Theme Demo by CKL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--c1:#e63312;--c2:#ff7a00;--bg:#fff6ea;--ink:#241207;--pad:20px}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .6s}
+h1,h2,h3{font-family:Georgia,serif}
+button{cursor:pointer;border:0;font-family:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 var(--pad)}
+.topbar{background:var(--ink);color:#ffd9a0;text-align:center;padding:9px;font-size:13px;font-weight:700;letter-spacing:.5px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,246,234,.92);backdrop-filter:blur(8px);border-bottom:2px solid #00000012}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{font-size:28px;font-weight:900;letter-spacing:1px}.logo span{color:var(--c1)}
+.nav nav{display:flex;gap:18px;font-weight:700;font-size:15px}
+.nav nav a{color:var(--ink);text-decoration:none;cursor:pointer}
+.cartbtn{background:var(--c1);color:#fff;padding:10px 18px;border-radius:30px;font-weight:800;transition:background .5s}
+@media(max-width:640px){.nav nav{display:none}}
+/* HERO */
+.hero{position:relative;text-align:center;padding:54px 20px 30px;overflow:hidden}
+.hero .kicker{font-weight:900;letter-spacing:3px;color:var(--c1);font-size:13px;transition:color .5s}
+.hero h1{font-size:clamp(42px,9vw,84px);line-height:1.02;margin:10px 0}
+.hero h1 em{color:var(--c1);font-style:normal;transition:color .5s}
+.hero p{max-width:520px;margin:auto;font-size:17px;opacity:.85}
+.stage{perspective:1000px;padding:36px 0 8px;position:relative}
+.packet{width:min(300px,72vw);aspect-ratio:.72;margin:auto;position:relative;border-radius:18px;
+ background:linear-gradient(155deg,var(--c2),var(--c1) 55%,var(--c1));
+ box-shadow:0 40px 60px -18px #00000055,inset 0 0 0 3px #ffffff33,inset -28px 0 40px #00000030,inset 22px 0 34px #ffffff38;
+ transform:rotateY(-14deg) rotateX(4deg) rotate(-3deg);transition:background .6s;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotateY(-14deg) rotateX(4deg) rotate(-3deg) translateY(0)}50%{transform:rotateY(-8deg) rotateX(2deg) rotate(-1deg) translateY(-16px)}}
+.packet:before,.packet:after{content:"";position:absolute;left:0;right:0;height:22px;
+ background:repeating-linear-gradient(90deg,#00000028 0 8px,#ffffff30 8px 16px)}
+.packet:before{top:0;border-radius:18px 18px 0 0}.packet:after{bottom:0;border-radius:0 0 18px 18px}
+.pbrand{position:absolute;top:15%;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:38px;letter-spacing:2px;text-shadow:0 3px 0 #00000033}
+.pflav{position:absolute;top:33%;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:900;
+ padding:7px 16px;border-radius:30px;font-size:15px;white-space:nowrap;box-shadow:0 6px 14px #0003}
+.pchips{position:absolute;bottom:15%;left:0;right:0;text-align:center;font-size:96px;filter:drop-shadow(0 10px 8px #0005)}
+.pweight{position:absolute;bottom:7%;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:2px}
+.chip{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#f5b93f 70%);box-shadow:inset 0 0 0 3px #e09a1f55,0 14px 20px #0003;animation:float 5s ease-in-out infinite}
+.pricechip{position:absolute;right:1%;top:6%;z-index:5;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:900;transform:rotate(6deg);box-shadow:5px 5px 0 var(--ink)}
+.pricechip s{opacity:.5;font-weight:600}.pricechip b{color:var(--c1);font-size:20px}
+.flavours{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:22px 0 6px}
+.flavours button{padding:11px 18px;border-radius:30px;font-weight:800;background:#fff;border:2px solid #0002;transition:.3s}
+.flavours button.on{background:var(--ink);color:#fff;transform:scale(1.06)}
+.cta{display:inline-block;margin:20px 6px 0;background:var(--c1);color:#fff;font-weight:900;font-size:17px;padding:15px 32px;border-radius:40px;box-shadow:0 12px 24px -8px var(--c1);transition:background .5s}
+.cta.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+.marquee{background:var(--ink);color:#ffd9a0;overflow:hidden;padding:12px 0;font-weight:900;letter-spacing:2px;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 18s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:56px 0}
+.sec-h{text-align:center;margin-bottom:30px}.sec-h h2{font-size:clamp(30px,6vw,44px)}
+.sec-h p{opacity:.75;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border-radius:20px;padding:22px;text-align:center;box-shadow:0 10px 26px #00000012;transition:transform .3s}
+.card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.minipacket{height:150px;border-radius:14px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff;font-weight:900;letter-spacing:1px;text-shadow:0 3px 0 #0003;box-shadow:inset -18px 0 26px #0003,inset 14px 0 20px #ffffff40}
+.card h3{font-size:20px}.stars{color:#f5a623;letter-spacing:2px;margin:5px 0}
+.card .pr{font-weight:900;font-size:18px}.card .pr s{opacity:.45;font-weight:600;font-size:15px}
+.add{margin-top:12px;background:var(--ink);color:#fff;font-weight:800;padding:11px 22px;border-radius:30px;width:100%}
+.reveal{opacity:0;transform:translateY(36px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;text-align:center}
+.story .step{background:#fff;border-radius:20px;padding:26px 18px;box-shadow:0 10px 26px #00000010}
+.story .n{font-size:40px}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.badge{background:#fff;border:2px dashed #0002;border-radius:16px;padding:18px;text-align:center;font-weight:800}
+.badge small{display:block;font-weight:600;opacity:.65;margin-top:4px}
+.review{background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 26px #00000010}
+.review p{margin:8px 0;opacity:.88}.review b{color:var(--c1)}
+footer{background:var(--ink);color:#f3e2c7;padding:44px 0 110px;text-align:center}
+footer .logo{color:#fff}footer p{opacity:.8;margin-top:8px;line-height:1.7}
+/* views */
+.view{display:none}.view.on{display:block}
+.page{padding:44px 0 70px}.page h2{font-size:38px;margin-bottom:20px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{padding:9px 16px;border-radius:30px;background:#fff;border:2px solid #0002;font-weight:800}
+.filters button.on{background:var(--ink);color:#fff}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:700px){.pd{grid-template-columns:1fr}}
+.qty{display:flex;align-items:center;gap:14px;margin:16px 0}
+.qty button{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid #0002;font-size:20px;font-weight:900}
+.size button{padding:10px 16px;border-radius:12px;background:#fff;border:2px solid #0002;font-weight:800;margin-right:8px}
+.size button.on{background:var(--c1);color:#fff;border-color:var(--c1)}
+.line{display:flex;justify-content:space-between;background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:12px;font-weight:700}
+input,textarea{width:100%;padding:14px;border:2px solid #0002;border-radius:12px;font-size:16px;margin-bottom:12px;font-family:inherit}
+.err{color:#c00;font-weight:700;min-height:20px}
+.success{text-align:center;padding:70px 0}.success .big{font-size:80px}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(360px,88vw);background:#fff;z-index:90;box-shadow:-10px 0 40px #0003;padding:24px;transform:translateX(105%);transition:.35s;overflow:auto}
+.drawer.open{transform:none}
+.mnav{display:none}@media(max-width:640px){.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #0001;z-index:60}
+.mnav button{flex:1;background:none;padding:12px 0;font-weight:800;font-size:13px}}
+.toast{position:fixed;bottom:84px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:30px;font-weight:800;opacity:0;transition:.3s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* MOBILE FIX + extra pages */
+html{overflow-x:hidden}
+.minipacket{overflow:hidden;text-align:center;padding:16px;line-height:1.15}
+.pd>*{min-width:0}
+.size{display:flex;flex-wrap:wrap;gap:8px}
+.size button{margin-right:0}
+.cta{max-width:100%}
+.faq details{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:0 6px 18px #0000000d}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{margin-top:10px;opacity:.85;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:22px 0}
+.stat{background:#fff;border-radius:16px;padding:20px;text-align:center}
+.stat b{font-size:28px;color:var(--c1);display:block}
+.timeline{margin:20px 0}
+.timeline div{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;font-weight:700}
+.timeline .done{border-left:6px solid #16a34a}
+.timeline .wait{border-left:6px solid #0002;opacity:.65}
+.footlinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.footlinks a{color:#ffd9a0;cursor:pointer;font-weight:700;text-decoration:none}
+@media(max-width:640px){
+ :root{--pad:18px}
+ .topbar{font-size:11px;padding:8px 12px;line-height:1.5}
+ .nav{padding:12px 18px}
+ .logo{font-size:24px}
+ .cartbtn{padding:9px 14px;font-size:14px}
+ .hero{padding:34px 18px 26px}
+ .hero h1{font-size:44px}
+ .hero p{font-size:15px;padding:0 4px}
+ .stage{padding:26px 0 4px}
+ .packet{width:min(230px,66vw)}
+ .pbrand{font-size:29px}
+ .pflav{font-size:13px;padding:6px 12px}
+ .pchips{font-size:68px;bottom:16%}
+ .pricechip{right:12px;top:0;padding:8px 10px;font-size:13px}
+ .pricechip b{font-size:16px}
+ .chip{transform:scale(.7)}
+ .flavours{gap:8px;padding:18px 0 2px}
+ .flavours button{padding:10px 13px;font-size:14px}
+ .cta{display:block;width:100%;margin:14px 0 0;padding:15px 18px;font-size:16px;text-align:center}
+ .page{padding:28px 0 64px}
+ .page h2{font-size:30px;line-height:1.15}
+ section{padding:38px 0}
+ .sec-h h2{font-size:30px}
+ .grid{grid-template-columns:1fr}
+ .story,.badges{grid-template-columns:1fr 1fr}
+ .pd{gap:20px}
+ #pd-img{height:260px!important;font-size:40px!important}
+ #pd-name{font-size:32px!important}
+ .size button{flex:1 1 30%;padding:11px 8px;font-size:14px}
+ .line{flex-wrap:wrap;gap:6px}
+ .mnav{overflow-x:auto}
+ .mnav button{flex:1 0 72px;padding:11px 4px;font-size:12px}
+ footer{padding:38px 0 118px}
+ .success .big{font-size:60px}
+ .success h2{font-size:30px!important}
+}
+@media(max-width:380px){
+ .story,.badges{grid-template-columns:1fr}
+ .hero h1{font-size:40px}
+}
+
+.wrap.page,section.wrap,footer .wrap{padding-left:var(--pad);padding-right:var(--pad)}
+@media(max-width:640px){.mnav button{flex:1 0 62px;font-size:11px}}
+</style></head><body>
+<div class="topbar">🚚 Rs 2,000+ par FREE delivery &nbsp;•&nbsp; Cash on Delivery &nbsp;•&nbsp; Fresh batch har haftay</div>
+<header><div class="wrap nav"><div class="logo">KAR<span>ARA</span></div>
+<nav><a onclick="go('home')">Home</a><a onclick="go('shop')">Shop</a><a onclick="go('flavours')">Flavours</a><a onclick="go('about')">About</a><a onclick="go('reviews-page')">Reviews</a><a onclick="go('faq')">FAQ</a><a onclick="go('contact')">Contact</a></nav>
+<button class="cartbtn" onclick="openDrawer()">🛒 Cart (<span id="cc">0</span>)</button></div></header>
+
+<!-- HOME -->
+<div class="view on" id="v-home">
+ <div class="hero wrap">
+  <div class="kicker">PAKISTAN KA APNA CRUNCH</div>
+  <h1>Crunch jo<br><em>sunai</em> de!</h1>
+  <p>Har packet mein taaza aalu, desi masala aur woh karara-pan jo poori mehfil ko jaga de.</p>
+  <div class="stage" id="stage">
+   <div class="chip" style="width:64px;height:64px;left:8%;top:12%"></div>
+   <div class="chip" style="width:44px;height:44px;left:16%;bottom:8%;animation-delay:1s"></div>
+   <div class="chip" style="width:54px;height:54px;right:12%;bottom:14%;animation-delay:.5s"></div>
+   <div class="pricechip"><s>Rs 250</s> <b>Rs 199</b></div>
+   <div class="packet" id="packet"><div class="pbrand">KARARA</div><div class="pflav" id="pflav">🌶️ Masala Blast</div>
+   <div class="pchips">🥔</div><div class="pweight">FAMILY PACK • 150g</div></div>
+  </div>
+  <div class="flavours" id="flavours"></div>
+  <button class="cta" onclick="addToCart(cur,1)">Abhi Order Karo — Rs 199</button>
+  <button class="cta ghost" onclick="go('shop')">Saaray Flavours Dekho</button>
+ </div>
+ <div class="marquee"><div>KARARA ✦ MASALA BLAST ✦ CHEESE BURST ✦ MINT CHUTNEY ✦ BBQ SMOKE ✦ CASH ON DELIVERY ✦ KARARA ✦ MASALA BLAST ✦ CHEESE BURST ✦ MINT CHUTNEY ✦ BBQ SMOKE ✦ CASH ON DELIVERY ✦&nbsp;</div></div>
+
+ <section class="wrap reveal"><div class="sec-h"><h2>Best Sellers</h2><p>Logon ke sab se pasandeeda flavours</p></div>
+ <div class="grid" id="best"></div></section>
+
+ <section class="wrap reveal"><div class="sec-h"><h2>Aalu se Packet tak</h2><p>Har step par quality check</p></div>
+ <div class="story">
+  <div class="step"><div class="n">🥔</div><h3>Taaza Aalu</h3><p>Punjab ke kheton se chune hue aalu</p></div>
+  <div class="step"><div class="n">🔪</div><h3>Patla Slice</h3><p>Barabar motai, zyada crunch</p></div>
+  <div class="step"><div class="n">🔥</div><h3>Karara Fry</h3><p>Saaf tel mein golden fry</p></div>
+  <div class="step"><div class="n">🌶️</div><h3>Desi Masala</h3><p>Apna khufiya masala mix</p></div>
+ </div></section>
+
+ <section class="wrap reveal"><div class="badges">
+  <div class="badge">💵 Cash on Delivery<small>Pehle packet, phir paisa</small></div>
+  <div class="badge">🚚 Rs 2,000+ Free Delivery<small>Poore Pakistan mein</small></div>
+  <div class="badge">↩️ 7-Day Return<small>Packet kharab ho to wapas</small></div>
+  <div class="badge">✅ Fresh Batch<small>Har haftay nayi production</small></div>
+ </div></section>
+
+ <section class="wrap reveal" id="reviews"><div class="sec-h"><h2>Customers kya kehte hain</h2><p>⭐⭐⭐⭐⭐ 4.9/5 — 2,300+ reviews</p></div>
+ <div class="grid">
+  <div class="review"><div class="stars">★★★★★</div><p>"Masala Blast ka crunch asal mein sunai deta hai. Bachay deewanay ho gaye hain!"</p><b>— Ayesha, Lahore</b></div>
+  <div class="review"><div class="stars">★★★★★</div><p>"Cheese Burst kisi imported chips se kam nahi, aur qeemat aadhi hai."</p><b>— Bilal, Karachi</b></div>
+  <div class="review"><div class="stars">★★★★★</div><p>"COD par 2 din mein mil gaya, packet bilkul fresh tha. Dobara order kar diya."</p><b>— Hassan, Chakwal</b></div>
+ </div></section>
+</div>
+
+<!-- SHOP -->
+<div class="view" id="v-shop"><div class="wrap page"><h2>Shop — Saaray Flavours</h2>
+<div class="filters" id="filters"></div><div class="grid" id="shopgrid"></div></div></div>
+
+<!-- PRODUCT -->
+<div class="view" id="v-product"><div class="wrap page"><button class="cta ghost" style="margin:0 0 20px" onclick="go('shop')">← Wapas Shop</button>
+<div class="pd"><div class="minipacket" id="pd-img" style="height:340px;font-size:90px"></div>
+<div><h2 id="pd-name" style="margin-bottom:6px"></h2><div class="stars">★★★★★ 4.9 (480 reviews)</div>
+<p id="pd-desc" style="margin:12px 0;opacity:.85;line-height:1.6"></p>
+<div class="size" id="pd-sizes"></div>
+<div class="qty"><button onclick="chQty(-1)">−</button><b id="pd-qty" style="font-size:20px">1</b><button onclick="chQty(1)">+</button></div>
+<div class="pr" style="font-size:26px;font-weight:900" id="pd-price"></div>
+<button class="cta" onclick="addToCart(pdId,pdQty,pdSize)">Cart mein Daalo</button>
+<p style="margin-top:14px;opacity:.7">💵 COD available • 🚚 2-4 din delivery • ↩️ 7-day return</p>
+</div></div></div></div>
+
+<!-- CART -->
+<div class="view" id="v-cart"><div class="wrap page"><h2>Aap ki Cart</h2><div id="cartlines"></div>
+<div class="line" style="font-size:19px"><span>Total</span><span id="carttotal"></span></div>
+<button class="cta" onclick="go('checkout')">Checkout — COD</button>
+<button class="cta ghost" onclick="go('shop')">Aur Shopping</button></div></div>
+
+<!-- CHECKOUT -->
+<div class="view" id="v-checkout"><div class="wrap page" style="max-width:620px"><h2>Order Karein — Cash on Delivery</h2>
+<input id="f-name" placeholder="Poora naam"><input id="f-phone" placeholder="Mobile number (03XX-XXXXXXX)">
+<input id="f-city" placeholder="Sheher"><textarea id="f-addr" placeholder="Poora address — mohalla, street, mashhoor jagah"></textarea>
+<div class="line"><span>Items total</span><span id="co-total"></span></div>
+<div class="line"><span>Delivery</span><span id="co-del"></span></div>
+<div class="line" style="font-size:19px"><span>COD par dena hai</span><span id="co-grand"></span></div>
+<div class="err" id="co-err"></div>
+<button class="cta" style="width:100%" onclick="placeOrder()">✅ Order Confirm Karo</button></div></div>
+
+<!-- SUCCESS -->
+<div class="view" id="v-success"><div class="wrap success"><div class="big">🎉</div>
+<h2 style="font-size:36px;margin:14px 0">Order mil gaya!</h2>
+<p id="suc-msg" style="opacity:.85;line-height:1.7"></p>
+<button class="cta" onclick="go('home')">Home par Wapas</button></div></div>
+
+
+<!-- ABOUT -->
+<div class="view" id="v-about"><div class="wrap page"><h2>Hamari Kahani — About KARARA</h2>
+<p style="line-height:1.8;opacity:.9">KARARA Pakistan ka apna snack brand hai. Punjab ke taaza aalu, saaf tel mein karara fry, aur desi masalon ka woh swaad jo har mehfil mein yaad rahe. Choti si shuruaat se aaj hazaron gharo tak — har packet mein mehnat aur quality ka waada hai.</p>
+<div class="stats"><div class="stat"><b>2,300+</b>Khush customers</div><div class="stat"><b>4.9/5</b>Average rating</div><div class="stat"><b>4</b>Desi flavours</div><div class="stat"><b>2-4 din</b>Delivery time</div></div>
+<div class="story">
+<div class="step"><div class="n">🥔</div><h3>Taaza Aalu</h3><p>Kheton se chune hue</p></div>
+<div class="step"><div class="n">🔥</div><h3>Karara Fry</h3><p>Saaf tel, golden crunch</p></div>
+<div class="step"><div class="n">🌶️</div><h3>Desi Masala</h3><p>Apna khufiya mix</p></div>
+<div class="step"><div class="n">🚚</div><h3>Ghar Tak</h3><p>COD, poore Pakistan mein</p></div></div>
+<button class="cta" onclick="go('flavours')">Flavours Dekho</button></div></div>
+
+<!-- FLAVOURS COLLECTION -->
+<div class="view" id="v-flavours"><div class="wrap page"><h2>Flavours Collection</h2>
+<p style="margin-bottom:20px;opacity:.85;line-height:1.6">Har flavour ka apna rang, apna swaad. Pasandeeda chuno aur order karo — Cash on Delivery.</p>
+<div class="grid" id="flavgrid"></div></div></div>
+
+<!-- REVIEWS PAGE -->
+<div class="view" id="v-reviews-page"><div class="wrap page"><h2>Customer Reviews</h2>
+<p style="margin-bottom:20px">⭐⭐⭐⭐⭐ 4.9/5 — 2,300+ reviews</p>
+<div class="grid">
+<div class="review"><div class="stars">★★★★★</div><p>"Masala Blast ka crunch asal mein sunai deta hai!"</p><b>— Ayesha, Lahore</b></div>
+<div class="review"><div class="stars">★★★★★</div><p>"Cheese Burst imported chips se kam nahi."</p><b>— Bilal, Karachi</b></div>
+<div class="review"><div class="stars">★★★★★</div><p>"COD par 2 din mein mil gaya, bilkul fresh."</p><b>— Hassan, Chakwal</b></div>
+<div class="review"><div class="stars">★★★★★</div><p>"Mint Chutney bilkul ghar ki chutney jaisi hai."</p><b>— Fatima, Islamabad</b></div>
+<div class="review"><div class="stars">★★★★★</div><p>"BBQ Smoke tikka lovers ke liye best hai."</p><b>— Ali, Faisalabad</b></div>
+<div class="review"><div class="stars">★★★★☆</div><p>"Swaad zabardast, packet aur bara hona chahiye!"</p><b>— Usman, Rawalpindi</b></div>
+</div>
+<h2 style="margin-top:36px;font-size:26px">Apna Review Dein</h2>
+<input id="rv-name" placeholder="Aap ka naam">
+<input id="rv-stars" placeholder="Rating (1 se 5 stars)" inputmode="numeric">
+<textarea id="rv-text" placeholder="Aap ko KARARA kaisa laga?"></textarea>
+<div class="err" id="rv-err"></div>
+<button class="cta" onclick="submitReview()">Review Bhejo</button></div></div>
+
+<!-- FAQ -->
+<div class="view" id="v-faq"><div class="wrap page faq"><h2>Aksar Sawal — FAQ</h2>
+<details open><summary>Delivery kitne din mein hoti hai?</summary><p>2-4 working din mein poore Pakistan mein. Rs 2,000+ order par delivery FREE hai, warna Rs 199.</p></details>
+<details><summary>Payment kaise karni hai?</summary><p>Cash on Delivery — pehle packet milega, phir paisa dein. Koi advance nahi.</p></details>
+<details><summary>Packet kharab nikle to?</summary><p>7 din ke andar return/replace ho jata hai. WhatsApp par photo bhejein, hum naya bhej dein ge.</p></details>
+<details><summary>Sizes kaun se hain?</summary><p>Chota 50g, Family 150g aur Party 300g — har flavour mein teeno sizes.</p></details>
+<details><summary>Order kaise track karoon?</summary><p>Track Order page par apna mobile number likhein, order ki halat nazar aa jayegi.</p></details>
+<button class="cta" onclick="go('track')">Order Track Karo</button></div></div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact"><div class="wrap page" style="max-width:620px"><h2>Rabta Karein — Contact</h2>
+<p style="line-height:1.9;margin-bottom:18px">📍 CKL E-Com Solution, Talagang Road, near Kanaaf Bakers, Chakwal<br>📱 WhatsApp: +92 310 4430089 (personal)<br>📱 WhatsApp: +92 306 5414419 (business)<br>🌐 ckltools.com/themes</p>
+<input id="ct-name" placeholder="Poora naam">
+<input id="ct-phone" placeholder="Mobile number (03XX-XXXXXXX)">
+<textarea id="ct-msg" placeholder="Aap ka message"></textarea>
+<div class="err" id="ct-err"></div>
+<button class="cta" style="width:100%" onclick="submitContact()">Message Bhejo</button></div></div>
+
+<!-- TRACK ORDER -->
+<div class="view" id="v-track"><div class="wrap page" style="max-width:620px"><h2>Order Track Karein</h2>
+<p style="margin-bottom:16px;opacity:.85;line-height:1.6">Order karte waqt diya gaya mobile number likhein.</p>
+<input id="tr-phone" placeholder="Mobile number (03XX-XXXXXXX)">
+<div class="err" id="tr-err"></div>
+<button class="cta" style="width:100%" onclick="trackOrder()">Track Karo</button>
+<div class="timeline" id="tr-result"></div></div></div>
+
+<footer><div class="wrap"><div class="logo">KAR<span style="color:var(--c2)">ARA</span></div>
+<p>Theme demo by CKL E-Com Solution, Chakwal<br>WhatsApp: +92 310 4430089 (personal) • +92 306 5414419 (business)<br>ckltools.com/themes</p>
+<div class="footlinks"><a onclick="go('about')">About</a><a onclick="go('flavours')">Flavours</a><a onclick="go('reviews-page')">Reviews</a><a onclick="go('faq')">FAQ</a><a onclick="go('contact')">Contact</a><a onclick="go('track')">Track Order</a></div></div></footer>
+
+<div class="drawer" id="drawer"><h2 style="margin-bottom:16px">🛒 Cart</h2><div id="drawerlines"></div>
+<div class="line"><span>Total</span><span id="drawertotal"></span></div>
+<button class="cta" style="width:100%" onclick="closeDrawer();go('checkout')">Checkout — COD</button>
+<button class="cta ghost" style="width:100%" onclick="closeDrawer()">Band Karo</button></div>
+
+<nav class="mnav"><button onclick="go('home')">🏠 Home</button><button onclick="go('shop')">🛍️ Shop</button><button onclick="go('flavours')">🌶️ Flavours</button>
+<button onclick="openDrawer()">🛒 Cart</button><button onclick="go('faq')">❓ FAQ</button><button onclick="go('track')">🚚 Track</button></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const P=[
+{id:0,name:"Masala Blast",emoji:"🌶️",c1:"#e63312",c2:"#ff7a00",bg:"#fff1e6",price:199,was:250,desc:"Desi masalon ka dhamaka — mirch, amchoor aur chaat masala har bite mein."},
+{id:1,name:"Cheese Burst",emoji:"🧀",c1:"#f59e0b",c2:"#facc15",bg:"#fffbe8",price:219,was:270,desc:"Creamy cheese ki moti parat, bachon aur baron dono ki pasand."},
+{id:2,name:"Mint Chutney",emoji:"🌿",c1:"#16a34a",c2:"#4ade80",bg:"#ecfdf0",price:199,was:240,desc:"Podina aur hari mirch ki taazgi, bilkul ghar ki chutney jaisi."},
+{id:3,name:"BBQ Smoke",emoji:"🔥",c1:"#7c2d12",c2:"#b45309",bg:"#fdf0e6",price:229,was:290,desc:"Dhuen-daar BBQ swaad, tikka lovers ke liye khaas."}];
+let cur=0,cart=[],pdId=0,pdQty=1,pdSize=1;
+const SIZES=[{n:"Chota 50g",m:.55},{n:"Family 150g",m:1},{n:"Party 300g",m:1.8}];
+const rs=n=>"Rs "+Math.round(n).toLocaleString();
+function setFlavour(i){cur=i;const p=P[i],r=document.documentElement.style;
+ r.setProperty('--c1',p.c1);r.setProperty('--c2',p.c2);document.body.style.background=p.bg;
+ document.getElementById('pflav').textContent=p.emoji+" "+p.name;
+ document.querySelectorAll('#flavours button').forEach((b,j)=>b.classList.toggle('on',j===i));}
+document.getElementById('flavours').innerHTML=P.map((p,i)=>
+ `<button onclick="setFlavour(${i})">${p.emoji} ${p.name}</button>`).join('');
+function card(p){return `<div class="card"><div class="minipacket" style="background:linear-gradient(155deg,${p.c2},${p.c1})">KARARA ${p.emoji}</div>
+ <h3>${p.name}</h3><div class="stars">★★★★★</div><div class="pr"><s>${rs(p.was)}</s> ${rs(p.price)}</div>
+ <button class="add" onclick="openProduct(${p.id})">Dekho / Order Karo</button></div>`}
+document.getElementById('best').innerHTML=P.map(card).join('');
+document.getElementById('filters').innerHTML=['Sab',...P.map(p=>p.name)].map((f,i)=>
+ `<button class="${i===0?'on':''}" onclick="filterShop(${i-1},this)">${f}</button>`).join('');
+function filterShop(i,btn){document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+ document.getElementById('shopgrid').innerHTML=(i<0?P:[P[i]]).map(card).join('');}
+document.getElementById('shopgrid').innerHTML=P.map(card).join('');
+function go(v,anchor){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+ document.getElementById('v-'+v).classList.add('on');window.scrollTo({top:0});
+ if(v==='cart')renderCart();if(v==='checkout')renderCheckout();
+ if(anchor)setTimeout(()=>document.getElementById(anchor).scrollIntoView({behavior:'smooth'}),60);}
+function openProduct(id){pdId=id;pdQty=1;pdSize=1;const p=P[id];
+ document.getElementById('pd-img').style.background=`linear-gradient(155deg,${p.c2},${p.c1})`;
+ document.getElementById('pd-img').innerHTML='<div><div style="font-size:30px;letter-spacing:2px">KARARA</div><div style="font-size:84px;line-height:1.1">'+p.emoji+'</div></div>';
+ document.getElementById('pd-name').textContent=p.emoji+" "+p.name;
+ document.getElementById('pd-desc').textContent=p.desc;renderPd();go('product');}
+function renderPd(){const p=P[pdId];
+ document.getElementById('pd-sizes').innerHTML=SIZES.map((s,i)=>
+  `<button class="${i===pdSize?'on':''}" onclick="pdSize=${i};renderPd()">${s.n}</button>`).join('');
+ document.getElementById('pd-qty').textContent=pdQty;
+ document.getElementById('pd-price').textContent=rs(p.price*SIZES[pdSize].m*pdQty);}
+function chQty(d){pdQty=Math.max(1,pdQty+d);renderPd();}
+function addToCart(id,qty,size){size=size===undefined?1:size;const p=P[id];
+ cart.push({name:p.name+" ("+SIZES[size].n+")",price:p.price*SIZES[size].m,qty});
+ updateCart();toast(p.emoji+" "+p.name+" cart mein add ho gaya!");}
+function total(){return cart.reduce((s,c)=>s+c.price*c.qty,0)}
+function lines(){return cart.length?cart.map((c,i)=>
+ `<div class="line"><span>${c.name} × ${c.qty}</span><span>${rs(c.price*c.qty)} <a style="color:#c00;cursor:pointer" onclick="cart.splice(${i},1);updateCart();renderCart()">✕</a></span></div>`).join('')
+ :'<p style="opacity:.7;margin-bottom:16px">Cart khaali hai — kuch karara add karein! 🥔</p>'}
+function updateCart(){document.getElementById('cc').textContent=cart.reduce((s,c)=>s+c.qty,0);
+ document.getElementById('drawerlines').innerHTML=lines();
+ document.getElementById('drawertotal').textContent=rs(total());}
+function renderCart(){document.getElementById('cartlines').innerHTML=lines();
+ document.getElementById('carttotal').textContent=rs(total());updateCart();}
+function renderCheckout(){const t=total(),d=t>=2000||t===0?0:199;
+ document.getElementById('co-total').textContent=rs(t);
+ document.getElementById('co-del').textContent=d?rs(d):"FREE 🎉";
+ document.getElementById('co-grand').textContent=rs(t+d);}
+function placeOrder(){const n=document.getElementById('f-name').value.trim(),
+ ph=document.getElementById('f-phone').value.replace(/[\s-]/g,''),
+ a=document.getElementById('f-addr').value.trim(),e=document.getElementById('co-err');
+ if(!cart.length){e.textContent="Cart khaali hai, pehle kuch add karein.";return}
+ if(n.length<3){e.textContent="Poora naam likhein.";return}
+ if(!/^03\d{9}$/.test(ph)){e.textContent="Sahi Pakistani mobile number likhein (03XX-XXXXXXX).";return}
+ if(a.length<10){e.textContent="Poora address likhein.";return}
+ e.textContent="";const t=total(),d=t>=2000?0:199;
+ document.getElementById('suc-msg').innerHTML=
+  `Shukriya <b>${n}</b>! Aap ka order confirm ho gaya hai.<br>Delivery par <b>${rs(t+d)}</b> cash dena hai.<br>Hum WhatsApp par jald rabta karein ge: ${ph}`;
+ cart=[];updateCart();go('success');}
+function openDrawer(){updateCart();document.getElementById('drawer').classList.add('open')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),2200)}
+/* 3D tilt */
+const stage=document.getElementById('stage'),packet=document.getElementById('packet');
+stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect(),
+ x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ packet.style.animation='none';
+ packet.style.transform=`rotateY(${x*36}deg) rotateX(${-y*22}deg) rotate(-2deg) translateY(-8px)`;});
+stage.addEventListener('mouseleave',()=>{packet.style.animation='';packet.style.transform='';});
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.getElementById('flavgrid').innerHTML=P.map(card).join('');
+function validPhone(v){return /^03\d{9}$/.test(v.replace(/[\s-]/g,''))}
+function submitReview(){const n=document.getElementById('rv-name').value.trim(),
+ st=document.getElementById('rv-stars').value.trim(),t=document.getElementById('rv-text').value.trim(),
+ e=document.getElementById('rv-err');
+ if(n.length<3){e.textContent="Apna naam likhein.";return}
+ if(!/^[1-5]$/.test(st)){e.textContent="Rating 1 se 5 ke darmiyan likhein.";return}
+ if(t.length<5){e.textContent="Review mein kuch likhein.";return}
+ e.textContent="";toast("⭐ Shukriya "+n+"! Review mil gaya.");
+ document.getElementById('rv-name').value=document.getElementById('rv-stars').value=document.getElementById('rv-text').value="";}
+function submitContact(){const n=document.getElementById('ct-name').value.trim(),
+ ph=document.getElementById('ct-phone').value,m=document.getElementById('ct-msg').value.trim(),
+ e=document.getElementById('ct-err');
+ if(n.length<3){e.textContent="Poora naam likhein.";return}
+ if(!validPhone(ph)){e.textContent="Sahi Pakistani mobile number likhein (03XX-XXXXXXX).";return}
+ if(m.length<5){e.textContent="Message likhein.";return}
+ e.textContent="";toast("✅ Shukriya "+n+"! Message mil gaya, jald jawab dein ge.");
+ document.getElementById('ct-name').value=document.getElementById('ct-phone').value=document.getElementById('ct-msg').value="";}
+function trackOrder(){const ph=document.getElementById('tr-phone').value,
+ e=document.getElementById('tr-err'),r=document.getElementById('tr-result');
+ if(!validPhone(ph)){e.textContent="Sahi Pakistani mobile number likhein (03XX-XXXXXXX).";r.innerHTML="";return}
+ e.textContent="";
+ r.innerHTML='<div class="done">✅ Order confirm ho gaya</div><div class="done">📦 Packet tayyar / pack ho gaya</div><div class="done">🚚 Courier ko de diya gaya</div><div class="wait">🏠 Delivery — 2-4 din mein aap ke ghar</div><p style="opacity:.75;line-height:1.6">Sawal ho to WhatsApp karein: +92 306 5414419 (business)</p>';}
+setFlavour(0);updateCart();
+</script></body></html>
