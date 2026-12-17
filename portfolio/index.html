@@ -125,15 +125,38 @@ footer{border-top:1px solid var(--line);background:#1a1512;color:var(--muted);fo
 footer a{color:var(--orange2)}
 .copy{margin-left:auto;color:var(--faint)}
 @media (max-width:640px){
-  .wrap{padding:0 18px}
-  .hero-inner{padding:44px 18px 36px}
-  .contact-band{padding:26px 20px}
-  nav{margin-left:0;gap:14px}
+  body{overflow-x:hidden}
+  .wrap{padding:0 16px}
+  .hero-inner{padding:40px 16px 34px}
+  h1{font-size:1.95rem}
+  .lede{font-size:1rem}
+  .fbr{display:flex;border-radius:16px}
+  .chips{gap:8px}
+  .chips li{padding:6px 12px;font-size:.86rem}
+  .contact-band{padding:24px 18px}
+  .logo-text b{font-size:1rem}
+  nav{margin-left:0;gap:12px;font-size:.9rem}
   .copy{margin-left:0}
-  .grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .cta-row .btn{flex:1 1 100%;text-align:center}
-  .price-table th,.price-table td{padding:13px 14px}
+  .grid,.steps,.contact-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat{padding:16px 10px}
+  .stat b{font-size:1.55rem}
+  .card{padding:20px 18px}
+  .theme-card{padding:0}
+  .theme-body{padding:18px}
+  .theme-actions .btn{flex:1 1 100%;text-align:center}
+  .cta-row .btn{flex:1 1 100%;text-align:center;font-size:.95rem;padding:12px 14px}
+  section{padding:36px 0 4px}
+  /* Price table -> stacked cards on mobile (no narrow column, no cut price) */
+  .table-scroll{overflow:visible}
+  .price-table,.price-table tbody,.price-table tr,.price-table td{display:block;width:100%}
+  .price-table thead{display:none}
+  .price-table tr{padding:18px;border-bottom:1px solid var(--line)}
+  .price-table tr:last-child{border-bottom:0}
+  .price-table td{padding:0;border-bottom:0}
+  .price-table td:first-child{margin-bottom:12px;line-height:1.55}
+  .price-table .amount{white-space:normal;overflow-wrap:break-word;display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-top:1px dashed var(--line2);text-align:right}
+  .price-table .amount::before{content:attr(data-label);color:var(--muted);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:left;flex:0 0 auto}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CKL E-Com Solution", "url": "https://ckltools.com/", "logo": "https://ckltools.com/favicon-512x512.png", "address": {"@type": "PostalAddress", "streetAddress": "Talagang Road, near Kanaaf Bakers", "addressLocality": "Chakwal", "addressCountry": "PK"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+92-310-4430089", "contactType": "customer support"}}</script>
@@ -197,7 +220,7 @@ footer a{color:var(--orange2)}
       </div>
       <div class="grid">
         <article class="card theme-card">
-          <img src="/themes/ckl-flagship-preview.svg" alt="CKL Flagship Store Shopify theme preview" loading="lazy">
+          <img src="/themes/ckl-flagship-preview.svg" alt="CKL Flagship Store Shopify theme preview" loading="lazy" decoding="async" width="900" height="475">
           <div class="theme-body">
             <span class="tag">General Store</span>
             <h3>CKL Flagship Store</h3>
@@ -210,7 +233,7 @@ footer a{color:var(--orange2)}
           </div>
         </article>
         <article class="card theme-card">
-          <img src="/themes/ckl-perfume-luxury-preview.svg" alt="Perfume Luxury Shopify theme preview" loading="lazy">
+          <img src="/themes/ckl-perfume-luxury-preview.svg" alt="Perfume Luxury Shopify theme preview" loading="lazy" decoding="async" width="900" height="475">
           <div class="theme-body">
             <span class="tag">Perfume &amp; Luxury</span>
             <h3>Perfume Luxury</h3>
@@ -223,7 +246,7 @@ footer a{color:var(--orange2)}
           </div>
         </article>
         <article class="card theme-card">
-          <img src="/themes/roohi-fashion-women-preview.svg" alt="ROOHI Fashion Women Shopify theme preview" loading="lazy">
+          <img src="/themes/roohi-fashion-women-preview.svg" alt="ROOHI Fashion Women Shopify theme preview" loading="lazy" decoding="async" width="900" height="475">
           <div class="theme-body">
             <span class="tag">Women Fashion</span>
             <h3>ROOHI Fashion Women</h3>
@@ -236,7 +259,7 @@ footer a{color:var(--orange2)}
           </div>
         </article>
         <article class="card theme-card">
-          <img src="/themes/karara-chips-preview.svg" alt="KARARA Chips Shopify theme preview" loading="lazy">
+          <img src="/themes/karara-chips-preview.svg" alt="KARARA Chips Shopify theme preview" loading="lazy" decoding="async" width="900" height="475">
           <div class="theme-body">
             <span class="tag">Snacks &amp; Food</span>
             <h3>KARARA Chips</h3>
@@ -249,7 +272,7 @@ footer a{color:var(--orange2)}
           </div>
         </article>
         <article class="card theme-card">
-          <img src="/themes/noor-skin-preview.png" alt="NOOR Skin beauty and skincare Shopify theme preview" loading="lazy">
+          <img src="/themes/noor-skin-preview.svg" alt="NOOR Skin beauty and skincare Shopify theme preview" loading="lazy" decoding="async" width="900" height="475">
           <div class="theme-body">
             <span class="tag">Beauty &amp; Skincare</span>
             <h3>NOOR Skin</h3>
@@ -414,23 +437,23 @@ footer a{color:var(--orange2)}
           <tbody>
             <tr>
               <td><b>Social Media Marketing</b><br />Monthly management packages, by tier. Ad spend is separate and paid by the client.</td>
-              <td class="amount">Rs 15,000–75,000 / month</td>
-              <td class="amount">$199–1,199 / month</td>
+              <td class="amount" data-label="Pakistan">Rs 15,000–75,000 / month</td>
+              <td class="amount" data-label="UK / USA">$199–1,199 / month</td>
             </tr>
             <tr>
               <td><b>Websites</b><br />One-time website building — landing pages, business websites and online stores.</td>
-              <td class="amount">Rs 15,000–120,000+</td>
-              <td class="amount">$299–2,999+</td>
+              <td class="amount" data-label="Pakistan">Rs 15,000–120,000+</td>
+              <td class="amount" data-label="UK / USA">$299–2,999+</td>
             </tr>
             <tr>
               <td><b>Shopify Themes</b><br />Premium original themes with live demo, installable file and WhatsApp support.</td>
-              <td class="amount">Rs 3,000</td>
-              <td class="amount">$49</td>
+              <td class="amount" data-label="Pakistan">Rs 3,000</td>
+              <td class="amount" data-label="UK / USA">$49</td>
             </tr>
             <tr>
               <td><b>Business Software</b><br />SalonBook, RestoFlow, GymDesk, SchoolDesk, CareFlow and FoodDesk — 14-day free trial, per business account.</td>
-              <td class="amount">Rs 2,000–3,000 / month</td>
-              <td class="amount">$19–49 / month</td>
+              <td class="amount" data-label="Pakistan">Rs 2,000–3,000 / month</td>
+              <td class="amount" data-label="UK / USA">$19–49 / month</td>
             </tr>
           </tbody>
         </table>
