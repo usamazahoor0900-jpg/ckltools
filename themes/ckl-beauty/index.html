@@ -91,4 +91,4 @@ function tilt(){document.querySelectorAll('.tilt').forEach(c=>{c.addEventListene
 document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.cat);document.getElementById('shop').scrollIntoView({behavior:'smooth'});});
 render('all');
 let ur=false;document.getElementById('lang').onclick=function(){ur=!ur;this.textContent=ur?'اردو · EN':'EN · اردو';document.querySelector('.hero p').textContent=ur?'ڈارک سنیماٹک ڈیزائن، تھری ڈی کارڈز اور کیش آن ڈیلیوری چیک آؤٹ — پاکستان کے خریداروں کے لیے بنایا گیا تھیم۔':'A dark luxury store for makeup, skincare and hair care — benefit-first photos, shade guide, COD-first checkout and Urdu + English.';};
-</script></body></html>
+</script><script src="/fx.js" defer></script></body></html>

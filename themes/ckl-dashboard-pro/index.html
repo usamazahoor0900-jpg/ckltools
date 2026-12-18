@@ -69,4 +69,4 @@ footer{color:#a99a88;padding:26px 28px;border-top:1px solid #2b2118}
 function go(b,t){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('ttl').innerHTML=t==='Overview'?'Your store — <em>complete accounts</em>, on one screen.':t+' — <em>live demo</em>';const map={'Overview':null,'Orders':'orders','COD Profit':'calcSec','Reports':'sales'};const el=map[t]&&document.getElementById(map[t]);if(el)el.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});}
 function calc(){const p=+document.getElementById('p').value||0,c=+document.getElementById('c').value||0,d=+document.getElementById('d').value||0,r=(+document.getElementById('r').value||0)/100;const per=(p-c)*(1-r)-d*r;document.getElementById('out').textContent='Net profit / order ≈ Rs '+Math.round(per).toLocaleString();}
 document.querySelectorAll('.calc input').forEach(i=>i.oninput=calc);calc();
-</script></body></html>
+</script><script src="/fx.js" defer></script></body></html>
