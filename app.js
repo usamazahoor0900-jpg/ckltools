@@ -4390,6 +4390,30 @@ window.CKL_TOOL_INDEX = [["shopify-calc", "🛍️ Shopify / E-Commerce Profit C
           if (!g || !g.results || !g.results.length) throw new Error("city not found");
           return wxForecast(g.results[0]);
         });
+    function wxFallback(){
+      /* Open-Meteo fail ho jaye to wttr.in backup — known cities coordinates se,
+         taake buyer ko weather hamesha nazar aaye (18 Dec 2026 fix). */
+      var k = KNOWN[city.toLowerCase()];
+      var q = k ? (k[0] + "," + k[1]) : encodeURIComponent(city);
+      return wxFetch("https://wttr.in/" + q + "?format=j1").then(function(d){
+        var cur = d && d.current_condition && d.current_condition[0];
+        if (!cur) throw new Error("bad fallback data");
+        var area = (d.nearest_area && d.nearest_area[0]) || {};
+        var name = k ? k[2] : ((area.areaName && area.areaName[0] && area.areaName[0].value) || city);
+        var country = k ? k[3] : ((area.country && area.country[0] && area.country[0].value) || "");
+        var daily = { time:[], weather_code:[], temperature_2m_max:[], temperature_2m_min:[] };
+        (d.weather || []).forEach(function(w){
+          daily.time.push(w.date); daily.weather_code.push(3);
+          daily.temperature_2m_max.push(parseFloat(w.maxtempC));
+          daily.temperature_2m_min.push(parseFloat(w.mintempC));
+        });
+        return { place:{ name:name, country:country }, wx:{ timezone:"Asia/Karachi",
+          current:{ temperature_2m:parseFloat(cur.temp_C), apparent_temperature:parseFloat(cur.FeelsLikeC),
+            relative_humidity_2m:parseFloat(cur.humidity), wind_speed_10m:parseFloat(cur.windspeedKmph),
+            weather_code:3, desc:(cur.weatherDesc && cur.weatherDesc[0] && cur.weatherDesc[0].value) || "" },
+          daily:daily } };
+      });
+    }
     wxStart
       .catch(function(err){
         return new Promise(function(res){ setTimeout(res, 1500); }).then(function(){
@@ -4398,9 +4422,10 @@ window.CKL_TOOL_INDEX = [["shopify-calc", "🛍️ Shopify / E-Commerce Profit C
           throw err;
         });
       })
+      .catch(function(){ return wxFallback(); })
       .then(function(res){
         var p = res.place, w = res.wx, cur = w.current;
-        var ci = wxInfo(cur.weather_code);
+        var ci = wxInfo(cur.weather_code); if (cur.desc) ci = [ci[0], cur.desc];
         var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
         var html = '<div class="wx-now"><span class="wx-temp">' + Math.round(cur.temperature_2m) + '°C</span>' +
           '<span><b>' + p.name + (p.country ? ", " + p.country : "") + '</b> — ' + ci[0] + ' ' + ci[1] + '<br>' +
@@ -4411,7 +4436,7 @@ window.CKL_TOOL_INDEX = [["shopify-calc", "🛍️ Shopify / E-Commerce Profit C
           var dt = new Date(w.daily.time[i] + "T12:00:00");
           html += '<div class="wx-day"><b>' + (i === 0 ? ((window.__curLang==="ur-roman") ? "Aaj" : "Today") : days[dt.getDay()]) + '</b><span class="wx-ico">' + di[0] + '</span><span>' + Math.round(w.daily.temperature_2m_max[i]) + '° / ' + Math.round(w.daily.temperature_2m_min[i]) + '°</span></div>';
         }
-        html += '</div><p class="live-status">Source: <b>Open-Meteo</b> · Live data · Timezone: ' + (w.timezone || "local") + '</p>';
+        html += '</div><p class="live-status">Source: <b>Open-Meteo</b> (backup: wttr.in) · Live data · Timezone: ' + (w.timezone || "local") + '</p>';
         wxOut.innerHTML = html;
       })
       .catch(function(){
