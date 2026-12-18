@@ -143,7 +143,7 @@ document.getElementById("orderForm").addEventListener("submit",function(e){
  if(bad){note.classList.add("error");note.textContent=bad[2];document.getElementById(bad[0]).focus();return;}
  var address=street+", "+mohalla+", "+city+" — Qareebi mashhoor jagah: "+landmark;
  note.classList.remove("error");btn.disabled=true;btn.textContent="Order Bhej Rahe Hain…";
- var body=new URLSearchParams({product:"Sam & Freen Forbidden Fruit 50ml — "+variant+" — Box color: "+color,
+ var body=new URLSearchParams({type:"order",product:"Sam & Freen Forbidden Fruit 50ml — "+variant+" — Box color: "+color,
    qty:String(qty),price:String(PRICE*qty),delivery:String(DELIVERY),total:String(PRICE*qty+DELIVERY),
    name:name,mobile:mobile,address:address,street:street,mohalla:mohalla,city:city,landmark:landmark});
  fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body}).then(function(){

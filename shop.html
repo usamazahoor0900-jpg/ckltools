@@ -1166,6 +1166,7 @@ document.querySelectorAll("[data-variant]").forEach(function(sel){
     submitBtn.textContent = "Order Bhej Rahe Hain…";
     note.classList.remove("error");
     var body = new URLSearchParams({
+      type: "order",
       product: current.name,
       qty: String(qty),
       price: String(sub),
