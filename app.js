@@ -5528,7 +5528,7 @@ if ("serviceWorker" in navigator){
 (function(){function g(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
 function calc(){var out=document.getElementById("fbmOut");if(!out)return;
 var price=g("fbmPrice"),cost=g("fbmCost"),ref=price*g("fbmRef")/100,ship=g("fbmShip"),pack=g("fbmPack"),ads=price*g("fbmAcos")/100,ret=g("fbmReturn")/100,retCost=g("fbmRetCost"),qty=Math.max(1,g("fbmQty"));
-var fees=ref;var profit=price-cost-ref-ship-pack-ads;var exp=profit-ret*retCost;
+var fees=ref;var profit=price-cost-ref-ship-pack-ads;var exp=profit-ret*(profit+retCost);
 function f(n){return "$"+n.toFixed(2);}
 out.textContent="Profit: "+f(profit)+" per order";
 document.getElementById("fbmFees").textContent=f(fees);
