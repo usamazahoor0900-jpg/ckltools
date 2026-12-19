@@ -1274,7 +1274,7 @@ html[data-active-view="privacy"] [data-view="privacy"],
 html[data-active-view="terms"] [data-view="terms"],
 html[data-active-view="disclaimer"] [data-view="disclaimer"]{display:block}
 .legal-page{padding:26px 0 10px;max-width:820px;margin:0 auto}
-.legal-page h1{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin:14px 0 12px}
+.legal-page h1,.legal-page h2.legal-title{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin:14px 0 12px}
 .legal-page h2{font-size:1.25rem;font-weight:800;margin:22px 0 8px}
 .legal-page p{color:var(--ink2);margin-bottom:12px;line-height:1.65}
 .legal-page ul{color:var(--ink2);line-height:1.65;margin:0 0 12px;padding-inline-start:22px}
