@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAIQA — Kitchen &amp; Home | Animated Premium Shopify Theme Demo by CKL</title>
+<meta name="description" content="ZAIQA premium kitchen and home Shopify theme demo — recipe-led layout, COD checkout, bundle builder, mobile-first.">
+<style>
+:root{
+  --bg:#FFF8EE; --surface:#FFFFFF; --ink:#2B1A12; --muted:#7A6558;
+  --terra:#C4502B; --terra-d:#9E3D1F; --olive:#5F6F3E; --gold:#D9A441;
+  --cream2:#F7EAD3; --line:#EBDCC4; --radius:14px;
+  --shadow:0 14px 34px rgba(90,45,20,.14);
+  --accent:var(--terra);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img,svg{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:none;padding:13px 26px;border-radius:10px;font-weight:700;font-size:15px;transition:transform .18s,box-shadow .18s;box-shadow:0 8px 20px rgba(196,80,43,.30)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(196,80,43,.38)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+.btn.olive{background:var(--olive);box-shadow:0 8px 20px rgba(95,111,62,.30)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.chip{display:inline-block;background:var(--cream2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--accent)}
+section{padding:64px 0}
+.sec-head{max-width:640px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px);margin:8px 0 10px}
+.sec-head p{color:var(--muted)}
+/* countdown bar */
+.topbar{background:var(--ink);color:#FFE9C9;text-align:center;padding:9px 14px;font-size:13.5px;font-weight:600}
+.topbar b{color:var(--gold)}
+.topbar .cd{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle}
+.topbar .cd span{background:#43301F;border:1px solid #5C4430;border-radius:7px;padding:2px 8px;font-variant-numeric:tabular-nums;color:#fff;min-width:38px;display:inline-block}
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(255,248,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 20px;max-width:1180px;margin:0 auto}
+.logo{font-family:Georgia,serif;font-size:27px;font-weight:700;letter-spacing:.06em}
+.logo em{color:var(--accent);font-style:normal}
+.logo small{display:block;font-family:"Segoe UI",sans-serif;font-size:9.5px;letter-spacing:.34em;color:var(--muted);font-weight:700}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+.nav nav a:hover{color:var(--accent)}
+.nav .acts{display:flex;gap:10px;align-items:center}
+.icon-btn{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:18px;display:grid;place-items:center}
+.cart-count{position:absolute;top:-7px;right:-7px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.lang-btn{background:var(--cream2);border:1px solid var(--line);border-radius:10px;height:42px;padding:0 14px;font-weight:700;font-size:13px}
+/* hero */
+.hero{padding:52px 0 30px;position:relative;background:radial-gradient(720px 420px at 85% 10%,#FBE3C2 0,transparent 60%),radial-gradient(560px 380px at 5% 90%,#EDE7C8 0,transparent 55%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,62px);margin:14px 0 16px}
+.hero h1 .hl{color:var(--accent);position:relative;white-space:nowrap}
+.hero p.lead{color:var(--muted);font-size:17.5px;max-width:520px}
+.hero-cta{display:flex;gap:14px;margin:28px 0 22px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap}
+.hero-stats div b{font-family:Georgia,serif;font-size:24px;display:block}
+.hero-stats div span{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.thali-stage{position:relative;display:grid;place-items:center;min-height:420px;perspective:1100px}
+.thali{width:min(400px,86vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FDF3DF,#EFD9AE 55%,#D9B878);border:10px solid #B98A45;box-shadow:var(--shadow),inset 0 0 0 6px #FFF6E2;position:relative;animation:thaliFloat 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes thaliFloat{0%,100%{transform:rotateX(14deg) translateY(0)}50%{transform:rotateX(10deg) translateY(-14px)}}
+.bowl{position:absolute;border-radius:50%;display:grid;place-items:center;font-size:34px;box-shadow:inset 0 -8px 14px rgba(0,0,0,.18),0 10px 18px rgba(90,45,20,.22);border:4px solid #FFF6E2}
+.bowl.b1{width:128px;height:128px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#E8834F,#B34A22);font-size:52px}
+.bowl.b2{width:84px;height:84px;left:9%;top:16%;background:radial-gradient(circle at 40% 35%,#A9BC6B,#5F6F3E)}
+.bowl.b3{width:84px;height:84px;right:9%;top:16%;background:radial-gradient(circle at 40% 35%,#F2C14E,#C98A1B)}
+.bowl.b4{width:84px;height:84px;left:14%;bottom:9%;background:radial-gradient(circle at 40% 35%,#F6E3B8,#D9A441)}
+.bowl.b5{width:84px;height:84px;right:14%;bottom:9%;background:radial-gradient(circle at 40% 35%,#D96A4A,#8F3418)}
+.steam{position:absolute;top:-6px;font-size:26px;opacity:0;animation:steamUp 3.2s ease-in-out infinite}
+.steam.s1{left:44%}.steam.s2{left:54%;animation-delay:1.1s}.steam.s3{left:49%;animation-delay:2s}
+@keyframes steamUp{0%{transform:translateY(14px) scale(.8);opacity:0}35%{opacity:.75}100%{transform:translateY(-44px) scale(1.25);opacity:0}}
+.hero-card{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;font-size:13px;font-weight:700;display:flex;gap:10px;align-items:center;animation:bob 4.5s ease-in-out infinite}
+.hero-card small{display:block;color:var(--muted);font-weight:600}
+.hero-card.hc1{left:0;top:8%}
+.hero-card.hc2{right:0;bottom:6%;animation-delay:1.4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* marquee */
+.marquee{background:var(--accent);color:#FFF3E0;overflow:hidden;padding:12px 0;transform:rotate(-1deg) scale(1.02);margin:26px 0 6px}
+.marquee-track{display:flex;gap:44px;white-space:nowrap;font-weight:800;letter-spacing:.08em;font-size:14px;animation:scrollX 26s linear infinite;width:max-content}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+/* categories */
+.cat-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 10px 16px;text-align:center;transition:transform .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:var(--shadow)}
+.cat .ring{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:34px;border:3px dashed var(--gold);background:var(--cream2)}
+.cat b{display:block;font-size:15px}
+.cat span{font-size:12.5px;color:var(--muted)}
+/* recipe split */
+.recipe{background:var(--ink);color:#FFF3E0;border-radius:26px;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;overflow:hidden;position:relative}
+.recipe h2{font-size:clamp(28px,4vw,40px);margin:10px 0 14px}
+.recipe p{color:#E4CDB2}
+.recipe .steps{margin:22px 0;display:grid;gap:12px}
+.recipe .steps li{list-style:none;display:flex;gap:14px;align-items:flex-start}
+.recipe .steps .n{background:var(--gold);color:var(--ink);font-weight:800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.recipe-art{background:linear-gradient(150deg,#4A2C1A,#2B1A12);border:1px solid #5C4430;border-radius:20px;padding:30px;text-align:center}
+.recipe-art .big{font-size:118px;line-height:1.15;animation:bob 5s ease-in-out infinite;display:inline-block}
+.recipe-art .meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.recipe-art .meta span{background:#43301F;border:1px solid #5C4430;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+/* products */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 20px;font-weight:700;font-size:14px}
+.filters button.on{background:var(--ink);color:#FFE9C9;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.card .art{height:190px;display:grid;place-items:center;position:relative}
+.card .art svg{width:128px;height:128px;transition:transform .3s}
+.card:hover .art svg{transform:scale(1.09) rotate(-3deg)}
+.badge{position:absolute;top:12px;left:12px;background:var(--olive);color:#fff;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:999px;letter-spacing:.04em}
+.badge.sale{background:var(--accent)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card .cat-name{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.card h3{font-size:18.5px}
+.stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+.stars span{color:var(--muted);letter-spacing:0;font-size:12.5px;font-weight:600}
+.spec-row{display:flex;gap:6px;flex-wrap:wrap}
+.spec-row i{font-style:normal;background:var(--cream2);border-radius:6px;padding:2px 9px;font-size:11.5px;font-weight:700;color:#8A6A4A}
+.price-row{margin-top:auto;display:flex;align-items:baseline;gap:9px;padding-top:8px}
+.price{font-family:Georgia,serif;font-size:21px;font-weight:700}
+.old{color:var(--muted);text-decoration:line-through;font-size:14px}
+.card .add{width:100%;justify-content:center;margin-top:10px;padding:11px}
+/* bundle */
+.bundle{background:linear-gradient(140deg,#FFF3DC,#FBE7C4);border:1px solid var(--line);border-radius:26px;padding:44px}
+.bundle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
+.pick{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center;transition:border-color .2s,transform .2s}
+.pick:hover{transform:translateY(-4px)}
+.pick.on{border-color:var(--olive);box-shadow:0 10px 24px rgba(95,111,62,.22)}
+.pick .emo{font-size:42px}
+.pick b{display:block;margin:8px 0 3px;font-size:15px}
+.pick span{color:var(--muted);font-size:13.5px;font-weight:700}
+.pick .tick{margin-top:10px;font-size:12.5px;font-weight:800;color:var(--olive);min-height:18px}
+.bundle-bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px}
+.bundle-bar .tot{font-family:Georgia,serif;font-size:24px;font-weight:700}
+.bundle-bar .save{color:var(--olive);font-weight:800}
+/* trust + reviews */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.trust .t{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center}
+.trust .t .emo{font-size:36px}
+.trust .t b{display:block;margin:10px 0 5px;font-size:16px}
+.trust .t p{color:var(--muted);font-size:13.5px}
+.rev-wrap{position:relative}
+.rev-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.rev{flex:0 0 min(360px,86vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.rev p{color:#4A382A;margin:12px 0 16px}
+.rev .who{display:flex;gap:12px;align-items:center}
+.rev .ava{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.rev .who small{display:block;color:var(--muted)}
+/* faq */
+.faq{max-width:780px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer;font-size:16px}
+.faq details p{color:var(--muted);margin-top:10px}
+/* customize */
+.customize{background:var(--surface);border:1.5px dashed var(--gold);border-radius:var(--radius);padding:24px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.swatches{display:flex;gap:10px}
+.swatch{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.swatch.on{box-shadow:0 0 0 2.5px var(--ink)}
+/* footer */
+footer{background:var(--ink);color:#E4CDB2;padding:56px 0 110px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+footer h4{color:#FFF3E0;font-family:Georgia,serif;font-size:18px;margin-bottom:14px}
+footer a{display:block;padding:4px 0;font-size:14.5px}
+footer a:hover{color:var(--gold)}
+footer .wa{background:#43301F;border:1px solid #5C4430;border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:14px}
+footer .wa b{color:#fff;display:block;font-size:16px}
+.foot-base{border-top:1px solid #43301F;margin-top:40px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* pages */
+.page{display:none}
+.page.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.crumb{font-size:13.5px;color:var(--muted);padding:22px 0 6px;font-weight:600}
+.crumb a:hover{color:var(--accent)}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;padding:26px 0 60px;align-items:start}
+.pd-art{border-radius:22px;height:460px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.pd-art svg{width:280px;height:280px}
+.pd-info h1{font-size:clamp(30px,4vw,42px);margin:10px 0}
+.pd-info .price{font-size:30px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.qty button{width:42px;height:46px;border:none;background:var(--cream2);font-size:19px;font-weight:800}
+.qty input{width:52px;text-align:center;border:none;font-size:16px;font-weight:700;background:transparent}
+.opt-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.opt{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 18px;font-weight:700}
+.opt.on{border-color:var(--accent);background:#FDEEE6;color:var(--terra-d)}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field{margin-bottom:16px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;font-family:inherit;background:var(--surface)}
+.field input:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.err{color:#B3261E;font-size:13px;font-weight:700;margin-top:5px;display:none}
+.two-col{display:grid;grid-template-columns:1.25fr .85fr;gap:38px;padding:26px 0 64px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.panel h3{font-size:21px;margin-bottom:18px}
+.cart-line{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.cart-line .thumb{width:76px;height:76px;border-radius:12px;display:grid;place-items:center;flex:none}
+.cart-line .thumb svg{width:54px;height:54px}
+.cart-info{flex:1 1 150px;min-width:0}
+.cart-info b{overflow-wrap:anywhere}
+.cart-line .qty{flex:none;max-width:100%}
+.cart-price{min-width:92px;text-align:right;margin-left:auto}
+.cart-line .rm{background:none;border:none;color:#B3261E;font-weight:700;font-size:13px}
+.sum-row{display:flex;justify-content:space-between;padding:7px 0;font-size:15px}
+.sum-row.total{border-top:2px solid var(--line);margin-top:10px;padding-top:14px;font-weight:800;font-size:18px}
+.empty{text-align:center;padding:70px 20px}
+.empty .emo{font-size:64px}
+.success-box{max-width:640px;margin:40px auto 70px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:48px 36px;box-shadow:var(--shadow)}
+.success-box .tick{width:84px;height:84px;border-radius:50%;background:var(--olive);color:#fff;font-size:42px;display:grid;place-items:center;margin:0 auto 20px;animation:bob 3s ease-in-out infinite}
+.order-no{background:var(--cream2);border:1.5px dashed var(--gold);border-radius:12px;padding:14px;font-weight:800;font-size:18px;margin:20px 0}
+.track-steps{display:flex;justify-content:space-between;margin:30px 0;position:relative}
+.track-steps:before{content:"";position:absolute;top:17px;left:8%;right:8%;height:3px;background:var(--line)}
+.track-steps div{text-align:center;position:relative;flex:1;font-size:12.5px;font-weight:700;color:var(--muted)}
+.track-steps .dot{width:36px;height:36px;border-radius:50%;background:var(--surface);border:2.5px solid var(--line);display:grid;place-items:center;margin:0 auto 8px;font-size:16px;position:relative;z-index:1}
+.track-steps div.done{color:var(--olive)}
+.track-steps div.done .dot{background:var(--olive);border-color:var(--olive);color:#fff}
+/* toast + popup */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#FFE9C9;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14.5px;opacity:0;pointer-events:none;transition:.3s;z-index:120;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.highlight{position:fixed;left:18px;bottom:96px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:14px 18px;max-width:320px;z-index:110;transform:translateY(24px);opacity:0;pointer-events:none;transition:.4s}
+.highlight.show{transform:none;opacity:1}
+.highlight b{display:block;font-size:14.5px}
+.highlight p{font-size:13px;color:var(--muted)}
+.highlight button{position:absolute;top:6px;right:10px;background:none;border:none;font-size:16px;color:var(--muted)}
+/* mobile bottom nav */
+.bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);z-index:100;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav a{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--muted);position:relative;padding:2px 0}
+.bottom-nav a .ic{display:block;font-size:21px;line-height:1.25}
+.bottom-nav a.on{color:var(--accent)}
+.bottom-nav .cart-count{top:-2px;right:calc(50% - 22px)}
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cat-row{grid-template-columns:repeat(3,1fr)}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .bundle-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero-grid,.recipe,.pd-grid,.two-col{grid-template-columns:1fr}
+  .recipe,.bundle{padding:30px 22px}
+  .nav nav{display:none}
+  .bottom-nav{display:flex}
+  body{padding-bottom:66px}
+  section{padding:44px 0}
+  .thali-stage{min-height:340px}
+  .hero-card.hc1{left:2px}.hero-card.hc2{right:2px}
+  .pd-art{height:330px}.pd-art svg{width:210px;height:210px}
+}
+@media(max-width:640px){
+  .panel{padding:22px 18px}
+  .cart-line{gap:12px}
+  .cart-line .thumb{width:64px;height:64px}
+  .cart-line .thumb svg{width:46px;height:46px}
+  .cart-info{flex:1 1 calc(100% - 76px)}
+  .cart-line .qty{margin-left:76px}
+  .cart-line .qty button{width:38px;height:42px}
+  .cart-line .qty input{width:44px}
+  .cart-price{min-width:0}
+}
+@media(max-width:430px){
+  .grid{gap:12px}
+  .card .art{height:140px}.card .art svg{width:96px;height:96px}
+  .card .body{padding:12px 13px 14px}
+  .hero-stats{gap:18px}
+  .topbar{font-size:12px}
+  .logo{font-size:23px}
+}
+
+/* ===== v2 NEXVOLT-style animation layer (ZAIQA palette) ===== */
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn:hover:after{left:130%}
+.btn:active{transform:scale(.96)}
+.topbar .cd span{animation:tickPulse 2.8s ease-in-out infinite}
+@keyframes tickPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09);border-color:var(--gold)}}
+.hero-feats{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.hero-feats span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:800;animation:riseIn .55s ease both}
+.hero-feats span:nth-child(2){animation-delay:.08s}.hero-feats span:nth-child(3){animation-delay:.16s}.hero-feats span:nth-child(4){animation-delay:.24s}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.orbit-ring{position:absolute;border:2px dashed rgba(217,164,65,.55);border-radius:50%;pointer-events:none;animation:ringSpin 26s linear infinite}
+.orbit-ring.r1{width:min(470px,94vw);aspect-ratio:1}
+.orbit-ring.r2{width:min(545px,104vw);aspect-ratio:1;border-color:rgba(95,111,62,.35);animation:ringSpinR 38s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes ringSpinR{to{transform:rotate(-360deg)}}
+.orbit-chip{position:absolute;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;animation:chipFloat 5.2s ease-in-out infinite;z-index:3}
+.orbit-chip.oc1{top:2%;right:6%}.orbit-chip.oc2{bottom:16%;left:-2%;animation-delay:1.3s}.orbit-chip.oc3{bottom:-2%;right:16%;animation-delay:2.2s}
+@keyframes chipFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-11px) rotate(1.5deg)}}
+.thali{animation:thaliSway 7s ease-in-out infinite}
+@keyframes thaliSway{0%,100%{transform:rotateX(14deg) rotateY(-6deg) translateY(0)}30%{transform:rotateX(10deg) rotateY(5deg) translateY(-13px)}55%{transform:rotateX(12deg) rotateY(1deg) translateY(-5px)}78%{transform:rotateX(9deg) rotateY(-4deg) translateY(-16px)}}
+.bowl.b2,.bowl.b3,.bowl.b4,.bowl.b5{animation:bowlFloat 4.4s ease-in-out infinite}
+.bowl.b3{animation-delay:.7s}.bowl.b4{animation-delay:1.4s}.bowl.b5{animation-delay:2.1s}
+@keyframes bowlFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.05)}}
+/* layered marquee */
+.marquee-stack{position:relative;margin:34px 0 4px;padding:18px 0;overflow:hidden}
+.marquee-stack .marquee{height:46px;display:flex;align-items:center}
+.marquee-stack .marquee-track{line-height:1.2;flex:none}
+.marquee-stack .marquee.back .marquee-track{color:#F2F7E4}
+.marquee-stack .marquee.front .marquee-track{color:var(--gold)}
+.marquee-stack .marquee{margin:0}
+.marquee-stack .marquee.back{background:var(--olive);transform:rotate(1.15deg) scale(1.03);opacity:.92;position:relative;z-index:1}
+.marquee-stack .marquee.main{transform:rotate(-.8deg) scale(1.03);position:relative;z-index:2;margin-top:-8px;box-shadow:0 12px 26px rgba(90,45,20,.25)}
+.marquee-stack .marquee.front{background:var(--ink);color:var(--gold);transform:rotate(.55deg) scale(1.02);position:relative;z-index:1;margin-top:-8px}
+.marquee-track.revtrack{animation-duration:34s}
+.marquee-stack:hover .marquee-track{animation-play-state:paused}
+/* moving carousel */
+.carousel-shell{background:linear-gradient(150deg,#FFF3DC,#FBE7C4);border:1px solid var(--line);border-radius:26px;padding:34px 26px 26px;overflow:hidden}
+.carousel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.carousel-head h2{font-size:clamp(26px,4vw,38px);margin-top:6px}
+.carousel-btns{display:flex;gap:9px}
+.carousel-btns button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:20px;font-weight:800;transition:transform .18s,background .18s}
+.carousel-btns button:hover{transform:scale(1.1) rotate(-4deg);background:var(--cream2)}
+.carousel-viewport{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel-viewport::-webkit-scrollbar{display:none}
+.carousel-track{display:flex;gap:18px;width:max-content;padding:14px 4px 18px}
+.slide-card{flex:0 0 228px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 18px;text-align:left;display:flex;flex-direction:column;gap:7px;box-shadow:0 10px 24px rgba(90,45,20,.10);animation:slideBounce 4.8s ease-in-out infinite;transition:box-shadow .25s}
+.slide-card:nth-child(2n){animation-delay:.6s}.slide-card:nth-child(3n){animation-delay:1.2s}.slide-card:nth-child(4n){animation-delay:1.8s}
+.slide-card:hover{box-shadow:var(--shadow);animation-play-state:paused}
+@keyframes slideBounce{0%,100%{transform:translateY(0) rotateY(-5deg) rotateX(1deg)}45%{transform:translateY(-11px) rotateY(5deg) rotateX(-2deg)}70%{transform:translateY(-4px) rotateY(1deg)}}
+.slide-card .sart{height:118px;border-radius:14px;display:grid;place-items:center}
+.slide-card .sart svg{width:92px;height:92px;animation:artFloat 4.4s ease-in-out infinite}
+@keyframes artFloat{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}35%{transform:translateY(-9px) rotate(2.5deg) scale(1.05)}65%{transform:translateY(-3px) rotate(-1deg) scale(1.02)}}
+.slide-card h3{font-size:17px}
+.slide-card .smeta{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.slide-card .smeta b{font-family:Georgia,serif;font-size:19px}
+.slide-card .smeta span{color:var(--accent);font-weight:800;font-size:13.5px}
+.carousel-note{color:var(--muted);font-size:13.5px;font-weight:600;text-align:center}
+/* quiz + scratch */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.duo-card{border-radius:26px;padding:36px 32px;position:relative;overflow:hidden}
+.duo-card.quiz-card{background:var(--ink);color:#FFF3E0}
+.duo-card.scratch-card{background:linear-gradient(140deg,var(--olive),#44512C);color:#F2F7E4}
+.duo-card h2{font-size:clamp(24px,3.4vw,34px);margin:8px 0 10px}
+.duo-card p{opacity:.88}
+.quiz-opts{display:grid;gap:11px;margin-top:20px}
+.quiz-opts button{background:#43301F;border:1.5px solid #5C4430;color:#FFE9C9;border-radius:13px;padding:14px 18px;font-weight:700;font-size:15px;text-align:left;transition:transform .18s,border-color .18s,background .18s}
+.quiz-opts button:hover{transform:translateX(6px) scale(1.015);border-color:var(--gold)}
+.quiz-opts button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.quiz-result{margin-top:18px;background:#FFF8EE;color:var(--ink);border-radius:14px;padding:16px 18px;display:none;animation:popIn .45s ease}
+.quiz-result.show{display:block}
+.quiz-result a{color:var(--accent);font-weight:800}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
+.scratch{position:relative;margin-top:20px;border-radius:16px;overflow:hidden;background:#FFF8EE;color:var(--ink);min-height:150px;display:grid;place-items:center;text-align:center;padding:22px}
+.scratch .code{font-family:Georgia,serif;font-size:40px;font-weight:700;letter-spacing:.12em;color:var(--terra-d)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+/* cards / cats / trust / reviews */
+.card{transform-style:preserve-3d}
+.card:hover{animation:cardBounce .65s ease}
+@keyframes cardBounce{0%{transform:translateY(0)}35%{transform:translateY(-11px) rotateX(2.4deg) rotateY(-2deg)}60%{transform:translateY(-4px) rotateZ(.4deg)}82%{transform:translateY(-8px)}100%{transform:translateY(-7px)}}
+.card .art svg{animation:artFloat 5s ease-in-out infinite}
+.grid .card:nth-child(2n) .art svg{animation-delay:.8s}.grid .card:nth-child(3n) .art svg{animation-delay:1.6s}
+.badge{animation:badgeWiggle 3.4s ease-in-out infinite}
+@keyframes badgeWiggle{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.07)}}
+.cat:hover .ring{animation:ringSpin 1.6s ease}
+.cat .ring{transition:transform .3s}
+.recipe-art{animation:panelFloat 7s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes panelFloat{0%,100%{transform:perspective(800px) rotateY(-3deg) translateY(0)}50%{transform:perspective(800px) rotateY(3deg) translateY(-9px)}}
+.trust .t{transition:transform .22s,box-shadow .22s}
+.trust .t:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:var(--shadow)}
+.trust .t:hover .emo{display:inline-block;animation:bob 1.1s ease-in-out infinite}
+.rev{transition:transform .22s,box-shadow .22s}
+.rev:hover{transform:translateY(-6px) rotate(.5deg);box-shadow:var(--shadow)}
+.pick.on{animation:popIn .4s ease}
+.pd-art svg{animation:artFloat 5.5s ease-in-out infinite}
+.success-box .tick{animation:tickPop .7s ease,bob 3s ease-in-out .7s infinite}
+@keyframes tickPop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.swatch{transition:transform .2s}
+.swatch:hover{transform:scale(1.18) rotate(8deg)}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(26px)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+@media(max-width:960px){
+  .duo{grid-template-columns:1fr}
+  .slide-card{flex-basis:198px}
+  .orbit-chip.oc2{left:0}
+  .carousel-shell{padding:26px 16px 20px}
+  .duo-card{padding:28px 22px}
+}
+@media(max-width:430px){
+  .orbit-chip{font-size:11.5px;padding:6px 11px}
+  .hero-feats span{font-size:11.5px;padding:5px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><span data-i18n="topbar">Dawat Season Sale — up to 35% off kitchen essentials</span> <b data-i18n="ends">Ends in</b>
+  <span class="cd"><span id="cdH">00</span>:<span id="cdM">00</span>:<span id="cdS">00</span></span>
+</div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#/home">ZAIQA<em>.</em><small>KITCHEN &amp; HOME</small></a>
+    <nav>
+      <a href="#/home" data-i18n="nHome">Home</a>
+      <a href="#/shop" data-i18n="nShop">Shop</a>
+      <a href="#/home" onclick="goSection('bundle')" data-i18n="nBundle">Dawat Bundle</a>
+      <a href="#/track" data-i18n="nTrack">Track Order</a>
+      <a href="#/about" data-i18n="nAbout">About &amp; FAQ</a>
+    </nav>
+    <div class="acts">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">Roman Urdu</button>
+      <a class="icon-btn" href="#/cart" aria-label="Cart">🧺<span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="color:#FFF3E0">ZAIQA<em>.</em><small style="color:#C9AE8E">KITCHEN &amp; HOME</small></div>
+        <p style="margin-top:14px;font-size:14.5px" data-i18n="footAbout">Premium kitchen and home essentials, made for Pakistani dawat, daily khana and chai time. Cash on Delivery all over Pakistan.</p>
+      </div>
+      <div>
+        <h4 data-i18n="fShop">Shop</h4>
+        <a href="#/shop">All Products</a><a href="#/shop" onclick="setFilter('Cookware')">Cookware</a>
+        <a href="#/shop" onclick="setFilter('Appliances')">Appliances</a><a href="#/shop" onclick="setFilter('Serveware')">Serveware</a>
+      </div>
+      <div>
+        <h4 data-i18n="fHelp">Help</h4>
+        <a href="#/track">Track Order</a><a href="#/about">About &amp; FAQ</a>
+        <a href="#/cart">Your Cart</a><a href="#/checkout">COD Checkout</a>
+      </div>
+      <div>
+        <h4>WhatsApp</h4>
+        <div class="wa"><span data-i18n="waNormal">Normal</span><b>+92 310 4430089</b></div>
+        <div class="wa"><span data-i18n="waBiz">Business</span><b>+92 306 5414419</b></div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 ZAIQA Kitchen &amp; Home — demo store</span>
+      <span data-i18n="footTheme">Premium Shopify theme by CKL Ecom Solution · ckltools.com</span>
+    </div>
+  </div>
+</footer>
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#/home" data-nav="home"><span class="ic">🏠</span><span data-i18n="nHome">Home</span></a>
+  <a href="#/shop" data-nav="shop"><span class="ic">🛍️</span><span data-i18n="nShop">Shop</span></a>
+  <a href="#/cart" data-nav="cart"><span class="ic">🧺</span><span data-i18n="nCart">Cart</span><span class="cart-count" id="cartCountM">0</span></a>
+  <a href="#/track" data-nav="track"><span class="ic">📦</span><span data-i18n="nTrack2">Track</span></a>
+  <a href="#/about" data-nav="about"><span class="ic">❓</span><span>FAQ</span></a>
+</nav>
+<div class="toast" id="toast"></div>
+<div class="highlight" id="highlight">
+  <button onclick="hideHighlight()" aria-label="Close">✕</button>
+  <b id="hlTitle"></b><p id="hlText"></p>
+</div>
+<script>
+/* ============ ZAIQA Kitchen & Home — original demo code by CKL ============ */
+const PRODUCTS=[
+ {id:"deg",name:"Shahi Deg Pot 12L",cat:"Cookware",price:6499,old:8999,rating:4.9,reviews:412,badge:"Best Seller",bg:"#FBE7C4",art:"pot",specs:["Food-grade steel","12 litre","Dawat size"],desc:"Bari dawat ke liye mazboot deg — biryani, pulao aur qorma barabar pakta hai, neechay lagta nahi.",sizes:["8L","12L","16L"]},
+ {id:"tawa",name:"Cast Iron Tawa Pro",cat:"Cookware",price:2899,old:3999,rating:4.8,reviews:286,badge:"",bg:"#EDE7C8",art:"tawa",specs:["Pre-seasoned","12 inch","Gas + induction"],desc:"Roti phoolti hai, paratha crispy banta hai. Cast iron heat barabar rakhta hai, saalon chalta hai.",sizes:["10 inch","12 inch","14 inch"]},
+ {id:"fryer",name:"Air Fryer XL 5.5L",cat:"Appliances",price:18999,old:24999,rating:4.9,reviews:731,badge:"Sale",bg:"#FDE3D3",art:"fryer",specs:["5.5 litre","8 presets","Oil-free"],desc:"Samosay, fries aur chicken — baghair zyada tel ke crispy. Digital panel, auto shut-off, asaan safai.",sizes:["3.5L","5.5L","7L"]},
+ {id:"blender",name:"Blender + Grinder 2-in-1",cat:"Appliances",price:7499,old:9999,rating:4.7,reviews:198,badge:"",bg:"#E4EBD2",art:"blender",specs:["800W motor","1.5L jar","Spice grinder"],desc:"Lassi, shake, chutney aur garam masala — ek hi machine. Steel blades, 2 saal motor warranty.",sizes:["Standard","Pro"]},
+ {id:"spice",name:"Masala Dabba Brass",cat:"Serveware",price:3499,old:4799,rating:5.0,reviews:154,badge:"Handmade",bg:"#F7EAD3",art:"spice",specs:["Pure brass","7 katoriyan","Airtight dhakkan"],desc:"Dadi amma wala asal masala dabba — haldi, mirch, garam masala sab ek jagah, khushboo mehfooz.",sizes:["7 bowls","9 bowls"]},
+ {id:"dinner",name:"Dinner Set 24 Pieces",cat:"Serveware",price:9999,old:13999,rating:4.8,reviews:264,badge:"",bg:"#FBE7C4",art:"dinner",specs:["6 persons","Bone china","Dishwasher safe"],desc:"Mehman-nawazi ke liye shandaar dinner set — plates, bowls aur serving dishes, chip-resistant kinare.",sizes:["18 pcs","24 pcs","32 pcs"]},
+ {id:"kettle",name:"Electric Kettle 1.8L",cat:"Appliances",price:4299,old:5799,rating:4.7,reviews:342,badge:"Sale",bg:"#EDE7C8",art:"kettle",specs:["1.8 litre","Fast boil","Auto cut-off"],desc:"Chai ka pani 3 minute mein ubalta hai. Steel body, cordless jug, boil-dry protection.",sizes:["1.5L","1.8L"]},
+ {id:"knives",name:"Knife Set 6 Pieces",cat:"Cookware",price:3999,old:5499,rating:4.8,reviews:221,badge:"",bg:"#E4EBD2",art:"knives",specs:["German steel","Wooden block","Rust-free"],desc:"Sabzi, gosht aur roti — har kaam ke liye alag chhuri. Tez dhaar, mazboot pakar, lakri ka stand.",sizes:["6 pcs","8 pcs"]}
+];
+const CATS=[
+ {name:"Cookware",emo:"🍳",count:"Deg, tawa, knives"},
+ {name:"Appliances",emo:"🔌",count:"Fryer, blender, kettle"},
+ {name:"Serveware",emo:"🍽️",count:"Dinner set, masala dabba"},
+ {name:"Shop",emo:"🧺",count:"Sab products"},
+ {name:"Bundle",emo:"🎁",count:"Dawat bundle"},
+ {name:"Track",emo:"📦",count:"Order track karo"}
+];
+const REVIEWS=[
+ {n:"Fatima Bibi",c:"Lahore",t:"Deg pot mein 60 bandon ki biryani bani, neechay bilkul nahi lagi. Quality umeed se zyada achi nikli.",p:"Shahi Deg Pot 12L"},
+ {n:"Ahmed Raza",c:"Karachi",t:"Air fryer mein samosay bilkul bazaar jaise crispy bane, tel bhi na ke barabar. Bachay khush, hum khush.",p:"Air Fryer XL 5.5L"},
+ {n:"Shazia Khan",c:"Islamabad",t:"Masala dabba dekh kar ammi ki yaad aa gayi. Brass asal hai, wazan se hi pata chal jata hai.",p:"Masala Dabba Brass"},
+ {n:"Bilal Hussain",c:"Faisalabad",t:"COD par order kiya, 3 din mein mil gaya. Tawa par roti aisi phoolti hai ke maza aa jata hai.",p:"Cast Iron Tawa Pro"}
+];
+const I18N={
+ en:{topbar:"Dawat Season Sale — up to 35% off kitchen essentials",ends:"Ends in",nHome:"Home",nShop:"Shop",nBundle:"Dawat Bundle",nTrack:"Track Order",nAbout:"About & FAQ",nCart:"Cart",nTrack2:"Track",footAbout:"Premium kitchen and home essentials, made for Pakistani dawat, daily khana and chai time. Cash on Delivery all over Pakistan.",fShop:"Shop",fHelp:"Help",waNormal:"Normal",waBiz:"Business",footTheme:"Premium Shopify theme by CKL Ecom Solution · ckltools.com"},
+ ur:{topbar:"Dawat Season Sale — kitchen ki cheezon par 35% tak off",ends:"Khatam honay mein",nHome:"Home",nShop:"Dukaan",nBundle:"Dawat Bundle",nTrack:"Order Track",nAbout:"About & FAQ",nCart:"Tokri",nTrack2:"Track",footAbout:"Premium kitchen aur ghar ki cheezen — dawat, roz ka khana aur chai ke liye. Poore Pakistan mein Cash on Delivery.",fShop:"Dukaan",fHelp:"Madad",waNormal:"Normal",waBiz:"Business",footTheme:"Premium Shopify theme by CKL Ecom Solution · ckltools.com"}
+};
+let lang="en", filter="All", cart=[], bundleSel=new Set(), lastOrder=null;
+try{cart=JSON.parse(localStorage.getItem("zaiqa_cart")||"[]")}catch(e){cart=[]}
+const $=s=>document.querySelector(s);
+const money=n=>"Rs "+n.toLocaleString("en-PK");
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+
+function art(kind){
+ const c={pot:"#C4502B",tawa:"#3A2A20",fryer:"#2B1A12",blender:"#5F6F3E",spice:"#D9A441",dinner:"#C4502B",kettle:"#8A5A2B",knives:"#5F6F3E"}[kind];
+ const A={
+ pot:`<ellipse cx="64" cy="34" rx="34" ry="9" fill="#8A5A2B"/><rect x="58" y="20" width="12" height="9" rx="4" fill="#2B1A12"/><path d="M28 40h72l-6 52a10 10 0 0 1-10 9H44a10 10 0 0 1-10-9z" fill="${c}"/><path d="M28 56h70" stroke="#FFF3E0" stroke-width="5"/><circle cx="20" cy="52" r="7" fill="none" stroke="#2B1A12" stroke-width="5"/><circle cx="108" cy="52" r="7" fill="none" stroke="#2B1A12" stroke-width="5"/>`,
+ tawa:`<ellipse cx="64" cy="62" rx="46" ry="34" fill="${c}"/><ellipse cx="64" cy="58" rx="38" ry="27" fill="#54402F"/><ellipse cx="64" cy="57" rx="24" ry="16" fill="#F2D492"/><circle cx="56" cy="53" r="3.4" fill="#C98A1B"/><circle cx="72" cy="60" r="3" fill="#C98A1B"/><rect x="100" y="52" width="24" height="10" rx="5" fill="#2B1A12" transform="rotate(18 100 52)"/>`,
+ fryer:`<rect x="34" y="16" width="60" height="92" rx="16" fill="${c}"/><rect x="46" y="28" width="36" height="20" rx="6" fill="#F2C14E"/><circle cx="64" cy="38" r="6" fill="#2B1A12"/><rect x="44" y="60" width="40" height="10" rx="5" fill="#C4502B"/><path d="M40 84h48l-5 18H45z" fill="#43301F"/><path d="M52 92l4-8M64 92v-9M76 92l-4-8" stroke="#F2C14E" stroke-width="4" stroke-linecap="round"/>`,
+ blender:`<path d="M44 14h40l-5 52H49z" fill="#DCE8C8"/><path d="M47 34h34l-2 32H49z" fill="#A9BC6B"/><rect x="42" y="8" width="44" height="9" rx="4" fill="#2B1A12"/><path d="M84 26q18 6 10 26" fill="none" stroke="#2B1A12" stroke-width="6"/><path d="M46 66h36l5 34a8 8 0 0 1-8 9H49a8 8 0 0 1-8-9z" fill="${c}"/><circle cx="64" cy="86" r="8" fill="#FFF3E0"/>`,
+ spice:`<ellipse cx="64" cy="96" rx="48" ry="13" fill="#8A5A2B"/><circle cx="64" cy="58" r="19" fill="#E8834F"/><circle cx="34" cy="66" r="14" fill="#F2C14E"/><circle cx="94" cy="66" r="14" fill="#B3261E"/><circle cx="44" cy="86" r="13" fill="#5F6F3E"/><circle cx="84" cy="86" r="13" fill="#D9A441"/><circle cx="64" cy="58" r="19" fill="none" stroke="#FFF3E0" stroke-width="3"/><path d="M30 40q34-18 68 0" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
+ dinner:`<circle cx="64" cy="64" r="46" fill="#FFFDF6" stroke="${c}" stroke-width="4"/><circle cx="64" cy="64" r="33" fill="none" stroke="#EBDCC4" stroke-width="3"/><circle cx="64" cy="64" r="20" fill="#FBE7C4"/><path d="M64 50q8 8 0 16q-8-8 0-16" fill="#C4502B"/><circle cx="26" cy="30" r="13" fill="#FFFDF6" stroke="#D9A441" stroke-width="3"/><circle cx="104" cy="98" r="13" fill="#FFFDF6" stroke="#5F6F3E" stroke-width="3"/>`,
+ kettle:`<path d="M42 40h42l7 58a10 10 0 0 1-10 11H45a10 10 0 0 1-10-11z" fill="${c}"/><path d="M42 52L24 40l4 22 14 4z" fill="#2B1A12"/><path d="M90 48q20 8 12 34" fill="none" stroke="#2B1A12" stroke-width="7"/><rect x="52" y="28" width="22" height="12" rx="5" fill="#2B1A12"/><path d="M48 78h30" stroke="#FFF3E0" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="92" r="5" fill="#F2C14E"/>`,
+ knives:`<path d="M40 108V52l14 4v52z" fill="#8A5A2B"/><path d="M40 52L30 16q14 4 14 22v18z" fill="#C9CDD2"/><path d="M66 108V58l13 3v47z" fill="#6E4520"/><path d="M66 58l-6-34q13 5 13 20v17z" fill="#AEB4BA"/><path d="M90 108V64l12 3v41z" fill="#8A5A2B"/><path d="M90 64l-4-28q11 5 11 17v14z" fill="#C9CDD2"/><rect x="32" y="104" width="76" height="9" rx="4" fill="${c}"/>`
+ };
+ return `<svg viewBox="0 0 128 128" role="img" aria-label="${kind}">${A[kind]||A.pot}</svg>`;
+}
+function stars(r,rev){return `<div class="stars">${"★".repeat(Math.round(r))}<span> ${r.toFixed(1)} (${rev} reviews)</span></div>`}
+function card(p){
+ return `<article class="card">
+  <a class="art" href="#/product/${p.id}" style="background:${p.bg}">${p.badge?`<span class="badge ${p.badge==="Sale"?"sale":""}">${p.badge}</span>`:""}${art(p.art)}</a>
+  <div class="body">
+   <span class="cat-name">${p.cat}</span>
+   <h3><a href="#/product/${p.id}">${p.name}</a></h3>
+   ${stars(p.rating,p.reviews)}
+   <div class="spec-row">${p.specs.map(s=>`<i>${s}</i>`).join("")}</div>
+   <div class="price-row"><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span></div>
+   <button class="btn add" onclick="addToCart('${p.id}')">🧺 Add to Cart</button>
+  </div></article>`;
+}
+function saveCart(){try{localStorage.setItem("zaiqa_cart",JSON.stringify(cart))}catch(e){} updateCounts()}
+function cartQty(){return cart.reduce((a,c)=>a+c.qty,0)}
+function cartTotal(){return cart.reduce((a,c)=>a+byId(c.id).price*c.qty,0)}
+function updateCounts(){$("#cartCount").textContent=cartQty();$("#cartCountM").textContent=cartQty()}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function addToCart(id,size,qty){
+ const p=byId(id); size=size||p.sizes[0]; qty=qty||1;
+ const line=cart.find(c=>c.id===id&&c.size===size);
+ if(line)line.qty+=qty; else cart.push({id,size,qty});
+ saveCart(); toast(`✅ ${p.name} (${size}) tokri mein add ho gaya`);
+}
+function setFilter(f){filter=f}
+function goSection(id){setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth"})},80)}
+function toggleLang(){
+ lang=lang==="en"?"ur":"en";
+ $("#langBtn").textContent=lang==="en"?"Roman Urdu":"English";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(I18N[lang][k])el.textContent=I18N[lang][k]});
+ toast(lang==="ur"?"🇵🇰 Roman Urdu mode on":"English mode on");
+}
+/* countdown to midnight */
+function tickCd(){
+ const now=new Date(), end=new Date(now); end.setHours(23,59,59,999);
+ let s=Math.max(0,Math.floor((end-now)/1000));
+ const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");
+ $("#cdH").textContent=h;$("#cdM").textContent=m;$("#cdS").textContent=ss;
+}
+setInterval(tickCd,1000);tickCd();
+/* honest highlight popup (no fake urgency) */
+const HIGHLIGHTS=[
+ ["🍲 Recipe of the Day","Aaj ki recipe: Shahi Deg Biryani — neechay step-by-step tareeqa diya hai."],
+ ["🎁 Dawat Bundle","Koi se 3 items chunein, bundle par extra 15% off khud lag jayega."],
+ ["🚚 COD Available","Poore Pakistan mein Cash on Delivery — pehle parcel, phir payment."]
+];
+let hlIdx=0,hlTimer=null;
+function showHighlight(){
+ const h=HIGHLIGHTS[hlIdx%HIGHLIGHTS.length];hlIdx++;
+ $("#hlTitle").textContent=h[0];$("#hlText").textContent=h[1];
+ $("#highlight").classList.add("show");
+ clearTimeout(hlTimer);hlTimer=setTimeout(hideHighlight,6500);
+}
+function hideHighlight(){$("#highlight").classList.remove("show")}
+setTimeout(showHighlight,6000);setInterval(showHighlight,45000);
+
+/* ---------- PAGES ---------- */
+function homePage(){
+ const best=[...PRODUCTS].sort((a,b)=>b.reviews-a.reviews).slice(0,4);
+ return `
+ <div class="hero"><div class="wrap hero-grid">
+  <div>
+   <span class="eyebrow">🍲 Dawat Season Collection</span>
+   <h1>Ghar ka khana,<br><span class="hl">shahi andaaz</span> mein</h1>
+   <p class="lead">Deg se lekar masala dabbe tak — wohi cheezen jo har Pakistani kitchen ki jaan hain, premium quality aur Cash on Delivery ke saath.</p>
+   <div class="hero-cta">
+     <a class="btn" href="#/shop">🛍️ Shop Karein</a>
+     <a class="btn ghost" href="#/home" onclick="goSection('bundle')">🎁 Dawat Bundle Banayein</a>
+   </div>
+   <div class="hero-stats">
+     <div><b>25,000+</b><span>Khush ghar</span></div>
+     <div><b>4.9★</b><span>Average rating</span></div>
+     <div><b>COD</b><span>Poora Pakistan</span></div>
+   </div>
+   <div class="hero-feats"><span>💵 Cash on Delivery</span><span>↩️ 7 Din Return</span><span>🛡️ Quality Checked</span><span>🇵🇰 Roman Urdu Support</span></div>
+  </div>
+  <div class="thali-stage">
+    <span class="orbit-ring r2"></span><span class="orbit-ring r1"></span>
+    <span class="orbit-chip oc1">🍟 Air Fryer XL</span>
+    <span class="orbit-chip oc2">🧂 Masala Dabba</span>
+    <span class="orbit-chip oc3">⭐ 4.9 Rating</span>
+    <span class="steam s1">〰️</span><span class="steam s2">〰️</span><span class="steam s3">〰️</span>
+    <div class="thali">
+      <div class="bowl b1">🍲</div><div class="bowl b2">🥗</div><div class="bowl b3">🍮</div>
+      <div class="bowl b4">🫓</div><div class="bowl b5">🍗</div>
+    </div>
+    <div class="hero-card hc1">🚚<span>Free Delivery<small>Rs 5,000+ orders par</small></span></div>
+    <div class="hero-card hc2">↩️<span>7 Din Return<small>Baghair sawal jawab</small></span></div>
+  </div>
+ </div></div>
+ <div class="marquee-stack" aria-label="Store benefits">
+  <div class="marquee back"><div class="marquee-track revtrack">${("<span>💵 CASH ON DELIVERY</span><span>🚚 2–4 DIN DELIVERY</span><span>↩️ 7 DIN RETURN</span><span>🛡️ QUALITY CHECKED</span>").repeat(3)}</div></div>
+  <div class="marquee main"><div class="marquee-track">${("<span>🍲 SHAHI DEG</span><span>🫓 CAST IRON TAWA</span><span>🍟 AIR FRYER XL</span><span>🧂 MASALA DABBA</span><span>🍽️ DINNER SET</span><span>☕ CHAI KETTLE</span>").repeat(2)}</div></div>
+  <div class="marquee front"><div class="marquee-track revtrack">${("<span>🎁 DAWAT BUNDLE 15% OFF</span><span>⭐ 4.9 AVERAGE RATING</span><span>🇵🇰 POORA PAKISTAN COD</span>").repeat(3)}</div></div>
+ </div>
+ <section style="padding-bottom:6px"><div class="wrap">
+  <div class="carousel-shell">
+   <div class="carousel-head"><div><span class="eyebrow">🎠 Live Carousel</span><h2 class="serif">Chalte hue best sellers</h2></div>
+   <div class="carousel-btns"><button type="button" onclick="carouselStep(-1)" aria-label="Previous products">‹</button><button type="button" id="carPause" onclick="toggleCarousel(this)" aria-label="Pause carousel">Ⅱ</button><button type="button" onclick="carouselStep(1)" aria-label="Next products">›</button></div></div>
+   <div class="carousel-viewport" id="carView"><div class="carousel-track">${[...PRODUCTS,...PRODUCTS].map(p=>`
+     <button type="button" class="slide-card" onclick="location.hash='#/product/${p.id}'">
+       <span class="sart" style="background:${p.bg}">${art(p.art)}</span>
+       <span class="cat-name" style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:800">${p.cat}</span>
+       <h3>${p.name}</h3>${stars(p.rating,p.reviews)}
+       <span class="smeta"><b>${money(p.price)}</b><span>Dekhein →</span></span>
+     </button>`).join("")}</div></div>
+   <p class="carousel-note">Auto-moving 3D slides — kisi product par tap karein, wo khul jayega. Rokne ke liye pause dabayein.</p>
+  </div>
+ </div></section>
+ <section><div class="wrap">
+   <div class="sec-head"><span class="eyebrow">Categories</span><h2>Kitchen ke har kone ke liye</h2><p>Category chunein aur seedha usi ke products dekhein — har button asal page kholta hai.</p></div>
+   <div class="cat-row">${CATS.map(c=>`
+     <a class="cat" href="${c.name==="Bundle"?"#/home":c.name==="Track"?"#/track":"#/shop"}" ${["Cookware","Appliances","Serveware"].includes(c.name)?`onclick="setFilter('${c.name}')"`:""} ${c.name==="Bundle"?`onclick="goSection('bundle')"`:""} ${c.name==="Shop"?`onclick="setFilter('All')"`:""}>
+       <span class="ring">${c.emo}</span><b>${c.name}</b><span>${c.count}</span></a>`).join("")}
+   </div>
+ </div></section>
+ <section style="padding-top:6px"><div class="wrap">
+   <div class="recipe">
+     <div>
+       <span class="eyebrow" style="color:var(--gold)">👩‍🍳 Recipe of the Day</span>
+       <h2>Shahi Deg Biryani — 60 bandon ke liye</h2>
+       <p>Hamari Shahi Deg Pot ke saath wahi recipe jo caterers istemal karte hain. Tehqeeq shuda miqdaar, koi andaza nahi.</p>
+       <ul class="steps">
+         <li><span class="n">1</span><span>5 kg chawal 30 minute bhigo kar 70% ubalein, namak aur sabut garam masala ke saath.</span></li>
+         <li><span class="n">2</span><span>Deg mein 6 kg chicken ka masala tayyar karein — dahi, adrak lehsan, biryani masala.</span></li>
+         <li><span class="n">3</span><span>Teh lagayein, zarda rang aur kewra chhidkein, 25 minute dum par rakhein.</span></li>
+       </ul>
+       <a class="btn" href="#/product/deg">🍲 Deg Pot Dekhein — ${money(6499)}</a>
+     </div>
+     <div class="recipe-art">
+       <span class="big">🍛</span>
+       <div class="meta"><span>⏱️ 90 minute</span><span>👥 60 servings</span><span>🔥 Medium aanch</span><span>⭐ 4.9 rating</span></div>
+     </div>
+   </div>
+ </div></section>
+ <section style="padding-top:6px"><div class="wrap">
+   <div class="sec-head"><span class="eyebrow">Best Sellers</span><h2>Sab se zyada bikne wali cheezen</h2><p>Asal customer reviews ke saath — jo cheez ghar walon ko pasand aayi, wohi yahan hai.</p></div>
+   <div class="grid">${best.map(card).join("")}</div>
+   <div style="text-align:center;margin-top:32px"><a class="btn olive" href="#/shop">Saare Products Dekhein →</a></div>
+ </div></section>
+ <section style="padding-top:6px"><div class="wrap"><div class="duo">
+   <div class="duo-card quiz-card">
+     <span class="eyebrow" style="color:var(--gold)">🧭 Kitchen Finder Quiz</span>
+     <h2 class="serif">Aap ke kitchen ko sab se zyada kya chahiye?</h2>
+     <p>Ek jawab chunein — hum sahi product ki taraf le jayenge.</p>
+     <div class="quiz-opts">
+       <button type="button" onclick="quizPick(this,'deg')">🍲 Bari dawat / degi khana banta hai</button>
+       <button type="button" onclick="quizPick(this,'fryer')">🍟 Crispy khana, kam tel ke saath</button>
+       <button type="button" onclick="quizPick(this,'spice')">🧂 Masalay mehfooz aur khushboodar rahen</button>
+       <button type="button" onclick="quizPick(this,'dinner')">🍽️ Mehman-nawazi shandaar ho</button>
+     </div>
+     <div class="quiz-result" id="quizResult"></div>
+   </div>
+   <div class="duo-card scratch-card">
+     <span class="eyebrow" style="color:#DCE8C8">🎟️ Scratch Card</span>
+     <h2 class="serif">Scratch karein, code nikalein</h2>
+     <p>Card par ungli ya mouse ghumayein — discount code neechay chhupa hai. Checkout note mein likh dein.</p>
+     <div class="scratch"><div><div style="font-size:12px;letter-spacing:.2em;font-weight:800;color:var(--muted)">AAP KA CODE</div><div class="code">ZAIQA10</div><div style="font-size:13.5px;font-weight:700">10% off · COD order par</div></div><canvas id="scratchCv" width="560" height="190"></canvas></div>
+   </div>
+ </div></div></section>
+ <section id="bundle" style="padding-top:6px"><div class="wrap">
+   <div class="bundle">
+     <span class="eyebrow">🎁 Dawat Bundle Builder</span>
+     <h2 class="serif" style="font-size:clamp(28px,4vw,40px);margin:8px 0 10px">Apna bundle khud banayein</h2>
+     <p style="color:var(--muted);max-width:560px">Koi se <b>3 ya zyada</b> items chunein — total par <b>extra 15% off</b> khud lag jayega. Koi jhooti urgency nahi, seedha hisaab.</p>
+     <div class="bundle-grid">${PRODUCTS.slice(0,8).map(p=>`
+       <button class="pick ${bundleSel.has(p.id)?"on":""}" onclick="toggleBundle('${p.id}')">
+         <span class="emo">${{pot:"🍲",tawa:"🫓",fryer:"🍟",blender:"🥤",spice:"🧂",dinner:"🍽️",kettle:"☕",knives:"🔪"}[p.art]}</span>
+         <b>${p.name}</b><span>${money(p.price)}</span>
+         <div class="tick">${bundleSel.has(p.id)?"✓ Bundle mein shamil":"Tap karke chunein"}</div>
+       </button>`).join("")}
+     </div>
+     <div class="bundle-bar" id="bundleBar">${bundleBarHTML()}</div>
+   </div>
+ </div></section>
+ <section style="padding-top:6px"><div class="wrap">
+   <div class="sec-head"><span class="eyebrow">Bharosa</span><h2>Har order ke saath ye waade</h2></div>
+   <div class="trust">
+     <div class="t"><span class="emo">💵</span><b>Cash on Delivery</b><p>Parcel milne par payment — pehle cheez check karein.</p></div>
+     <div class="t"><span class="emo">🚚</span><b>2–4 Din Delivery</b><p>Poore Pakistan mein, Rs 5,000+ par bilkul free.</p></div>
+     <div class="t"><span class="emo">↩️</span><b>7 Din Easy Return</b><p>Pasand na aaye to baghair sawal wapas.</p></div>
+     <div class="t"><span class="emo">🛡️</span><b>Quality Checked</b><p>Har cheez pack honay se pehle check hoti hai.</p></div>
+   </div>
+ </div></section>
+ <section style="padding-top:6px"><div class="wrap">
+   <div class="sec-head"><span class="eyebrow">Customer Reviews</span><h2>Ghar walay kya kehte hain</h2></div>
+   <div class="rev-track">${REVIEWS.map(r=>`
+     <article class="rev"><div class="stars">★★★★★</div><p>“${r.t}”</p>
+       <div class="who"><span class="ava">${r.n[0]}</span><span><b>${r.n}</b><small>${r.c} · ${r.p}</small></span></div>
+     </article>`).join("")}
+   </div>
+ </div></section>
+ <section style="padding-top:6px"><div class="wrap">
+   <div class="customize">
+     <div style="flex:1;min-width:230px"><b class="serif" style="font-size:19px">🎨 Theme Customize Karein</b>
+     <p style="color:var(--muted);font-size:14px">Buyer baghair code ke rang badal sakta hai — Shopify editor mein yehi settings milti hain. Tasaveer, text aur sections bhi wahi se badalte hain.</p></div>
+     <div class="swatches">
+       ${[["#C4502B","Terracotta"],["#5F6F3E","Olive"],["#8A5A2B","Brass"],["#7A2E4F","Plum"],["#1F5C5C","Teal"]].map(([hex,n])=>`<button class="swatch" title="${n}" style="background:${hex}" onclick="setAccent('${hex}',this)"></button>`).join("")}
+     </div>
+   </div>
+ </div></section>`;
+}
+function bundleBarHTML(){
+ const items=[...bundleSel].map(byId);
+ const sub=items.reduce((a,p)=>a+p.price,0);
+ const disc=items.length>=3?Math.round(sub*0.15):0;
+ if(!items.length)return `<span style="color:var(--muted);font-weight:600">Abhi kuch nahi chuna — upar se items tap karein.</span>`;
+ return `<span><b>${items.length} items</b> chune gaye</span>
+   <span class="tot">${money(sub-disc)}</span>
+   ${disc?`<span class="save">🎉 ${money(disc)} ki bachat (15% off)</span>`:`<span style="color:var(--muted);font-weight:600">${3-items.length} aur chunein, 15% off ke liye</span>`}
+   <button class="btn" style="margin-left:auto" onclick="addBundle()">🧺 Bundle Cart Mein Dalein</button>`;
+}
+function toggleBundle(id){bundleSel.has(id)?bundleSel.delete(id):bundleSel.add(id);render(false)}
+function addBundle(){
+ if(!bundleSel.size)return;
+ bundleSel.forEach(id=>{const p=byId(id);const l=cart.find(c=>c.id===id&&c.size===p.sizes[0]);l?l.qty++:cart.push({id,size:p.sizes[0],qty:1})});
+ saveCart();toast("🎁 Bundle tokri mein add ho gaya — checkout par 15% off note karein");
+ location.hash="#/cart";
+}
+function setAccent(hex,el){
+ document.documentElement.style.setProperty("--accent",hex);
+ document.querySelectorAll(".swatch").forEach(s=>s.classList.remove("on"));el.classList.add("on");
+ toast("🎨 Theme ka rang badal gaya");
+}
+function shopPage(){
+ const cats=["All","Cookware","Appliances","Serveware"];
+ const list=filter==="All"?PRODUCTS:PRODUCTS.filter(p=>p.cat===filter);
+ return `<div class="wrap">
+  <div class="crumb"><a href="#/home">Home</a> › Shop ${filter!=="All"?"› "+filter:""}</div>
+  <div class="sec-head" style="margin-top:14px"><span class="eyebrow">Shop</span><h2>${filter==="All"?"Saare Products":filter}</h2><p>${list.length} products — har ek par click karke tafseel, size aur COD order dekhein.</p></div>
+  <div class="filters">${cats.map(c=>`<button class="${filter===c?"on":""}" onclick="filter='${c}';render(false)">${c}</button>`).join("")}</div>
+  <div class="grid" style="padding-bottom:64px">${list.map(card).join("")}</div>
+ </div>`;
+}
+function productPage(id){
+ const p=byId(id)||PRODUCTS[0];
+ const rel=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(PRODUCTS.filter(x=>x.cat!==p.cat)).slice(0,4);
+ return `<div class="wrap">
+  <div class="crumb"><a href="#/home">Home</a> › <a href="#/shop" onclick="setFilter('${p.cat}')">${p.cat}</a> › ${p.name}</div>
+  <div class="pd-grid">
+    <div class="pd-art" style="background:${p.bg}">${p.badge?`<span class="badge ${p.badge==="Sale"?"sale":""}" style="top:18px;left:18px">${p.badge}</span>`:""}${art(p.art)}</div>
+    <div class="pd-info">
+      <span class="eyebrow">${p.cat}</span>
+      <h1>${p.name}</h1>
+      ${stars(p.rating,p.reviews)}
+      <div class="price-row" style="margin:14px 0"><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span><span class="chip">Save ${money(p.old-p.price)}</span></div>
+      <p style="color:var(--muted);max-width:520px">${p.desc}</p>
+      <div class="spec-row" style="margin:16px 0">${p.specs.map(s=>`<i>✓ ${s}</i>`).join("")}</div>
+      <b>Size / Option chunein:</b>
+      <div class="opt-row" id="sizeRow">${p.sizes.map((s,i)=>`<button class="opt ${i===0?"on":""}" onclick="pickSize(this)">${s}</button>`).join("")}</div>
+      <div style="display:flex;gap:14px;align-items:center;margin:22px 0;flex-wrap:wrap">
+        <span class="qty"><button onclick="stepQty(-1)">−</button><input id="qtyInput" value="1" readonly><button onclick="stepQty(1)">+</button></span>
+        <button class="btn" onclick="addFromProduct('${p.id}')">🧺 Add to Cart</button>
+        <button class="btn olive" onclick="buyNow('${p.id}')">⚡ COD Order Karein</button>
+      </div>
+      <div class="trust" style="grid-template-columns:repeat(3,1fr);gap:12px">
+        <div class="t" style="padding:16px 8px"><span class="emo" style="font-size:26px">💵</span><b style="font-size:13.5px">Cash on Delivery</b></div>
+        <div class="t" style="padding:16px 8px"><span class="emo" style="font-size:26px">🚚</span><b style="font-size:13.5px">2–4 Din Delivery</b></div>
+        <div class="t" style="padding:16px 8px"><span class="emo" style="font-size:26px">↩️</span><b style="font-size:13.5px">7 Din Return</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-head"><span class="eyebrow">Related</span><h2>Ye bhi pasand aa sakta hai</h2></div>
+  <div class="grid" style="padding-bottom:64px">${rel.map(card).join("")}</div>
+ </div>`;
+}
+function pickSize(el){document.querySelectorAll("#sizeRow .opt").forEach(o=>o.classList.remove("on"));el.classList.add("on")}
+function stepQty(d){const i=$("#qtyInput");i.value=Math.max(1,Math.min(10,parseInt(i.value)+d))}
+function chosenSize(){const o=document.querySelector("#sizeRow .opt.on");return o?o.textContent:null}
+function addFromProduct(id){addToCart(id,chosenSize(),parseInt($("#qtyInput").value))}
+function buyNow(id){addFromProduct(id);location.hash="#/checkout"}
+function cartPage(){
+ if(!cart.length)return `<div class="wrap"><div class="empty"><div class="emo">🧺</div>
+   <h2 class="serif" style="font-size:30px;margin:14px 0 8px">Tokri khaali hai</h2>
+   <p style="color:var(--muted);margin-bottom:24px">Kitchen ke liye kuch acha sa chunein.</p>
+   <a class="btn" href="#/shop">🛍️ Shop Karein</a></div></div>`;
+ const sub=cartTotal(), ship=sub>=5000?0:250;
+ return `<div class="wrap">
+  <div class="crumb"><a href="#/home">Home</a> › Cart</div>
+  <h2 class="serif" style="font-size:34px;margin:12px 0 4px">Aap ki Tokri</h2>
+  <div class="two-col">
+   <div class="panel"><h3>Items (${cartQty()})</h3>
+    ${cart.map((c,i)=>{const p=byId(c.id);return `<div class="cart-line">
+      <a class="thumb" href="#/product/${p.id}" style="background:${p.bg}">${art(p.art)}</a>
+      <div class="cart-info"><b>${p.name}</b><div style="color:var(--muted);font-size:13.5px">Size: ${c.size} · ${money(p.price)}</div>
+      <button class="rm" onclick="removeLine(${i})">✕ Hata dein</button></div>
+      <span class="qty"><button onclick="lineQty(${i},-1)" aria-label="Quantity kam karein">−</button><input value="${c.qty}" readonly aria-label="Quantity"><button onclick="lineQty(${i},1)" aria-label="Quantity barhayein">+</button></span>
+      <b class="cart-price">${money(p.price*c.qty)}</b></div>`}).join("")}
+    <a href="#/shop" style="font-weight:700;color:var(--accent)">← Aur shopping karein</a>
+   </div>
+   <div class="panel"><h3>Order Summary</h3>
+     <div class="sum-row"><span>Subtotal</span><b>${money(sub)}</b></div>
+     <div class="sum-row"><span>Delivery</span><b>${ship===0?"FREE 🎉":money(ship)}</b></div>
+     ${ship?`<p style="font-size:13px;color:var(--muted)">${money(5000-sub)} aur add karein, delivery free ho jayegi.</p>`:""}
+     <div class="sum-row total"><span>Total (COD)</span><span>${money(sub+ship)}</span></div>
+     <a class="btn" href="#/checkout" style="width:100%;justify-content:center;margin-top:18px">💵 COD Checkout →</a>
+     <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:12px">Payment parcel milne par — koi advance nahi.</p>
+   </div>
+  </div></div>`;
+}
+function lineQty(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);saveCart();render(false)}
+function removeLine(i){cart.splice(i,1);saveCart();render(false);toast("Item tokri se hata diya")}
+function checkoutPage(){
+ if(!cart.length)return cartPage();
+ const sub=cartTotal(), ship=sub>=5000?0:250;
+ return `<div class="wrap">
+  <div class="crumb"><a href="#/home">Home</a> › <a href="#/cart">Cart</a> › COD Checkout</div>
+  <h2 class="serif" style="font-size:34px;margin:12px 0 4px">COD Checkout</h2>
+  <p style="color:var(--muted)">Form bharein — hum call karke confirm karenge, payment parcel milne par.</p>
+  <div class="two-col">
+   <form class="panel" id="codForm" novalidate onsubmit="return placeOrder(event)">
+     <h3>📋 Delivery ki tafseel</h3>
+     <div class="field"><label>Poora Naam *</label><input id="fName" placeholder="Masalan: Fatima Bibi" autocomplete="name"><div class="err" id="eName">Naam likhna zaroori hai.</div></div>
+     <div class="field"><label>Mobile Number (WhatsApp) *</label><input id="fPhone" placeholder="03XX-XXXXXXX" inputmode="tel" autocomplete="tel"><div class="err" id="ePhone">Sahi Pakistani mobile number likhein (03 se shuru, 11 digits).</div></div>
+     <div class="field"><label>Sheher *</label><input id="fCity" placeholder="Masalan: Chakwal"><div class="err" id="eCity">Sheher likhna zaroori hai.</div></div>
+     <div class="field"><label>Poora Address *</label><textarea id="fAddr" rows="3" placeholder="Ghar number, gali, mohalla, qareebi mashhoor jagah"></textarea><div class="err" id="eAddr">Address likhna zaroori hai taake parcel pohanch sake.</div></div>
+     <div class="field"><label>Note (optional)</label><input id="fNote" placeholder="Koi khaas hidayat ho to likh dein"></div>
+     <button class="btn" type="submit" style="width:100%;justify-content:center;padding:16px">✅ Order Confirm Karein — ${money(sub+ship)} COD</button>
+   </form>
+   <div class="panel"><h3>Aap ka Order</h3>
+     ${cart.map(c=>{const p=byId(c.id);return `<div class="sum-row"><span>${p.name} (${c.size}) × ${c.qty}</span><b>${money(p.price*c.qty)}</b></div>`}).join("")}
+     <div class="sum-row"><span>Delivery</span><b>${ship===0?"FREE 🎉":money(ship)}</b></div>
+     <div class="sum-row total"><span>Total (COD)</span><span>${money(sub+ship)}</span></div>
+     <p style="color:var(--muted);font-size:13.5px;margin-top:14px">💵 Payment parcel milne par cash dein. 7 din easy return, quality checked packing.</p>
+   </div>
+  </div></div>`;
+}
+function placeOrder(ev){
+ ev.preventDefault();
+ const name=$("#fName").value.trim(), phone=$("#fPhone").value.replace(/[\s-]/g,""),
+       city=$("#fCity").value.trim(), addr=$("#fAddr").value.trim();
+ let ok=true;
+ const mark=(id,bad)=>{$("#"+id).style.display=bad?"block":"none";if(bad)ok=false};
+ mark("eName",name.length<3);
+ mark("ePhone",!/^03\d{9}$/.test(phone));
+ mark("eCity",city.length<2);
+ mark("eAddr",addr.length<10);
+ if(!ok){toast("⚠️ Form mein kuch khaali hai — laal nishan wali jagah bharein");return false}
+ const sub=cartTotal(), ship=sub>=5000?0:250;
+ lastOrder={no:"ZQ-"+Math.floor(100000+Math.random()*900000),name,phone,city,total:sub+ship,items:cartQty()};
+ cart=[];saveCart();
+ location.hash="#/success";
+ return false;
+}
+function successPage(){
+ const o=lastOrder||{no:"ZQ-000000",name:"Customer",city:"Pakistan",total:0,items:0};
+ return `<div class="wrap"><div class="success-box">
+   <div class="tick">✓</div>
+   <h2 class="serif" style="font-size:32px">Shukriya, ${o.name}!</h2>
+   <p style="color:var(--muted);margin-top:10px">Aap ka order mil gaya hai. Hum jald call karke confirm karenge — payment parcel milne par <b>${money(o.total)}</b> cash dein.</p>
+   <div class="order-no">Order Number: ${o.no}</div>
+   <p style="color:var(--muted);font-size:14.5px">${o.items} item(s) · Delivery: ${o.city} · Andazan 2–4 din</p>
+   <div style="display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap">
+     <a class="btn olive" href="#/track">📦 Order Track Karein</a>
+     <a class="btn ghost" href="#/shop">Aur Shopping</a>
+   </div></div></div>`;
+}
+function trackPage(){
+ const o=lastOrder;
+ return `<div class="wrap" style="max-width:760px">
+  <div class="crumb"><a href="#/home">Home</a> › Track Order</div>
+  <h2 class="serif" style="font-size:34px;margin:12px 0 6px">Order Track Karein</h2>
+  <p style="color:var(--muted)">Order number likhein jo success page par mila tha.</p>
+  <div class="panel" style="margin:24px 0 64px">
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <input id="trackInput" placeholder="Masalan: ZQ-123456" value="${o?o.no:""}" style="flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px">
+      <button class="btn" onclick="doTrack()">Track Karein</button>
+    </div>
+    <div id="trackResult">${o?trackHTML(o.no):`<p style="color:var(--muted);margin-top:18px">Demo ke liye koi bhi order number likh kar try karein.</p>`}</div>
+  </div></div>`;
+}
+function trackHTML(no){
+ return `<div class="track-steps">
+   <div class="done"><span class="dot">✓</span>Order Mila</div>
+   <div class="done"><span class="dot">✓</span>Confirm Call</div>
+   <div class="done"><span class="dot">📦</span>Pack Ho Gaya</div>
+   <div><span class="dot">🚚</span>Raste Mein</div>
+   <div><span class="dot">🏠</span>Deliver</div></div>
+  <p style="text-align:center;color:var(--muted)"><b>${no}</b> — parcel pack ho chuka hai, jald courier ke hawale hoga. Sawal ho to WhatsApp karein: <b>+92 306 5414419</b> (Business).</p>`;
+}
+function doTrack(){
+ const v=$("#trackInput").value.trim();
+ if(!v){toast("⚠️ Pehle order number likhein");return}
+ $("#trackResult").innerHTML=trackHTML(v.toUpperCase());
+}
+function aboutPage(){
+ return `<div class="wrap" style="max-width:860px">
+  <div class="crumb"><a href="#/home">Home</a> › About &amp; FAQ</div>
+  <div class="sec-head" style="margin-top:14px"><span class="eyebrow">About ZAIQA</span>
+  <h2>Har ghar ki kitchen, hamari zimmedari</h2>
+  <p>ZAIQA wohi cheezen bechta hai jo hum apne ghar mein istemal karte hain — deg, tawa, masala dabba aur roz-marra ke appliances. Quality pehle, daam munasib, aur payment hamesha parcel milne par.</p></div>
+  <div class="faq" style="padding-bottom:64px">
+    ${[["Delivery kitne din mein hoti hai?","Aam tor par 2–4 working din. Rs 5,000 se zyada ke order par delivery bilkul free hai, warna Rs 250."],
+       ["Payment kaise karni hai?","Cash on Delivery — parcel milne par cash dein. Koi advance payment nahi mangi jati."],
+       ["Return policy kya hai?","7 din ke andar baghair sawal return. Cheez istemal shuda na ho aur packing mehfooz ho."],
+       ["Order confirm kaise hota hai?","Order ke baad hamari team call karke naam, address aur total confirm karti hai, phir parcel bheja jata hai."],
+       ["Rabta kaise karein?","WhatsApp: +92 310 4430089 (Normal) ya +92 306 5414419 (Business). Subah 9 se raat 9 tak jawab milta hai."]]
+      .map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}
+    <div style="text-align:center;margin-top:28px"><a class="btn" href="#/shop">🛍️ Shopping Shuru Karein</a></div>
+  </div></div>`;
+}
+
+/* ---------- v2 animation helpers ---------- */
+let carTimer=null, carPaused=false;
+function carouselStep(d){const v=$("#carView");if(v)v.scrollBy({left:d*250,behavior:"smooth"})}
+function toggleCarousel(btn){carPaused=!carPaused;btn.textContent=carPaused?"▶":"Ⅱ";btn.setAttribute("aria-label",carPaused?"Play carousel":"Pause carousel")}
+function quizPick(el,id){
+ document.querySelectorAll(".quiz-opts button").forEach(b=>b.classList.remove("on"));el.classList.add("on");
+ const p=byId(id),r=$("#quizResult");
+ r.innerHTML=`<b>✅ Aap ke liye best: ${p.name}</b><br><span style="color:var(--muted)">${p.desc}</span><br><b>${money(p.price)}</b> <span style="text-decoration:line-through;color:var(--muted)">${money(p.old)}</span> · <a href="#/product/${p.id}">Product dekhein →</a>`;
+ r.classList.add("show");
+}
+function initScratch(){
+ const cv=$("#scratchCv");if(!cv||cv._done)return;cv._done=true;
+ const ctx=cv.getContext("2d");
+ const grad=ctx.createLinearGradient(0,0,cv.width,cv.height);
+ grad.addColorStop(0,"#D9A441");grad.addColorStop(.5,"#B98A45");grad.addColorStop(1,"#8A5A2B");
+ ctx.fillStyle=grad;ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.fillStyle="#FFF3E0";ctx.font="800 30px Georgia,serif";ctx.textAlign="center";
+ ctx.fillText("✨ YAHAN SCRATCH KAREIN ✨",cv.width/2,cv.height/2+10);
+ ctx.globalCompositeOperation="destination-out";
+ let down=false;
+ const pos=e=>{const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*cv.width/r.width,(t.clientY-r.top)*cv.height/r.height]};
+ const rub=e=>{if(!down)return;e.preventDefault();const[x,y]=pos(e);ctx.beginPath();ctx.arc(x,y,34,0,7);ctx.fill()};
+ cv.addEventListener("pointerdown",e=>{down=true;rub(e)});
+ cv.addEventListener("pointermove",rub);
+ window.addEventListener("pointerup",()=>down=false);
+}
+function initAnimated(){
+ /* scroll reveal */
+ const els=document.querySelectorAll(".sec-head,.cat,.card,.trust .t,.rev,.recipe,.bundle,.duo-card,.carousel-shell,.customize,.panel,.pd-art,.pd-info");
+ if("IntersectionObserver" in window){
+   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+   els.forEach(el=>{el.classList.add("rv");io.observe(el)});
+ }else els.forEach(el=>el.classList.add("in"));
+ /* carousel auto-move */
+ clearInterval(carTimer);
+ const v=$("#carView");
+ if(v){v.scrollLeft=0;carPaused=false;
+   carTimer=setInterval(()=>{if(carPaused||document.hidden)return;
+     v.scrollLeft+=1.1;
+     if(v.scrollLeft>=v.scrollWidth/2)v.scrollLeft-=v.scrollWidth/2;
+   },30);
+   v.addEventListener("pointerenter",()=>v._hover=true);
+   v.addEventListener("pointerleave",()=>v._hover=false);
+ }
+ initScratch();
+}
+/* ---------- ROUTER ---------- */
+function render(scrollTop=true){
+ const hash=location.hash.replace(/^#\//,"")||"home";
+ const [route,param]=hash.split("/");
+ const app=$("#app");
+ if(route==="shop")app.innerHTML=shopPage();
+ else if(route==="product")app.innerHTML=productPage(param);
+ else if(route==="cart")app.innerHTML=cartPage();
+ else if(route==="checkout")app.innerHTML=checkoutPage();
+ else if(route==="success")app.innerHTML=successPage();
+ else if(route==="track")app.innerHTML=trackPage();
+ else if(route==="about")app.innerHTML=aboutPage();
+ else app.innerHTML=homePage();
+ document.querySelectorAll("#bottomNav a").forEach(a=>a.classList.toggle("on",a.dataset.nav===route||(route==="product"&&a.dataset.nav==="shop")||(route==="checkout"&&a.dataset.nav==="cart")));
+ if(scrollTop)window.scrollTo({top:0});
+ updateCounts();
+ initAnimated();
+}
+window.addEventListener("hashchange",()=>render(true));
+render(true);
+</script>
+</body>
+</html>
