@@ -63,8 +63,8 @@ footer{color:#a99a88;padding:26px 28px;border-top:1px solid #2b2118}
 <div class="calc"><label>Selling price (Rs)<input id="p" type="number" value="1990"></label><label>Product cost (Rs)<input id="c" type="number" value="1190"></label><label>Delivery (Rs)<input id="d" type="number" value="99"></label><label>Return %<input id="r" type="number" value="15"></label></div>
 <div class="out" id="out"></div></section>
 </main></div>
-<footer>CKL Dashboard Pro — CKL E-Com Solution, Chakwal · Demo numbers are examples only. <a href="../../#/themes" style="color:#ffb25e">← All flagship themes</a></footer>
-<div class="buybar"><span>CKL Dashboard Pro theme — $99 <small>(Rs 13,999 Pakistan special)</small></span><a href="../../#/themes">Buy this theme →</a><a class="back" href="../../#/themes">← All themes</a></div>
+<footer>CKL Dashboard Pro — CKL E-Com Solution, Chakwal · Demo numbers are examples only. <a href="../../#/shopify-themes" style="color:#ffb25e">← All flagship themes</a></footer>
+<div class="buybar"><span>CKL Dashboard Pro theme — $99 <small>(Rs 13,999 Pakistan special)</small></span><a href="../../#/shopify-themes">Buy this theme →</a><a class="back" href="../../#/shopify-themes">← All themes</a></div>
 <script>
 function go(b,t){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('ttl').innerHTML=t==='Overview'?'Your store — <em>complete accounts</em>, on one screen.':t+' — <em>live demo</em>';const map={'Overview':null,'Orders':'orders','COD Profit':'calcSec','Reports':'sales'};const el=map[t]&&document.getElementById(map[t]);if(el)el.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});}
 function calc(){const p=+document.getElementById('p').value||0,c=+document.getElementById('c').value||0,d=+document.getElementById('d').value||0,r=(+document.getElementById('r').value||0)/100;const per=(p-c)*(1-r)-d*r;document.getElementById('out').textContent='Net profit / order ≈ Rs '+Math.round(per).toLocaleString();}
